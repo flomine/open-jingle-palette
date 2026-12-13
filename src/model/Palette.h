@@ -11,11 +11,23 @@
 
 namespace ojp {
 
+// How a button reacts to presses.
+enum class PlayMode {
+    Global,     // follow the auto repeat / touch play buttons of the main window
+    Normal,     // press to play, press again to stop
+    AutoRepeat, // press again to restart from the beginning
+    Touch,      // plays only while the button is held down
+};
+
 // One button of a palette.
 struct Jingle {
     QString path;        // local file path or URL; empty means an unassigned button
     double gainDb = 0.0; // individual volume, in decibels
     bool loop = false;
+    PlayMode mode = PlayMode::Global;
+    // Once started, the jingle is not stopped by pressing its button again
+    // nor faded out by auto mix; only Stop and Stop all end it.
+    bool noStop = false;
 
     bool isEmpty() const { return path.isEmpty(); }
     // Button caption derived from the file name, like the original program did.
@@ -56,6 +68,8 @@ public:
     bool save(const QString &fileName, QString *error = nullptr) const;
 };
 
+QString playModeName(PlayMode mode);
+PlayMode playModeFromName(const QString &name);
 double gainFromDb(double db);
 double dbFromGain(double gain);
 

@@ -20,6 +20,32 @@ namespace {
 constexpr int kFormatVersion = 1;
 }
 
+QString playModeName(PlayMode mode)
+{
+    switch (mode) {
+    case PlayMode::Normal:
+        return QStringLiteral("normal");
+    case PlayMode::AutoRepeat:
+        return QStringLiteral("repeat");
+    case PlayMode::Touch:
+        return QStringLiteral("touch");
+    case PlayMode::Global:
+        break;
+    }
+    return QStringLiteral("global");
+}
+
+PlayMode playModeFromName(const QString &name)
+{
+    if (name == QLatin1String("normal"))
+        return PlayMode::Normal;
+    if (name == QLatin1String("repeat"))
+        return PlayMode::AutoRepeat;
+    if (name == QLatin1String("touch"))
+        return PlayMode::Touch;
+    return PlayMode::Global;
+}
+
 double gainFromDb(double db)
 {
     return std::pow(10.0, db / 20.0);
@@ -60,6 +86,10 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("gainDb"), gainDb);
     if (loop)
         object.insert(QStringLiteral("loop"), true);
+    if (mode != PlayMode::Global)
+        object.insert(QStringLiteral("mode"), playModeName(mode));
+    if (noStop)
+        object.insert(QStringLiteral("noStop"), true);
     return object;
 }
 
@@ -69,12 +99,15 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.path = object.value(QStringLiteral("path")).toString();
     jingle.gainDb = object.value(QStringLiteral("gainDb")).toDouble(0.0);
     jingle.loop = object.value(QStringLiteral("loop")).toBool(false);
+    jingle.mode = playModeFromName(object.value(QStringLiteral("mode")).toString());
+    jingle.noStop = object.value(QStringLiteral("noStop")).toBool(false);
     return jingle;
 }
 
 bool Jingle::operator==(const Jingle &other) const
 {
-    return path == other.path && gainDb == other.gainDb && loop == other.loop;
+    return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
+           && noStop == other.noStop;
 }
 
 Palette Palette::create(const QString &name)

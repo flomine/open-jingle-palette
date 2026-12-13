@@ -714,6 +714,23 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         loop->setCheckable(true);
         loop->setChecked(jingle.loop);
         loop->setEnabled(!active);
+        QMenu *modes = menu.addMenu(tr("Play mode"));
+        const std::pair<PlayMode, QString> choices[] = {
+            {PlayMode::Global, tr("Follow the main buttons")},
+            {PlayMode::Normal, tr("Press again to stop")},
+            {PlayMode::AutoRepeat, tr("Press again to restart")},
+            {PlayMode::Touch, tr("Play while held down")},
+        };
+        for (const auto &[mode, label] : choices) {
+            QAction *action = modes->addAction(label, this, [this, slot, mode = mode] { setPlayMode(slot, mode); });
+            action->setCheckable(true);
+            action->setChecked(jingle.mode == mode);
+        }
+        modes->addSeparator();
+        QAction *noStop = modes->addAction(tr("Keep playing (ignore presses and auto mix)"), this,
+                                           [this, slot] { toggleNoStop(slot); });
+        noStop->setCheckable(true);
+        noStop->setChecked(jingle.noStop);
         menu.addAction(tr("Play after the time signal"), this, [this, slot] { useForAnnounce(slot); });
         menu.addSeparator();
         QAction *clear = menu.addAction(tr("Clear"), this, [this, slot] { clearSlot(slot); });
@@ -788,6 +805,18 @@ void MainWindow::toggleLoop(int slot)
     if (refuseIfOnAir(slot))
         return;
     currentPalette().jingles[slot].loop = !currentPalette().jingles[slot].loop;
+    paletteChanged();
+}
+
+void MainWindow::setPlayMode(int slot, PlayMode mode)
+{
+    currentPalette().jingles[slot].mode = mode;
+    paletteChanged();
+}
+
+void MainWindow::toggleNoStop(int slot)
+{
+    currentPalette().jingles[slot].noStop = !currentPalette().jingles[slot].noStop;
     paletteChanged();
 }
 
@@ -963,6 +992,20 @@ void MainWindow::onTick()
         view.fadingOut = info.fadingOut;
         view.loop = jingle.loop;
         view.customGain = jingle.gainDb != 0.0;
+        view.noStop = jingle.noStop;
+        switch (jingle.mode) {
+        case PlayMode::Global:
+            break;
+        case PlayMode::Normal:
+            view.modeBadge = tr("STOP");
+            break;
+        case PlayMode::AutoRepeat:
+            view.modeBadge = tr("REP");
+            break;
+        case PlayMode::Touch:
+            view.modeBadge = tr("HOLD");
+            break;
+        }
         view.blinkOn = blink;
         view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
                        && info.duration > 0.0 && info.duration - info.position < m_warningSeconds && !info.fadingOut;

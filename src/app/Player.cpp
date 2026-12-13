@@ -102,6 +102,7 @@ const Player::Entry *Player::entryFor(const QString &key) const
 void Player::applyJingle(Entry &entry, const Jingle &jingle)
 {
     entry.title = jingle.displayName();
+    entry.noStop = jingle.noStop;
     if (!entry.voice)
         return;
     entry.voice->setGain(static_cast<float>(gainFromDb(jingle.gainDb)));
@@ -238,7 +239,7 @@ void Player::noteStarted(const QString &key)
 void Player::fadeOutOthers(const QString &keepKey)
 {
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
-        if (it.key() == keepKey || !isJingleKey(it.key()) || !it->voice)
+        if (it.key() == keepKey || !isJingleKey(it.key()) || !it->voice || it->noStop)
             continue;
         if (it->voice->isActive() && !it->voice->isFadingOut())
             it->voice->fadeOutAndStop(m_fadeMs);
@@ -259,6 +260,17 @@ void Player::startKey(const QString &key, bool fadeOthers)
     noteStarted(key);
 }
 
+PlayMode Player::effectiveMode(const Jingle &jingle) const
+{
+    if (jingle.mode != PlayMode::Global)
+        return jingle.mode;
+    if (m_touchPlay)
+        return PlayMode::Touch;
+    if (m_autoRepeat)
+        return PlayMode::AutoRepeat;
+    return PlayMode::Normal;
+}
+
 void Player::press(int slot)
 {
     if (slot < 0 || slot >= Palette::kSize)
@@ -269,8 +281,9 @@ void Player::press(int slot)
     if (!entry || !entry->voice)
         return;
     Voice &voice = *entry->voice;
+    const PlayMode mode = effectiveMode(jingle);
 
-    if (m_touchPlay) {
+    if (mode == PlayMode::Touch) {
         if (!voice.isActive() || voice.isFadingOut())
             startKey(key, m_autoMix);
         return;
@@ -281,7 +294,9 @@ void Player::press(int slot)
         return;
     }
     if (voice.isActive() && !voice.isFadingOut()) {
-        if (m_autoRepeat) {
+        if (jingle.noStop)
+            return;
+        if (mode == PlayMode::AutoRepeat) {
             voice.restart();
             noteStarted(key);
         } else {
@@ -294,7 +309,7 @@ void Player::press(int slot)
 
 void Player::release(int slot)
 {
-    if (!m_touchPlay)
+    if (slot < 0 || slot >= Palette::kSize || effectiveMode(m_palette.jingles[slot]) != PlayMode::Touch)
         return;
     if (Entry *entry = entryFor(keyFor(slot))) {
         if (entry->voice)

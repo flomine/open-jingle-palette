@@ -25,12 +25,17 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="207" />
+        <location filename="../src/ui/JingleButton.cpp" line="176" />
+        <source>KEEP</source>
+        <translation>PROT.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/JingleButton.cpp" line="212" />
         <source>file not found</source>
         <translation>fichier introuvable</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="207" />
+        <location filename="../src/ui/JingleButton.cpp" line="212" />
         <source>cannot be played</source>
         <translation>lecture impossible</translation>
     </message>
@@ -142,7 +147,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="208" />
-        <location filename="../src/ui/MainWindow.cpp" line="861" />
+        <location filename="../src/ui/MainWindow.cpp" line="890" />
         <source>Time announce</source>
         <translation>Top horaire</translation>
     </message>
@@ -198,7 +203,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="257" />
-        <location filename="../src/ui/MainWindow.cpp" line="850" />
+        <location filename="../src/ui/MainWindow.cpp" line="879" />
         <source>None</source>
         <translation>Aucun</translation>
     </message>
@@ -234,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="302" />
-        <location filename="../src/ui/MainWindow.cpp" line="1009" />
+        <location filename="../src/ui/MainWindow.cpp" line="1052" />
         <source>Not connected</source>
         <translation>Non connecté</translation>
     </message>
@@ -280,7 +285,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="349" />
-        <location filename="../src/ui/MainWindow.cpp" line="776" />
+        <location filename="../src/ui/MainWindow.cpp" line="793" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
@@ -455,102 +460,147 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="717" />
+        <source>Play mode</source>
+        <translation>Mode de lecture</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="719" />
+        <source>Follow the main buttons</source>
+        <translation>Suivre les boutons principaux</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="720" />
+        <source>Press again to stop</source>
+        <translation>Nouvel appui : arrêt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="721" />
+        <source>Press again to restart</source>
+        <translation>Nouvel appui : relance</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="722" />
+        <source>Play while held down</source>
+        <translation>Lecture tant que maintenu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="730" />
+        <source>Keep playing (ignore presses and auto mix)</source>
+        <translation>Ne pas interrompre (ignore les appuis et le mixage auto)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="734" />
         <source>Play after the time signal</source>
         <translation>Jouer après le signal horaire</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="719" />
+        <location filename="../src/ui/MainWindow.cpp" line="736" />
         <source>Clear</source>
         <translation>Vider</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="738" />
+        <location filename="../src/ui/MainWindow.cpp" line="755" />
         <source>Assign to button %1</source>
         <translation>Affecter au bouton %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="768" />
+        <location filename="../src/ui/MainWindow.cpp" line="785" />
         <source>Not enough free buttons: %1 of %2 files assigned.</source>
         <translation>Pas assez de boutons libres : %1 fichiers affectés sur %2.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="777" />
+        <location filename="../src/ui/MainWindow.cpp" line="794" />
         <source>Volume of “%1” in decibels (0 = unchanged):</source>
         <translation>Volume de « %1 » en décibels (0 = inchangé) :</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="810" />
+        <location filename="../src/ui/MainWindow.cpp" line="839" />
         <source>“%1” will play after the time signal.</source>
         <translation>« %1 » sera joué après le signal horaire.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="848" />
+        <location filename="../src/ui/MainWindow.cpp" line="877" />
         <source>Built-in pips</source>
         <translation>Bips intégrés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="864" />
+        <location filename="../src/ui/MainWindow.cpp" line="893" />
         <source>Ready for %1</source>
         <translation>Prêt pour %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="868" />
-        <location filename="../src/ui/MainWindow.cpp" line="1001" />
+        <location filename="../src/ui/MainWindow.cpp" line="897" />
+        <location filename="../src/ui/MainWindow.cpp" line="1044" />
         <source>Time signal on air</source>
         <translation>Top horaire à l’antenne</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="881" />
+        <location filename="../src/ui/MainWindow.cpp" line="910" />
         <source>Enter the address of the stream, for example http://example.org:8000/live</source>
         <translation>Saisissez l’adresse du flux, par exemple http://example.org:8000/live</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="927" />
+        <location filename="../src/ui/MainWindow.cpp" line="956" />
         <source>The new language will be used after a restart.</source>
         <translation>La nouvelle langue sera utilisée au prochain démarrage.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="992" />
+        <location filename="../src/ui/MainWindow.cpp" line="1000" />
+        <source>STOP</source>
+        <translation>STOP</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1003" />
+        <source>REP</source>
+        <translation>REL</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1006" />
+        <source>HOLD</source>
+        <translation>MAINT</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1035" />
         <source>Week %1</source>
         <translation>Semaine %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="998" />
+        <location filename="../src/ui/MainWindow.cpp" line="1041" />
         <source>Time signal at %1</source>
         <translation>Top horaire à %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1016" />
+        <location filename="../src/ui/MainWindow.cpp" line="1059" />
         <source>Connecting…</source>
         <translation>Connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1017" />
+        <location filename="../src/ui/MainWindow.cpp" line="1060" />
         <source>Stream: connecting…</source>
         <translation>Flux : connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1020" />
+        <location filename="../src/ui/MainWindow.cpp" line="1063" />
         <source>Playing</source>
         <translation>Lecture en cours</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1021" />
+        <location filename="../src/ui/MainWindow.cpp" line="1064" />
         <source>Stream on air</source>
         <translation>Flux à l’antenne</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1024" />
+        <location filename="../src/ui/MainWindow.cpp" line="1067" />
         <source>Connection failed: %1</source>
         <translation>Échec de la connexion : %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1025" />
+        <location filename="../src/ui/MainWindow.cpp" line="1068" />
         <source>Stream error</source>
         <translation>Erreur de flux</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1045" />
+        <location filename="../src/ui/MainWindow.cpp" line="1088" />
         <source>Sound is on air. Quit anyway?</source>
         <translation>Du son est à l’antenne. Quitter quand même ?</translation>
     </message>
@@ -558,7 +608,7 @@
 <context>
     <name>ojp::Player</name>
     <message>
-        <location filename="../src/app/Player.cpp" line="537" />
+        <location filename="../src/app/Player.cpp" line="552" />
         <source>The stream has ended.</source>
         <translation>Le flux s’est arrêté.</translation>
     </message>

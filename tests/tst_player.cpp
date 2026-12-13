@@ -148,6 +148,53 @@ private slots:
         QVERIFY(waitFor([&] { return player.slotInfo(0).position > at; }));
     }
 
+    void perButtonModes()
+    {
+        Player player;
+        player.startAudio(QString());
+        Palette palette = m_palette;
+        palette.jingles[0].mode = PlayMode::AutoRepeat;
+        palette.jingles[1].mode = PlayMode::Touch;
+        player.setPalette(palette);
+        player.setTouchPlay(true); // global mode is overridden by button 0
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+
+        player.press(0);
+        player.release(0); // not a touch button: keeps playing
+        QTest::qWait(600);
+        QCOMPARE(player.slotInfo(0).state, Player::SlotState::Playing);
+        player.press(0); // restarts
+        QVERIFY(waitFor([&] { return player.slotInfo(0).position < 0.3; }));
+        QCOMPARE(player.slotInfo(0).state, Player::SlotState::Playing);
+
+        player.setTouchPlay(false);
+        player.press(1);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Playing; }));
+        player.release(1); // touch button: stops
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+    }
+
+    void noStopIgnoresPressesAndAutoMix()
+    {
+        Player player;
+        player.startAudio(QString());
+        Palette palette = m_palette;
+        palette.jingles[0].noStop = true;
+        player.setPalette(palette);
+        player.setAutoMix(true);
+        player.setFadeMilliseconds(100);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Playing; }));
+        player.press(0);
+        player.press(1);
+        QTest::qWait(400);
+        QCOMPARE(player.slotInfo(0).state, Player::SlotState::Playing);
+        QVERIFY(!player.slotInfo(0).fadingOut);
+        player.stopSlot(0);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+    }
+
     void switchingPaletteKeepsSoundsOnAir()
     {
         Player player;

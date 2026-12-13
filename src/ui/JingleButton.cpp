@@ -82,6 +82,7 @@ void JingleButton::setView(const View &view)
     const bool changed = view.caption != m_view.caption || view.state != m_view.state
                          || view.fadingOut != m_view.fadingOut || view.loop != m_view.loop
                          || view.customGain != m_view.customGain || view.warning != m_view.warning
+                         || view.modeBadge != m_view.modeBadge || view.noStop != m_view.noStop
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration;
     if (view.toolTip != m_view.toolTip)
@@ -169,6 +170,10 @@ void JingleButton::paintEvent(QPaintEvent *)
     const QRectF corner = box.adjusted(6, 3, -6, -3);
     painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop, QString::number(m_slot + 1));
     QStringList badges;
+    if (!m_view.modeBadge.isEmpty())
+        badges << m_view.modeBadge;
+    if (m_view.noStop)
+        badges << tr("KEEP");
     if (m_view.customGain)
         badges << QStringLiteral("dB");
     if (m_view.loop)

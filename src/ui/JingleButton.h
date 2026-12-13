@@ -26,6 +26,8 @@ public:
         bool fadingOut = false;
         bool loop = false;
         bool customGain = false;
+        QString modeBadge;      // short text for a per-button play mode
+        bool noStop = false;
         bool warning = false;   // close to the end
         bool blinkOn = false;   // blinking phase for paused buttons
         QColor modeColor;       // outline shown while a selection mode is active

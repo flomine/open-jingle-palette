@@ -33,6 +33,8 @@ private slots:
         a.jingles[0].gainDb = -3.5;
         a.jingles[29].path = QStringLiteral("/b.ogg");
         a.jingles[29].loop = true;
+        a.jingles[29].mode = PlayMode::Touch;
+        a.jingles[29].noStop = true;
         library.palettes.append(a);
         library.palettes.append(Palette::create(QStringLiteral("Evening")));
 

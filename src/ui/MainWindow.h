@@ -73,6 +73,8 @@ private:
     void assignFiles(int slot, const QStringList &files);
     void editVolume(int slot);
     void toggleLoop(int slot);
+    void setPlayMode(int slot, PlayMode mode);
+    void toggleNoStop(int slot);
     void clearSlot(int slot);
     void useForAnnounce(int slot);
     bool refuseIfOnAir(int slot);

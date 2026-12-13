@@ -119,6 +119,7 @@ private:
         QString source;
         QString title;
         bool missing = false;
+        bool noStop = false;
     };
 
     QString keyFor(int slot) const;
@@ -130,6 +131,7 @@ private:
     void syncPalette();
     void finishAnnounce();
     void startKey(const QString &key, bool fadeOthers);
+    PlayMode effectiveMode(const Jingle &jingle) const;
     void fadeOutOthers(const QString &keepKey);
     void noteStarted(const QString &key);
     bool isJingleKey(const QString &key) const;
