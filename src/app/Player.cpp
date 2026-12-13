@@ -108,6 +108,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.voice->setGain(static_cast<float>(gainFromDb(jingle.gainDb)));
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
+    entry.voice->setEffects(jingle.effects);
 }
 
 Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
@@ -393,7 +394,7 @@ void Player::setAnnounceSettings(const AnnounceSettings &settings)
     m_announce.jingleDelay = std::max(0, m_announce.jingleDelay);
     if (m_announceState == AnnounceState::Armed) {
         m_nextAnnounce = computeNextAnnounce(now());
-        ensureEntry(kSignalKey, Jingle{m_announce.signalPath, 0.0, false});
+        ensureEntry(kSignalKey, Jingle::fromPath(m_announce.signalPath));
         if (!m_announce.jingle.isEmpty())
             ensureEntry(kAnnounceJingleKey, m_announce.jingle);
         emit announceStateChanged();
@@ -407,7 +408,7 @@ void Player::setAnnounceArmed(bool armed)
             return;
         m_nextAnnounce = computeNextAnnounce(now());
         // Load the sounds now so that they start on time.
-        ensureEntry(kSignalKey, Jingle{m_announce.signalPath, 0.0, false});
+        ensureEntry(kSignalKey, Jingle::fromPath(m_announce.signalPath));
         if (!m_announce.jingle.isEmpty())
             ensureEntry(kAnnounceJingleKey, m_announce.jingle);
         m_announceState = AnnounceState::Armed;
@@ -457,7 +458,7 @@ void Player::pollAnnounce()
             if (Entry *stream = entryFor(kStreamKey); stream && stream->voice && stream->voice->isActive())
                 stream->voice->fadeOutAndStop(m_fadeMs);
         }
-        Entry *signal = ensureEntry(kSignalKey, Jingle{m_announce.signalPath, 0.0, false});
+        Entry *signal = ensureEntry(kSignalKey, Jingle::fromPath(m_announce.signalPath));
         if (signal && signal->voice) {
             signal->voice->restart();
             noteStarted(kSignalKey);
@@ -506,7 +507,7 @@ void Player::playStream(const QString &url)
     m_streamError.clear();
     if (m_streamUrl.isEmpty())
         return;
-    Entry *entry = ensureEntry(kStreamKey, Jingle{m_streamUrl, 0.0, false});
+    Entry *entry = ensureEntry(kStreamKey, Jingle::fromPath(m_streamUrl));
     if (entry && entry->voice) {
         entry->voice->play();
         noteStarted(kStreamKey);

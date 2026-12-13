@@ -41,7 +41,7 @@ inline bool writeSineWav(const QString &fileName, double seconds, double frequen
     put32(dataBytes);
     for (uint32_t i = 0; i < frames; ++i) {
         const auto s = static_cast<int16_t>(amplitude * 32767.0
-                                            * std::sin(2.0 * M_PI * frequency * i / sampleRate));
+                                            * std::sin(2.0 * 3.14159265358979323846 * frequency * i / sampleRate));
         put16(static_cast<uint16_t>(s));
         put16(static_cast<uint16_t>(s));
     }

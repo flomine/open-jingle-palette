@@ -37,8 +37,11 @@ set_target_properties(ojp_miniaudio PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(ojp_core STATIC
     src/audio/Decoder.cpp
     src/audio/Decoder.h
+    src/audio/Effects.h
     src/audio/Engine.cpp
     src/audio/Engine.h
+    src/audio/Equalizer.cpp
+    src/audio/Equalizer.h
     src/audio/RingBuffer.h
     src/audio/Voice.cpp
     src/audio/Voice.h
@@ -66,6 +69,8 @@ qt_add_executable(openjp WIN32 MACOSX_BUNDLE
     src/ui/AboutDialog.h
     src/ui/DisplayPanel.cpp
     src/ui/DisplayPanel.h
+    src/ui/EffectsDialog.cpp
+    src/ui/EffectsDialog.h
     src/ui/JingleButton.cpp
     src/ui/JingleButton.h
     src/ui/MainWindow.cpp

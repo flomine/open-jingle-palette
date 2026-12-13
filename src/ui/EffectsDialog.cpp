@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#include "EffectsDialog.h"
+
+#include <QDialogButtonBox>
+#include <QGridLayout>
+#include <QGroupBox>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QSlider>
+#include <QVBoxLayout>
+
+#include <cmath>
+
+namespace ojp {
+
+namespace {
+
+// Sliders work in half decibels.
+constexpr int kSteps = 2;
+
+QString formatDb(double db)
+{
+    if (std::abs(db) < 0.05)
+        return QStringLiteral("0 dB");
+    return QStringLiteral("%1%2 dB").arg(db > 0 ? QStringLiteral("+") : QString()).arg(db, 0, 'f', 1);
+}
+
+QString formatFrequency(double hz)
+{
+    if (hz >= 1000.0) {
+        const double k = hz / 1000.0;
+        return k == std::floor(k) ? QStringLiteral("%1k").arg(k, 0, 'f', 0) : QStringLiteral("%1k").arg(k, 0, 'f', 1);
+    }
+    return QString::number(hz, 'f', 0);
+}
+
+} // namespace
+
+EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jingle &)> preview,
+                             std::function<void()> playToggle, QWidget *parent)
+    : QDialog(parent)
+    , m_jingle(jingle)
+    , m_original(jingle)
+    , m_preview(std::move(preview))
+{
+    setWindowTitle(tr("Volume and effects – %1").arg(jingle.displayName()));
+    auto *layout = new QVBoxLayout(this);
+    layout->addWidget(buildVolume());
+    layout->addWidget(buildEqualizer());
+
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    auto *play = buttons->addButton(tr("Play / Stop"), QDialogButtonBox::ActionRole);
+    connect(play, &QPushButton::clicked, this, [playToggle] {
+        if (playToggle)
+            playToggle();
+    });
+    auto *reset = buttons->addButton(tr("Reset all"), QDialogButtonBox::ResetRole);
+    connect(reset, &QPushButton::clicked, this, [this] {
+        m_jingle.gainDb = 0.0;
+        m_jingle.effects = Effects();
+        loadValues();
+        changed();
+    });
+    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, this, [this] {
+        m_jingle = m_original;
+        if (m_preview)
+            m_preview(m_jingle);
+        reject();
+    });
+    layout->addWidget(buttons);
+    loadValues();
+}
+
+QWidget *EffectsDialog::buildVolume()
+{
+    auto *group = new QGroupBox(tr("Volume"), this);
+    auto *row = new QHBoxLayout(group);
+    m_volume = new QSlider(Qt::Horizontal, group);
+    m_volume->setRange(-40 * kSteps, 12 * kSteps);
+    m_volume->setPageStep(kSteps * 3);
+    m_volumeLabel = new QLabel(group);
+    m_volumeLabel->setMinimumWidth(64);
+    connect(m_volume, &QSlider::valueChanged, this, [this](int value) {
+        m_jingle.gainDb = static_cast<double>(value) / kSteps;
+        changed();
+    });
+    row->addWidget(m_volume, 1);
+    row->addWidget(m_volumeLabel);
+    return group;
+}
+
+QWidget *EffectsDialog::buildEqualizer()
+{
+    auto *group = new QGroupBox(tr("Equalizer"), this);
+    auto *grid = new QGridLayout(group);
+    for (int band = 0; band < Effects::kBands; ++band) {
+        auto *value = new QLabel(group);
+        value->setAlignment(Qt::AlignCenter);
+        value->setMinimumWidth(58);
+        auto *slider = new QSlider(Qt::Vertical, group);
+        slider->setRange(-static_cast<int>(Effects::kMaxBandGain) * kSteps, static_cast<int>(Effects::kMaxBandGain) * kSteps);
+        slider->setTickPosition(QSlider::TicksBothSides);
+        slider->setTickInterval(6 * kSteps);
+        slider->setMinimumHeight(140);
+        auto *frequency = new QLabel(formatFrequency(Effects::kBandFrequencies[band]) + tr(" Hz"), group);
+        frequency->setAlignment(Qt::AlignCenter);
+        connect(slider, &QSlider::valueChanged, this, [this, band](int v) {
+            m_jingle.effects.eq[band] = static_cast<double>(v) / kSteps;
+            changed();
+        });
+        grid->addWidget(value, 0, band);
+        grid->addWidget(slider, 1, band, Qt::AlignHCenter);
+        grid->addWidget(frequency, 2, band);
+        m_bands.append(slider);
+        m_bandLabels.append(value);
+    }
+    auto *flat = new QPushButton(tr("Flat"), group);
+    connect(flat, &QPushButton::clicked, this, [this] {
+        m_jingle.effects.eq = {};
+        loadValues();
+        changed();
+    });
+    grid->addWidget(flat, 3, 0, 1, Effects::kBands, Qt::AlignRight);
+    return group;
+}
+
+void EffectsDialog::loadValues()
+{
+    m_loading = true;
+    m_volume->setValue(static_cast<int>(std::lround(m_jingle.gainDb * kSteps)));
+    for (int band = 0; band < Effects::kBands; ++band)
+        m_bands[band]->setValue(static_cast<int>(std::lround(m_jingle.effects.eq[band] * kSteps)));
+    m_loading = false;
+    changed();
+}
+
+void EffectsDialog::changed()
+{
+    m_volumeLabel->setText(formatDb(m_jingle.gainDb));
+    for (int band = 0; band < Effects::kBands; ++band)
+        m_bandLabels[band]->setText(formatDb(m_jingle.effects.eq[band]));
+    if (!m_loading && m_preview)
+        m_preview(m_jingle);
+}
+
+} // namespace ojp

@@ -5,6 +5,7 @@
 
 #include "AboutDialog.h"
 #include "DisplayPanel.h"
+#include "EffectsDialog.h"
 #include "JingleButton.h"
 #include "Settings.h"
 #include "SettingsDialog.h"
@@ -710,7 +711,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
     QAction *assign = menu.addAction(tr("Assign a file…"), this, [this, slot] { assignFile(slot); });
     assign->setEnabled(!active);
     if (!jingle.isEmpty()) {
-        menu.addAction(tr("Volume…"), this, [this, slot] { editVolume(slot); });
+        menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
         if (active && info.duration > 0.0) {
             const double here = info.position;
@@ -795,18 +796,21 @@ void MainWindow::assignFiles(int slot, const QStringList &files)
     paletteChanged();
 }
 
-void MainWindow::editVolume(int slot)
+void MainWindow::editEffects(int slot)
 {
-    Jingle &jingle = currentPalette().jingles[slot];
-    bool ok = false;
-    const double value = QInputDialog::getDouble(this, tr("Volume"),
-                                                 tr("Volume of “%1” in decibels (0 = unchanged):")
-                                                     .arg(jingle.displayName()),
-                                                 jingle.gainDb, -40.0, 12.0, 1, &ok, Qt::WindowFlags(), 0.5);
-    if (!ok)
-        return;
-    currentPalette().jingles[slot].gainDb = value;
-    paletteChanged();
+    const QString paletteId = currentPalette().id;
+    // Changes are applied live; the palette may not change while the dialog is open.
+    auto apply = [this, slot, paletteId](const Jingle &edited) {
+        if (m_current < 0 || currentPalette().id != paletteId)
+            return;
+        Jingle &jingle = currentPalette().jingles[slot];
+        jingle.gainDb = edited.gainDb;
+        jingle.effects = edited.effects;
+        paletteChanged();
+    };
+    EffectsDialog dialog(currentPalette().jingles[slot], apply, [this, slot] { m_player.press(slot); }, this);
+    if (dialog.exec() == QDialog::Accepted)
+        apply(dialog.jingle());
 }
 
 void MainWindow::editStart(int slot)
@@ -1018,6 +1022,7 @@ void MainWindow::onTick()
         view.fadingOut = info.fadingOut;
         view.loop = jingle.loop;
         view.customGain = jingle.gainDb != 0.0;
+        view.effects = !jingle.effects.isNeutral();
         view.noStop = jingle.noStop;
         switch (jingle.mode) {
         case PlayMode::Global:

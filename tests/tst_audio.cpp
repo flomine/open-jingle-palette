@@ -4,6 +4,7 @@
 #include "TestUtils.h"
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
+#include "audio/Equalizer.h"
 #include "audio/Voice.h"
 
 #include <QTemporaryDir>
@@ -252,6 +253,49 @@ private slots:
         QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
         const float peak = d.run(0.2);
         QVERIFY2(qAbs(peak - 0.125f) < 0.01f, qPrintable(QString::number(peak)));
+    }
+
+    void equalizerShapesTheSpectrum()
+    {
+        auto peakAfter = [](const std::array<double, Effects::kBands> &gains, double frequency) {
+            Equalizer eq;
+            eq.configure(gains, kRate);
+            std::vector<float> data(kRate * 2);
+            for (int i = 0; i < kRate; ++i)
+                data[i * 2] = data[i * 2 + 1] = 0.1f * static_cast<float>(std::sin(2.0 * 3.141592653589793 * frequency * i / kRate));
+            eq.process(data.data(), kRate);
+            float peak = 0.0f;
+            for (int i = kRate / 2; i < kRate; ++i) // after the filters settled
+                peak = std::max(peak, std::fabs(data[i * 2]));
+            return 20.0 * std::log10(peak / 0.1);
+        };
+        std::array<double, Effects::kBands> gains{};
+        QVERIFY(qAbs(peakAfter(gains, 1000.0)) < 0.01);
+        gains[3] = 12.0; // 1 kHz
+        QVERIFY(qAbs(peakAfter(gains, 1000.0) - 12.0) < 0.5);
+        QVERIFY(peakAfter(gains, 100.0) < 1.0);
+        gains = {};
+        gains[0] = -12.0; // low shelf
+        QVERIFY(peakAfter(gains, 40.0) < -9.0);
+        QVERIFY(qAbs(peakAfter(gains, 4000.0)) < 0.5);
+    }
+
+    void effectsAreAppliedLive()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        voice->setGain(0.1f); // keep the boosted signal below clipping
+        d.engine.addVoice(voice);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        const float before = d.run(0.1);
+        Effects effects;
+        effects.eq[2] = 12.0; // 400 Hz band, close to the 440 Hz test tone
+        voice->setEffects(effects);
+        d.run(0.05);
+        const float after = d.run(0.1);
+        QVERIFY2(after > before * 2.5f, qPrintable(QStringLiteral("%1 -> %2").arg(before).arg(after)));
     }
 
     void reportsErrors()

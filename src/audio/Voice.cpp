@@ -134,6 +134,15 @@ void Voice::fadeOutAndStop(int milliseconds)
     m_fadeRequestFrames.store(std::max(1, milliseconds * m_sampleRate / 1000));
 }
 
+void Voice::setEffects(const Effects &effects)
+{
+    std::lock_guard<std::mutex> lock(m_effectsMutex);
+    if (effects == m_effects)
+        return;
+    m_effects = effects;
+    m_effectsVersion.fetch_add(1);
+}
+
 void Voice::setStart(double seconds)
 {
     seconds = std::max(0.0, seconds);
@@ -189,6 +198,16 @@ void Voice::render(float *mix, unsigned frames)
     if (fadeFrames > 0)
         m_fadeStep = m_fadeLevel / static_cast<float>(fadeFrames);
 
+    const uint32_t effectsVersion = m_effectsVersion.load();
+    if (effectsVersion != m_appliedEffectsVersion && m_effectsMutex.try_lock()) {
+        const Effects effects = m_effects;
+        m_effectsMutex.unlock();
+        m_equalizer.configure(effects.eq, m_sampleRate);
+        m_appliedEffectsVersion = effectsVersion;
+    }
+    if (m_consumed.load() == 0)
+        m_equalizer.reset(); // a new playback must not hear the tail of the previous one
+
     const float target = m_targetGain.load();
     if (!m_gainInitialised) {
         m_currentGain = target;
@@ -206,6 +225,7 @@ void Voice::render(float *mix, unsigned frames)
     while (done < frames) {
         const unsigned want = std::min<unsigned>(frames - done, kChunkFrames);
         const size_t got = m_ring.read(buffer, want * Decoder::kChannels) / Decoder::kChannels;
+        m_equalizer.process(buffer, got);
         for (size_t i = 0; i < got; ++i) {
             if (m_currentGain < target)
                 m_currentGain = std::min(target, m_currentGain + rampStep);

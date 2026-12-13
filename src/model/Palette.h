@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "audio/Effects.h"
+
 #include <QJsonObject>
 #include <QString>
 #include <QVector>
@@ -29,7 +31,14 @@ struct Jingle {
     // nor faded out by auto mix; only Stop and Stop all end it.
     bool noStop = false;
     double startSeconds = 0.0; // playback starts (and loops back) here
+    Effects effects;
 
+    static Jingle fromPath(const QString &path)
+    {
+        Jingle jingle;
+        jingle.path = path;
+        return jingle;
+    }
     bool isEmpty() const { return path.isEmpty(); }
     // Button caption derived from the file name, like the original program did.
     QString displayName() const;

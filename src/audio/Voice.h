@@ -4,6 +4,8 @@
 #pragma once
 
 #include "Decoder.h"
+#include "Effects.h"
+#include "Equalizer.h"
 #include "RingBuffer.h"
 
 #include <atomic>
@@ -51,6 +53,8 @@ public:
     // next start.
     void setStart(double seconds);
     double start() const { return m_start.load(); }
+    // Effects applied while playing. Changes are heard immediately.
+    void setEffects(const Effects &effects);
     bool loop() const { return m_loop.load(); }
 
     // --- Status (any thread) ---
@@ -119,7 +123,15 @@ private:
     std::atomic<bool> m_cancelFade{false};
     std::atomic<bool> m_fadingOut{false};
 
+    // Effects: written by the GUI under m_effectsMutex, picked up by the
+    // audio thread with try_lock so that it never waits.
+    std::mutex m_effectsMutex;
+    Effects m_effects;
+    std::atomic<uint32_t> m_effectsVersion{0};
+
     // Audio thread only.
+    uint32_t m_appliedEffectsVersion = 0;
+    Equalizer m_equalizer;
     float m_currentGain = 1.0f;
     bool m_gainInitialised = false;
     float m_fadeLevel = 1.0f;
