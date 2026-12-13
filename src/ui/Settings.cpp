@@ -37,6 +37,10 @@ QString Settings::builtinTimeSignal()
 
 QString Settings::outputDevice() const { return m_settings.value("audio/device").toString(); }
 void Settings::setOutputDevice(const QString &name) { m_settings.setValue("audio/device", name); }
+QString Settings::auxDevice() const { return m_settings.value("audio/auxDevice").toString(); }
+void Settings::setAuxDevice(const QString &name) { m_settings.setValue("audio/auxDevice", name); }
+double Settings::auxLevel() const { return m_settings.value("audio/auxLevel", 0.0).toDouble(); }
+void Settings::setAuxLevel(double db) { m_settings.setValue("audio/auxLevel", db); }
 int Settings::masterVolume() const { return m_settings.value("audio/masterVolume", 100).toInt(); }
 void Settings::setMasterVolume(int percent) { m_settings.setValue("audio/masterVolume", percent); }
 int Settings::fadeMilliseconds() const { return m_settings.value("audio/fadeMs", 1500).toInt(); }

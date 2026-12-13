@@ -32,6 +32,8 @@ private:
 
     Settings &m_settings;
     QComboBox *m_device = nullptr;
+    QComboBox *m_auxDevice = nullptr;
+    QDoubleSpinBox *m_auxLevel = nullptr;
     QSpinBox *m_fade = nullptr;
     QSpinBox *m_warning = nullptr;
     QPushButton *m_warningColor = nullptr;

@@ -48,11 +48,39 @@ Player::~Player()
 
 bool Player::startAudio(const QString &deviceName, QString *message)
 {
-    std::string text;
-    const bool ok = m_engine.start(deviceName.toStdString(), &text);
+    QStringList problems;
+    bool ok = m_engine.start(deviceName.toStdString());
+    if (!ok) {
+        problems << (m_engine.isSilentOutput() ? tr("No audio device could be opened; running without sound.")
+                                               : tr("The selected audio device is not available; using the default "
+                                                    "device."));
+    }
+    if (!m_auxDevice.isEmpty() && !m_engine.startAux(m_auxDevice.toStdString())) {
+        ok = false;
+        problems << tr("The auxiliary output device is not available.");
+    }
     if (message)
-        *message = QString::fromStdString(text);
+        *message = problems.join(QLatin1Char(' '));
     return ok;
+}
+
+bool Player::startAux(const QString &deviceName, QString *message)
+{
+    m_auxDevice = deviceName;
+    const bool ok = m_engine.startAux(deviceName.toStdString());
+    if (message)
+        *message = ok ? QString() : tr("The auxiliary output device is not available.");
+    return ok;
+}
+
+QString Player::auxDeviceName() const
+{
+    return QString::fromStdString(m_engine.auxDeviceName());
+}
+
+void Player::setAuxLevel(double db)
+{
+    m_engine.setAuxGain(static_cast<float>(gainFromDb(db)));
 }
 
 QString Player::deviceName() const

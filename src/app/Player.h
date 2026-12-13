@@ -55,6 +55,10 @@ public:
     bool startAudio(const QString &deviceName, QString *message = nullptr);
     QString deviceName() const;
     bool isSilentOutput() const;
+    // Auxiliary output (copy of the mix, before the master volume).
+    bool startAux(const QString &deviceName, QString *message = nullptr);
+    QString auxDeviceName() const;
+    void setAuxLevel(double db);
     void setMasterVolume(int percent);
     int masterVolume() const { return m_masterVolume; }
     void takeMasterPeak(float &left, float &right);
@@ -166,6 +170,7 @@ private:
     bool m_touchPlay = false;
     int m_fadeMs = 1500;
     int m_masterVolume = 100;
+    QString m_auxDevice;
 
     AnnounceSettings m_announce;
     AnnounceState m_announceState = AnnounceState::Off;

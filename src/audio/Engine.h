@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "RingBuffer.h"
+
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -51,9 +53,26 @@ public:
     // Mixes `frames` stereo frames. Called by the device; public for tests.
     void process(float *out, unsigned frames);
 
+    // --- Auxiliary output ---
+    // A second device receives a copy of the mix, for example to feed a
+    // streaming encoder through a virtual audio cable. It is taken before
+    // the master volume, so that the studio volume does not change what is
+    // broadcast, and has its own level.
+    bool startAux(const std::string &deviceName, std::string *message = nullptr);
+    void stopAux();
+    bool isAuxRunning() const { return m_aux != nullptr; }
+    std::string auxDeviceName() const { return m_auxName; }
+    void setAuxGain(float linear) { m_auxGain.store(linear); }
+    // Copies the auxiliary signal. Called by the auxiliary device; public for tests.
+    void pullAux(float *out, unsigned frames);
+    void enableAuxBuffer(bool on);
+
+    struct Device; // an opened miniaudio device
+
 private:
-    struct Device;
     bool openDevice(const std::string &name, bool silent);
+    static std::unique_ptr<Device> createDevice(const std::string &name, bool silent, void (*callback)(void *, float *, unsigned),
+                                                void *user, std::string *actualName);
 
     std::unique_ptr<Device> m_device;
     bool m_deviceReady = false;
@@ -67,6 +86,13 @@ private:
         uint64_t safeAfter;
     };
     std::vector<Retired> m_retired;
+
+    std::unique_ptr<Device> m_aux;
+    std::string m_auxName;
+    RingBuffer m_auxRing;
+    std::atomic<bool> m_auxBuffering{false};
+    std::atomic<float> m_auxGain{1.0f};
+    std::atomic<bool> m_auxPrimed{false};
 
     std::atomic<uint64_t> m_cycles{0};
     std::atomic<float> m_masterGain{1.0f};

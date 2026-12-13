@@ -43,6 +43,9 @@ Palettes made with Jingle Palette can be imported as they are.
   Windows paths and lookup of moved files
 - Export and import of all palettes as a JSON backup
 - Choice of the audio output device; keeps running without a sound card
+- **Auxiliary output**: a copy of the jingles on a second device, with its own level and
+  unaffected by the main volume, for example to feed a streaming encoder through a
+  virtual audio cable
 - English and French interface
 
 ## Keyboard shortcuts

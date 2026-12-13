@@ -34,20 +34,39 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     // Audio
     auto *audio = new QGroupBox(tr("Audio"), this);
     auto *audioForm = new QFormLayout(audio);
+    const std::vector<std::string> devices = Engine::playbackDevices();
+    auto fillDevices = [&](QComboBox *combo, const QString &firstItem, const QString &current) {
+        combo->addItem(firstItem, QString());
+        for (const std::string &name : devices) {
+            const QString device = QString::fromStdString(name);
+            combo->addItem(device, device);
+        }
+        int index = combo->findData(current);
+        if (index < 0 && !current.isEmpty()) {
+            combo->addItem(tr("%1 (not connected)").arg(current), current);
+            index = combo->count() - 1;
+        }
+        combo->setCurrentIndex(std::max(0, index));
+    };
     m_device = new QComboBox(audio);
-    m_device->addItem(tr("System default"), QString());
-    for (const std::string &name : Engine::playbackDevices()) {
-        const QString device = QString::fromStdString(name);
-        m_device->addItem(device, device);
-    }
-    const QString current = settings.outputDevice();
-    int index = m_device->findData(current);
-    if (index < 0 && !current.isEmpty()) {
-        m_device->addItem(tr("%1 (not connected)").arg(current), current);
-        index = m_device->count() - 1;
-    }
-    m_device->setCurrentIndex(std::max(0, index));
+    fillDevices(m_device, tr("System default"), settings.outputDevice());
     audioForm->addRow(tr("Output device:"), m_device);
+
+    m_auxDevice = new QComboBox(audio);
+    fillDevices(m_auxDevice, tr("None"), settings.auxDevice());
+    m_auxDevice->setToolTip(tr("Sends a copy of the jingles to a second device, for example a virtual cable "
+                               "feeding a streaming encoder. The main volume does not affect it."));
+    audioForm->addRow(tr("Auxiliary output:"), m_auxDevice);
+    m_auxLevel = new QDoubleSpinBox(audio);
+    m_auxLevel->setRange(-40.0, 12.0);
+    m_auxLevel->setSingleStep(0.5);
+    m_auxLevel->setDecimals(1);
+    m_auxLevel->setSuffix(tr(" dB"));
+    m_auxLevel->setValue(settings.auxLevel());
+    connect(m_auxDevice, &QComboBox::currentIndexChanged, m_auxLevel,
+            [this](int) { m_auxLevel->setEnabled(!m_auxDevice->currentData().toString().isEmpty()); });
+    m_auxLevel->setEnabled(!settings.auxDevice().isEmpty());
+    audioForm->addRow(tr("Auxiliary level:"), m_auxLevel);
 
     m_fade = new QSpinBox(audio);
     m_fade->setRange(0, 10000);
@@ -162,6 +181,8 @@ void SettingsDialog::updateColorButton()
 void SettingsDialog::apply()
 {
     m_settings.setOutputDevice(m_device->currentData().toString());
+    m_settings.setAuxDevice(m_auxDevice->currentData().toString());
+    m_settings.setAuxLevel(m_auxLevel->value());
     m_settings.setFadeMilliseconds(m_fade->value());
     m_settings.setRemainingWarning(m_warning->value());
     m_settings.setWarningColor(m_color);

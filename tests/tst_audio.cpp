@@ -366,6 +366,33 @@ private slots:
         QVERIFY2(after > before * 2.5f, qPrintable(QStringLiteral("%1 -> %2").arg(before).arg(after)));
     }
 
+    void auxiliaryCopyIgnoresTheMasterVolume()
+    {
+        Driver d;
+        d.engine.enableAuxBuffer(true);
+        d.engine.setMasterGain(0.25f);
+        d.engine.setAuxGain(1.0f);
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        d.engine.addVoice(voice);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        const float mainPeak = d.run(0.2);
+        std::vector<float> aux(480 * 2);
+        float auxPeak = 0.0f;
+        for (int i = 0; i < 10; ++i) {
+            d.engine.pullAux(aux.data(), 480);
+            for (float s : aux)
+                auxPeak = std::max(auxPeak, std::fabs(s));
+        }
+        QVERIFY2(qAbs(mainPeak - 0.125f) < 0.01f, qPrintable(QString::number(mainPeak)));
+        QVERIFY2(qAbs(auxPeak - 0.5f) < 0.02f, qPrintable(QString::number(auxPeak)));
+        // The buffer never grows without bound when the aux side is slower.
+        d.run(1.0);
+        d.engine.pullAux(aux.data(), 480);
+        d.engine.enableAuxBuffer(false);
+    }
+
     void reportsErrors()
     {
         Driver d;

@@ -24,6 +24,10 @@ public:
 
     QString outputDevice() const;
     void setOutputDevice(const QString &name);
+    QString auxDevice() const; // empty: no auxiliary output
+    void setAuxDevice(const QString &name);
+    double auxLevel() const;
+    void setAuxLevel(double db);
     int masterVolume() const;
     void setMasterVolume(int percent);
     int fadeMilliseconds() const;

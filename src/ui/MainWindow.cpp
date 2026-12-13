@@ -86,6 +86,9 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     QString message;
     if (!m_player.startAudio(m_settings.outputDevice(), &message) && !message.isEmpty())
         showMessage(message, 15000);
+    m_player.setAuxLevel(m_settings.auxLevel());
+    if (!m_player.startAux(m_settings.auxDevice(), &message))
+        showMessage(message, 15000);
     m_player.setMasterVolume(m_settings.masterVolume());
     m_volume->setValue(m_settings.masterVolume());
 
@@ -1080,12 +1083,19 @@ void MainWindow::openSettings()
 {
     SettingsDialog dialog(m_settings, this);
     const QString previousDevice = m_settings.outputDevice();
+    const QString previousAux = m_settings.auxDevice();
     if (dialog.exec() != QDialog::Accepted)
         return;
     dialog.apply();
+    m_player.setAuxLevel(m_settings.auxLevel());
     if (m_settings.outputDevice() != previousDevice) {
         QString message;
+        m_player.startAux(m_settings.auxDevice()); // reopened together with the main device
         if (!m_player.startAudio(m_settings.outputDevice(), &message))
+            QMessageBox::warning(this, windowTitle(), message);
+    } else if (m_settings.auxDevice() != previousAux) {
+        QString message;
+        if (!m_player.startAux(m_settings.auxDevice(), &message))
             QMessageBox::warning(this, windowTitle(), message);
     }
     applySettings();

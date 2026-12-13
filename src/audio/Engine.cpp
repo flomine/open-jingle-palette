@@ -19,6 +19,8 @@ struct Engine::Device {
     bool contextReady = false;
     ma_device device{};
     bool deviceReady = false;
+    void (*callback)(void *, float *, unsigned) = nullptr;
+    void *user = nullptr;
 
     ~Device()
     {
@@ -31,10 +33,22 @@ struct Engine::Device {
 
 namespace {
 
+constexpr double kAuxBufferSeconds = 0.5;
+
 void dataCallback(ma_device *device, void *output, const void *, ma_uint32 frames)
 {
-    auto *engine = static_cast<Engine *>(device->pUserData);
-    engine->process(static_cast<float *>(output), frames);
+    auto *owner = static_cast<Engine::Device *>(device->pUserData);
+    owner->callback(owner->user, static_cast<float *>(output), frames);
+}
+
+void mainCallback(void *user, float *out, unsigned frames)
+{
+    static_cast<Engine *>(user)->process(out, frames);
+}
+
+void auxCallback(void *user, float *out, unsigned frames)
+{
+    static_cast<Engine *>(user)->pullAux(out, frames);
 }
 
 bool forceSilentOutput()
@@ -76,12 +90,16 @@ std::vector<std::string> Engine::playbackDevices()
     return names;
 }
 
-bool Engine::openDevice(const std::string &name, bool silent)
+std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bool silent,
+                                                     void (*callback)(void *, float *, unsigned), void *user,
+                                                     std::string *actualName)
 {
     auto device = std::make_unique<Device>();
+    device->callback = callback;
+    device->user = user;
     ma_backend nullBackend[] = {ma_backend_null};
     if (ma_context_init(silent ? nullBackend : nullptr, silent ? 1 : 0, nullptr, &device->context) != MA_SUCCESS)
-        return false;
+        return nullptr;
     device->contextReady = true;
 
     ma_device_id id{};
@@ -99,7 +117,7 @@ bool Engine::openDevice(const std::string &name, bool silent)
             }
         }
         if (!haveId)
-            return false;
+            return nullptr;
     }
 
     ma_device_config config = ma_device_config_init(ma_device_type_playback);
@@ -109,18 +127,92 @@ bool Engine::openDevice(const std::string &name, bool silent)
     config.sampleRate = kSampleRate;
     config.performanceProfile = ma_performance_profile_low_latency;
     config.dataCallback = dataCallback;
-    config.pUserData = this;
+    config.pUserData = device.get();
     if (ma_device_init(&device->context, &config, &device->device) != MA_SUCCESS)
-        return false;
+        return nullptr;
     device->deviceReady = true;
     if (ma_device_start(&device->device) != MA_SUCCESS)
-        return false;
+        return nullptr;
+    if (actualName)
+        *actualName = silent ? std::string() : (name.empty() ? std::string(device->device.playback.name) : name);
+    return device;
+}
 
+bool Engine::openDevice(const std::string &name, bool silent)
+{
+    std::string actualName;
+    auto device = createDevice(name, silent, mainCallback, this, &actualName);
+    if (!device)
+        return false;
     m_device = std::move(device);
     m_deviceReady = true;
     m_silent = silent;
-    m_deviceName = silent ? std::string() : (name.empty() ? std::string(m_device->device.playback.name) : name);
+    m_deviceName = actualName;
     return true;
+}
+
+bool Engine::startAux(const std::string &deviceName, std::string *message)
+{
+    stopAux();
+    if (deviceName.empty())
+        return true;
+    if (forceSilentOutput())
+        return true;
+    enableAuxBuffer(true);
+    std::string actualName;
+    m_aux = createDevice(deviceName, false, auxCallback, this, &actualName);
+    if (!m_aux) {
+        enableAuxBuffer(false);
+        if (message)
+            *message = "The auxiliary output device is not available.";
+        return false;
+    }
+    m_auxName = actualName;
+    return true;
+}
+
+void Engine::stopAux()
+{
+    m_aux.reset();
+    m_auxName.clear();
+    enableAuxBuffer(false);
+}
+
+void Engine::enableAuxBuffer(bool on)
+{
+    m_auxBuffering.store(false);
+    // Neither side touches the ring while buffering is off and the aux
+    // device is closed, so it can be resized safely here.
+    if (on) {
+        m_auxRing.setCapacity(static_cast<size_t>(kAuxBufferSeconds * kSampleRate) * 2);
+        m_auxPrimed.store(false);
+        m_auxBuffering.store(true);
+    }
+}
+
+void Engine::pullAux(float *out, unsigned frames)
+{
+    const size_t wanted = static_cast<size_t>(frames) * 2;
+    // Wait for a small cushion before starting, to absorb clock drift.
+    const size_t cushion = static_cast<size_t>(0.05 * kSampleRate) * 2;
+    if (!m_auxPrimed.load()) {
+        if (m_auxRing.readAvailable() < cushion + wanted) {
+            std::fill(out, out + wanted, 0.0f);
+            return;
+        }
+        m_auxPrimed.store(true);
+    }
+    // The two devices never run at exactly the same speed: drop audio when
+    // too much accumulates, wait again when it runs out.
+    const size_t limit = cushion * 4 + wanted;
+    float discard[512];
+    while (m_auxRing.readAvailable() > limit)
+        m_auxRing.read(discard, std::min<size_t>(512, m_auxRing.readAvailable() - limit));
+    const size_t got = m_auxRing.read(out, wanted);
+    if (got < wanted) {
+        std::fill(out + got, out + wanted, 0.0f);
+        m_auxPrimed.store(false);
+    }
 }
 
 bool Engine::start(const std::string &deviceName, std::string *message)
@@ -145,6 +237,7 @@ bool Engine::start(const std::string &deviceName, std::string *message)
 
 void Engine::stop()
 {
+    stopAux();
     m_device.reset();
     m_deviceReady = false;
     // Without a running device, removed voices can be freed right away.
@@ -199,6 +292,21 @@ void Engine::process(float *out, unsigned frames)
         Voice *voice = slot.load(std::memory_order_acquire);
         if (voice)
             voice->render(out, frames);
+    }
+
+    if (m_auxBuffering.load()) {
+        // Copy for the auxiliary output, before the master volume.
+        const float auxGain = m_auxGain.load();
+        float block[512];
+        size_t done = 0;
+        const size_t total = static_cast<size_t>(frames) * 2;
+        while (done < total) {
+            const size_t n = std::min<size_t>(512, total - done);
+            for (size_t i = 0; i < n; ++i)
+                block[i] = std::clamp(out[done + i] * auxGain, -1.0f, 1.0f);
+            m_auxRing.write(block, n); // drops audio if the aux device stalls
+            done += n;
+        }
     }
 
     const float master = m_masterGain.load();
