@@ -39,6 +39,8 @@ private slots:
         a.jingles[29].effects.eq[1] = -3.0;
         a.jingles[29].effects.reverbMix = 30.0;
         a.jingles[29].effects.reverbRoom = 70.0;
+        a.jingles[29].effects.tempo = 10.0;
+        a.jingles[29].effects.pitch = -2.5;
         library.palettes.append(a);
         library.palettes.append(Palette::create(QStringLiteral("Evening")));
 

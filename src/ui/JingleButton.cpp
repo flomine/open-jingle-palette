@@ -85,7 +85,8 @@ void JingleButton::setView(const View &view)
                          || view.modeBadge != m_view.modeBadge || view.noStop != m_view.noStop
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
-                         || view.start != m_view.start || view.effects != m_view.effects;
+                         || view.start != m_view.start || view.effects != m_view.effects
+                         || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
     m_view = view;
@@ -188,11 +189,9 @@ void JingleButton::paintEvent(QPaintEvent *)
         painter.drawText(corner, Qt::AlignRight | Qt::AlignTop, badges.join(QLatin1Char(' ')));
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > 0.0 && !m_view.loop) {
         painter.setPen(theme::kText);
-        painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom,
-                         formatRemaining(m_view.duration - m_view.position));
+        painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.remaining));
     } else if (m_view.state == S::Ready && m_view.duration > 0.0) {
-        painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom,
-                         formatRemaining(std::max(0.0, m_view.duration - m_view.start)).mid(1));
+        painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
     }
 
     if (m_view.caption.isEmpty())

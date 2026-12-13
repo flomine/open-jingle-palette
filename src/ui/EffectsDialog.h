@@ -33,8 +33,10 @@ private:
     QWidget *buildVolume();
     QWidget *buildEqualizer();
     QWidget *buildReverb();
-    // Adds a labelled 0..100 % slider bound to `value`.
-    QSlider *addPercentRow(QGridLayout *grid, int row, const QString &label, double *value);
+    QWidget *buildSpeed();
+    // Adds a labelled slider bound to `value`; the slider moves by 1/steps.
+    QSlider *addValueRow(QGridLayout *grid, int row, const QString &label, double *value, double minimum,
+                         double maximum, int steps, std::function<QString(double)> format);
 
     Jingle m_jingle;
     const Jingle m_original;
@@ -45,12 +47,14 @@ private:
     QLabel *m_volumeLabel = nullptr;
     QVector<QSlider *> m_bands;
     QVector<QLabel *> m_bandLabels;
-    struct PercentRow {
+    struct ValueRow {
         QSlider *slider;
         QLabel *label;
         double *value;
+        int steps;
+        std::function<QString(double)> format;
     };
-    QVector<PercentRow> m_percentRows;
+    QVector<ValueRow> m_rows;
 };
 
 } // namespace ojp

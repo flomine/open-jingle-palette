@@ -70,7 +70,10 @@ public:
     bool isStream() const { return m_isStream; }
     double duration() const { return m_duration.load(); }
     double position() const;
+    // Time left to play, taking speed changes into account.
     double remaining() const;
+    // Current playback speed (tempo and rate changes), 1 = original speed.
+    double speed() const { return m_speed.load(); }
     // Returns true once after the sound reached its end by itself.
     bool takeEnded() { return m_ended.exchange(false); }
     // Returns and resets the peak levels measured since the last call.
@@ -108,6 +111,7 @@ private:
     std::atomic<double> m_duration{0.0};
     std::atomic<double> m_start{0.0};
     std::atomic<double> m_appliedStart{0.0}; // start of the audio in the ring buffer
+    std::atomic<double> m_speed{1.0};
     std::atomic<uint64_t> m_consumed{0}; // frames played since the last rewind
     std::atomic<float> m_peakLeft{0.0f};
     std::atomic<float> m_peakRight{0.0f};

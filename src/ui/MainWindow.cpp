@@ -1019,6 +1019,8 @@ void MainWindow::onTick()
         view.position = info.position;
         view.duration = info.duration;
         view.start = info.start;
+        view.remaining = info.remaining;
+        view.length = info.length;
         view.fadingOut = info.fadingOut;
         view.loop = jingle.loop;
         view.customGain = jingle.gainDb != 0.0;
@@ -1039,7 +1041,7 @@ void MainWindow::onTick()
         }
         view.blinkOn = blink;
         view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
-                       && info.duration > 0.0 && info.duration - info.position < m_warningSeconds && !info.fadingOut;
+                       && info.duration > 0.0 && info.remaining < m_warningSeconds && !info.fadingOut;
         if (m_mode == Mode::Assign || (m_mode == Mode::PickAnnounceJingle && !jingle.isEmpty()))
             view.modeColor = modeColor;
         if (!jingle.isEmpty()) {

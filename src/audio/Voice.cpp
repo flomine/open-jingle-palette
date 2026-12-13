@@ -3,9 +3,12 @@
 
 #include "Voice.h"
 
+#include <SoundTouch.h>
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <type_traits>
 
 namespace ojp {
 
@@ -159,7 +162,8 @@ void Voice::setStart(double seconds)
 double Voice::position() const
 {
     const double start = m_appliedStart.load();
-    double seconds = static_cast<double>(m_consumed.load()) / m_sampleRate;
+    // Played time converted back to a position in the file.
+    double seconds = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
     const double total = duration();
     if (total > start && m_loop.load())
         seconds = std::fmod(seconds, total - start);
@@ -174,7 +178,7 @@ double Voice::remaining() const
     const double total = duration();
     if (total <= 0.0)
         return 0.0;
-    return std::max(0.0, total - position());
+    return std::max(0.0, total - position()) / m_speed.load();
 }
 
 void Voice::takePeak(float &left, float &right)
@@ -276,6 +280,62 @@ void Voice::render(float *mix, unsigned frames)
     }
 }
 
+namespace {
+
+// Feeds SoundTouch with float samples whatever its compiled sample type.
+class TimeStretcher {
+public:
+    explicit TimeStretcher(int sampleRate)
+    {
+        m_stretch.setChannels(Decoder::kChannels);
+        m_stretch.setSampleRate(static_cast<unsigned>(sampleRate));
+    }
+
+    void configure(const Effects &effects)
+    {
+        m_stretch.setTempoChange(effects.tempo);
+        m_stretch.setPitchSemiTones(effects.pitch);
+        m_stretch.setRateChange(effects.rate);
+        m_active = effects.hasSpeedChange();
+    }
+    bool isActive() const { return m_active; }
+    void clear() { m_stretch.clear(); }
+    void flush() { m_stretch.flush(); }
+    unsigned available() const { return m_stretch.numSamples(); }
+
+    void put(const float *data, long frames)
+    {
+        if constexpr (std::is_same_v<soundtouch::SAMPLETYPE, float>) {
+            m_stretch.putSamples(data, static_cast<unsigned>(frames));
+        } else {
+            m_convert.resize(static_cast<size_t>(frames) * Decoder::kChannels);
+            for (size_t i = 0; i < m_convert.size(); ++i)
+                m_convert[i] = static_cast<soundtouch::SAMPLETYPE>(std::clamp(data[i], -1.0f, 1.0f) * 32767.0f);
+            m_stretch.putSamples(m_convert.data(), static_cast<unsigned>(frames));
+        }
+    }
+
+    long receive(float *data, long maxFrames)
+    {
+        if constexpr (std::is_same_v<soundtouch::SAMPLETYPE, float>) {
+            return m_stretch.receiveSamples(data, static_cast<unsigned>(maxFrames));
+        } else {
+            m_convert.resize(static_cast<size_t>(maxFrames) * Decoder::kChannels);
+            const long got = m_stretch.receiveSamples(m_convert.data(), static_cast<unsigned>(maxFrames));
+            for (long i = 0; i < got * Decoder::kChannels; ++i)
+                data[i] = static_cast<float>(m_convert[static_cast<size_t>(i)]) / 32768.0f;
+            return got;
+        }
+    }
+
+private:
+    soundtouch::SoundTouch m_stretch;
+    std::vector<soundtouch::SAMPLETYPE> m_convert;
+    bool m_active = false;
+};
+
+} // namespace
+
 void Voice::decodeLoop()
 {
     std::string error;
@@ -299,6 +359,9 @@ void Voice::decodeLoop()
     uint32_t workingEpoch = 0;
     bool primed = false;
     bool atStart = true;
+    TimeStretcher stretcher(m_sampleRate);
+    uint32_t stretcherVersion = 0;
+    bool inputDone = false; // the decoder has no more input for the stretcher
 
     while (!m_quit.load()) {
         if (m_needsRewind.load()) {
@@ -335,10 +398,53 @@ void Voice::decodeLoop()
             atStart = true;
             workingEpoch = epoch;
             primed = false;
+            stretcher.clear();
+            inputDone = false;
+        }
+
+        // Pick up new speed settings. They are heard once the samples already
+        // in the ring buffer have been played.
+        if (const uint32_t version = m_effectsVersion.load(); version != stretcherVersion) {
+            Effects effects;
+            {
+                std::lock_guard<std::mutex> lock(m_effectsMutex);
+                effects = m_effects;
+            }
+            if (m_isStream) {
+                effects.tempo = effects.pitch = effects.rate = 0.0;
+            }
+            if (stretcher.isActive() && !effects.hasSpeedChange())
+                stretcher.clear();
+            stretcher.configure(effects);
+            m_speed.store(effects.hasSpeedChange() ? effects.speed() : 1.0);
+            stretcherVersion = version;
         }
 
         bool didWork = false;
-        if (!m_eof.load() && m_ring.writeAvailable() >= chunk.size()) {
+        if (stretcher.isActive() && !m_eof.load()) {
+            const size_t space = m_ring.writeAvailable() / Decoder::kChannels;
+            if (stretcher.available() > 0 && space > 0) {
+                const long got = stretcher.receive(chunk.data(), static_cast<long>(std::min<size_t>(space, kChunkFrames)));
+                m_ring.write(chunk.data(), static_cast<size_t>(got) * Decoder::kChannels);
+                didWork = got > 0;
+            } else if (stretcher.available() == 0 && !inputDone) {
+                const long n = m_decoder->read(chunk.data(), kChunkFrames);
+                if (n > 0) {
+                    stretcher.put(chunk.data(), n);
+                    atStart = false;
+                    didWork = true;
+                } else if (n == 0 && m_loop.load() && m_decoder->isSeekable()
+                           && m_decoder->seek(m_appliedStart.load())) {
+                    didWork = true;
+                } else {
+                    stretcher.flush();
+                    inputDone = true;
+                    didWork = true;
+                }
+            } else if (stretcher.available() == 0 && inputDone) {
+                m_eof.store(true);
+            }
+        } else if (!m_eof.load() && m_ring.writeAvailable() >= chunk.size()) {
             const long n = m_decoder->read(chunk.data(), kChunkFrames);
             if (n > 0) {
                 m_ring.write(chunk.data(), static_cast<size_t>(n) * Decoder::kChannels);

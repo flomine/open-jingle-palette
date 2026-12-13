@@ -51,6 +51,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     layout->addWidget(buildVolume());
     layout->addWidget(buildEqualizer());
     layout->addWidget(buildReverb());
+    layout->addWidget(buildSpeed());
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     auto *play = buttons->addButton(tr("Play / Stop"), QDialogButtonBox::ActionRole);
@@ -129,21 +130,49 @@ QWidget *EffectsDialog::buildEqualizer()
     return group;
 }
 
-QSlider *EffectsDialog::addPercentRow(QGridLayout *grid, int row, const QString &label, double *value)
+QSlider *EffectsDialog::addValueRow(QGridLayout *grid, int row, const QString &label, double *value, double minimum,
+                                    double maximum, int steps, std::function<QString(double)> format)
 {
     auto *slider = new QSlider(Qt::Horizontal);
-    slider->setRange(0, 100);
+    slider->setRange(static_cast<int>(std::lround(minimum * steps)), static_cast<int>(std::lround(maximum * steps)));
     auto *text = new QLabel;
-    text->setMinimumWidth(48);
+    text->setMinimumWidth(72);
     grid->addWidget(new QLabel(label), row, 0);
     grid->addWidget(slider, row, 1);
     grid->addWidget(text, row, 2);
-    connect(slider, &QSlider::valueChanged, this, [this, value](int v) {
-        *value = v;
+    connect(slider, &QSlider::valueChanged, this, [this, value, steps](int v) {
+        *value = static_cast<double>(v) / steps;
         changed();
     });
-    m_percentRows.append({slider, text, value});
+    m_rows.append({slider, text, value, steps, std::move(format)});
     return slider;
+}
+
+QWidget *EffectsDialog::buildSpeed()
+{
+    auto *group = new QGroupBox(tr("Speed"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    auto signedPercent = [](double v) {
+        return QStringLiteral("%1%2 %").arg(v > 0 ? QStringLiteral("+") : QString()).arg(std::lround(v));
+    };
+    addValueRow(grid, 0, tr("Tempo:"), &m_jingle.effects.tempo, Effects::kMinSpeedPercent, Effects::kMaxSpeedPercent,
+                1, signedPercent)
+        ->setToolTip(tr("Faster or slower, without changing the pitch"));
+    addValueRow(grid, 1, tr("Pitch:"), &m_jingle.effects.pitch, -Effects::kMaxPitchSemitones,
+                Effects::kMaxPitchSemitones, 2,
+                [](double v) {
+                    return tr("%1%2 st").arg(v > 0 ? QStringLiteral("+") : QString()).arg(v, 0, 'f', 1);
+                })
+        ->setToolTip(tr("Higher or lower, in semitones, without changing the tempo"));
+    addValueRow(grid, 2, tr("Rate:"), &m_jingle.effects.rate, Effects::kMinSpeedPercent, Effects::kMaxSpeedPercent, 1,
+                signedPercent)
+        ->setToolTip(tr("Changes tempo and pitch together, like a turntable"));
+    auto *note = new QLabel(tr("Speed changes are heard about one second later while playing."), group);
+    note->setWordWrap(true);
+    note->setEnabled(false);
+    grid->addWidget(note, 3, 0, 1, 3);
+    return group;
 }
 
 QWidget *EffectsDialog::buildReverb()
@@ -151,10 +180,11 @@ QWidget *EffectsDialog::buildReverb()
     auto *group = new QGroupBox(tr("Reverb"), this);
     auto *grid = new QGridLayout(group);
     grid->setColumnStretch(1, 1);
-    addPercentRow(grid, 0, tr("Amount:"), &m_jingle.effects.reverbMix)
+    auto percent = [](double v) { return QStringLiteral("%1 %").arg(std::lround(v)); };
+    addValueRow(grid, 0, tr("Amount:"), &m_jingle.effects.reverbMix, 0.0, 100.0, 1, percent)
         ->setToolTip(tr("0 % turns the reverb off"));
-    addPercentRow(grid, 1, tr("Room size:"), &m_jingle.effects.reverbRoom);
-    addPercentRow(grid, 2, tr("Damping:"), &m_jingle.effects.reverbDamping);
+    addValueRow(grid, 1, tr("Room size:"), &m_jingle.effects.reverbRoom, 0.0, 100.0, 1, percent);
+    addValueRow(grid, 2, tr("Damping:"), &m_jingle.effects.reverbDamping, 0.0, 100.0, 1, percent);
     return group;
 }
 
@@ -164,8 +194,8 @@ void EffectsDialog::loadValues()
     m_volume->setValue(static_cast<int>(std::lround(m_jingle.gainDb * kSteps)));
     for (int band = 0; band < Effects::kBands; ++band)
         m_bands[band]->setValue(static_cast<int>(std::lround(m_jingle.effects.eq[band] * kSteps)));
-    for (const PercentRow &row : m_percentRows)
-        row.slider->setValue(static_cast<int>(std::lround(*row.value)));
+    for (const ValueRow &row : m_rows)
+        row.slider->setValue(static_cast<int>(std::lround(*row.value * row.steps)));
     m_loading = false;
     changed();
 }
@@ -175,8 +205,8 @@ void EffectsDialog::changed()
     m_volumeLabel->setText(formatDb(m_jingle.gainDb));
     for (int band = 0; band < Effects::kBands; ++band)
         m_bandLabels[band]->setText(formatDb(m_jingle.effects.eq[band]));
-    for (const PercentRow &row : m_percentRows)
-        row.label->setText(QStringLiteral("%1 %").arg(std::lround(*row.value)));
+    for (const ValueRow &row : m_rows)
+        row.label->setText(row.format(*row.value));
     if (!m_loading && m_preview)
         m_preview(m_jingle);
 }

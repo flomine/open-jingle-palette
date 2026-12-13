@@ -106,6 +106,13 @@ QJsonObject Jingle::toJson() const
         reverb.insert(QStringLiteral("damping"), effects.reverbDamping);
         object.insert(QStringLiteral("reverb"), reverb);
     }
+    if (effects.hasSpeedChange()) {
+        QJsonObject speed;
+        speed.insert(QStringLiteral("tempo"), effects.tempo);
+        speed.insert(QStringLiteral("pitch"), effects.pitch);
+        speed.insert(QStringLiteral("rate"), effects.rate);
+        object.insert(QStringLiteral("speed"), speed);
+    }
     return object;
 }
 
@@ -125,6 +132,13 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.effects.reverbMix = std::clamp(reverb.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
     jingle.effects.reverbRoom = std::clamp(reverb.value(QStringLiteral("room")).toDouble(50.0), 0.0, 100.0);
     jingle.effects.reverbDamping = std::clamp(reverb.value(QStringLiteral("damping")).toDouble(50.0), 0.0, 100.0);
+    const QJsonObject speed = object.value(QStringLiteral("speed")).toObject();
+    jingle.effects.tempo = std::clamp(speed.value(QStringLiteral("tempo")).toDouble(0.0), Effects::kMinSpeedPercent,
+                                      Effects::kMaxSpeedPercent);
+    jingle.effects.pitch = std::clamp(speed.value(QStringLiteral("pitch")).toDouble(0.0), -Effects::kMaxPitchSemitones,
+                                      Effects::kMaxPitchSemitones);
+    jingle.effects.rate = std::clamp(speed.value(QStringLiteral("rate")).toDouble(0.0), Effects::kMinSpeedPercent,
+                                     Effects::kMaxSpeedPercent);
     return jingle;
 }
 

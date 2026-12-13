@@ -10,8 +10,8 @@
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="34" />
-        <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux and Windows.&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href="https://github.com/nagyrobi/Jingle_Palette"&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3) and miniaudio %4.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/flomine/open-jingle-palette"&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Un cartoucheur instantané pour les studios de radio, sous Linux et Windows.&lt;/p&gt;&lt;p&gt;Une réécriture libre de &lt;a href="https://github.com/nagyrobi/Jingle_Palette"&gt;Jingle Palette&lt;/a&gt; 4.4.5, dont le code source a été publié sous licence publique générale GNU.&lt;/p&gt;&lt;p&gt;Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la licence publique générale GNU publiée par la Free Software Foundation, soit la version 2 de la licence, soit (à votre choix) toute version ultérieure. Il est fourni SANS AUCUNE GARANTIE.&lt;/p&gt;&lt;p&gt;Construit avec Qt %2, FFmpeg (%3) et miniaudio %4.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/flomine/open-jingle-palette"&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux and Windows.&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href="https://github.com/nagyrobi/Jingle_Palette"&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/flomine/open-jingle-palette"&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Un cartoucheur instantané pour les studios de radio, sous Linux et Windows.&lt;/p&gt;&lt;p&gt;Une réécriture libre de &lt;a href="https://github.com/nagyrobi/Jingle_Palette"&gt;Jingle Palette&lt;/a&gt; 4.4.5, dont le code source a été publié sous licence publique générale GNU.&lt;/p&gt;&lt;p&gt;Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la licence publique générale GNU publiée par la Free Software Foundation, soit la version 2 de la licence, soit (à votre choix) toute version ultérieure. Il est fourni SANS AUCUNE GARANTIE.&lt;/p&gt;&lt;p&gt;Construit avec Qt %2, FFmpeg (%3), SoundTouch et miniaudio %4.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/flomine/open-jingle-palette"&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -30,57 +30,102 @@
         <translation>Volume et effets – %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="56" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="57" />
         <source>Play / Stop</source>
         <translation>Lecture / Arrêt</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="61" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="62" />
         <source>Reset all</source>
         <translation>Tout réinitialiser</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="81" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="82" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="99" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="100" />
         <source>Equalizer</source>
         <translation>Égaliseur</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="110" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="111" />
         <source> Hz</source>
         <translation> Hz</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="122" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="123" />
         <source>Flat</source>
         <translation>À plat</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="151" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="153" />
+        <source>Speed</source>
+        <translation>Vitesse</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="159" />
+        <source>Tempo:</source>
+        <translation>Tempo :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="161" />
+        <source>Faster or slower, without changing the pitch</source>
+        <translation>Plus rapide ou plus lent, sans changer la hauteur</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="162" />
+        <source>Pitch:</source>
+        <translation>Hauteur :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="165" />
+        <source>%1%2 st</source>
+        <translation>%1%2 dt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="167" />
+        <source>Higher or lower, in semitones, without changing the tempo</source>
+        <translation>Plus aigu ou plus grave, en demi-tons, sans changer le tempo</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="168" />
+        <source>Rate:</source>
+        <translation>Vitesse de lecture :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="170" />
+        <source>Changes tempo and pitch together, like a turntable</source>
+        <translation>Change le tempo et la hauteur ensemble, comme une platine</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="171" />
+        <source>Speed changes are heard about one second later while playing.</source>
+        <translation>Pendant la lecture, les changements de vitesse s’entendent environ une seconde plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="180" />
         <source>Reverb</source>
         <translation>Réverbération</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="154" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="184" />
         <source>Amount:</source>
         <translation>Dosage :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="155" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="185" />
         <source>0 % turns the reverb off</source>
         <translation>0 % désactive la réverbération</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="156" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="186" />
         <source>Room size:</source>
         <translation>Taille de la pièce :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="157" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="187" />
         <source>Damping:</source>
         <translation>Amortissement :</translation>
     </message>
@@ -88,22 +133,22 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="178" />
+        <location filename="../src/ui/JingleButton.cpp" line="179" />
         <source>KEEP</source>
         <translation>PROT.</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="180" />
+        <location filename="../src/ui/JingleButton.cpp" line="181" />
         <source>CUE</source>
         <translation>DÉB</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="219" />
+        <location filename="../src/ui/JingleButton.cpp" line="218" />
         <source>file not found</source>
         <translation>fichier introuvable</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="219" />
+        <location filename="../src/ui/JingleButton.cpp" line="218" />
         <source>cannot be played</source>
         <translation>lecture impossible</translation>
     </message>
@@ -307,7 +352,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="304" />
-        <location filename="../src/ui/MainWindow.cpp" line="1083" />
+        <location filename="../src/ui/MainWindow.cpp" line="1085" />
         <source>Not connected</source>
         <translation>Non connecté</translation>
     </message>
@@ -612,7 +657,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="926" />
-        <location filename="../src/ui/MainWindow.cpp" line="1075" />
+        <location filename="../src/ui/MainWindow.cpp" line="1077" />
         <source>Time signal on air</source>
         <translation>Top horaire à l’antenne</translation>
     </message>
@@ -627,62 +672,62 @@
         <translation>La nouvelle langue sera utilisée au prochain démarrage.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1031" />
+        <location filename="../src/ui/MainWindow.cpp" line="1033" />
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1034" />
+        <location filename="../src/ui/MainWindow.cpp" line="1036" />
         <source>REP</source>
         <translation>REL</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1037" />
+        <location filename="../src/ui/MainWindow.cpp" line="1039" />
         <source>HOLD</source>
         <translation>MAINT</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1066" />
+        <location filename="../src/ui/MainWindow.cpp" line="1068" />
         <source>Week %1</source>
         <translation>Semaine %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1072" />
+        <location filename="../src/ui/MainWindow.cpp" line="1074" />
         <source>Time signal at %1</source>
         <translation>Top horaire à %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1090" />
+        <location filename="../src/ui/MainWindow.cpp" line="1092" />
         <source>Connecting…</source>
         <translation>Connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1091" />
+        <location filename="../src/ui/MainWindow.cpp" line="1093" />
         <source>Stream: connecting…</source>
         <translation>Flux : connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1094" />
+        <location filename="../src/ui/MainWindow.cpp" line="1096" />
         <source>Playing</source>
         <translation>Lecture en cours</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1095" />
+        <location filename="../src/ui/MainWindow.cpp" line="1097" />
         <source>Stream on air</source>
         <translation>Flux à l’antenne</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1098" />
+        <location filename="../src/ui/MainWindow.cpp" line="1100" />
         <source>Connection failed: %1</source>
         <translation>Échec de la connexion : %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1099" />
+        <location filename="../src/ui/MainWindow.cpp" line="1101" />
         <source>Stream error</source>
         <translation>Erreur de flux</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1119" />
+        <location filename="../src/ui/MainWindow.cpp" line="1121" />
         <source>Sound is on air. Quit anyway?</source>
         <translation>Du son est à l’antenne. Quitter quand même ?</translation>
     </message>
@@ -690,7 +735,7 @@
 <context>
     <name>ojp::Player</name>
     <message>
-        <location filename="../src/app/Player.cpp" line="555" />
+        <location filename="../src/app/Player.cpp" line="559" />
         <source>The stream has ended.</source>
         <translation>Le flux s’est arrêté.</translation>
     </message>

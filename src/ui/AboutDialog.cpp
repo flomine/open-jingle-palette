@@ -38,7 +38,7 @@ AboutDialog::AboutDialog(QWidget *parent)
            "<p>This program is free software: you can redistribute it and/or modify it under the terms of the "
            "GNU General Public License as published by the Free Software Foundation, either version 2 of the "
            "License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.</p>"
-           "<p>Built with Qt %2, FFmpeg (%3) and miniaudio %4.</p>"
+           "<p>Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.</p>"
            "<p><a href=\"https://github.com/flomine/open-jingle-palette\">"
            "github.com/flomine/open-jingle-palette</a></p>")
             .arg(QStringLiteral(OJP_VERSION), QString::fromLatin1(qVersion()),

@@ -304,6 +304,50 @@ private slots:
         QCOMPARE(*std::max_element(data.begin(), data.end()), 0.0f);
     }
 
+    void speedChanges()
+    {
+        auto playTime = [&](const Effects &effects) {
+            Driver d;
+            auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+            voice->setEffects(effects);
+            d.engine.addVoice(voice);
+            QTest::qWait(50);
+            voice->play();
+            if (!d.runUntil([&] { return voice->isPlaying(); }))
+                return -1.0;
+            int blocks = 0;
+            while (voice->isActive() && blocks < 1000) {
+                d.engine.process(d.buffer.data(), 480);
+                std::this_thread::sleep_for(std::chrono::microseconds(300));
+                ++blocks;
+            }
+            return blocks * 480.0 / kRate;
+        };
+        Effects faster;
+        faster.tempo = 100.0;
+        const double fast = playTime(faster);
+        QVERIFY2(qAbs(fast - 0.5) < 0.08, qPrintable(QString::number(fast)));
+        Effects slower;
+        slower.rate = -50.0;
+        const double slow = playTime(slower);
+        QVERIFY2(qAbs(slow - 2.0) < 0.15, qPrintable(QString::number(slow)));
+        Effects higher;
+        higher.pitch = 7.0;
+        const double same = playTime(higher);
+        QVERIFY2(qAbs(same - 1.0) < 0.1, qPrintable(QString::number(same)));
+
+        // Remaining time is real time.
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setEffects(faster);
+        d.engine.addVoice(voice);
+        QTest::qWait(50);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.1);
+        QVERIFY2(qAbs(voice->remaining() - 0.4) < 0.06, qPrintable(QString::number(voice->remaining())));
+    }
+
     void effectsAreAppliedLive()
     {
         Driver d;

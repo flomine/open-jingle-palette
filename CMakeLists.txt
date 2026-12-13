@@ -18,6 +18,7 @@ find_package(Qt6 6.2 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
     libavformat libavcodec libavutil libswresample)
+pkg_check_modules(SOUNDTOUCH REQUIRED IMPORTED_TARGET soundtouch)
 find_package(Threads REQUIRED)
 
 qt_standard_project_setup()
@@ -55,7 +56,7 @@ add_library(ojp_core STATIC
     src/app/Player.h
 )
 target_include_directories(ojp_core PUBLIC src)
-target_link_libraries(ojp_core PUBLIC Qt6::Core PkgConfig::FFMPEG ojp_miniaudio Threads::Threads)
+target_link_libraries(ojp_core PUBLIC Qt6::Core PkgConfig::FFMPEG PkgConfig::SOUNDTOUCH ojp_miniaudio Threads::Threads)
 target_compile_definitions(ojp_core PUBLIC OJP_VERSION="${PROJECT_VERSION}")
 if(MSVC)
     target_compile_options(ojp_core PRIVATE /W4)

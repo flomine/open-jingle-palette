@@ -24,6 +24,8 @@ public:
         double position = 0.0;
         double duration = 0.0;
         double start = 0.0;
+        double remaining = 0.0;
+        double length = 0.0;
         bool fadingOut = false;
         bool loop = false;
         bool customGain = false;

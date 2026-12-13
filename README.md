@@ -24,7 +24,8 @@ Palettes made with Jingle Palette can be imported as they are.
 - Loop, individual volume and start position (cue point) for each button, pause and
   resume from the button menu
 - Effects for each button, heard live while adjusting them: volume and a 7-band
-  graphic equalizer (63 Hz to 16 kHz, ±12 dB) and a reverb (amount, room size, damping)
+  graphic equalizer (63 Hz to 16 kHz, ±12 dB), a reverb (amount, room size, damping),
+  and tempo, pitch and rate changes; countdowns show the real remaining time
 - Play mode for each button: follow the main buttons, press again to stop, press again
   to restart, or play while held down; a button can also be protected so that it keeps
   playing when pressed again or when auto mix starts another jingle
@@ -71,8 +72,8 @@ copying the whole Jingle Palette folder (with its sounds) is usually enough.
 ## Building
 
 Requirements: a C++17 compiler, CMake 3.21 or later, Qt 6.2 or later (Widgets and
-Linguist tools) and the FFmpeg libraries (libavformat, libavcodec, libavutil,
-libswresample). [miniaudio](https://miniaud.io) is included in `third_party/`.
+Linguist tools), the FFmpeg libraries (libavformat, libavcodec, libavutil,
+libswresample) and [SoundTouch](https://www.surina.net/soundtouch/). [miniaudio](https://miniaud.io) is included in `third_party/`.
 
 ### Linux
 
@@ -81,20 +82,20 @@ Debian / Ubuntu:
 ```sh
 sudo apt install build-essential cmake ninja-build pkg-config \
     qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev \
-    libavformat-dev libavcodec-dev libavutil-dev libswresample-dev
+    libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev
 ```
 
 Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-tools qt6-svg ffmpeg
+sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-tools qt6-svg ffmpeg soundtouch
 ```
 
 Fedora:
 
 ```sh
 sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel \
-    ffmpeg-free-devel
+    ffmpeg-free-devel soundtouch-devel
 ```
 
 Then:
@@ -111,7 +112,7 @@ sudo cmake --install build      # installs openjp, its icon and desktop entry
 The simplest way is [MSYS2](https://www.msys2.org) with the UCRT64 environment:
 
 ```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,qt6-base,qt6-tools,qt6-svg,qt6-translations,ffmpeg}
+pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,qt6-base,qt6-tools,qt6-svg,qt6-translations,ffmpeg,soundtouch}
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 windeployqt6 build/openjp.exe
@@ -142,3 +143,4 @@ Foundation, either version 2 of the License, or (at your option) any later versi
 See [LICENSE](LICENSE).
 
 miniaudio is dual-licensed under the public domain (Unlicense) and MIT-0.
+FFmpeg and SoundTouch are used as libraries under the GNU LGPL.
