@@ -226,8 +226,12 @@ void JingleButton::paintEvent(QPaintEvent *)
     if (!m_appearance.fontFamily.isEmpty())
         captionFont.setFamily(m_appearance.fontFamily);
     captionFont.setBold(m_appearance.bold);
-    captionFont.setPointSizeF(
-        std::clamp(std::min(box.height() / 5.5, box.width() / 9.0), 7.0, std::max(7.0, m_appearance.maxPointSize)));
+    // Keep the caption clear of the corner labels, with room for two lines.
+    const double cornerLine = QFontMetricsF(smallFont).height();
+    const QRectF textBox = box.adjusted(8, cornerLine + 2, -8, -(cornerLine + 2));
+    const double maxPixels = std::max(9.0, m_appearance.maxPointSize * logicalDpiY() / 72.0);
+    captionFont.setPixelSize(static_cast<int>(
+        std::clamp(std::min(textBox.height() / 2.5, box.width() / 8.5), 9.0, maxPixels)));
     painter.setFont(captionFont);
     QColor textColor = lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kText;
     if (m_view.state == S::Missing || m_view.state == S::Error)
@@ -237,8 +241,8 @@ void JingleButton::paintEvent(QPaintEvent *)
     else if (m_view.state == S::Paused && m_view.blinkOn)
         textColor = QColor(0x1b, 0x1e, 0x23);
     painter.setPen(textColor);
-    const QRectF textBox = box.adjusted(8, small + 6, -8, -(small + 4));
-    drawWrapped(painter, textBox, m_view.caption, 3);
+    const int lines = std::clamp(static_cast<int>(textBox.height() / QFontMetricsF(captionFont).lineSpacing()), 1, 3);
+    drawWrapped(painter, textBox, m_view.caption, lines);
     if (m_view.state == S::Missing || m_view.state == S::Error) {
         painter.setFont(smallFont);
         painter.drawText(corner, Qt::AlignHCenter | Qt::AlignBottom,
