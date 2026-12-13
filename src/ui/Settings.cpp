@@ -95,6 +95,9 @@ void Settings::setMidiBindings(const QString &json) { m_settings.setValue("midi/
 bool Settings::midiProgramChange() const { return m_settings.value("midi/programChange", false).toBool(); }
 void Settings::setMidiProgramChange(bool on) { m_settings.setValue("midi/programChange", on); }
 
+bool Settings::checkUpdatesAtStartup() const { return m_settings.value("updates/checkAtStartup", false).toBool(); }
+void Settings::setCheckUpdatesAtStartup(bool on) { m_settings.setValue("updates/checkAtStartup", on); }
+
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
 

@@ -3,10 +3,13 @@
 
 #include "AboutDialog.h"
 
+#include "app/UpdateChecker.h"
+
 #include <QDialogButtonBox>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
+#include <QPushButton>
 #include <QVBoxLayout>
 
 extern "C" {
@@ -46,8 +49,41 @@ AboutDialog::AboutDialog(QWidget *parent)
     top->addWidget(text, 1);
     layout->addLayout(top);
 
+    auto *updateStatus = new QLabel(this);
+    updateStatus->setOpenExternalLinks(true);
+    updateStatus->setWordWrap(true);
+    layout->addWidget(updateStatus);
+
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    auto *check = buttons->addButton(tr("Check for updates"), QDialogButtonBox::ActionRole);
+    auto *checker = new UpdateChecker(this);
+    connect(check, &QPushButton::clicked, this, [check, checker, updateStatus] {
+        check->setEnabled(false);
+        updateStatus->setText(tr("Checking…"));
+        checker->check(QStringLiteral(OJP_VERSION));
+    });
+    connect(checker, &UpdateChecker::finished, this,
+            [check, updateStatus](UpdateChecker::Result result, const QString &latest, const QUrl &page,
+                                  const QString &error) {
+                check->setEnabled(true);
+                switch (result) {
+                case UpdateChecker::Result::UpToDate:
+                    updateStatus->setText(tr("You have the latest version."));
+                    break;
+                case UpdateChecker::Result::NewVersion:
+                    updateStatus->setText(tr("Version %1 is available: <a href=\"%2\">download it</a>.")
+                                              .arg(latest.toHtmlEscaped(), page.toString(QUrl::FullyEncoded)));
+                    break;
+                case UpdateChecker::Result::NoRelease:
+                    updateStatus->setText(tr("No version has been published yet. <a href=\"%1\">Releases</a>")
+                                              .arg(page.toString(QUrl::FullyEncoded)));
+                    break;
+                case UpdateChecker::Result::Error:
+                    updateStatus->setText(tr("The check failed: %1").arg(error.toHtmlEscaped()));
+                    break;
+                }
+            });
     layout->addWidget(buttons);
     resize(520, 340);
 }

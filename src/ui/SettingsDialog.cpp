@@ -124,6 +124,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_language->addItem(QStringLiteral("Français"), QStringLiteral("fr"));
     m_language->setCurrentIndex(std::max(0, m_language->findData(settings.language())));
     displayForm->addRow(tr("Language:"), m_language);
+    m_checkUpdates = new QCheckBox(tr("Check for a new version at startup"), display);
+    m_checkUpdates->setChecked(settings.checkUpdatesAtStartup());
+    m_checkUpdates->setToolTip(tr("Asks GitHub for the latest release. Nothing else is sent."));
+    displayForm->addRow(QString(), m_checkUpdates);
     layout->addWidget(display);
 
     // Buttons
@@ -189,6 +193,7 @@ void SettingsDialog::apply()
     m_settings.setTimeFormat(m_timeFormat->text());
     m_settings.setDateFormat(m_dateFormat->text());
     m_settings.setAlwaysOnTop(m_onTop->isChecked());
+    m_settings.setCheckUpdatesAtStartup(m_checkUpdates->isChecked());
     JingleButton::Appearance appearance;
     appearance.fontFamily = m_buttonDefaultFont->isChecked() ? QString() : m_buttonFont->currentFont().family();
     appearance.bold = m_buttonBold->isChecked();

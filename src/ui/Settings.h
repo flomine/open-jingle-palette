@@ -53,6 +53,8 @@ public:
     void setMidiBindings(const QString &json);
     bool midiProgramChange() const;
     void setMidiProgramChange(bool on);
+    bool checkUpdatesAtStartup() const;
+    void setCheckUpdatesAtStartup(bool on);
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
 

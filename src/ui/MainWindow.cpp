@@ -11,6 +11,7 @@
 #include "SettingsDialog.h"
 #include "Theme.h"
 #include "VuMeter.h"
+#include "app/UpdateChecker.h"
 #include "model/LegacyImport.h"
 
 #ifdef OJP_HAVE_MIDI
@@ -105,6 +106,23 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     loadLibrary();
     loadAnnounceSettings();
     setupMidi();
+
+    if (m_settings.checkUpdatesAtStartup()) {
+        auto *checker = new UpdateChecker(this);
+        connect(checker, &UpdateChecker::finished, this,
+                [this, checker](UpdateChecker::Result result, const QString &latest, const QUrl &page,
+                                const QString &) {
+                    checker->deleteLater();
+                    if (result != UpdateChecker::Result::NewVersion)
+                        return;
+                    auto *link = new QLabel(tr("<a href=\"%1\">Version %2 is available</a>")
+                                                .arg(page.toString(QUrl::FullyEncoded), latest.toHtmlEscaped()),
+                                            this);
+                    link->setOpenExternalLinks(true);
+                    statusBar()->addPermanentWidget(link);
+                });
+        checker->check(QStringLiteral(OJP_VERSION));
+    }
 
     connect(&m_player, &Player::tick, this, &MainWindow::onTick);
     connect(&m_player, &Player::announceStateChanged, this, &MainWindow::updateAnnounceWidgets);

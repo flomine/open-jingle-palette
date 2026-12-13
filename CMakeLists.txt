@@ -14,7 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(OJP_BUILD_TESTS "Build the unit tests" ON)
 option(OJP_BUILD_APP "Build the application" ON)
 
-find_package(Qt6 6.2 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
+find_package(Qt6 6.2 REQUIRED COMPONENTS Core Gui Network Widgets LinguistTools)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
     libavformat libavcodec libavutil libswresample)
@@ -63,9 +63,11 @@ add_library(ojp_core STATIC
     src/model/Palette.h
     src/app/Player.cpp
     src/app/Player.h
+    src/app/UpdateChecker.cpp
+    src/app/UpdateChecker.h
 )
 target_include_directories(ojp_core PUBLIC src)
-target_link_libraries(ojp_core PUBLIC Qt6::Core PkgConfig::FFMPEG PkgConfig::SOUNDTOUCH ojp_miniaudio Threads::Threads)
+target_link_libraries(ojp_core PUBLIC Qt6::Core Qt6::Network PkgConfig::FFMPEG PkgConfig::SOUNDTOUCH ojp_miniaudio Threads::Threads)
 target_compile_definitions(ojp_core PUBLIC OJP_VERSION="${PROJECT_VERSION}")
 if(MSVC)
     target_compile_options(ojp_core PRIVATE /W4)

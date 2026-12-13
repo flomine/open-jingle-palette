@@ -49,6 +49,7 @@ Palettes made with Jingle Palette can be imported as they are.
 - **Auxiliary output**: a copy of the jingles on a second device, with its own level and
   unaffected by the main volume, for example to feed a streaming encoder through a
   virtual audio cable
+- Check for a new version from the About dialog, or at startup if enabled
 - English and French interface
 
 ## Keyboard shortcuts

@@ -42,6 +42,7 @@ private:
     QLineEdit *m_dateFormat = nullptr;
     QCheckBox *m_onTop = nullptr;
     QComboBox *m_language = nullptr;
+    QCheckBox *m_checkUpdates = nullptr;
     QFontComboBox *m_buttonFont = nullptr;
     QCheckBox *m_buttonDefaultFont = nullptr;
     QCheckBox *m_buttonBold = nullptr;

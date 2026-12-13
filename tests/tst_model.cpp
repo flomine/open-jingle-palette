@@ -2,6 +2,7 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "app/UpdateChecker.h"
 #include "model/LegacyImport.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
@@ -101,6 +102,14 @@ private slots:
         QCOMPARE(copy.bindings().size(), 2);
         QCOMPARE(copy.actionFor(*MidiMessage::parse({0xB0, 20, 0})), QStringLiteral("hot:3"));
         QCOMPARE(MidiMap::allActions().size(), 50);
+    }
+
+    void versionComparison()
+    {
+        QCOMPARE(UpdateChecker::compareVersions(QStringLiteral("v0.2.0"), QStringLiteral("0.1.0")), 1);
+        QCOMPARE(UpdateChecker::compareVersions(QStringLiteral("0.1.0"), QStringLiteral("0.1")), 0);
+        QCOMPARE(UpdateChecker::compareVersions(QStringLiteral("1.2.9"), QStringLiteral("1.2.10")), -1);
+        QCOMPARE(UpdateChecker::compareVersions(QStringLiteral("v1.0.0-beta"), QStringLiteral("1.0.0")), 0);
     }
 
     void legacyImport()
