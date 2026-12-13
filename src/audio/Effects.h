@@ -16,6 +16,11 @@ struct Effects {
 
     std::array<double, kBands> eq{}; // gain of each band, in dB
 
+    // Reverberation, in percent. A mix of 0 turns it off.
+    double reverbMix = 0.0;
+    double reverbRoom = 50.0;
+    double reverbDamping = 50.0;
+
     bool hasEq() const
     {
         for (double gain : eq) {
@@ -24,8 +29,13 @@ struct Effects {
         }
         return false;
     }
-    bool isNeutral() const { return !hasEq(); }
-    bool operator==(const Effects &other) const { return eq == other.eq; }
+    bool hasReverb() const { return reverbMix > 0.0; }
+    bool isNeutral() const { return !hasEq() && !hasReverb(); }
+    bool operator==(const Effects &other) const
+    {
+        return eq == other.eq && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
+               && reverbDamping == other.reverbDamping;
+    }
     bool operator!=(const Effects &other) const { return !(*this == other); }
 };
 

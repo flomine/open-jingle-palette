@@ -35,6 +35,7 @@ Voice::Voice(std::string source, int sampleRate)
 {
     const double seconds = m_isStream ? kStreamBufferSeconds : kFileBufferSeconds;
     m_ring.setCapacity(static_cast<size_t>(seconds * sampleRate) * Decoder::kChannels);
+    m_reverb.prepare(sampleRate);
     m_thread = std::thread(&Voice::decodeLoop, this);
 }
 
@@ -203,10 +204,14 @@ void Voice::render(float *mix, unsigned frames)
         const Effects effects = m_effects;
         m_effectsMutex.unlock();
         m_equalizer.configure(effects.eq, m_sampleRate);
+        m_reverb.configure(effects.reverbMix / 100.0, effects.reverbRoom / 100.0, effects.reverbDamping / 100.0);
         m_appliedEffectsVersion = effectsVersion;
     }
-    if (m_consumed.load() == 0)
-        m_equalizer.reset(); // a new playback must not hear the tail of the previous one
+    if (m_consumed.load() == 0) {
+        // A new playback must not hear the tail of the previous one.
+        m_equalizer.reset();
+        m_reverb.reset();
+    }
 
     const float target = m_targetGain.load();
     if (!m_gainInitialised) {
@@ -226,6 +231,7 @@ void Voice::render(float *mix, unsigned frames)
         const unsigned want = std::min<unsigned>(frames - done, kChunkFrames);
         const size_t got = m_ring.read(buffer, want * Decoder::kChannels) / Decoder::kChannels;
         m_equalizer.process(buffer, got);
+        m_reverb.process(buffer, got);
         for (size_t i = 0; i < got; ++i) {
             if (m_currentGain < target)
                 m_currentGain = std::min(target, m_currentGain + rampStep);

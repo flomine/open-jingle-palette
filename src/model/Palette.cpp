@@ -99,6 +99,13 @@ QJsonObject Jingle::toJson() const
             eq.append(gain);
         object.insert(QStringLiteral("eq"), eq);
     }
+    if (effects.hasReverb()) {
+        QJsonObject reverb;
+        reverb.insert(QStringLiteral("mix"), effects.reverbMix);
+        reverb.insert(QStringLiteral("room"), effects.reverbRoom);
+        reverb.insert(QStringLiteral("damping"), effects.reverbDamping);
+        object.insert(QStringLiteral("reverb"), reverb);
+    }
     return object;
 }
 
@@ -114,6 +121,10 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     const QJsonArray eq = object.value(QStringLiteral("eq")).toArray();
     for (int i = 0; i < Effects::kBands && i < eq.size(); ++i)
         jingle.effects.eq[i] = std::clamp(eq[i].toDouble(), -Effects::kMaxBandGain, Effects::kMaxBandGain);
+    const QJsonObject reverb = object.value(QStringLiteral("reverb")).toObject();
+    jingle.effects.reverbMix = std::clamp(reverb.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
+    jingle.effects.reverbRoom = std::clamp(reverb.value(QStringLiteral("room")).toDouble(50.0), 0.0, 100.0);
+    jingle.effects.reverbDamping = std::clamp(reverb.value(QStringLiteral("damping")).toDouble(50.0), 0.0, 100.0);
     return jingle;
 }
 

@@ -42,6 +42,8 @@ add_library(ojp_core STATIC
     src/audio/Engine.h
     src/audio/Equalizer.cpp
     src/audio/Equalizer.h
+    src/audio/Reverb.cpp
+    src/audio/Reverb.h
     src/audio/RingBuffer.h
     src/audio/Voice.cpp
     src/audio/Voice.h

@@ -50,6 +50,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(buildVolume());
     layout->addWidget(buildEqualizer());
+    layout->addWidget(buildReverb());
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     auto *play = buttons->addButton(tr("Play / Stop"), QDialogButtonBox::ActionRole);
@@ -128,12 +129,43 @@ QWidget *EffectsDialog::buildEqualizer()
     return group;
 }
 
+QSlider *EffectsDialog::addPercentRow(QGridLayout *grid, int row, const QString &label, double *value)
+{
+    auto *slider = new QSlider(Qt::Horizontal);
+    slider->setRange(0, 100);
+    auto *text = new QLabel;
+    text->setMinimumWidth(48);
+    grid->addWidget(new QLabel(label), row, 0);
+    grid->addWidget(slider, row, 1);
+    grid->addWidget(text, row, 2);
+    connect(slider, &QSlider::valueChanged, this, [this, value](int v) {
+        *value = v;
+        changed();
+    });
+    m_percentRows.append({slider, text, value});
+    return slider;
+}
+
+QWidget *EffectsDialog::buildReverb()
+{
+    auto *group = new QGroupBox(tr("Reverb"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    addPercentRow(grid, 0, tr("Amount:"), &m_jingle.effects.reverbMix)
+        ->setToolTip(tr("0 % turns the reverb off"));
+    addPercentRow(grid, 1, tr("Room size:"), &m_jingle.effects.reverbRoom);
+    addPercentRow(grid, 2, tr("Damping:"), &m_jingle.effects.reverbDamping);
+    return group;
+}
+
 void EffectsDialog::loadValues()
 {
     m_loading = true;
     m_volume->setValue(static_cast<int>(std::lround(m_jingle.gainDb * kSteps)));
     for (int band = 0; band < Effects::kBands; ++band)
         m_bands[band]->setValue(static_cast<int>(std::lround(m_jingle.effects.eq[band] * kSteps)));
+    for (const PercentRow &row : m_percentRows)
+        row.slider->setValue(static_cast<int>(std::lround(*row.value)));
     m_loading = false;
     changed();
 }
@@ -143,6 +175,8 @@ void EffectsDialog::changed()
     m_volumeLabel->setText(formatDb(m_jingle.gainDb));
     for (int band = 0; band < Effects::kBands; ++band)
         m_bandLabels[band]->setText(formatDb(m_jingle.effects.eq[band]));
+    for (const PercentRow &row : m_percentRows)
+        row.label->setText(QStringLiteral("%1 %").arg(std::lround(*row.value)));
     if (!m_loading && m_preview)
         m_preview(m_jingle);
 }

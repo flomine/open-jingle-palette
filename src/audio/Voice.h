@@ -6,6 +6,7 @@
 #include "Decoder.h"
 #include "Effects.h"
 #include "Equalizer.h"
+#include "Reverb.h"
 #include "RingBuffer.h"
 
 #include <atomic>
@@ -132,6 +133,7 @@ private:
     // Audio thread only.
     uint32_t m_appliedEffectsVersion = 0;
     Equalizer m_equalizer;
+    Reverb m_reverb;
     float m_currentGain = 1.0f;
     bool m_gainInitialised = false;
     float m_fadeLevel = 1.0f;

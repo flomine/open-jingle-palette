@@ -24,7 +24,7 @@ Palettes made with Jingle Palette can be imported as they are.
 - Loop, individual volume and start position (cue point) for each button, pause and
   resume from the button menu
 - Effects for each button, heard live while adjusting them: volume and a 7-band
-  graphic equalizer (63 Hz to 16 kHz, ±12 dB)
+  graphic equalizer (63 Hz to 16 kHz, ±12 dB) and a reverb (amount, room size, damping)
 - Play mode for each button: follow the main buttons, press again to stop, press again
   to restart, or play while held down; a button can also be protected so that it keeps
   playing when pressed again or when auto mix starts another jingle

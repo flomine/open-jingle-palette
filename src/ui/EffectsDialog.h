@@ -10,6 +10,7 @@
 
 #include <functional>
 
+class QGridLayout;
 class QLabel;
 class QSlider;
 class QVBoxLayout;
@@ -31,6 +32,9 @@ private:
     void loadValues();
     QWidget *buildVolume();
     QWidget *buildEqualizer();
+    QWidget *buildReverb();
+    // Adds a labelled 0..100 % slider bound to `value`.
+    QSlider *addPercentRow(QGridLayout *grid, int row, const QString &label, double *value);
 
     Jingle m_jingle;
     const Jingle m_original;
@@ -41,6 +45,12 @@ private:
     QLabel *m_volumeLabel = nullptr;
     QVector<QSlider *> m_bands;
     QVector<QLabel *> m_bandLabels;
+    struct PercentRow {
+        QSlider *slider;
+        QLabel *label;
+        double *value;
+    };
+    QVector<PercentRow> m_percentRows;
 };
 
 } // namespace ojp

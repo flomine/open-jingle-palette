@@ -30,34 +30,59 @@
         <translation>Volume et effets – %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="55" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="56" />
         <source>Play / Stop</source>
         <translation>Lecture / Arrêt</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="60" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="61" />
         <source>Reset all</source>
         <translation>Tout réinitialiser</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="80" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="81" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="98" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="99" />
         <source>Equalizer</source>
         <translation>Égaliseur</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="109" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="110" />
         <source> Hz</source>
         <translation> Hz</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="121" />
+        <location filename="../src/ui/EffectsDialog.cpp" line="122" />
         <source>Flat</source>
         <translation>À plat</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="151" />
+        <source>Reverb</source>
+        <translation>Réverbération</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="154" />
+        <source>Amount:</source>
+        <translation>Dosage :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="155" />
+        <source>0 % turns the reverb off</source>
+        <translation>0 % désactive la réverbération</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="156" />
+        <source>Room size:</source>
+        <translation>Taille de la pièce :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="157" />
+        <source>Damping:</source>
+        <translation>Amortissement :</translation>
     </message>
 </context>
 <context>

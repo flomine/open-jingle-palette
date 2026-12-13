@@ -5,6 +5,7 @@
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
 #include "audio/Equalizer.h"
+#include "audio/Reverb.h"
 #include "audio/Voice.h"
 
 #include <QTemporaryDir>
@@ -278,6 +279,29 @@ private slots:
         gains[0] = -12.0; // low shelf
         QVERIFY(peakAfter(gains, 40.0) < -9.0);
         QVERIFY(qAbs(peakAfter(gains, 4000.0)) < 0.5);
+    }
+
+    void reverbAddsATail()
+    {
+        Reverb reverb;
+        reverb.prepare(kRate);
+        reverb.configure(0.0, 0.5, 0.5);
+        QVERIFY(!reverb.isActive());
+        reverb.configure(0.5, 0.8, 0.3);
+        QVERIFY(reverb.isActive());
+        // An impulse followed by silence: the reverb keeps sounding.
+        std::vector<float> data(kRate * 2, 0.0f);
+        data[0] = data[1] = 1.0f;
+        reverb.process(data.data(), kRate);
+        float tail = 0.0f;
+        for (int i = kRate / 4; i < kRate / 2; ++i)
+            tail = std::max(tail, std::fabs(data[i * 2]));
+        QVERIFY(tail > 1e-4f);
+        QVERIFY(tail < 0.5f);
+        reverb.reset();
+        std::fill(data.begin(), data.end(), 0.0f);
+        reverb.process(data.data(), kRate);
+        QCOMPARE(*std::max_element(data.begin(), data.end()), 0.0f);
     }
 
     void effectsAreAppliedLive()
