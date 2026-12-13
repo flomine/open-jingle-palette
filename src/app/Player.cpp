@@ -15,6 +15,7 @@ namespace {
 
 constexpr int kTickMs = 25;
 const QString kJinglePrefix = QStringLiteral("jingle:");
+const QString kHotPrefix = QStringLiteral("hot:");
 const QString kSignalKey = QStringLiteral("announce:signal");
 const QString kAnnounceJingleKey = QStringLiteral("announce:jingle");
 const QString kStreamKey = QStringLiteral("stream");
@@ -79,12 +80,24 @@ void Player::takeMasterPeak(float &left, float &right)
 
 QString Player::keyFor(int slot) const
 {
+    if (isHotSlot(slot))
+        return kHotPrefix + QString::number(slot - kFirstHotSlot);
     return kJinglePrefix + m_palette.id + QLatin1Char(':') + QString::number(slot);
+}
+
+const Jingle &Player::jingleAt(int slot) const
+{
+    static const Jingle none;
+    if (slot >= 0 && slot < Palette::kSize)
+        return m_palette.jingles[slot];
+    if (isHotSlot(slot))
+        return m_hot.jingles[slot - kFirstHotSlot];
+    return none;
 }
 
 bool Player::isJingleKey(const QString &key) const
 {
-    return key.startsWith(kJinglePrefix) || key == kAnnounceJingleKey;
+    return key.startsWith(kJinglePrefix) || key.startsWith(kHotPrefix) || key == kAnnounceJingleKey;
 }
 
 Player::Entry *Player::entryFor(const QString &key)
@@ -158,11 +171,17 @@ void Player::setPalette(const Palette &palette)
     syncPalette();
 }
 
+void Player::setHotJingles(const Palette &hot)
+{
+    m_hot = hot;
+    syncPalette();
+}
+
 void Player::syncPalette()
 {
-    for (int slot = 0; slot < Palette::kSize; ++slot) {
+    for (int slot = 0; slot < kTotalSlots; ++slot) {
         const QString key = keyFor(slot);
-        const Jingle &jingle = m_palette.jingles[slot];
+        const Jingle &jingle = jingleAt(slot);
         if (jingle.isEmpty()) {
             const Entry *entry = entryFor(key);
             if (entry && !(entry->voice && entry->voice->isActive()))
@@ -187,7 +206,7 @@ void Player::syncPalette()
 Player::SlotInfo Player::slotInfo(int slot) const
 {
     SlotInfo info;
-    if (slot < 0 || slot >= Palette::kSize || m_palette.jingles[slot].isEmpty())
+    if (jingleAt(slot).isEmpty())
         return info;
     const Entry *entry = entryFor(keyFor(slot));
     if (!entry || entry->missing) {
@@ -280,9 +299,9 @@ PlayMode Player::effectiveMode(const Jingle &jingle) const
 
 void Player::press(int slot)
 {
-    if (slot < 0 || slot >= Palette::kSize)
+    if (slot < 0 || slot >= kTotalSlots)
         return;
-    const Jingle &jingle = m_palette.jingles[slot];
+    const Jingle &jingle = jingleAt(slot);
     const QString key = keyFor(slot);
     Entry *entry = ensureEntry(key, jingle);
     if (!entry || !entry->voice)
@@ -316,7 +335,7 @@ void Player::press(int slot)
 
 void Player::release(int slot)
 {
-    if (slot < 0 || slot >= Palette::kSize || effectiveMode(m_palette.jingles[slot]) != PlayMode::Touch)
+    if (slot < 0 || slot >= kTotalSlots || effectiveMode(jingleAt(slot)) != PlayMode::Touch)
         return;
     if (Entry *entry = entryFor(keyFor(slot))) {
         if (entry->voice)

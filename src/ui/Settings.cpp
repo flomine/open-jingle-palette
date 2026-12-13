@@ -81,6 +81,9 @@ void Settings::setButtonAppearance(const JingleButton::Appearance &a)
     m_settings.setValue("buttons/showLengths", a.showLengths);
 }
 
+int Settings::hotRows() const { return m_settings.value("buttons/hotRows", 1).toInt(); }
+void Settings::setHotRows(int rows) { m_settings.setValue("buttons/hotRows", rows); }
+
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
 

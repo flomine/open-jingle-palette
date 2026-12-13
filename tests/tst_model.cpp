@@ -45,6 +45,7 @@ private slots:
         a.jingles[29].color = QStringLiteral("#1565c0");
         library.palettes.append(a);
         library.palettes.append(Palette::create(QStringLiteral("Evening")));
+        library.hot.jingles[3].path = QStringLiteral("/hot.wav");
 
         Library copy;
         QString error;
@@ -57,6 +58,8 @@ private slots:
         QCOMPARE(copy.palettes[0].jingles[29].caption(), QStringLiteral("Big intro"));
         QCOMPARE(copy.palettes[0].jingles[0].caption(), QStringLiteral("a"));
         QVERIFY(copy.palettes[0].jingles[1].isEmpty());
+        QCOMPARE(copy.hot.jingles[3].path, QStringLiteral("/hot.wav"));
+        QCOMPARE(copy.hot.id, QStringLiteral("hot"));
     }
 
     void uniqueNames()

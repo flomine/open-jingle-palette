@@ -70,6 +70,16 @@ struct Palette {
 class Library {
 public:
     QVector<Palette> palettes;
+    // Jingles shown on every palette (only the first rows are used).
+    Palette hot = hotPalette();
+
+    static Palette hotPalette()
+    {
+        Palette palette;
+        palette.id = QStringLiteral("hot");
+        palette.name = QStringLiteral("Hot jingles");
+        return palette;
+    }
 
     int indexOfId(const QString &id) const;
     int indexOfName(const QString &name) const;

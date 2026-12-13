@@ -17,6 +17,8 @@ public:
     explicit JingleButton(int slot, QWidget *parent = nullptr);
 
     int slot() const { return m_slot; }
+    // Text of the small number in the corner (the button number by default).
+    void setNumberText(const QString &text) { m_numberText = text; }
 
     struct View {
         QString caption;
@@ -76,6 +78,7 @@ protected:
 
 private:
     const int m_slot;
+    QString m_numberText;
     View m_view;
     Appearance m_appearance;
     bool m_down = false;

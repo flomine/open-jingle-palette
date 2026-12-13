@@ -21,6 +21,7 @@
 #include <QDateTime>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QFrame>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QInputDialog>
@@ -130,8 +131,35 @@ void MainWindow::buildUi()
     m_vu->setFixedHeight(118);
     root->addLayout(top);
 
-    // Middle: the 30 buttons and the side panel.
+    // Middle: the hot jingles, the 30 buttons and the side panel.
     auto *middle = new QHBoxLayout;
+    auto *buttonsColumn = new QVBoxLayout;
+    buttonsColumn->setSpacing(6);
+    m_hotPanel = new QWidget(central);
+    auto *hotColumn = new QVBoxLayout(m_hotPanel);
+    hotColumn->setContentsMargins(0, 0, 0, 0);
+    hotColumn->setSpacing(6);
+    auto *hotLayout = new QGridLayout;
+    hotColumn->addLayout(hotLayout, 1);
+    hotLayout->setSpacing(4);
+    for (int i = 0; i < Player::kHotSlots; ++i) {
+        auto *button = new JingleButton(Player::kFirstHotSlot + i, m_hotPanel);
+        button->setNumberText(QStringLiteral("H%1").arg(i + 1));
+        button->setMinimumHeight(40);
+        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
+        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
+        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
+        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+        hotLayout->addWidget(button, i / kColumns, i % kColumns);
+        m_hotButtons.append(button);
+    }
+    m_hotPanel->setToolTip(tr("Hot jingles: available whatever the palette"));
+    auto *separator = new QFrame(m_hotPanel);
+    separator->setFrameShape(QFrame::HLine);
+    separator->setStyleSheet(QStringLiteral("color: #4a5260;"));
+    hotColumn->addWidget(separator);
+    buttonsColumn->addWidget(m_hotPanel, 1);
+    m_buttonsColumn = buttonsColumn;
     auto *grid = new QGridLayout;
     grid->setSpacing(4);
     for (int slot = 0; slot < Palette::kSize; ++slot) {
@@ -143,7 +171,8 @@ void MainWindow::buildUi()
         grid->addWidget(button, slot / kColumns, slot % kColumns);
         m_buttons.append(button);
     }
-    middle->addLayout(grid, 1);
+    buttonsColumn->addLayout(grid, 5);
+    middle->addLayout(buttonsColumn, 1);
 
     m_tabs = new QTabWidget(central);
     m_tabs->setFixedWidth(290);
@@ -471,6 +500,30 @@ Palette &MainWindow::currentPalette()
     return m_library.palettes[m_current];
 }
 
+Jingle &MainWindow::jingleAt(int slot)
+{
+    if (Player::isHotSlot(slot))
+        return m_library.hot.jingles[slot - Player::kFirstHotSlot];
+    return currentPalette().jingles[slot];
+}
+
+JingleButton *MainWindow::buttonAt(int slot)
+{
+    if (Player::isHotSlot(slot))
+        return m_hotButtons[slot - Player::kFirstHotSlot];
+    return m_buttons[slot];
+}
+
+void MainWindow::applyHotRows()
+{
+    m_hotRows = std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kColumns);
+    m_hotPanel->setVisible(m_hotRows > 0);
+    // Hot rows get the same height as the palette rows.
+    m_buttonsColumn->setStretch(0, std::max(1, m_hotRows));
+    for (int i = 0; i < m_hotButtons.size(); ++i)
+        m_hotButtons[i]->setVisible(i < visibleHotSlots());
+}
+
 void MainWindow::selectPalette(int index)
 {
     if (index < 0 || index >= m_library.palettes.size())
@@ -481,6 +534,7 @@ void MainWindow::selectPalette(int index)
         m_paletteList->setCurrentRow(index);
     }
     m_settings.setCurrentPalette(currentPalette().id);
+    m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
     onTick();
 }
@@ -495,6 +549,7 @@ void MainWindow::stepPalette(int delta)
 
 void MainWindow::paletteChanged()
 {
+    m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
     scheduleSave();
     onTick();
@@ -672,7 +727,7 @@ void MainWindow::onButtonPressed(int slot)
         useForAnnounce(slot);
         return;
     }
-    const Jingle &jingle = currentPalette().jingles[slot];
+    const Jingle &jingle = jingleAt(slot);
     if (jingle.isEmpty())
         return;
     const Player::SlotInfo info = m_player.slotInfo(slot);
@@ -694,7 +749,7 @@ void MainWindow::onButtonReleased(int slot)
 
 void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
 {
-    const Jingle jingle = currentPalette().jingles[slot];
+    const Jingle jingle = jingleAt(slot);
     const Player::SlotInfo info = m_player.slotInfo(slot);
     const bool active = m_player.isSlotActive(slot);
     QMenu menu(this);
@@ -731,7 +786,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         }
         colors->addSeparator();
         colors->addAction(tr("Other…"), this, [this, slot] {
-            const QColor initial(currentPalette().jingles[slot].color);
+            const QColor initial(jingleAt(slot).color);
             const QColor chosen = QColorDialog::getColor(initial.isValid() ? initial : theme::kButtonReady, this,
                                                          tr("Button colour"));
             if (chosen.isValid())
@@ -744,7 +799,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         if (active && info.duration > 0.0) {
             const double here = info.position;
             menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
-                currentPalette().jingles[slot].startSeconds = std::floor(here * 10.0) / 10.0;
+                jingleAt(slot).startSeconds = std::floor(here * 10.0) / 10.0;
                 paletteChanged();
             });
         }
@@ -787,7 +842,7 @@ void MainWindow::assignFile(int slot)
     if (refuseIfOnAir(slot))
         return;
     QString folder = m_settings.lastFolder();
-    const QString current = currentPalette().jingles[slot].path;
+    const QString current = jingleAt(slot).path;
     if (!current.isEmpty() && QFileInfo(current).absoluteDir().exists())
         folder = QFileInfo(current).absolutePath();
     const QString file = QFileDialog::getOpenFileName(this, tr("Assign to button %1").arg(slot + 1), folder,
@@ -801,16 +856,16 @@ void MainWindow::assignFiles(int slot, const QStringList &files)
 {
     if (refuseIfOnAir(slot))
         return;
-    // Several files fill the following empty buttons.
+    // Several files fill the following empty buttons of the same group.
+    const int end = Player::isHotSlot(slot) ? Player::kFirstHotSlot + visibleHotSlots() : Palette::kSize;
     int target = slot;
     int assigned = 0;
     for (const QString &file : files) {
-        while (target < Palette::kSize && target != slot
-               && (!currentPalette().jingles[target].isEmpty() || m_player.isSlotActive(target)))
+        while (target < end && target != slot && (!jingleAt(target).isEmpty() || m_player.isSlotActive(target)))
             ++target;
-        if (target >= Palette::kSize)
+        if (target >= end)
             break;
-        Jingle &jingle = currentPalette().jingles[target];
+        Jingle &jingle = jingleAt(target);
         jingle = Jingle();
         jingle.path = QDir::cleanPath(file);
         ++assigned;
@@ -829,21 +884,21 @@ void MainWindow::editEffects(int slot)
     const QString paletteId = currentPalette().id;
     // Changes are applied live; the palette may not change while the dialog is open.
     auto apply = [this, slot, paletteId](const Jingle &edited) {
-        if (m_current < 0 || currentPalette().id != paletteId)
+        if (m_current < 0 || (!Player::isHotSlot(slot) && currentPalette().id != paletteId))
             return;
-        Jingle &jingle = currentPalette().jingles[slot];
+        Jingle &jingle = jingleAt(slot);
         jingle.gainDb = edited.gainDb;
         jingle.effects = edited.effects;
         paletteChanged();
     };
-    EffectsDialog dialog(currentPalette().jingles[slot], apply, [this, slot] { m_player.press(slot); }, this);
+    EffectsDialog dialog(jingleAt(slot), apply, [this, slot] { m_player.press(slot); }, this);
     if (dialog.exec() == QDialog::Accepted)
         apply(dialog.jingle());
 }
 
 void MainWindow::editStart(int slot)
 {
-    Jingle &jingle = currentPalette().jingles[slot];
+    Jingle &jingle = jingleAt(slot);
     const double duration = m_player.slotInfo(slot).duration;
     bool ok = false;
     const double value = QInputDialog::getDouble(
@@ -853,26 +908,26 @@ void MainWindow::editStart(int slot)
         Qt::WindowFlags(), 0.1);
     if (!ok)
         return;
-    currentPalette().jingles[slot].startSeconds = value;
+    jingleAt(slot).startSeconds = value;
     paletteChanged();
 }
 
 void MainWindow::editLabel(int slot)
 {
-    Jingle &jingle = currentPalette().jingles[slot];
+    Jingle &jingle = jingleAt(slot);
     bool ok = false;
     const QString label = QInputDialog::getText(this, tr("Label"),
                                                 tr("Text shown on the button (leave empty to show the file name):"),
                                                 QLineEdit::Normal, jingle.label, &ok);
     if (!ok)
         return;
-    currentPalette().jingles[slot].label = label.trimmed();
+    jingleAt(slot).label = label.trimmed();
     paletteChanged();
 }
 
 void MainWindow::setColor(int slot, const QString &color)
 {
-    currentPalette().jingles[slot].color = color;
+    jingleAt(slot).color = color;
     paletteChanged();
 }
 
@@ -880,19 +935,19 @@ void MainWindow::toggleLoop(int slot)
 {
     if (refuseIfOnAir(slot))
         return;
-    currentPalette().jingles[slot].loop = !currentPalette().jingles[slot].loop;
+    jingleAt(slot).loop = !jingleAt(slot).loop;
     paletteChanged();
 }
 
 void MainWindow::setPlayMode(int slot, PlayMode mode)
 {
-    currentPalette().jingles[slot].mode = mode;
+    jingleAt(slot).mode = mode;
     paletteChanged();
 }
 
 void MainWindow::toggleNoStop(int slot)
 {
-    currentPalette().jingles[slot].noStop = !currentPalette().jingles[slot].noStop;
+    jingleAt(slot).noStop = !jingleAt(slot).noStop;
     paletteChanged();
 }
 
@@ -900,13 +955,13 @@ void MainWindow::clearSlot(int slot)
 {
     if (refuseIfOnAir(slot))
         return;
-    currentPalette().jingles[slot] = Jingle();
+    jingleAt(slot) = Jingle();
     paletteChanged();
 }
 
 void MainWindow::useForAnnounce(int slot)
 {
-    const Jingle &jingle = currentPalette().jingles[slot];
+    const Jingle &jingle = jingleAt(slot);
     if (jingle.isEmpty())
         return;
     m_announceJingleData = jingle;
@@ -1009,6 +1064,9 @@ void MainWindow::applySettings()
     const JingleButton::Appearance appearance = m_settings.buttonAppearance();
     for (JingleButton *button : m_buttons)
         button->setAppearance(appearance);
+    for (JingleButton *button : m_hotButtons)
+        button->setAppearance(appearance);
+    applyHotRows();
     const bool onTop = m_settings.alwaysOnTop();
     if (onTop != bool(windowFlags() & Qt::WindowStaysOnTopHint)) {
         const bool visible = isVisible();
@@ -1060,8 +1118,10 @@ void MainWindow::onTick()
         modeColor = theme::kModeAnnounce;
 
     const Palette &palette = currentPalette();
-    for (int slot = 0; slot < Palette::kSize; ++slot) {
-        const Jingle &jingle = palette.jingles[slot];
+    for (int slot = 0; slot < Player::kTotalSlots; ++slot) {
+        if (Player::isHotSlot(slot) && slot - Player::kFirstHotSlot >= visibleHotSlots())
+            continue;
+        const Jingle &jingle = jingleAt(slot);
         const Player::SlotInfo info = m_player.slotInfo(slot);
         JingleButton::View view;
         view.caption = jingle.caption();
@@ -1100,7 +1160,7 @@ void MainWindow::onTick()
             if (!info.error.isEmpty())
                 view.toolTip += QLatin1Char('\n') + info.error;
         }
-        m_buttons[slot]->setView(view);
+        buttonAt(slot)->setView(view);
     }
 
     const QDateTime now = QDateTime::currentDateTime();

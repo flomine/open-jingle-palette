@@ -194,7 +194,8 @@ void JingleButton::paintEvent(QPaintEvent *)
     if (lightFill)
         painter.setPen(QColor(0, 0, 0, 150));
     if (m_appearance.showNumbers)
-        painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop, QString::number(m_slot + 1));
+        painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop,
+                         m_numberText.isEmpty() ? QString::number(m_slot + 1) : m_numberText);
     QStringList badges;
     if (!m_view.modeBadge.isEmpty())
         badges << m_view.modeBadge;

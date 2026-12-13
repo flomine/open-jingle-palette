@@ -15,6 +15,7 @@ Palettes made with Jingle Palette can be imported as they are.
 ## Features
 
 - Palettes of 30 jingles, as many palettes as you like, switched with one click
+- **Hot jingles**: one or two rows of buttons that stay available whatever the palette
 - Instant start: the start of every button is kept ready in memory, so the sound starts the moment you press it
 - Plays almost any audio format through FFmpeg: MP3, MP2, MP1, OGG/Vorbis, Opus,
   FLAC, WAV, AIFF, M4A/AAC, WMA, tracker modules and more

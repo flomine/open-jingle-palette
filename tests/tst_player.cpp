@@ -195,6 +195,29 @@ private slots:
         QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
     }
 
+    void hotJinglesSurvivePaletteChanges()
+    {
+        Player player;
+        player.startAudio(QString());
+        Palette hot = Library::hotPalette();
+        hot.jingles[0].path = m_long;
+        player.setHotJingles(hot);
+        player.setPalette(m_palette);
+        const int slot = Player::kFirstHotSlot;
+        QCOMPARE(player.jingleAt(slot).path, m_long);
+        QVERIFY(waitFor([&] { return player.slotInfo(slot).state == Player::SlotState::Ready; }));
+        player.press(slot);
+        QVERIFY(waitFor([&] { return player.slotInfo(slot).state == Player::SlotState::Playing; }));
+        player.setPalette(Palette::create(QStringLiteral("Other")));
+        QCOMPARE(player.slotInfo(slot).state, Player::SlotState::Playing);
+        // Auto mix also applies to hot jingles.
+        player.setPalette(m_palette);
+        player.setAutoMix(true);
+        player.setFadeMilliseconds(100);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.slotInfo(slot).state == Player::SlotState::Ready; }));
+    }
+
     void switchingPaletteKeepsSoundsOnAir()
     {
         Player player;

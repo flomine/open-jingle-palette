@@ -60,8 +60,17 @@ public:
     void takeMasterPeak(float &left, float &right);
 
     // --- Palette ---
+    // Slots 0..29 are the buttons of the current palette; slots from
+    // kFirstHotSlot are the hot jingles, available whatever the palette.
+    static constexpr int kHotSlots = 12;
+    static constexpr int kFirstHotSlot = Palette::kSize;
+    static constexpr int kTotalSlots = Palette::kSize + kHotSlots;
+    static bool isHotSlot(int slot) { return slot >= kFirstHotSlot && slot < kTotalSlots; }
+
     void setPalette(const Palette &palette);
     const Palette &palette() const { return m_palette; }
+    void setHotJingles(const Palette &hot);
+    const Jingle &jingleAt(int slot) const;
     SlotInfo slotInfo(int slot) const;
     bool isSlotActive(int slot) const;
 
@@ -146,6 +155,7 @@ private:
     Engine m_engine;
     QTimer m_timer;
     Palette m_palette;
+    Palette m_hot;
     QHash<QString, Entry> m_entries;
     QStringList m_startOrder; // most recent last
     QString m_streamUrl;

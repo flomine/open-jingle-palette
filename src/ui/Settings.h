@@ -41,6 +41,8 @@ public:
     void setAlwaysOnTop(bool on);
     JingleButton::Appearance buttonAppearance() const;
     void setButtonAppearance(const JingleButton::Appearance &appearance);
+    int hotRows() const;
+    void setHotRows(int rows);
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
 

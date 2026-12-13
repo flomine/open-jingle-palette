@@ -236,6 +236,7 @@ QByteArray Library::toJson() const
     for (const Palette &palette : palettes)
         list.append(palette.toJson());
     root.insert(QStringLiteral("palettes"), list);
+    root.insert(QStringLiteral("hot"), hot.toJson());
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
@@ -255,6 +256,11 @@ bool Library::fromJson(const QByteArray &data, QString *error)
         return false;
     }
     palettes.clear();
+    hot = hotPalette();
+    if (root.contains(QStringLiteral("hot"))) {
+        const Palette loaded = Palette::fromJson(root.value(QStringLiteral("hot")).toObject());
+        hot.jingles = loaded.jingles;
+    }
     const QJsonArray list = root.value(QStringLiteral("palettes")).toArray();
     for (const QJsonValue &value : list) {
         Palette palette = Palette::fromJson(value.toObject());

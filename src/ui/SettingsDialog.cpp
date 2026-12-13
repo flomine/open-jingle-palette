@@ -137,6 +137,13 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_showLengths->setChecked(appearance.showLengths);
     buttonForm->addRow(QString(), m_showNumbers);
     buttonForm->addRow(QString(), m_showLengths);
+    m_hotRows = new QComboBox(buttonGroup);
+    m_hotRows->addItem(tr("None"), 0);
+    m_hotRows->addItem(tr("One row (6 buttons)"), 1);
+    m_hotRows->addItem(tr("Two rows (12 buttons)"), 2);
+    m_hotRows->setCurrentIndex(std::max(0, m_hotRows->findData(settings.hotRows())));
+    m_hotRows->setToolTip(tr("Hot jingles stay available whatever the palette shown."));
+    buttonForm->addRow(tr("Hot jingles:"), m_hotRows);
     layout->addWidget(buttonGroup);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
@@ -168,6 +175,7 @@ void SettingsDialog::apply()
     appearance.showNumbers = m_showNumbers->isChecked();
     appearance.showLengths = m_showLengths->isChecked();
     m_settings.setButtonAppearance(appearance);
+    m_settings.setHotRows(m_hotRows->currentData().toInt());
     const QString language = m_language->currentData().toString();
     m_languageChanged = language != m_settings.language();
     m_settings.setLanguage(language);

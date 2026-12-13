@@ -19,6 +19,7 @@ class QSlider;
 class QSpinBox;
 class QTabWidget;
 class QTimeEdit;
+class QVBoxLayout;
 
 namespace ojp {
 
@@ -57,6 +58,11 @@ private:
     void selectPalette(int index);
     void stepPalette(int delta);
     Palette &currentPalette();
+    // A button of the current palette, or a hot jingle (see Player::kFirstHotSlot).
+    Jingle &jingleAt(int slot);
+    JingleButton *buttonAt(int slot);
+    int visibleHotSlots() const { return m_hotRows * 6; }
+    void applyHotRows();
     void paletteChanged();
     void newPalette();
     void renamePalette();
@@ -112,6 +118,10 @@ private:
     DisplayPanel *m_display = nullptr;
     VuMeter *m_vu = nullptr;
     QVector<JingleButton *> m_buttons;
+    QVector<JingleButton *> m_hotButtons;
+    QWidget *m_hotPanel = nullptr;
+    QVBoxLayout *m_buttonsColumn = nullptr;
+    int m_hotRows = 1;
     QTabWidget *m_tabs = nullptr;
     QListWidget *m_paletteList = nullptr;
     QPushButton *m_autoMix = nullptr;
