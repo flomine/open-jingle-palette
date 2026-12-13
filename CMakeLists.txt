@@ -19,6 +19,13 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
     libavformat libavcodec libavutil libswresample)
 pkg_check_modules(SOUNDTOUCH REQUIRED IMPORTED_TARGET soundtouch)
+option(OJP_WITH_MIDI "Enable MIDI control (needs RtMidi)" ON)
+if(OJP_WITH_MIDI)
+    pkg_check_modules(RTMIDI IMPORTED_TARGET rtmidi)
+    if(NOT RTMIDI_FOUND)
+        message(WARNING "RtMidi was not found: MIDI control is disabled.")
+    endif()
+endif()
 find_package(Threads REQUIRED)
 
 qt_standard_project_setup()
@@ -50,6 +57,8 @@ add_library(ojp_core STATIC
     src/audio/Voice.h
     src/model/LegacyImport.cpp
     src/model/LegacyImport.h
+    src/model/MidiMap.cpp
+    src/model/MidiMap.h
     src/model/Palette.cpp
     src/model/Palette.h
     src/app/Player.cpp
@@ -100,6 +109,15 @@ qt_add_translations(openjp
     RESOURCE_PREFIX "/i18n"
     LUPDATE_OPTIONS -no-obsolete)
 target_link_libraries(openjp PRIVATE ojp_core Qt6::Widgets)
+if(RTMIDI_FOUND)
+    target_sources(openjp PRIVATE
+        src/app/MidiInput.cpp
+        src/app/MidiInput.h
+        src/ui/MidiDialog.cpp
+        src/ui/MidiDialog.h)
+    target_link_libraries(openjp PRIVATE PkgConfig::RTMIDI)
+    target_compile_definitions(openjp PRIVATE OJP_HAVE_MIDI)
+endif()
 if(NOT MSVC)
     target_compile_options(openjp PRIVATE -Wall -Wextra)
 endif()

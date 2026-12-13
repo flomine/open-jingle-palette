@@ -47,6 +47,12 @@ public:
     void setButtonAppearance(const JingleButton::Appearance &appearance);
     int hotRows() const;
     void setHotRows(int rows);
+    QString midiPort() const;
+    void setMidiPort(const QString &port);
+    QString midiBindings() const;
+    void setMidiBindings(const QString &json);
+    bool midiProgramChange() const;
+    void setMidiProgramChange(bool on);
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
 

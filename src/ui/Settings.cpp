@@ -88,6 +88,13 @@ void Settings::setButtonAppearance(const JingleButton::Appearance &a)
 int Settings::hotRows() const { return m_settings.value("buttons/hotRows", 1).toInt(); }
 void Settings::setHotRows(int rows) { m_settings.setValue("buttons/hotRows", rows); }
 
+QString Settings::midiPort() const { return m_settings.value("midi/port").toString(); }
+void Settings::setMidiPort(const QString &port) { m_settings.setValue("midi/port", port); }
+QString Settings::midiBindings() const { return m_settings.value("midi/bindings").toString(); }
+void Settings::setMidiBindings(const QString &json) { m_settings.setValue("midi/bindings", json); }
+bool Settings::midiProgramChange() const { return m_settings.value("midi/programChange", false).toBool(); }
+void Settings::setMidiProgramChange(bool on) { m_settings.setValue("midi/programChange", on); }
+
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
 

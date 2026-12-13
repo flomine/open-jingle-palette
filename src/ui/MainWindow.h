@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/Player.h"
+#include "model/MidiMap.h"
 #include "model/Palette.h"
 
 #include <QMainWindow>
@@ -24,6 +25,7 @@ class QVBoxLayout;
 namespace ojp {
 
 class DisplayPanel;
+class MidiInput;
 class JingleButton;
 class Settings;
 class VuMeter;
@@ -100,6 +102,11 @@ private:
     void openSettings();
     void showAbout();
 
+    // MIDI control
+    void setupMidi();
+    void openMidiSettings();
+    void onMidiMessage(const MidiMessage &message);
+
     void onTick();
     void showMessage(const QString &text, int timeoutMs = 6000);
 
@@ -141,6 +148,11 @@ private:
     QSpinBox *m_announceDelay = nullptr;
     QCheckBox *m_announceEveryHour = nullptr;
     QCheckBox *m_announceFadeStream = nullptr;
+
+    MidiInput *m_midi = nullptr;
+    MidiMap m_midiMap;
+    bool m_midiProgramChange = false;
+    bool m_midiDialogOpen = false;
 
     QComboBox *m_streamUrl = nullptr;
     QPushButton *m_streamPlay = nullptr;

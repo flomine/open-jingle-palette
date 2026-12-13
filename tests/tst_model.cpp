@@ -3,6 +3,7 @@
 
 #include "TestUtils.h"
 #include "model/LegacyImport.h"
+#include "model/MidiMap.h"
 #include "model/Palette.h"
 
 #include <QDir>
@@ -68,6 +69,38 @@ private slots:
         library.palettes.append(Palette::create(QStringLiteral("Show")));
         QCOMPARE(library.uniqueName(QStringLiteral("show")), QStringLiteral("show (2)"));
         QCOMPARE(library.uniqueName(QStringLiteral("Other")), QStringLiteral("Other"));
+    }
+
+    void midiMessages()
+    {
+        auto on = MidiMessage::parse({0x92, 60, 100});
+        QVERIFY(on);
+        QCOMPARE(on->kind, MidiMessage::Kind::Note);
+        QCOMPARE(on->channel, 2);
+        QCOMPARE(on->number, 60);
+        QVERIFY(on->pressed);
+        QVERIFY(!MidiMessage::parse({0x92, 60, 0})->pressed); // note on with velocity 0
+        QVERIFY(!MidiMessage::parse({0x82, 60, 64})->pressed);
+        QVERIFY(MidiMessage::parse({0xB0, 7, 127})->pressed);
+        QVERIFY(!MidiMessage::parse({0xB0, 7, 10})->pressed);
+        QCOMPARE(MidiMessage::parse({0xC0, 4})->kind, MidiMessage::Kind::Program);
+        QVERIFY(!MidiMessage::parse({0xF8}));
+        QVERIFY(!MidiMessage::parse({}));
+
+        MidiMap map;
+        map.bind(*on, QStringLiteral("button:1"));
+        QCOMPARE(map.actionFor(*on), QStringLiteral("button:1"));
+        QCOMPARE(map.actionFor(*MidiMessage::parse({0x92, 60, 0})), QStringLiteral("button:1")); // release too
+        QVERIFY(map.actionFor(*MidiMessage::parse({0x91, 60, 100})).isEmpty()); // other channel
+        // Binding the same note elsewhere moves it.
+        map.bind(*on, QStringLiteral("stop-all"));
+        QVERIFY(!map.bindingFor(QStringLiteral("button:1")));
+        map.bind(*MidiMessage::parse({0xB0, 20, 127}), QStringLiteral("hot:3"));
+        MidiMap copy;
+        copy.fromJson(map.toJson());
+        QCOMPARE(copy.bindings().size(), 2);
+        QCOMPARE(copy.actionFor(*MidiMessage::parse({0xB0, 20, 0})), QStringLiteral("hot:3"));
+        QCOMPARE(MidiMap::allActions().size(), 50);
     }
 
     void legacyImport()

@@ -13,6 +13,11 @@
 #include "VuMeter.h"
 #include "model/LegacyImport.h"
 
+#ifdef OJP_HAVE_MIDI
+#include "MidiDialog.h"
+#include "app/MidiInput.h"
+#endif
+
 #include <QApplication>
 #include <QCheckBox>
 #include <QCloseEvent>
@@ -99,6 +104,7 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     applySettings();
     loadLibrary();
     loadAnnounceSettings();
+    setupMidi();
 
     connect(&m_player, &Player::tick, this, &MainWindow::onTick);
     connect(&m_player, &Player::announceStateChanged, this, &MainWindow::updateAnnounceWidgets);
@@ -406,6 +412,12 @@ QWidget *MainWindow::buildControlBar()
         m_player.stopAll();
         setMode(Mode::Normal);
     });
+#ifdef OJP_HAVE_MIDI
+    auto *midi = new QPushButton(tr("MIDI"), bar);
+    midi->setFocusPolicy(Qt::NoFocus);
+    midi->setToolTip(tr("Control the jingles from a MIDI keyboard, pad or console"));
+    connect(midi, &QPushButton::clicked, this, &MainWindow::openMidiSettings);
+#endif
     auto *settings = new QPushButton(tr("Settings"), bar);
     settings->setFocusPolicy(Qt::NoFocus);
     connect(settings, &QPushButton::clicked, this, &MainWindow::openSettings);
@@ -413,6 +425,9 @@ QWidget *MainWindow::buildControlBar()
     about->setFocusPolicy(Qt::NoFocus);
     connect(about, &QPushButton::clicked, this, &MainWindow::showAbout);
     layout->addWidget(stop);
+#ifdef OJP_HAVE_MIDI
+    layout->addWidget(midi);
+#endif
     layout->addWidget(settings);
     layout->addWidget(about);
     return bar;
@@ -1101,6 +1116,86 @@ void MainWindow::openSettings()
     applySettings();
     if (dialog.languageChanged())
         QMessageBox::information(this, windowTitle(), tr("The new language will be used after a restart."));
+}
+
+void MainWindow::setupMidi()
+{
+#ifdef OJP_HAVE_MIDI
+    m_midi = new MidiInput(this);
+    m_midiMap.fromJson(m_settings.midiBindings());
+    m_midiProgramChange = m_settings.midiProgramChange();
+    connect(m_midi, &MidiInput::messageReceived, this, &MainWindow::onMidiMessage);
+    QString error;
+    if (!m_midi->open(m_settings.midiPort(), &error))
+        showMessage(error, 15000);
+#endif
+}
+
+void MainWindow::openMidiSettings()
+{
+#ifdef OJP_HAVE_MIDI
+    const QString previousPort = m_midi->portName().isEmpty() ? m_settings.midiPort() : m_midi->portName();
+    m_midiDialogOpen = true;
+    MidiDialog dialog(*m_midi, m_midiMap, m_midiProgramChange, this);
+    const bool accepted = dialog.exec() == QDialog::Accepted;
+    m_midiDialogOpen = false;
+    if (!accepted) {
+        if (m_midi->portName() != previousPort)
+            m_midi->open(previousPort);
+        return;
+    }
+    m_midiMap = dialog.map();
+    m_midiProgramChange = dialog.programChangesPalette();
+    m_settings.setMidiPort(m_midi->portName());
+    m_settings.setMidiBindings(m_midiMap.toJson());
+    m_settings.setMidiProgramChange(m_midiProgramChange);
+#endif
+}
+
+void MainWindow::onMidiMessage(const MidiMessage &message)
+{
+    if (m_midiDialogOpen)
+        return;
+    if (message.kind == MidiMessage::Kind::Program) {
+        if (m_midiProgramChange && message.number < m_library.palettes.size())
+            selectPalette(message.number);
+        return;
+    }
+    const QString action = m_midiMap.actionFor(message);
+    if (action.isEmpty())
+        return;
+    int slot = -1;
+    if (action.startsWith(QLatin1String("button:")))
+        slot = action.mid(7).toInt() - 1;
+    else if (action.startsWith(QLatin1String("hot:")))
+        slot = Player::kFirstHotSlot + action.mid(4).toInt() - 1;
+    if (slot >= 0) {
+        if (message.pressed)
+            onButtonPressed(slot);
+        else
+            onButtonReleased(slot);
+        return;
+    }
+    if (!message.pressed)
+        return;
+    if (action == QLatin1String("stop-all")) {
+        m_player.stopAll();
+        setMode(Mode::Normal);
+    } else if (action == QLatin1String("next-palette")) {
+        stepPalette(1);
+    } else if (action == QLatin1String("previous-palette")) {
+        stepPalette(-1);
+    } else if (action == QLatin1String("auto-mix")) {
+        m_autoMix->toggle();
+    } else if (action == QLatin1String("auto-repeat")) {
+        m_autoRepeat->toggle();
+    } else if (action == QLatin1String("touch-play")) {
+        m_touch->toggle();
+    } else if (action == QLatin1String("assign")) {
+        m_assign->toggle();
+    } else if (action == QLatin1String("time-announce")) {
+        m_announceArm->toggle();
+    }
 }
 
 void MainWindow::showAbout()
