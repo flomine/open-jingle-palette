@@ -134,12 +134,26 @@ void Voice::fadeOutAndStop(int milliseconds)
     m_fadeRequestFrames.store(std::max(1, milliseconds * m_sampleRate / 1000));
 }
 
+void Voice::setStart(double seconds)
+{
+    seconds = std::max(0.0, seconds);
+    if (m_start.exchange(seconds) == seconds)
+        return;
+    // A stopped voice is refilled from the new position right away.
+    if (m_state.load() == State::Stopped && !m_pendingPlay.load()) {
+        m_resetEpoch.fetch_add(1);
+        wake();
+    }
+}
+
 double Voice::position() const
 {
+    const double start = m_appliedStart.load();
     double seconds = static_cast<double>(m_consumed.load()) / m_sampleRate;
     const double total = duration();
-    if (total > 0.0 && m_loop.load())
-        seconds = std::fmod(seconds, total);
+    if (total > start && m_loop.load())
+        seconds = std::fmod(seconds, total - start);
+    seconds += start;
     if (total > 0.0)
         seconds = std::min(seconds, total);
     return seconds;
@@ -277,8 +291,10 @@ void Voice::decodeLoop()
             m_ring.reset();
             m_consumed.store(0);
             m_eof.store(false);
-            if (!atStart) {
-                bool ok = !m_isStream && m_decoder->seek(0.0);
+            const double start = m_isStream ? 0.0 : std::min(m_start.load(), std::max(0.0, m_duration.load() - 0.05));
+            m_appliedStart.store(start);
+            if (!atStart || start > 0.0) {
+                bool ok = !m_isStream && m_decoder->seek(start);
                 if (!ok) {
                     // Live streams are reconnected to get the current audio.
                     ok = m_decoder->open(m_source, m_sampleRate, &error);
@@ -302,7 +318,7 @@ void Voice::decodeLoop()
                 m_ring.write(chunk.data(), static_cast<size_t>(n) * Decoder::kChannels);
                 atStart = false;
                 didWork = true;
-            } else if (n == 0 && m_loop.load() && m_decoder->isSeekable() && m_decoder->seek(0.0)) {
+            } else if (n == 0 && m_loop.load() && m_decoder->isSeekable() && m_decoder->seek(m_appliedStart.load())) {
                 didWork = true;
             } else {
                 m_eof.store(true);

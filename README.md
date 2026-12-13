@@ -21,7 +21,8 @@ Palettes made with Jingle Palette can be imported as they are.
 - **Auto mix**: starting a jingle fades out the ones already playing
 - **Auto repeat**: pressing a playing button restarts it instead of stopping it
 - **Touch play**: the jingle plays only while the button is held down
-- Loop and individual volume for each button, pause and resume from the button menu
+- Loop, individual volume and start position (cue point) for each button, pause and
+  resume from the button menu
 - Play mode for each button: follow the main buttons, press again to stop, press again
   to restart, or play while held down; a button can also be protected so that it keeps
   playing when pressed again or when auto mix starts another jingle
@@ -55,7 +56,7 @@ Palettes made with Jingle Palette can be imported as they are.
 | Page Up / Page Down  | Previous / next palette                              |
 
 Right-click a button (or press the Menu key) for its own menu: play, pause,
-assign a file, volume, loop, play mode, use after the time signal, clear.
+assign a file, volume, start position, loop, play mode, use after the time signal, clear.
 
 ## Importing from Jingle Palette
 

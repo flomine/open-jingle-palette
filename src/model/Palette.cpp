@@ -12,6 +12,7 @@
 #include <QUrl>
 #include <QUuid>
 
+#include <algorithm>
 #include <cmath>
 
 namespace ojp {
@@ -90,6 +91,8 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("mode"), playModeName(mode));
     if (noStop)
         object.insert(QStringLiteral("noStop"), true);
+    if (startSeconds > 0.0)
+        object.insert(QStringLiteral("start"), startSeconds);
     return object;
 }
 
@@ -101,13 +104,14 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.loop = object.value(QStringLiteral("loop")).toBool(false);
     jingle.mode = playModeFromName(object.value(QStringLiteral("mode")).toString());
     jingle.noStop = object.value(QStringLiteral("noStop")).toBool(false);
+    jingle.startSeconds = std::max(0.0, object.value(QStringLiteral("start")).toDouble(0.0));
     return jingle;
 }
 
 bool Jingle::operator==(const Jingle &other) const
 {
     return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
-           && noStop == other.noStop;
+           && noStop == other.noStop && startSeconds == other.startSeconds;
 }
 
 Palette Palette::create(const QString &name)

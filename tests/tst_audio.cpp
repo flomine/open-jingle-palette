@@ -208,6 +208,39 @@ private slots:
         QVERIFY(voice->position() < 0.3);
     }
 
+    void startPosition()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setStart(0.6);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        d.run(0.05);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.1);
+        QVERIFY2(voice->position() > 0.6 && voice->position() < 0.8, qPrintable(QString::number(voice->position())));
+        // Only the end of the file remains to be played.
+        QVERIFY(d.runUntil([&] { return !voice->isActive(); }, 0.5));
+
+        // Loops come back to the start position, not to zero.
+        voice->setLoop(true);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.9);
+        QVERIFY(voice->isPlaying());
+        QVERIFY2(voice->position() >= 0.6, qPrintable(QString::number(voice->position())));
+
+        // Changing the start of a stopped voice takes effect immediately.
+        voice->stop();
+        voice->setStart(0.0);
+        d.run(0.05);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.05);
+        QVERIFY(voice->position() < 0.2);
+    }
+
     void gainAndMaster()
     {
         Driver d;

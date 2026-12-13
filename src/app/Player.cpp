@@ -107,6 +107,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
         return;
     entry.voice->setGain(static_cast<float>(gainFromDb(jingle.gainDb)));
     entry.voice->setLoop(jingle.loop);
+    entry.voice->setStart(jingle.startSeconds);
 }
 
 Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
@@ -194,6 +195,7 @@ Player::SlotInfo Player::slotInfo(int slot) const
     const Voice &voice = *entry->voice;
     info.duration = voice.duration();
     info.position = voice.position();
+    info.start = voice.start();
     info.fadingOut = voice.isFadingOut();
     if (voice.hasError()) {
         info.state = SlotState::Error;

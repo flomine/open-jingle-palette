@@ -28,6 +28,7 @@ struct Jingle {
     // Once started, the jingle is not stopped by pressing its button again
     // nor faded out by auto mix; only Stop and Stop all end it.
     bool noStop = false;
+    double startSeconds = 0.0; // playback starts (and loops back) here
 
     bool isEmpty() const { return path.isEmpty(); }
     // Button caption derived from the file name, like the original program did.

@@ -46,6 +46,11 @@ public:
     void setGain(float linear) { m_targetGain.store(linear); }
     float gain() const { return m_targetGain.load(); }
     void setLoop(bool loop) { m_loop.store(loop); }
+    // Position, in seconds, where playback starts and loops back to.
+    // Takes effect immediately when the voice is stopped, otherwise at the
+    // next start.
+    void setStart(double seconds);
+    double start() const { return m_start.load(); }
     bool loop() const { return m_loop.load(); }
 
     // --- Status (any thread) ---
@@ -96,6 +101,8 @@ private:
     std::atomic<bool> m_eof{false};
     std::atomic<bool> m_needsRewind{false};
     std::atomic<double> m_duration{0.0};
+    std::atomic<double> m_start{0.0};
+    std::atomic<double> m_appliedStart{0.0}; // start of the audio in the ring buffer
     std::atomic<uint64_t> m_consumed{0}; // frames played since the last rewind
     std::atomic<float> m_peakLeft{0.0f};
     std::atomic<float> m_peakRight{0.0f};

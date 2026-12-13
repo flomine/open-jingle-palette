@@ -35,6 +35,7 @@ private slots:
         a.jingles[29].loop = true;
         a.jingles[29].mode = PlayMode::Touch;
         a.jingles[29].noStop = true;
+        a.jingles[29].startSeconds = 1.25;
         library.palettes.append(a);
         library.palettes.append(Palette::create(QStringLiteral("Evening")));
 

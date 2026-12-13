@@ -84,7 +84,8 @@ void JingleButton::setView(const View &view)
                          || view.customGain != m_view.customGain || view.warning != m_view.warning
                          || view.modeBadge != m_view.modeBadge || view.noStop != m_view.noStop
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
-                         || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration;
+                         || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
+                         || view.start != m_view.start;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
     m_view = view;
@@ -130,8 +131,9 @@ void JingleButton::paintEvent(QPaintEvent *)
     painter.fillPath(path, fill);
 
     // Progress: the played part is darker.
-    if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > 0.0) {
-        const double ratio = std::clamp(m_view.position / m_view.duration, 0.0, 1.0);
+    if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > m_view.start) {
+        const double ratio =
+            std::clamp((m_view.position - m_view.start) / (m_view.duration - m_view.start), 0.0, 1.0);
         painter.save();
         painter.setClipPath(path);
         painter.fillRect(QRectF(box.left(), box.top(), box.width() * ratio, box.height()), QColor(0, 0, 0, 70));
@@ -174,6 +176,8 @@ void JingleButton::paintEvent(QPaintEvent *)
         badges << m_view.modeBadge;
     if (m_view.noStop)
         badges << tr("KEEP");
+    if (m_view.start > 0.0)
+        badges << tr("CUE");
     if (m_view.customGain)
         badges << QStringLiteral("dB");
     if (m_view.loop)
@@ -185,7 +189,8 @@ void JingleButton::paintEvent(QPaintEvent *)
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom,
                          formatRemaining(m_view.duration - m_view.position));
     } else if (m_view.state == S::Ready && m_view.duration > 0.0) {
-        painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.duration).mid(1));
+        painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom,
+                         formatRemaining(std::max(0.0, m_view.duration - m_view.start)).mid(1));
     }
 
     if (m_view.caption.isEmpty())

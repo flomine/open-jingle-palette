@@ -30,6 +30,7 @@ public:
         SlotState state = SlotState::Empty;
         double position = 0.0;
         double duration = 0.0;
+        double start = 0.0;
         bool fadingOut = false;
         QString error;
     };

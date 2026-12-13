@@ -37,6 +37,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <cmath>
 
 namespace ojp {
 
@@ -710,6 +711,14 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
     assign->setEnabled(!active);
     if (!jingle.isEmpty()) {
         menu.addAction(tr("Volume…"), this, [this, slot] { editVolume(slot); });
+        menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
+        if (active && info.duration > 0.0) {
+            const double here = info.position;
+            menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
+                currentPalette().jingles[slot].startSeconds = std::floor(here * 10.0) / 10.0;
+                paletteChanged();
+            });
+        }
         QAction *loop = menu.addAction(tr("Loop"), this, [this, slot] { toggleLoop(slot); });
         loop->setCheckable(true);
         loop->setChecked(jingle.loop);
@@ -797,6 +806,22 @@ void MainWindow::editVolume(int slot)
     if (!ok)
         return;
     currentPalette().jingles[slot].gainDb = value;
+    paletteChanged();
+}
+
+void MainWindow::editStart(int slot)
+{
+    Jingle &jingle = currentPalette().jingles[slot];
+    const double duration = m_player.slotInfo(slot).duration;
+    bool ok = false;
+    const double value = QInputDialog::getDouble(
+        this, tr("Start position"),
+        tr("Start “%1” after this many seconds (loops also come back here):").arg(jingle.displayName()),
+        jingle.startSeconds, 0.0, duration > 0.0 ? std::max(0.0, duration - 0.1) : 3600.0, 2, &ok,
+        Qt::WindowFlags(), 0.1);
+    if (!ok)
+        return;
+    currentPalette().jingles[slot].startSeconds = value;
     paletteChanged();
 }
 
@@ -989,6 +1014,7 @@ void MainWindow::onTick()
         view.state = info.state;
         view.position = info.position;
         view.duration = info.duration;
+        view.start = info.start;
         view.fadingOut = info.fadingOut;
         view.loop = jingle.loop;
         view.customGain = jingle.gainDb != 0.0;

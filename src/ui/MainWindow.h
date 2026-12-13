@@ -72,6 +72,7 @@ private:
     void assignFile(int slot);
     void assignFiles(int slot, const QStringList &files);
     void editVolume(int slot);
+    void editStart(int slot);
     void toggleLoop(int slot);
     void setPlayMode(int slot, PlayMode mode);
     void toggleNoStop(int slot);
