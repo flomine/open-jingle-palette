@@ -66,7 +66,6 @@ bool Decoder::open(const std::string &source, int outputRate, std::string *error
 {
     initFfmpegOnce();
     close();
-    m_abort.store(false);
     m_outputRate = outputRate;
 
     auto fail = [&](const std::string &message) {

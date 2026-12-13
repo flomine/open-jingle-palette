@@ -45,7 +45,8 @@ public:
     bool isSeekable() const { return m_seekable; }
     int outputRate() const { return m_outputRate; }
 
-    // Interrupts a blocking network read. Safe to call from any thread.
+    // Interrupts a blocking network read, now and for every later call.
+    // Safe to call from any thread.
     void abort() { m_abort.store(true); }
 
     static bool isUrl(const std::string &source);
