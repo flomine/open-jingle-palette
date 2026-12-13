@@ -26,6 +26,8 @@ Palettes made with Jingle Palette can be imported as they are.
 - Effects for each button, heard live while adjusting them: volume and a 7-band
   graphic equalizer (63 Hz to 16 kHz, ±12 dB), a reverb (amount, room size, damping),
   and tempo, pitch and rate changes; countdowns show the real remaining time
+- Custom label and colour for each button; choice of the label font and size, of the
+  button numbers and of the jingle lengths shown on the buttons
 - Play mode for each button: follow the main buttons, press again to stop, press again
   to restart, or play while held down; a button can also be protected so that it keeps
   playing when pressed again or when auto mix starts another jingle
@@ -59,7 +61,7 @@ Palettes made with Jingle Palette can be imported as they are.
 | Page Up / Page Down  | Previous / next palette                              |
 
 Right-click a button (or press the Menu key) for its own menu: play, pause,
-assign a file, volume and effects, start position, loop, play mode, use after the time signal, clear.
+assign a file, label, colour, volume and effects, start position, loop, play mode, use after the time signal, clear.
 
 ## Importing from Jingle Palette
 

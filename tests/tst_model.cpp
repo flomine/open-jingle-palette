@@ -41,6 +41,8 @@ private slots:
         a.jingles[29].effects.reverbRoom = 70.0;
         a.jingles[29].effects.tempo = 10.0;
         a.jingles[29].effects.pitch = -2.5;
+        a.jingles[29].label = QStringLiteral("Big intro");
+        a.jingles[29].color = QStringLiteral("#1565c0");
         library.palettes.append(a);
         library.palettes.append(Palette::create(QStringLiteral("Evening")));
 
@@ -52,6 +54,8 @@ private slots:
         QCOMPARE(copy.palettes[0].name, QStringLiteral("Morning"));
         QCOMPARE(copy.palettes[0].jingles[0], a.jingles[0]);
         QCOMPARE(copy.palettes[0].jingles[29], a.jingles[29]);
+        QCOMPARE(copy.palettes[0].jingles[29].caption(), QStringLiteral("Big intro"));
+        QCOMPARE(copy.palettes[0].jingles[0].caption(), QStringLiteral("a"));
         QVERIFY(copy.palettes[0].jingles[1].isEmpty());
     }
 

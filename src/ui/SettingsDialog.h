@@ -8,6 +8,8 @@
 
 class QCheckBox;
 class QComboBox;
+class QDoubleSpinBox;
+class QFontComboBox;
 class QLineEdit;
 class QPushButton;
 class QSpinBox;
@@ -38,6 +40,12 @@ private:
     QLineEdit *m_dateFormat = nullptr;
     QCheckBox *m_onTop = nullptr;
     QComboBox *m_language = nullptr;
+    QFontComboBox *m_buttonFont = nullptr;
+    QCheckBox *m_buttonDefaultFont = nullptr;
+    QCheckBox *m_buttonBold = nullptr;
+    QDoubleSpinBox *m_buttonMaxSize = nullptr;
+    QCheckBox *m_showNumbers = nullptr;
+    QCheckBox *m_showLengths = nullptr;
     bool m_languageChanged = false;
 };
 

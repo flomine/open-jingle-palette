@@ -11,8 +11,11 @@
 #include <QComboBox>
 #include <QDateTime>
 #include <QDialogButtonBox>
+#include <QDoubleSpinBox>
+#include <QFontComboBox>
 #include <QFormLayout>
 #include <QGroupBox>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -104,6 +107,38 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     displayForm->addRow(tr("Language:"), m_language);
     layout->addWidget(display);
 
+    // Buttons
+    const JingleButton::Appearance appearance = settings.buttonAppearance();
+    auto *buttonGroup = new QGroupBox(tr("Jingle buttons"), this);
+    auto *buttonForm = new QFormLayout(buttonGroup);
+    auto *fontRow = new QHBoxLayout;
+    m_buttonDefaultFont = new QCheckBox(tr("Default"), buttonGroup);
+    m_buttonFont = new QFontComboBox(buttonGroup);
+    m_buttonDefaultFont->setChecked(appearance.fontFamily.isEmpty());
+    if (!appearance.fontFamily.isEmpty())
+        m_buttonFont->setCurrentFont(QFont(appearance.fontFamily));
+    m_buttonFont->setEnabled(!appearance.fontFamily.isEmpty());
+    connect(m_buttonDefaultFont, &QCheckBox::toggled, m_buttonFont, [this](bool on) { m_buttonFont->setEnabled(!on); });
+    fontRow->addWidget(m_buttonDefaultFont);
+    fontRow->addWidget(m_buttonFont, 1);
+    buttonForm->addRow(tr("Label font:"), fontRow);
+    m_buttonBold = new QCheckBox(tr("Bold"), buttonGroup);
+    m_buttonBold->setChecked(appearance.bold);
+    buttonForm->addRow(QString(), m_buttonBold);
+    m_buttonMaxSize = new QDoubleSpinBox(buttonGroup);
+    m_buttonMaxSize->setRange(7.0, 40.0);
+    m_buttonMaxSize->setSuffix(tr(" pt"));
+    m_buttonMaxSize->setValue(appearance.maxPointSize);
+    m_buttonMaxSize->setToolTip(tr("Labels shrink to fit small buttons but never grow beyond this size."));
+    buttonForm->addRow(tr("Largest label size:"), m_buttonMaxSize);
+    m_showNumbers = new QCheckBox(tr("Show button numbers"), buttonGroup);
+    m_showNumbers->setChecked(appearance.showNumbers);
+    m_showLengths = new QCheckBox(tr("Show the length of idle jingles"), buttonGroup);
+    m_showLengths->setChecked(appearance.showLengths);
+    buttonForm->addRow(QString(), m_showNumbers);
+    buttonForm->addRow(QString(), m_showLengths);
+    layout->addWidget(buttonGroup);
+
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
@@ -126,6 +161,13 @@ void SettingsDialog::apply()
     m_settings.setTimeFormat(m_timeFormat->text());
     m_settings.setDateFormat(m_dateFormat->text());
     m_settings.setAlwaysOnTop(m_onTop->isChecked());
+    JingleButton::Appearance appearance;
+    appearance.fontFamily = m_buttonDefaultFont->isChecked() ? QString() : m_buttonFont->currentFont().family();
+    appearance.bold = m_buttonBold->isChecked();
+    appearance.maxPointSize = m_buttonMaxSize->value();
+    appearance.showNumbers = m_showNumbers->isChecked();
+    appearance.showLengths = m_showLengths->isChecked();
+    m_settings.setButtonAppearance(appearance);
     const QString language = m_language->currentData().toString();
     m_languageChanged = language != m_settings.language();
     m_settings.setLanguage(language);

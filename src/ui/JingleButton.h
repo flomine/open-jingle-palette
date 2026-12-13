@@ -35,9 +35,25 @@ public:
         bool warning = false;   // close to the end
         bool blinkOn = false;   // blinking phase for paused buttons
         QColor modeColor;       // outline shown while a selection mode is active
+        QColor color;           // custom colour of the button, if any
         QString toolTip;
     };
     void setView(const View &view);
+
+    // How captions and corner labels look; shared by all buttons.
+    struct Appearance {
+        QString fontFamily; // empty: the application font
+        bool bold = true;
+        double maxPointSize = 20.0;
+        bool showNumbers = true;
+        bool showLengths = true;
+        bool operator==(const Appearance &o) const
+        {
+            return fontFamily == o.fontFamily && bold == o.bold && maxPointSize == o.maxPointSize
+                   && showNumbers == o.showNumbers && showLengths == o.showLengths;
+        }
+    };
+    void setAppearance(const Appearance &appearance);
 
     QSize sizeHint() const override { return {150, 80}; }
     QSize minimumSizeHint() const override { return {72, 44}; }
@@ -61,6 +77,7 @@ protected:
 private:
     const int m_slot;
     View m_view;
+    Appearance m_appearance;
     bool m_down = false;
     bool m_dropHover = false;
 };

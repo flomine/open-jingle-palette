@@ -101,7 +101,7 @@ const Player::Entry *Player::entryFor(const QString &key) const
 
 void Player::applyJingle(Entry &entry, const Jingle &jingle)
 {
-    entry.title = jingle.displayName();
+    entry.title = jingle.caption();
     entry.noStop = jingle.noStop;
     entry.speed = jingle.effects.hasSpeedChange() ? jingle.effects.speed() : 1.0;
     if (!entry.voice)

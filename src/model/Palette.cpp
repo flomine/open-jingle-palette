@@ -93,6 +93,10 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("noStop"), true);
     if (startSeconds > 0.0)
         object.insert(QStringLiteral("start"), startSeconds);
+    if (!label.isEmpty())
+        object.insert(QStringLiteral("label"), label);
+    if (!color.isEmpty())
+        object.insert(QStringLiteral("color"), color);
     if (effects.hasEq()) {
         QJsonArray eq;
         for (double gain : effects.eq)
@@ -125,6 +129,8 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.mode = playModeFromName(object.value(QStringLiteral("mode")).toString());
     jingle.noStop = object.value(QStringLiteral("noStop")).toBool(false);
     jingle.startSeconds = std::max(0.0, object.value(QStringLiteral("start")).toDouble(0.0));
+    jingle.label = object.value(QStringLiteral("label")).toString();
+    jingle.color = object.value(QStringLiteral("color")).toString();
     const QJsonArray eq = object.value(QStringLiteral("eq")).toArray();
     for (int i = 0; i < Effects::kBands && i < eq.size(); ++i)
         jingle.effects.eq[i] = std::clamp(eq[i].toDouble(), -Effects::kMaxBandGain, Effects::kMaxBandGain);
@@ -145,7 +151,8 @@ Jingle Jingle::fromJson(const QJsonObject &object)
 bool Jingle::operator==(const Jingle &other) const
 {
     return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
-           && noStop == other.noStop && startSeconds == other.startSeconds && effects == other.effects;
+           && noStop == other.noStop && startSeconds == other.startSeconds && effects == other.effects
+           && label == other.label && color == other.color;
 }
 
 Palette Palette::create(const QString &name)

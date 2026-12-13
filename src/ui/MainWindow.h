@@ -74,6 +74,8 @@ private:
     void editEffects(int slot);
     void editStart(int slot);
     void toggleLoop(int slot);
+    void editLabel(int slot);
+    void setColor(int slot, const QString &color);
     void setPlayMode(int slot, PlayMode mode);
     void toggleNoStop(int slot);
     void clearSlot(int slot);

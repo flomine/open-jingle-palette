@@ -46,7 +46,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     , m_original(jingle)
     , m_preview(std::move(preview))
 {
-    setWindowTitle(tr("Volume and effects – %1").arg(jingle.displayName()));
+    setWindowTitle(tr("Volume and effects – %1").arg(jingle.caption()));
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(buildVolume());
     layout->addWidget(buildEqualizer());

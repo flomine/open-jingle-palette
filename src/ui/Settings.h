@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "JingleButton.h"
+
 #include <QColor>
 #include <QSettings>
 #include <QString>
@@ -37,6 +39,8 @@ public:
     void setDateFormat(const QString &format);
     bool alwaysOnTop() const;
     void setAlwaysOnTop(bool on);
+    JingleButton::Appearance buttonAppearance() const;
+    void setButtonAppearance(const JingleButton::Appearance &appearance);
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
 

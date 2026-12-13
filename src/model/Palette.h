@@ -32,6 +32,8 @@ struct Jingle {
     bool noStop = false;
     double startSeconds = 0.0; // playback starts (and loops back) here
     Effects effects;
+    QString label;  // custom caption; empty: derived from the file name
+    QString color;  // custom button colour as "#rrggbb"; empty: default
 
     static Jingle fromPath(const QString &path)
     {
@@ -40,8 +42,10 @@ struct Jingle {
         return jingle;
     }
     bool isEmpty() const { return path.isEmpty(); }
-    // Button caption derived from the file name, like the original program did.
+    // Caption derived from the file name, like the original program did.
     QString displayName() const;
+    // What the button shows: the custom label, or the name of the file.
+    QString caption() const { return label.trimmed().isEmpty() ? displayName() : label.trimmed(); }
 
     QJsonObject toJson() const;
     static Jingle fromJson(const QJsonObject &object);

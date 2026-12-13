@@ -84,6 +84,7 @@ void JingleButton::setView(const View &view)
                          || view.customGain != m_view.customGain || view.warning != m_view.warning
                          || view.modeBadge != m_view.modeBadge || view.noStop != m_view.noStop
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
+                         || view.color != m_view.color
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
                          || view.start != m_view.start || view.effects != m_view.effects
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
@@ -92,6 +93,14 @@ void JingleButton::setView(const View &view)
     m_view = view;
     if (changed)
         update();
+}
+
+void JingleButton::setAppearance(const Appearance &appearance)
+{
+    if (appearance == m_appearance)
+        return;
+    m_appearance = appearance;
+    update();
 }
 
 void JingleButton::paintEvent(QPaintEvent *)
@@ -121,15 +130,26 @@ void JingleButton::paintEvent(QPaintEvent *)
         break;
     case S::Loading:
     case S::Ready:
-        fill = theme::kButtonReady;
+        fill = m_view.color.isValid() ? m_view.color : theme::kButtonReady;
         break;
     }
+    if (m_view.state == S::Paused && !m_view.blinkOn && m_view.color.isValid())
+        fill = m_view.color;
     if (m_down && m_view.state != S::Playing)
         fill = fill.darker(125);
 
     QPainterPath path;
     path.addRoundedRect(box, radius, radius);
     painter.fillPath(path, fill);
+    // While playing, a stripe keeps the custom colour visible.
+    if (m_view.color.isValid() && (m_view.state == S::Playing || (m_view.state == S::Paused && m_view.blinkOn))) {
+        painter.save();
+        painter.setClipPath(path);
+        painter.fillRect(QRectF(box.left(), box.top(), std::max(6.0, box.width() * 0.06), box.height()), m_view.color);
+        painter.restore();
+    }
+    // Dark text on light colours.
+    const bool lightFill = 0.299 * fill.red() + 0.587 * fill.green() + 0.114 * fill.blue() > 150.0;
 
     // Progress: the played part is darker.
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > m_view.start) {
@@ -171,7 +191,10 @@ void JingleButton::paintEvent(QPaintEvent *)
     painter.setFont(smallFont);
     painter.setPen(m_view.state == S::Empty ? theme::kTextDim.darker(130) : theme::kTextDim.lighter(115));
     const QRectF corner = box.adjusted(6, 3, -6, -3);
-    painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop, QString::number(m_slot + 1));
+    if (lightFill)
+        painter.setPen(QColor(0, 0, 0, 150));
+    if (m_appearance.showNumbers)
+        painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop, QString::number(m_slot + 1));
     QStringList badges;
     if (!m_view.modeBadge.isEmpty())
         badges << m_view.modeBadge;
@@ -188,9 +211,9 @@ void JingleButton::paintEvent(QPaintEvent *)
     if (!badges.isEmpty())
         painter.drawText(corner, Qt::AlignRight | Qt::AlignTop, badges.join(QLatin1Char(' ')));
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > 0.0 && !m_view.loop) {
-        painter.setPen(theme::kText);
+        painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kText);
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.remaining));
-    } else if (m_view.state == S::Ready && m_view.duration > 0.0) {
+    } else if (m_view.state == S::Ready && m_view.duration > 0.0 && m_appearance.showLengths) {
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
     }
 
@@ -199,10 +222,13 @@ void JingleButton::paintEvent(QPaintEvent *)
 
     // Caption, as large as the button allows.
     QFont captionFont = font();
-    captionFont.setBold(true);
-    captionFont.setPointSizeF(std::clamp(std::min(box.height() / 5.5, box.width() / 9.0), 7.0, 20.0));
+    if (!m_appearance.fontFamily.isEmpty())
+        captionFont.setFamily(m_appearance.fontFamily);
+    captionFont.setBold(m_appearance.bold);
+    captionFont.setPointSizeF(
+        std::clamp(std::min(box.height() / 5.5, box.width() / 9.0), 7.0, std::max(7.0, m_appearance.maxPointSize)));
     painter.setFont(captionFont);
-    QColor textColor = theme::kText;
+    QColor textColor = lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kText;
     if (m_view.state == S::Missing || m_view.state == S::Error)
         textColor = QColor(0xff, 0x9a, 0x9a);
     else if (m_view.state == S::Loading)

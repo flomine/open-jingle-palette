@@ -61,6 +61,26 @@ QString Settings::dateFormat() const
 void Settings::setDateFormat(const QString &format) { m_settings.setValue("display/dateFormat", format); }
 bool Settings::alwaysOnTop() const { return m_settings.value("window/alwaysOnTop", false).toBool(); }
 void Settings::setAlwaysOnTop(bool on) { m_settings.setValue("window/alwaysOnTop", on); }
+JingleButton::Appearance Settings::buttonAppearance() const
+{
+    JingleButton::Appearance a;
+    a.fontFamily = m_settings.value("buttons/font").toString();
+    a.bold = m_settings.value("buttons/bold", true).toBool();
+    a.maxPointSize = m_settings.value("buttons/maxSize", 20.0).toDouble();
+    a.showNumbers = m_settings.value("buttons/showNumbers", true).toBool();
+    a.showLengths = m_settings.value("buttons/showLengths", true).toBool();
+    return a;
+}
+
+void Settings::setButtonAppearance(const JingleButton::Appearance &a)
+{
+    m_settings.setValue("buttons/font", a.fontFamily);
+    m_settings.setValue("buttons/bold", a.bold);
+    m_settings.setValue("buttons/maxSize", a.maxPointSize);
+    m_settings.setValue("buttons/showNumbers", a.showNumbers);
+    m_settings.setValue("buttons/showLengths", a.showLengths);
+}
+
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
 

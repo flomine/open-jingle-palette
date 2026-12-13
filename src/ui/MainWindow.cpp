@@ -16,6 +16,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QCloseEvent>
+#include <QColorDialog>
 #include <QComboBox>
 #include <QDateTime>
 #include <QFileDialog>
@@ -698,7 +699,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
     const bool active = m_player.isSlotActive(slot);
     QMenu menu(this);
     if (!jingle.isEmpty()) {
-        menu.addSection(jingle.displayName());
+        menu.addSection(jingle.caption());
         if (active) {
             menu.addAction(tr("Stop"), this, [this, slot] { m_player.stopSlot(slot); });
             menu.addAction(info.state == Player::SlotState::Paused ? tr("Resume") : tr("Pause"), this,
@@ -711,6 +712,33 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
     QAction *assign = menu.addAction(tr("Assign a file…"), this, [this, slot] { assignFile(slot); });
     assign->setEnabled(!active);
     if (!jingle.isEmpty()) {
+        menu.addAction(tr("Label…"), this, [this, slot] { editLabel(slot); });
+        QMenu *colors = menu.addMenu(tr("Colour"));
+        const std::pair<QString, QString> swatches[] = {
+            {QStringLiteral("#c62828"), tr("Red")},    {QStringLiteral("#ef6c00"), tr("Orange")},
+            {QStringLiteral("#f9a825"), tr("Yellow")}, {QStringLiteral("#2e7d32"), tr("Green")},
+            {QStringLiteral("#00838f"), tr("Teal")},   {QStringLiteral("#1565c0"), tr("Blue")},
+            {QStringLiteral("#6a1b9a"), tr("Purple")}, {QStringLiteral("#ad1457"), tr("Pink")},
+            {QStringLiteral("#6d4c41"), tr("Brown")},  {QStringLiteral("#cfd8dc"), tr("White")},
+        };
+        for (const auto &[code, name] : swatches) {
+            QPixmap swatch(16, 16);
+            swatch.fill(QColor(code));
+            QAction *action = colors->addAction(QIcon(swatch), name, this,
+                                                [this, slot, code = code] { setColor(slot, code); });
+            action->setCheckable(true);
+            action->setChecked(jingle.color.compare(code, Qt::CaseInsensitive) == 0);
+        }
+        colors->addSeparator();
+        colors->addAction(tr("Other…"), this, [this, slot] {
+            const QColor initial(currentPalette().jingles[slot].color);
+            const QColor chosen = QColorDialog::getColor(initial.isValid() ? initial : theme::kButtonReady, this,
+                                                         tr("Button colour"));
+            if (chosen.isValid())
+                setColor(slot, chosen.name());
+        });
+        colors->addAction(tr("No colour"), this, [this, slot] { setColor(slot, QString()); })
+            ->setEnabled(!jingle.color.isEmpty());
         menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
         if (active && info.duration > 0.0) {
@@ -820,12 +848,31 @@ void MainWindow::editStart(int slot)
     bool ok = false;
     const double value = QInputDialog::getDouble(
         this, tr("Start position"),
-        tr("Start “%1” after this many seconds (loops also come back here):").arg(jingle.displayName()),
+        tr("Start “%1” after this many seconds (loops also come back here):").arg(jingle.caption()),
         jingle.startSeconds, 0.0, duration > 0.0 ? std::max(0.0, duration - 0.1) : 3600.0, 2, &ok,
         Qt::WindowFlags(), 0.1);
     if (!ok)
         return;
     currentPalette().jingles[slot].startSeconds = value;
+    paletteChanged();
+}
+
+void MainWindow::editLabel(int slot)
+{
+    Jingle &jingle = currentPalette().jingles[slot];
+    bool ok = false;
+    const QString label = QInputDialog::getText(this, tr("Label"),
+                                                tr("Text shown on the button (leave empty to show the file name):"),
+                                                QLineEdit::Normal, jingle.label, &ok);
+    if (!ok)
+        return;
+    currentPalette().jingles[slot].label = label.trimmed();
+    paletteChanged();
+}
+
+void MainWindow::setColor(int slot, const QString &color)
+{
+    currentPalette().jingles[slot].color = color;
     paletteChanged();
 }
 
@@ -865,7 +912,7 @@ void MainWindow::useForAnnounce(int slot)
     m_announceJingleData = jingle;
     m_announceJingleData.loop = false;
     announceSettingsEdited();
-    showMessage(tr("“%1” will play after the time signal.").arg(jingle.displayName()));
+    showMessage(tr("“%1” will play after the time signal.").arg(jingle.caption()));
 }
 
 // ---------------------------------------------------------------------------
@@ -905,7 +952,7 @@ void MainWindow::announceSettingsEdited()
 
     m_announceSignal->setText(m_announceSignalPath.isEmpty() ? tr("Built-in pips")
                                                              : QFileInfo(m_announceSignalPath).fileName());
-    m_announceJingle->setText(m_announceJingleData.isEmpty() ? tr("None") : m_announceJingleData.displayName());
+    m_announceJingle->setText(m_announceJingleData.isEmpty() ? tr("None") : m_announceJingleData.caption());
     updateAnnounceWidgets();
 }
 
@@ -959,6 +1006,9 @@ void MainWindow::applySettings()
     m_warningSeconds = m_settings.remainingWarning();
     m_warningColor = m_settings.warningColor();
     m_player.setFadeMilliseconds(m_settings.fadeMilliseconds());
+    const JingleButton::Appearance appearance = m_settings.buttonAppearance();
+    for (JingleButton *button : m_buttons)
+        button->setAppearance(appearance);
     const bool onTop = m_settings.alwaysOnTop();
     if (onTop != bool(windowFlags() & Qt::WindowStaysOnTopHint)) {
         const bool visible = isVisible();
@@ -1014,7 +1064,8 @@ void MainWindow::onTick()
         const Jingle &jingle = palette.jingles[slot];
         const Player::SlotInfo info = m_player.slotInfo(slot);
         JingleButton::View view;
-        view.caption = jingle.displayName();
+        view.caption = jingle.caption();
+        view.color = jingle.color.isEmpty() ? QColor() : QColor(jingle.color);
         view.state = info.state;
         view.position = info.position;
         view.duration = info.duration;
