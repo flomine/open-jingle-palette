@@ -1,0 +1,69 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build qt6-base-dev qt6-tools-dev qt6-tools-dev-tools \
+            qt6-l10n-tools libgl1-mesa-dev pkg-config \
+            libavformat-dev libavcodec-dev libavutil-dev libswresample-dev
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-qt6-translations
+            mingw-w64-ucrt-x86_64-ffmpeg
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Package
+        run: |
+          mkdir -p dist/OpenJinglePalette
+          cp build/openjp.exe dist/OpenJinglePalette/
+          windeployqt6 --no-compiler-runtime --release dist/OpenJinglePalette/openjp.exe
+          # Copy the MSYS2 libraries (FFmpeg and its codecs, C++ runtime).
+          for i in 1 2 3; do
+            ldd dist/OpenJinglePalette/*.exe dist/OpenJinglePalette/*.dll 2>/dev/null \
+              | awk '/ucrt64/ {print $3}' | sort -u \
+              | xargs -r -I{} cp -n {} dist/OpenJinglePalette/
+          done
+          cp LICENSE README.md dist/OpenJinglePalette/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenJinglePalette-windows
+          path: dist/OpenJinglePalette

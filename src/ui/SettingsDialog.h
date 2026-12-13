@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include <QColor>
+#include <QDialog>
+
+class QCheckBox;
+class QComboBox;
+class QLineEdit;
+class QPushButton;
+class QSpinBox;
+
+namespace ojp {
+
+class Settings;
+
+class SettingsDialog : public QDialog {
+    Q_OBJECT
+public:
+    SettingsDialog(Settings &settings, QWidget *parent = nullptr);
+
+    // Writes the values back to the settings.
+    void apply();
+    bool languageChanged() const { return m_languageChanged; }
+
+private:
+    void updateColorButton();
+
+    Settings &m_settings;
+    QComboBox *m_device = nullptr;
+    QSpinBox *m_fade = nullptr;
+    QSpinBox *m_warning = nullptr;
+    QPushButton *m_warningColor = nullptr;
+    QColor m_color;
+    QLineEdit *m_timeFormat = nullptr;
+    QLineEdit *m_dateFormat = nullptr;
+    QCheckBox *m_onTop = nullptr;
+    QComboBox *m_language = nullptr;
+    bool m_languageChanged = false;
+};
+
+} // namespace ojp

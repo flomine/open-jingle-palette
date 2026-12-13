@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include "app/Player.h"
+
+#include <QColor>
+#include <QWidget>
+
+namespace ojp {
+
+// A large touch-friendly button showing one jingle and its playback state.
+class JingleButton : public QWidget {
+    Q_OBJECT
+public:
+    explicit JingleButton(int slot, QWidget *parent = nullptr);
+
+    int slot() const { return m_slot; }
+
+    struct View {
+        QString caption;
+        Player::SlotState state = Player::SlotState::Empty;
+        double position = 0.0;
+        double duration = 0.0;
+        bool fadingOut = false;
+        bool loop = false;
+        bool customGain = false;
+        bool warning = false;   // close to the end
+        bool blinkOn = false;   // blinking phase for paused buttons
+        QColor modeColor;       // outline shown while a selection mode is active
+        QString toolTip;
+    };
+    void setView(const View &view);
+
+    QSize sizeHint() const override { return {150, 80}; }
+    QSize minimumSizeHint() const override { return {72, 44}; }
+
+signals:
+    void pressed(int slot);
+    void released(int slot);
+    void contextMenuRequested(int slot, const QPoint &globalPos);
+    void filesDropped(int slot, const QStringList &files);
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void keyReleaseEvent(QKeyEvent *event) override;
+    void dragEnterEvent(QDragEnterEvent *event) override;
+    void dragLeaveEvent(QDragLeaveEvent *event) override;
+    void dropEvent(QDropEvent *event) override;
+
+private:
+    const int m_slot;
+    View m_view;
+    bool m_down = false;
+    bool m_dropHover = false;
+};
+
+} // namespace ojp

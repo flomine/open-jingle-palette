@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+cmake_minimum_required(VERSION 3.21)
+
+project(OpenJinglePalette
+    VERSION 0.1.0
+    DESCRIPTION "Instant jingle player for radio studios"
+    HOMEPAGE_URL "https://github.com/flomine/open-jingle-palette"
+    LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(OJP_BUILD_TESTS "Build the unit tests" ON)
+option(OJP_BUILD_APP "Build the application" ON)
+
+find_package(Qt6 6.2 REQUIRED COMPONENTS Core Gui Widgets LinguistTools)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
+    libavformat libavcodec libavutil libswresample)
+find_package(Threads REQUIRED)
+
+qt_standard_project_setup()
+
+# --- miniaudio (public domain / MIT-0), used for audio output only ----------
+add_library(ojp_miniaudio STATIC third_party/miniaudio/miniaudio.c)
+target_include_directories(ojp_miniaudio PUBLIC third_party/miniaudio)
+target_compile_definitions(ojp_miniaudio PUBLIC
+    MA_NO_DECODING MA_NO_ENCODING MA_NO_GENERATION MA_NO_RESOURCE_MANAGER MA_NO_NODE_GRAPH MA_NO_ENGINE)
+target_link_libraries(ojp_miniaudio PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
+if(UNIX AND NOT APPLE)
+    target_link_libraries(ojp_miniaudio PUBLIC m)
+endif()
+set_target_properties(ojp_miniaudio PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# --- Core library: audio engine, model and playback logic --------------------
+add_library(ojp_core STATIC
+    src/audio/Decoder.cpp
+    src/audio/Decoder.h
+    src/audio/Engine.cpp
+    src/audio/Engine.h
+    src/audio/RingBuffer.h
+    src/audio/Voice.cpp
+    src/audio/Voice.h
+    src/model/LegacyImport.cpp
+    src/model/LegacyImport.h
+    src/model/Palette.cpp
+    src/model/Palette.h
+    src/app/Player.cpp
+    src/app/Player.h
+)
+target_include_directories(ojp_core PUBLIC src)
+target_link_libraries(ojp_core PUBLIC Qt6::Core PkgConfig::FFMPEG ojp_miniaudio Threads::Threads)
+target_compile_definitions(ojp_core PUBLIC OJP_VERSION="${PROJECT_VERSION}")
+if(MSVC)
+    target_compile_options(ojp_core PRIVATE /W4)
+else()
+    target_compile_options(ojp_core PRIVATE -Wall -Wextra)
+endif()
+
+# --- Application ---------------------------------------------------------------
+if(OJP_BUILD_APP)
+qt_add_executable(openjp WIN32 MACOSX_BUNDLE
+    src/main.cpp
+    src/ui/AboutDialog.cpp
+    src/ui/AboutDialog.h
+    src/ui/DisplayPanel.cpp
+    src/ui/DisplayPanel.h
+    src/ui/JingleButton.cpp
+    src/ui/JingleButton.h
+    src/ui/MainWindow.cpp
+    src/ui/MainWindow.h
+    src/ui/Settings.cpp
+    src/ui/Settings.h
+    src/ui/SettingsDialog.cpp
+    src/ui/SettingsDialog.h
+    src/ui/Theme.cpp
+    src/ui/Theme.h
+    src/ui/VuMeter.cpp
+    src/ui/VuMeter.h
+)
+qt_add_resources(openjp "resources"
+    PREFIX "/"
+    FILES
+        resources/openjp.svg
+        resources/time_signal.wav
+)
+file(GLOB_RECURSE OJP_TRANSLATABLE_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.h)
+qt_add_translations(openjp
+    TS_FILES translations/openjp_fr.ts
+    SOURCES ${OJP_TRANSLATABLE_SOURCES}
+    RESOURCE_PREFIX "/i18n"
+    LUPDATE_OPTIONS -no-obsolete)
+target_link_libraries(openjp PRIVATE ojp_core Qt6::Widgets)
+if(NOT MSVC)
+    target_compile_options(openjp PRIVATE -Wall -Wextra)
+endif()
+
+include(GNUInstallDirs)
+install(TARGETS openjp
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    BUNDLE DESTINATION .)
+if(UNIX AND NOT APPLE)
+    install(FILES packaging/io.github.flomine.OpenJinglePalette.desktop
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES resources/openjp.svg
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
+        RENAME io.github.flomine.OpenJinglePalette.svg)
+    install(FILES packaging/io.github.flomine.OpenJinglePalette.metainfo.xml
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+endif()
+
+endif()
+
+# --- Tests -------------------------------------------------------------------
+if(OJP_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

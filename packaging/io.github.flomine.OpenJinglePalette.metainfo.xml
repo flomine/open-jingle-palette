@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.flomine.OpenJinglePalette</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Open Jingle Palette</name>
+  <summary>Instant jingle player for radio studios</summary>
+  <description>
+    <p>
+      Open Jingle Palette plays jingles, beds and sound effects at a single touch.
+      Jingles are organised in palettes of 30 buttons, with automatic mixing,
+      loops, a time announce function, network stream playback and a level meter.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.flomine.OpenJinglePalette.desktop</launchable>
+  <url type="homepage">https://github.com/flomine/open-jingle-palette</url>
+  <content_rating type="oars-1.1"/>
+</component>

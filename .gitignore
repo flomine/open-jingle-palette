@@ -1,0 +1,7 @@
+/build*/
+/out/
+CMakeLists.txt.user*
+.vscode/
+.idea/
+*.qm
+compile_commands.json

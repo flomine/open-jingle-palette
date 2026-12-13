@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include "app/Player.h"
+#include "model/Palette.h"
+
+#include <QMainWindow>
+#include <QTimer>
+#include <QVector>
+
+class QCheckBox;
+class QComboBox;
+class QLabel;
+class QListWidget;
+class QPushButton;
+class QSlider;
+class QSpinBox;
+class QTabWidget;
+class QTimeEdit;
+
+namespace ojp {
+
+class DisplayPanel;
+class JingleButton;
+class Settings;
+class VuMeter;
+
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+public:
+    explicit MainWindow(Settings &settings, QWidget *parent = nullptr);
+    ~MainWindow() override;
+
+    Player &player() { return m_player; }
+
+protected:
+    void closeEvent(QCloseEvent *event) override;
+
+private:
+    enum class Mode { Normal, Assign, PickAnnounceJingle };
+
+    // Construction
+    void buildUi();
+    QWidget *buildPalettesTab();
+    QWidget *buildAnnounceTab();
+    QWidget *buildStreamTab();
+    QWidget *buildControlBar();
+    void buildShortcuts();
+
+    // Library and palettes
+    void loadLibrary();
+    void scheduleSave();
+    void saveLibrary();
+    void refreshPaletteList();
+    void selectPalette(int index);
+    void stepPalette(int delta);
+    Palette &currentPalette();
+    void paletteChanged();
+    void newPalette();
+    void renamePalette();
+    void duplicatePalette();
+    void deletePalette();
+    void importPalettes();
+    void exportPalettes();
+
+    // Buttons
+    void onButtonPressed(int slot);
+    void onButtonReleased(int slot);
+    void showButtonMenu(int slot, const QPoint &globalPos);
+    void assignFile(int slot);
+    void assignFiles(int slot, const QStringList &files);
+    void editVolume(int slot);
+    void toggleLoop(int slot);
+    void clearSlot(int slot);
+    void useForAnnounce(int slot);
+    bool refuseIfOnAir(int slot);
+    void setMode(Mode mode);
+
+    // Time announce and stream
+    void loadAnnounceSettings();
+    void announceSettingsEdited();
+    void updateAnnounceWidgets();
+    void toggleStream(bool on);
+
+    // Settings
+    void applySettings();
+    void openSettings();
+    void showAbout();
+
+    void onTick();
+    void showMessage(const QString &text, int timeoutMs = 6000);
+
+    Settings &m_settings;
+    Player m_player;
+    Library m_library;
+    int m_current = -1;
+    Mode m_mode = Mode::Normal;
+    QTimer m_saveTimer;
+    QString m_timeFormat;
+    QString m_dateFormat;
+    int m_warningSeconds = 3;
+    QColor m_warningColor;
+
+    // Widgets
+    DisplayPanel *m_display = nullptr;
+    VuMeter *m_vu = nullptr;
+    QVector<JingleButton *> m_buttons;
+    QTabWidget *m_tabs = nullptr;
+    QListWidget *m_paletteList = nullptr;
+    QPushButton *m_autoMix = nullptr;
+    QPushButton *m_autoRepeat = nullptr;
+    QPushButton *m_touch = nullptr;
+    QPushButton *m_assign = nullptr;
+    QSlider *m_volume = nullptr;
+    QLabel *m_volumeLabel = nullptr;
+
+    QPushButton *m_announceArm = nullptr;
+    QTimeEdit *m_announceTime = nullptr;
+    QLabel *m_announceSignal = nullptr;
+    QString m_announceSignalPath;
+    QLabel *m_announceJingle = nullptr;
+    Jingle m_announceJingleData;
+    QPushButton *m_announcePick = nullptr;
+    QSpinBox *m_announceDelay = nullptr;
+    QCheckBox *m_announceEveryHour = nullptr;
+    QCheckBox *m_announceFadeStream = nullptr;
+
+    QComboBox *m_streamUrl = nullptr;
+    QPushButton *m_streamPlay = nullptr;
+    QLabel *m_streamStatus = nullptr;
+};
+
+} // namespace ojp

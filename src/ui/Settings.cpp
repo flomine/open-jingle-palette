@@ -1,0 +1,117 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#include "Settings.h"
+
+#include <QDir>
+#include <QFile>
+#include <QStandardPaths>
+
+namespace ojp {
+
+namespace {
+constexpr int kMaxStreamHistory = 20;
+}
+
+Settings::Settings() = default;
+
+QString Settings::libraryFile()
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    return QDir(dir).filePath(QStringLiteral("palettes.json"));
+}
+
+QString Settings::builtinTimeSignal()
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir().mkpath(dir);
+    const QString target = QDir(dir).filePath(QStringLiteral("time_signal.wav"));
+    QFile resource(QStringLiteral(":/resources/time_signal.wav"));
+    if (QFile::exists(target) && QFile(target).size() == resource.size())
+        return target;
+    QFile::remove(target);
+    if (resource.copy(target))
+        QFile::setPermissions(target, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
+    return target;
+}
+
+QString Settings::outputDevice() const { return m_settings.value("audio/device").toString(); }
+void Settings::setOutputDevice(const QString &name) { m_settings.setValue("audio/device", name); }
+int Settings::masterVolume() const { return m_settings.value("audio/masterVolume", 100).toInt(); }
+void Settings::setMasterVolume(int percent) { m_settings.setValue("audio/masterVolume", percent); }
+int Settings::fadeMilliseconds() const { return m_settings.value("audio/fadeMs", 1500).toInt(); }
+void Settings::setFadeMilliseconds(int ms) { m_settings.setValue("audio/fadeMs", ms); }
+
+int Settings::remainingWarning() const { return m_settings.value("display/remainingWarning", 3).toInt(); }
+void Settings::setRemainingWarning(int seconds) { m_settings.setValue("display/remainingWarning", seconds); }
+QColor Settings::warningColor() const
+{
+    return QColor(m_settings.value("display/warningColor", QStringLiteral("#e53935")).toString());
+}
+void Settings::setWarningColor(const QColor &color) { m_settings.setValue("display/warningColor", color.name()); }
+QString Settings::timeFormat() const
+{
+    return m_settings.value("display/timeFormat", QStringLiteral("HH:mm:ss")).toString();
+}
+void Settings::setTimeFormat(const QString &format) { m_settings.setValue("display/timeFormat", format); }
+QString Settings::dateFormat() const
+{
+    return m_settings.value("display/dateFormat", QStringLiteral("dddd d MMMM yyyy")).toString();
+}
+void Settings::setDateFormat(const QString &format) { m_settings.setValue("display/dateFormat", format); }
+bool Settings::alwaysOnTop() const { return m_settings.value("window/alwaysOnTop", false).toBool(); }
+void Settings::setAlwaysOnTop(bool on) { m_settings.setValue("window/alwaysOnTop", on); }
+QString Settings::language() const { return m_settings.value("ui/language").toString(); }
+void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
+
+QString Settings::currentPalette() const { return m_settings.value("state/palette").toString(); }
+void Settings::setCurrentPalette(const QString &id) { m_settings.setValue("state/palette", id); }
+bool Settings::autoMix() const { return m_settings.value("state/autoMix", false).toBool(); }
+void Settings::setAutoMix(bool on) { m_settings.setValue("state/autoMix", on); }
+bool Settings::autoRepeat() const { return m_settings.value("state/autoRepeat", false).toBool(); }
+void Settings::setAutoRepeat(bool on) { m_settings.setValue("state/autoRepeat", on); }
+bool Settings::touchPlay() const { return m_settings.value("state/touchPlay", false).toBool(); }
+void Settings::setTouchPlay(bool on) { m_settings.setValue("state/touchPlay", on); }
+
+int Settings::announceMinute() const { return m_settings.value("announce/minute", 59).toInt(); }
+int Settings::announceSecond() const { return m_settings.value("announce/second", 55).toInt(); }
+int Settings::announceDelay() const { return m_settings.value("announce/delay", 6).toInt(); }
+QString Settings::announceSignal() const { return m_settings.value("announce/signal").toString(); }
+QString Settings::announceJingle() const { return m_settings.value("announce/jingle").toString(); }
+double Settings::announceJingleGain() const { return m_settings.value("announce/jingleGain", 0.0).toDouble(); }
+bool Settings::announceEveryHour() const { return m_settings.value("announce/everyHour", false).toBool(); }
+bool Settings::announceFadeStream() const { return m_settings.value("announce/fadeStream", false).toBool(); }
+
+void Settings::setAnnounce(int minute, int second, int delay, const QString &signal, const QString &jingle,
+                           double jingleGainDb, bool everyHour, bool fadeStream)
+{
+    m_settings.setValue("announce/minute", minute);
+    m_settings.setValue("announce/second", second);
+    m_settings.setValue("announce/delay", delay);
+    m_settings.setValue("announce/signal", signal);
+    m_settings.setValue("announce/jingle", jingle);
+    m_settings.setValue("announce/jingleGain", jingleGainDb);
+    m_settings.setValue("announce/everyHour", everyHour);
+    m_settings.setValue("announce/fadeStream", fadeStream);
+}
+
+QStringList Settings::streamHistory() const { return m_settings.value("stream/history").toStringList(); }
+
+void Settings::addStreamUrl(const QString &url)
+{
+    QStringList history = streamHistory();
+    history.removeAll(url);
+    history.prepend(url);
+    while (history.size() > kMaxStreamHistory)
+        history.removeLast();
+    m_settings.setValue("stream/history", history);
+}
+
+QByteArray Settings::windowGeometry() const { return m_settings.value("window/geometry").toByteArray(); }
+void Settings::setWindowGeometry(const QByteArray &geometry) { m_settings.setValue("window/geometry", geometry); }
+int Settings::sideTab() const { return m_settings.value("window/sideTab", 0).toInt(); }
+void Settings::setSideTab(int index) { m_settings.setValue("window/sideTab", index); }
+QString Settings::lastFolder() const { return m_settings.value("state/lastFolder").toString(); }
+void Settings::setLastFolder(const QString &folder) { m_settings.setValue("state/lastFolder", folder); }
+
+} // namespace ojp

@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include <array>
+#include <atomic>
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace ojp {
+
+class Voice;
+
+// Owns the audio output device and mixes all active voices into it.
+class Engine {
+public:
+    static constexpr int kSampleRate = 48000;
+    static constexpr int kMaxVoices = 256;
+
+    Engine();
+    ~Engine();
+    Engine(const Engine &) = delete;
+    Engine &operator=(const Engine &) = delete;
+
+    // Names of the available playback devices.
+    static std::vector<std::string> playbackDevices();
+
+    // Opens the named device (empty name: system default). Falls back to the
+    // default device, then to a silent "null" output so that the application
+    // keeps working without a sound card. Returns false if a fallback was used.
+    bool start(const std::string &deviceName, std::string *message = nullptr);
+    void stop();
+    bool isRunning() const { return m_deviceReady; }
+    bool isSilentOutput() const { return m_silent; }
+    std::string deviceName() const { return m_deviceName; }
+
+    // Voices must be registered to be heard. Registration is cheap.
+    void addVoice(const std::shared_ptr<Voice> &voice);
+    void removeVoice(const std::shared_ptr<Voice> &voice);
+    // Frees removed voices once the audio thread can no longer use them.
+    void collectGarbage();
+
+    void setMasterGain(float linear) { m_masterGain.store(linear); }
+    float masterGain() const { return m_masterGain.load(); }
+    // Peak levels of the master output since the last call.
+    void takePeak(float &left, float &right);
+
+    // Mixes `frames` stereo frames. Called by the device; public for tests.
+    void process(float *out, unsigned frames);
+
+private:
+    struct Device;
+    bool openDevice(const std::string &name, bool silent);
+
+    std::unique_ptr<Device> m_device;
+    bool m_deviceReady = false;
+    bool m_silent = false;
+    std::string m_deviceName;
+
+    std::array<std::atomic<Voice *>, kMaxVoices> m_slots{};
+    std::vector<std::shared_ptr<Voice>> m_voices;
+    struct Retired {
+        std::shared_ptr<Voice> voice;
+        uint64_t safeAfter;
+    };
+    std::vector<Retired> m_retired;
+
+    std::atomic<uint64_t> m_cycles{0};
+    std::atomic<float> m_masterGain{1.0f};
+    std::atomic<float> m_peakLeft{0.0f};
+    std::atomic<float> m_peakRight{0.0f};
+};
+
+} // namespace ojp

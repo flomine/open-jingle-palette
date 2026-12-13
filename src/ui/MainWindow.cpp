@@ -1,0 +1,1054 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#include "MainWindow.h"
+
+#include "AboutDialog.h"
+#include "DisplayPanel.h"
+#include "JingleButton.h"
+#include "Settings.h"
+#include "SettingsDialog.h"
+#include "Theme.h"
+#include "VuMeter.h"
+#include "model/LegacyImport.h"
+
+#include <QApplication>
+#include <QCheckBox>
+#include <QCloseEvent>
+#include <QComboBox>
+#include <QDateTime>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QInputDialog>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QMenu>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QShortcut>
+#include <QSlider>
+#include <QSpinBox>
+#include <QStatusBar>
+#include <QTabWidget>
+#include <QTimeEdit>
+#include <QVBoxLayout>
+
+#include <algorithm>
+
+namespace ojp {
+
+namespace {
+
+constexpr int kColumns = 6;
+
+QString audioFileFilter()
+{
+    return QCoreApplication::translate("ojp::MainWindow", "Audio files")
+           + QStringLiteral(" (*.wav *.mp3 *.mp2 *.mp1 *.mpa *.ogg *.oga *.opus *.flac *.m4a *.aac *.wma "
+                            "*.aif *.aiff *.mod *.xm *.s3m *.it);;")
+           + QCoreApplication::translate("ojp::MainWindow", "All files") + QStringLiteral(" (*)");
+}
+
+QPushButton *makeToggle(const QString &text, const QString &objectName, const QString &toolTip, QWidget *parent)
+{
+    auto *button = new QPushButton(text, parent);
+    button->setCheckable(true);
+    button->setObjectName(objectName);
+    button->setToolTip(toolTip);
+    button->setFocusPolicy(Qt::NoFocus);
+    button->setMinimumHeight(38);
+    return button;
+}
+
+} // namespace
+
+MainWindow::MainWindow(Settings &settings, QWidget *parent)
+    : QMainWindow(parent)
+    , m_settings(settings)
+{
+    setWindowTitle(tr("Open Jingle Palette"));
+    setWindowIcon(QIcon(QStringLiteral(":/resources/openjp.svg")));
+
+    m_saveTimer.setSingleShot(true);
+    m_saveTimer.setInterval(400);
+    connect(&m_saveTimer, &QTimer::timeout, this, &MainWindow::saveLibrary);
+
+    buildUi();
+    buildShortcuts();
+
+    QString message;
+    if (!m_player.startAudio(m_settings.outputDevice(), &message) && !message.isEmpty())
+        showMessage(message, 15000);
+    m_player.setMasterVolume(m_settings.masterVolume());
+    m_volume->setValue(m_settings.masterVolume());
+
+    m_autoMix->setChecked(m_settings.autoMix());
+    m_autoRepeat->setChecked(m_settings.autoRepeat());
+    m_touch->setChecked(m_settings.touchPlay() && !m_settings.autoRepeat());
+
+    applySettings();
+    loadLibrary();
+    loadAnnounceSettings();
+
+    connect(&m_player, &Player::tick, this, &MainWindow::onTick);
+    connect(&m_player, &Player::announceStateChanged, this, &MainWindow::updateAnnounceWidgets);
+
+    if (!restoreGeometry(m_settings.windowGeometry()))
+        resize(1180, 720);
+}
+
+MainWindow::~MainWindow()
+{
+    if (m_saveTimer.isActive())
+        saveLibrary();
+}
+
+// ---------------------------------------------------------------------------
+// Construction
+
+void MainWindow::buildUi()
+{
+    auto *central = new QWidget(this);
+    auto *root = new QVBoxLayout(central);
+    root->setContentsMargins(8, 8, 8, 4);
+    root->setSpacing(8);
+
+    // Top: display and level meter.
+    auto *top = new QHBoxLayout;
+    m_display = new DisplayPanel(central);
+    m_vu = new VuMeter(central);
+    m_vu->setFixedWidth(56);
+    top->addWidget(m_display, 1);
+    top->addWidget(m_vu);
+    m_display->setFixedHeight(118);
+    m_vu->setFixedHeight(118);
+    root->addLayout(top);
+
+    // Middle: the 30 buttons and the side panel.
+    auto *middle = new QHBoxLayout;
+    auto *grid = new QGridLayout;
+    grid->setSpacing(4);
+    for (int slot = 0; slot < Palette::kSize; ++slot) {
+        auto *button = new JingleButton(slot, central);
+        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
+        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
+        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
+        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+        grid->addWidget(button, slot / kColumns, slot % kColumns);
+        m_buttons.append(button);
+    }
+    middle->addLayout(grid, 1);
+
+    m_tabs = new QTabWidget(central);
+    m_tabs->setFixedWidth(290);
+    m_tabs->addTab(buildPalettesTab(), tr("Palettes"));
+    m_tabs->addTab(buildAnnounceTab(), tr("Time"));
+    m_tabs->addTab(buildStreamTab(), tr("Stream"));
+    m_tabs->setCurrentIndex(std::clamp(m_settings.sideTab(), 0, m_tabs->count() - 1));
+    connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) { m_settings.setSideTab(index); });
+    middle->addWidget(m_tabs);
+    root->addLayout(middle, 1);
+
+    root->addWidget(buildControlBar());
+    setCentralWidget(central);
+    statusBar()->setSizeGripEnabled(true);
+}
+
+QWidget *MainWindow::buildPalettesTab()
+{
+    auto *page = new QWidget;
+    auto *layout = new QVBoxLayout(page);
+    m_paletteList = new QListWidget(page);
+    m_paletteList->setFocusPolicy(Qt::NoFocus);
+    connect(m_paletteList, &QListWidget::currentRowChanged, this, &MainWindow::selectPalette);
+    connect(m_paletteList, &QListWidget::itemDoubleClicked, this, [this] { renamePalette(); });
+    layout->addWidget(m_paletteList, 1);
+
+    auto *navigation = new QHBoxLayout;
+    auto *up = new QPushButton(QStringLiteral("▲"), page);
+    auto *down = new QPushButton(QStringLiteral("▼"), page);
+    up->setToolTip(tr("Previous palette (Page Up)"));
+    down->setToolTip(tr("Next palette (Page Down)"));
+    for (QPushButton *b : {up, down}) {
+        b->setMinimumHeight(40);
+        b->setFocusPolicy(Qt::NoFocus);
+        navigation->addWidget(b);
+    }
+    connect(up, &QPushButton::clicked, this, [this] { stepPalette(-1); });
+    connect(down, &QPushButton::clicked, this, [this] { stepPalette(1); });
+    layout->addLayout(navigation);
+
+    auto *actions = new QGridLayout;
+    auto add = [&](const QString &text, const QString &tip, int row, int column, void (MainWindow::*slot)()) {
+        auto *button = new QPushButton(text, page);
+        button->setToolTip(tip);
+        button->setFocusPolicy(Qt::NoFocus);
+        connect(button, &QPushButton::clicked, this, slot);
+        actions->addWidget(button, row, column);
+    };
+    add(tr("New"), tr("Create an empty palette (E)"), 0, 0, &MainWindow::newPalette);
+    add(tr("Rename"), tr("Rename the current palette"), 0, 1, &MainWindow::renamePalette);
+    add(tr("Duplicate"), tr("Copy the current palette"), 1, 0, &MainWindow::duplicatePalette);
+    add(tr("Delete"), tr("Delete the current palette"), 1, 1, &MainWindow::deletePalette);
+    add(tr("Import…"), tr("Import palettes from Jingle Palette (palette.ini) or from a backup"), 2, 0,
+        &MainWindow::importPalettes);
+    add(tr("Export…"), tr("Save all palettes to a backup file"), 2, 1, &MainWindow::exportPalettes);
+    layout->addLayout(actions);
+    return page;
+}
+
+QWidget *MainWindow::buildAnnounceTab()
+{
+    auto *page = new QWidget;
+    auto *layout = new QVBoxLayout(page);
+
+    m_announceArm = makeToggle(tr("Time announce"), QStringLiteral("announce"),
+                               tr("Play the time signal at the chosen time (N)"), page);
+    m_announceArm->setMinimumHeight(48);
+    connect(m_announceArm, &QPushButton::toggled, this, [this](bool on) { m_player.setAnnounceArmed(on); });
+    layout->addWidget(m_announceArm);
+
+    auto *timeRow = new QHBoxLayout;
+    timeRow->addWidget(new QLabel(tr("Signal at minute:second"), page));
+    m_announceTime = new QTimeEdit(page);
+    m_announceTime->setDisplayFormat(QStringLiteral("mm:ss"));
+    connect(m_announceTime, &QTimeEdit::timeChanged, this, &MainWindow::announceSettingsEdited);
+    timeRow->addWidget(m_announceTime);
+    layout->addLayout(timeRow);
+
+    layout->addWidget(new QLabel(tr("Time signal:"), page));
+    m_announceSignal = new QLabel(page);
+    m_announceSignal->setWordWrap(true);
+    layout->addWidget(m_announceSignal);
+    auto *signalRow = new QHBoxLayout;
+    auto *chooseSignal = new QPushButton(tr("Choose…"), page);
+    auto *builtinSignal = new QPushButton(tr("Built-in"), page);
+    builtinSignal->setToolTip(tr("Six pips, the last one on the hour"));
+    connect(chooseSignal, &QPushButton::clicked, this, [this] {
+        const QString file = QFileDialog::getOpenFileName(this, tr("Time signal"), m_settings.lastFolder(),
+                                                          audioFileFilter());
+        if (file.isEmpty())
+            return;
+        m_settings.setLastFolder(QFileInfo(file).absolutePath());
+        m_announceSignalPath = file;
+        announceSettingsEdited();
+    });
+    connect(builtinSignal, &QPushButton::clicked, this, [this] {
+        m_announceSignalPath.clear();
+        announceSettingsEdited();
+    });
+    signalRow->addWidget(chooseSignal);
+    signalRow->addWidget(builtinSignal);
+    layout->addLayout(signalRow);
+
+    layout->addWidget(new QLabel(tr("Jingle after the signal:"), page));
+    m_announceJingle = new QLabel(page);
+    m_announceJingle->setWordWrap(true);
+    layout->addWidget(m_announceJingle);
+    auto *jingleRow = new QHBoxLayout;
+    m_announcePick = new QPushButton(tr("Pick a button"), page);
+    m_announcePick->setCheckable(true);
+    m_announcePick->setToolTip(tr("Then click the button of the jingle to play after the signal (C)"));
+    connect(m_announcePick, &QPushButton::toggled, this,
+            [this](bool on) { setMode(on ? Mode::PickAnnounceJingle : Mode::Normal); });
+    auto *clearJingle = new QPushButton(tr("None"), page);
+    connect(clearJingle, &QPushButton::clicked, this, [this] {
+        m_announceJingleData = Jingle();
+        announceSettingsEdited();
+    });
+    jingleRow->addWidget(m_announcePick);
+    jingleRow->addWidget(clearJingle);
+    layout->addLayout(jingleRow);
+
+    auto *delayRow = new QHBoxLayout;
+    delayRow->addWidget(new QLabel(tr("Jingle delay:"), page));
+    m_announceDelay = new QSpinBox(page);
+    m_announceDelay->setRange(0, 59);
+    m_announceDelay->setSuffix(tr(" s"));
+    connect(m_announceDelay, &QSpinBox::valueChanged, this, &MainWindow::announceSettingsEdited);
+    delayRow->addWidget(m_announceDelay);
+    layout->addLayout(delayRow);
+
+    m_announceEveryHour = new QCheckBox(tr("Repeat every hour"), page);
+    m_announceFadeStream = new QCheckBox(tr("Fade out the stream"), page);
+    connect(m_announceEveryHour, &QCheckBox::toggled, this, &MainWindow::announceSettingsEdited);
+    connect(m_announceFadeStream, &QCheckBox::toggled, this, &MainWindow::announceSettingsEdited);
+    layout->addWidget(m_announceEveryHour);
+    layout->addWidget(m_announceFadeStream);
+    layout->addStretch(1);
+    return page;
+}
+
+QWidget *MainWindow::buildStreamTab()
+{
+    auto *page = new QWidget;
+    auto *layout = new QVBoxLayout(page);
+    layout->addWidget(new QLabel(tr("Address of an Internet radio or audio stream:"), page));
+    m_streamUrl = new QComboBox(page);
+    m_streamUrl->setEditable(true);
+    m_streamUrl->setInsertPolicy(QComboBox::NoInsert);
+    m_streamUrl->addItems(m_settings.streamHistory());
+    m_streamUrl->lineEdit()->setPlaceholderText(QStringLiteral("http://…"));
+    layout->addWidget(m_streamUrl);
+
+    m_streamPlay = makeToggle(tr("Play the stream"), QStringLiteral("stream"), QString(), page);
+    m_streamPlay->setMinimumHeight(48);
+    connect(m_streamPlay, &QPushButton::toggled, this, &MainWindow::toggleStream);
+    layout->addWidget(m_streamPlay);
+
+    m_streamStatus = new QLabel(tr("Not connected"), page);
+    m_streamStatus->setWordWrap(true);
+    layout->addWidget(m_streamStatus);
+    layout->addStretch(1);
+    return page;
+}
+
+QWidget *MainWindow::buildControlBar()
+{
+    auto *bar = new QWidget(this);
+    auto *layout = new QHBoxLayout(bar);
+    layout->setContentsMargins(0, 0, 0, 0);
+
+    m_autoMix = makeToggle(tr("Auto mix"), QStringLiteral("automix"),
+                           tr("Fade out the playing jingles when another one starts (M)"), bar);
+    m_autoRepeat = makeToggle(tr("Auto repeat"), QStringLiteral("autorepeat"),
+                              tr("Pressing a playing button restarts it instead of stopping it (R)"), bar);
+    m_touch = makeToggle(tr("Touch play"), QStringLiteral("touch"),
+                         tr("Jingles play only while the button is held down (H)"), bar);
+    m_assign = makeToggle(tr("Assign"), QStringLiteral("assign"),
+                          tr("Click a button to choose its audio file (A)"), bar);
+    connect(m_autoMix, &QPushButton::toggled, this, [this](bool on) {
+        m_player.setAutoMix(on);
+        m_settings.setAutoMix(on);
+    });
+    connect(m_autoRepeat, &QPushButton::toggled, this, [this](bool on) {
+        m_player.setAutoRepeat(on);
+        m_settings.setAutoRepeat(on);
+        if (on)
+            m_touch->setChecked(false);
+    });
+    connect(m_touch, &QPushButton::toggled, this, [this](bool on) {
+        m_player.setTouchPlay(on);
+        m_settings.setTouchPlay(on);
+        if (on)
+            m_autoRepeat->setChecked(false);
+    });
+    connect(m_assign, &QPushButton::toggled, this, [this](bool on) {
+        if (on)
+            setMode(Mode::Assign);
+        else if (m_mode == Mode::Assign)
+            setMode(Mode::Normal);
+    });
+    for (QPushButton *b : {m_autoMix, m_autoRepeat, m_touch, m_assign})
+        layout->addWidget(b);
+
+    layout->addSpacing(16);
+    layout->addWidget(new QLabel(tr("Volume"), bar));
+    m_volume = new QSlider(Qt::Horizontal, bar);
+    m_volume->setRange(0, 100);
+    m_volume->setFocusPolicy(Qt::NoFocus);
+    m_volume->setMinimumWidth(120);
+    m_volumeLabel = new QLabel(bar);
+    m_volumeLabel->setMinimumWidth(40);
+    connect(m_volume, &QSlider::valueChanged, this, [this](int value) {
+        m_player.setMasterVolume(value);
+        m_settings.setMasterVolume(value);
+        m_volumeLabel->setText(QStringLiteral("%1 %").arg(value));
+    });
+    layout->addWidget(m_volume, 1);
+    layout->addWidget(m_volumeLabel);
+    layout->addSpacing(16);
+
+    auto *stop = new QPushButton(tr("Stop all"), bar);
+    stop->setObjectName(QStringLiteral("stopall"));
+    stop->setToolTip(tr("Stop every jingle at once (Esc)"));
+    stop->setFocusPolicy(Qt::NoFocus);
+    stop->setMinimumHeight(38);
+    connect(stop, &QPushButton::clicked, this, [this] {
+        m_player.stopAll();
+        setMode(Mode::Normal);
+    });
+    auto *settings = new QPushButton(tr("Settings"), bar);
+    settings->setFocusPolicy(Qt::NoFocus);
+    connect(settings, &QPushButton::clicked, this, &MainWindow::openSettings);
+    auto *about = new QPushButton(tr("About"), bar);
+    about->setFocusPolicy(Qt::NoFocus);
+    connect(about, &QPushButton::clicked, this, &MainWindow::showAbout);
+    layout->addWidget(stop);
+    layout->addWidget(settings);
+    layout->addWidget(about);
+    return bar;
+}
+
+void MainWindow::buildShortcuts()
+{
+    auto shortcut = [this](int key, auto &&function) {
+        auto *s = new QShortcut(QKeySequence(key), this);
+        s->setContext(Qt::WindowShortcut);
+        connect(s, &QShortcut::activated, this, function);
+    };
+    shortcut(Qt::Key_Escape, [this] {
+        m_player.stopAll();
+        setMode(Mode::Normal);
+    });
+    shortcut(Qt::Key_M, [this] { m_autoMix->toggle(); });
+    shortcut(Qt::Key_R, [this] { m_autoRepeat->toggle(); });
+    shortcut(Qt::Key_H, [this] { m_touch->toggle(); });
+    shortcut(Qt::Key_A, [this] { m_assign->toggle(); });
+    shortcut(Qt::Key_E, [this] { newPalette(); });
+    shortcut(Qt::Key_N, [this] {
+        m_tabs->setCurrentIndex(1);
+        m_announceArm->toggle();
+    });
+    shortcut(Qt::Key_C, [this] {
+        m_tabs->setCurrentIndex(1);
+        m_announcePick->toggle();
+    });
+    shortcut(Qt::Key_L, [this] {
+        m_tabs->setCurrentIndex(2);
+        m_streamUrl->setFocus();
+    });
+    shortcut(Qt::Key_PageUp, [this] { stepPalette(-1); });
+    shortcut(Qt::Key_PageDown, [this] { stepPalette(1); });
+}
+
+// ---------------------------------------------------------------------------
+// Library and palettes
+
+void MainWindow::loadLibrary()
+{
+    QString error;
+    const QString file = Settings::libraryFile();
+    if (QFileInfo::exists(file) && !m_library.load(file, &error)) {
+        // Never overwrite a file we could not read: keep a copy aside.
+        QFile::copy(file, file + QStringLiteral(".unreadable"));
+        QMessageBox::warning(this, windowTitle(),
+                             tr("The palettes could not be read (%1). A copy of the file was kept as %2.")
+                                 .arg(error, file + QStringLiteral(".unreadable")));
+    }
+    if (m_library.palettes.isEmpty())
+        m_library.palettes.append(Palette::create(tr("My palette")));
+
+    refreshPaletteList();
+    int index = m_library.indexOfId(m_settings.currentPalette());
+    if (index < 0)
+        index = 0;
+    m_paletteList->setCurrentRow(index);
+    selectPalette(index);
+}
+
+void MainWindow::scheduleSave()
+{
+    m_saveTimer.start();
+}
+
+void MainWindow::saveLibrary()
+{
+    m_saveTimer.stop();
+    QString error;
+    if (!m_library.save(Settings::libraryFile(), &error))
+        showMessage(tr("The palettes could not be saved: %1").arg(error), 15000);
+}
+
+void MainWindow::refreshPaletteList()
+{
+    const QSignalBlocker blocker(m_paletteList);
+    m_paletteList->clear();
+    for (const Palette &palette : m_library.palettes)
+        m_paletteList->addItem(palette.name);
+    if (m_current >= 0 && m_current < m_paletteList->count())
+        m_paletteList->setCurrentRow(m_current);
+}
+
+Palette &MainWindow::currentPalette()
+{
+    return m_library.palettes[m_current];
+}
+
+void MainWindow::selectPalette(int index)
+{
+    if (index < 0 || index >= m_library.palettes.size())
+        return;
+    m_current = index;
+    if (m_paletteList->currentRow() != index) {
+        const QSignalBlocker blocker(m_paletteList);
+        m_paletteList->setCurrentRow(index);
+    }
+    m_settings.setCurrentPalette(currentPalette().id);
+    m_player.setPalette(currentPalette());
+    onTick();
+}
+
+void MainWindow::stepPalette(int delta)
+{
+    if (m_library.palettes.isEmpty())
+        return;
+    const int count = m_library.palettes.size();
+    selectPalette(((m_current + delta) % count + count) % count);
+}
+
+void MainWindow::paletteChanged()
+{
+    m_player.setPalette(currentPalette());
+    scheduleSave();
+    onTick();
+}
+
+void MainWindow::newPalette()
+{
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("New palette"), tr("Name of the new palette:"),
+                                               QLineEdit::Normal, m_library.uniqueName(tr("New palette")), &ok);
+    if (!ok)
+        return;
+    m_library.palettes.append(Palette::create(m_library.uniqueName(name)));
+    refreshPaletteList();
+    selectPalette(m_library.palettes.size() - 1);
+    scheduleSave();
+}
+
+void MainWindow::renamePalette()
+{
+    if (m_current < 0)
+        return;
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("Rename palette"), tr("New name:"), QLineEdit::Normal,
+                                               currentPalette().name, &ok)
+                             .trimmed();
+    if (!ok || name.isEmpty() || name == currentPalette().name)
+        return;
+    const int existing = m_library.indexOfName(name);
+    if (existing >= 0 && existing != m_current) {
+        QMessageBox::information(this, windowTitle(), tr("Another palette is already named “%1”.").arg(name));
+        return;
+    }
+    currentPalette().name = name;
+    refreshPaletteList();
+    paletteChanged();
+}
+
+void MainWindow::duplicatePalette()
+{
+    if (m_current < 0)
+        return;
+    Palette copy = currentPalette();
+    copy.id = Palette::create(QString()).id;
+    copy.name = m_library.uniqueName(tr("%1 (copy)").arg(currentPalette().name));
+    m_library.palettes.insert(m_current + 1, copy);
+    refreshPaletteList();
+    selectPalette(m_current + 1);
+    scheduleSave();
+}
+
+void MainWindow::deletePalette()
+{
+    if (m_current < 0)
+        return;
+    for (int slot = 0; slot < Palette::kSize; ++slot) {
+        if (m_player.isSlotActive(slot)) {
+            QMessageBox::information(this, windowTitle(), tr("This palette has jingles on air."));
+            return;
+        }
+    }
+    if (QMessageBox::question(this, windowTitle(), tr("Delete the palette “%1”?").arg(currentPalette().name))
+        != QMessageBox::Yes)
+        return;
+    m_library.palettes.removeAt(m_current);
+    if (m_library.palettes.isEmpty())
+        m_library.palettes.append(Palette::create(tr("My palette")));
+    m_current = std::min(m_current, static_cast<int>(m_library.palettes.size()) - 1);
+    refreshPaletteList();
+    selectPalette(m_current);
+    scheduleSave();
+}
+
+void MainWindow::importPalettes()
+{
+    const QString file = QFileDialog::getOpenFileName(
+        this, tr("Import palettes"), m_settings.lastFolder(),
+        tr("Palettes") + QStringLiteral(" (*.ini *.json);;") + tr("All files") + QStringLiteral(" (*)"));
+    if (file.isEmpty())
+        return;
+    m_settings.setLastFolder(QFileInfo(file).absolutePath());
+
+    QVector<Palette> imported;
+    QString summary;
+    if (file.endsWith(QLatin1String(".json"), Qt::CaseInsensitive)) {
+        Library backup;
+        QString error;
+        if (!backup.load(file, &error)) {
+            QMessageBox::warning(this, windowTitle(), tr("This file cannot be imported: %1").arg(error));
+            return;
+        }
+        imported = backup.palettes;
+    } else {
+        const LegacyImportResult result = importLegacyPalettes(file);
+        if (!result.error.isEmpty()) {
+            QMessageBox::warning(this, windowTitle(), tr("This file cannot be imported: %1").arg(result.error));
+            return;
+        }
+        imported = result.palettes;
+        if (result.missingCount > 0)
+            summary = tr("%n audio file(s) could not be found. Use “Assign” to locate them.", nullptr,
+                         result.missingCount);
+    }
+
+    for (Palette palette : imported) {
+        palette.name = m_library.uniqueName(palette.name);
+        if (m_library.indexOfId(palette.id) >= 0)
+            palette.id = Palette::create(QString()).id;
+        m_library.palettes.append(palette);
+    }
+    refreshPaletteList();
+    selectPalette(m_library.palettes.size() - imported.size());
+    scheduleSave();
+    QMessageBox::information(this, windowTitle(),
+                             (tr("%n palette(s) imported.", nullptr, imported.size()) + QLatin1Char(' ') + summary)
+                                 .trimmed());
+}
+
+void MainWindow::exportPalettes()
+{
+    QString file = QFileDialog::getSaveFileName(this, tr("Export palettes"),
+                                                QDir(m_settings.lastFolder()).filePath(QStringLiteral("palettes.json")),
+                                                tr("Palettes") + QStringLiteral(" (*.json)"));
+    if (file.isEmpty())
+        return;
+    if (!file.endsWith(QLatin1String(".json"), Qt::CaseInsensitive))
+        file += QStringLiteral(".json");
+    QString error;
+    if (!m_library.save(file, &error))
+        QMessageBox::warning(this, windowTitle(), tr("The palettes could not be saved: %1").arg(error));
+    else
+        showMessage(tr("Palettes exported to %1").arg(QDir::toNativeSeparators(file)));
+}
+
+// ---------------------------------------------------------------------------
+// Buttons
+
+void MainWindow::setMode(Mode mode)
+{
+    m_mode = mode;
+    {
+        const QSignalBlocker a(m_assign);
+        m_assign->setChecked(mode == Mode::Assign);
+    }
+    {
+        const QSignalBlocker b(m_announcePick);
+        m_announcePick->setChecked(mode == Mode::PickAnnounceJingle);
+    }
+    if (mode == Mode::Assign)
+        showMessage(tr("Click the button to assign a file to."));
+    else if (mode == Mode::PickAnnounceJingle)
+        showMessage(tr("Click the jingle to play after the time signal."));
+    else
+        statusBar()->clearMessage();
+    onTick();
+}
+
+bool MainWindow::refuseIfOnAir(int slot)
+{
+    if (!m_player.isSlotActive(slot))
+        return false;
+    showMessage(tr("Button %1 is on air and cannot be changed now.").arg(slot + 1));
+    return true;
+}
+
+void MainWindow::onButtonPressed(int slot)
+{
+    if (m_mode == Mode::Assign) {
+        setMode(Mode::Normal);
+        assignFile(slot);
+        return;
+    }
+    if (m_mode == Mode::PickAnnounceJingle) {
+        setMode(Mode::Normal);
+        useForAnnounce(slot);
+        return;
+    }
+    const Jingle &jingle = currentPalette().jingles[slot];
+    if (jingle.isEmpty())
+        return;
+    const Player::SlotInfo info = m_player.slotInfo(slot);
+    if (info.state == Player::SlotState::Missing) {
+        showMessage(tr("Button %1: file not found: %2").arg(slot + 1).arg(QDir::toNativeSeparators(jingle.path)));
+        return;
+    }
+    if (info.state == Player::SlotState::Error) {
+        showMessage(tr("Button %1 cannot be played: %2").arg(slot + 1).arg(info.error));
+        return;
+    }
+    m_player.press(slot);
+}
+
+void MainWindow::onButtonReleased(int slot)
+{
+    m_player.release(slot);
+}
+
+void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
+{
+    const Jingle jingle = currentPalette().jingles[slot];
+    const Player::SlotInfo info = m_player.slotInfo(slot);
+    const bool active = m_player.isSlotActive(slot);
+    QMenu menu(this);
+    if (!jingle.isEmpty()) {
+        menu.addSection(jingle.displayName());
+        if (active) {
+            menu.addAction(tr("Stop"), this, [this, slot] { m_player.stopSlot(slot); });
+            menu.addAction(info.state == Player::SlotState::Paused ? tr("Resume") : tr("Pause"), this,
+                           [this, slot] { m_player.togglePause(slot); });
+        } else {
+            menu.addAction(tr("Play"), this, [this, slot] { m_player.press(slot); });
+        }
+        menu.addSeparator();
+    }
+    QAction *assign = menu.addAction(tr("Assign a file…"), this, [this, slot] { assignFile(slot); });
+    assign->setEnabled(!active);
+    if (!jingle.isEmpty()) {
+        menu.addAction(tr("Volume…"), this, [this, slot] { editVolume(slot); });
+        QAction *loop = menu.addAction(tr("Loop"), this, [this, slot] { toggleLoop(slot); });
+        loop->setCheckable(true);
+        loop->setChecked(jingle.loop);
+        loop->setEnabled(!active);
+        menu.addAction(tr("Play after the time signal"), this, [this, slot] { useForAnnounce(slot); });
+        menu.addSeparator();
+        QAction *clear = menu.addAction(tr("Clear"), this, [this, slot] { clearSlot(slot); });
+        clear->setEnabled(!active);
+        if (!jingle.path.contains(QLatin1String("://"))) {
+            menu.addSeparator();
+            QAction *path = menu.addAction(QDir::toNativeSeparators(jingle.path));
+            path->setEnabled(false);
+        }
+    }
+    menu.exec(globalPos);
+}
+
+void MainWindow::assignFile(int slot)
+{
+    if (refuseIfOnAir(slot))
+        return;
+    QString folder = m_settings.lastFolder();
+    const QString current = currentPalette().jingles[slot].path;
+    if (!current.isEmpty() && QFileInfo(current).absoluteDir().exists())
+        folder = QFileInfo(current).absolutePath();
+    const QString file = QFileDialog::getOpenFileName(this, tr("Assign to button %1").arg(slot + 1), folder,
+                                                      audioFileFilter());
+    if (file.isEmpty())
+        return;
+    assignFiles(slot, {file});
+}
+
+void MainWindow::assignFiles(int slot, const QStringList &files)
+{
+    if (refuseIfOnAir(slot))
+        return;
+    // Several files fill the following empty buttons.
+    int target = slot;
+    int assigned = 0;
+    for (const QString &file : files) {
+        while (target < Palette::kSize && target != slot
+               && (!currentPalette().jingles[target].isEmpty() || m_player.isSlotActive(target)))
+            ++target;
+        if (target >= Palette::kSize)
+            break;
+        Jingle &jingle = currentPalette().jingles[target];
+        jingle = Jingle();
+        jingle.path = QDir::cleanPath(file);
+        ++assigned;
+        ++target;
+    }
+    if (assigned == 0)
+        return;
+    m_settings.setLastFolder(QFileInfo(files.first()).absolutePath());
+    if (assigned < files.size())
+        showMessage(tr("Not enough free buttons: %1 of %2 files assigned.").arg(assigned).arg(files.size()));
+    paletteChanged();
+}
+
+void MainWindow::editVolume(int slot)
+{
+    Jingle &jingle = currentPalette().jingles[slot];
+    bool ok = false;
+    const double value = QInputDialog::getDouble(this, tr("Volume"),
+                                                 tr("Volume of “%1” in decibels (0 = unchanged):")
+                                                     .arg(jingle.displayName()),
+                                                 jingle.gainDb, -40.0, 12.0, 1, &ok, Qt::WindowFlags(), 0.5);
+    if (!ok)
+        return;
+    currentPalette().jingles[slot].gainDb = value;
+    paletteChanged();
+}
+
+void MainWindow::toggleLoop(int slot)
+{
+    if (refuseIfOnAir(slot))
+        return;
+    currentPalette().jingles[slot].loop = !currentPalette().jingles[slot].loop;
+    paletteChanged();
+}
+
+void MainWindow::clearSlot(int slot)
+{
+    if (refuseIfOnAir(slot))
+        return;
+    currentPalette().jingles[slot] = Jingle();
+    paletteChanged();
+}
+
+void MainWindow::useForAnnounce(int slot)
+{
+    const Jingle &jingle = currentPalette().jingles[slot];
+    if (jingle.isEmpty())
+        return;
+    m_announceJingleData = jingle;
+    m_announceJingleData.loop = false;
+    announceSettingsEdited();
+    showMessage(tr("“%1” will play after the time signal.").arg(jingle.displayName()));
+}
+
+// ---------------------------------------------------------------------------
+// Time announce and stream
+
+void MainWindow::loadAnnounceSettings()
+{
+    const QSignalBlocker a(m_announceTime);
+    const QSignalBlocker b(m_announceDelay);
+    const QSignalBlocker c(m_announceEveryHour);
+    const QSignalBlocker d(m_announceFadeStream);
+    m_announceTime->setTime(QTime(0, m_settings.announceMinute(), m_settings.announceSecond()));
+    m_announceDelay->setValue(m_settings.announceDelay());
+    m_announceEveryHour->setChecked(m_settings.announceEveryHour());
+    m_announceFadeStream->setChecked(m_settings.announceFadeStream());
+    m_announceSignalPath = m_settings.announceSignal();
+    m_announceJingleData = Jingle();
+    m_announceJingleData.path = m_settings.announceJingle();
+    m_announceJingleData.gainDb = m_settings.announceJingleGain();
+    announceSettingsEdited();
+}
+
+void MainWindow::announceSettingsEdited()
+{
+    Player::AnnounceSettings settings;
+    settings.minute = m_announceTime->time().minute();
+    settings.second = m_announceTime->time().second();
+    settings.jingleDelay = m_announceDelay->value();
+    settings.signalPath = m_announceSignalPath.isEmpty() ? Settings::builtinTimeSignal() : m_announceSignalPath;
+    settings.jingle = m_announceJingleData;
+    settings.everyHour = m_announceEveryHour->isChecked();
+    settings.fadeStream = m_announceFadeStream->isChecked();
+    m_player.setAnnounceSettings(settings);
+    m_settings.setAnnounce(settings.minute, settings.second, settings.jingleDelay, m_announceSignalPath,
+                           m_announceJingleData.path, m_announceJingleData.gainDb, settings.everyHour,
+                           settings.fadeStream);
+
+    m_announceSignal->setText(m_announceSignalPath.isEmpty() ? tr("Built-in pips")
+                                                             : QFileInfo(m_announceSignalPath).fileName());
+    m_announceJingle->setText(m_announceJingleData.isEmpty() ? tr("None") : m_announceJingleData.displayName());
+    updateAnnounceWidgets();
+}
+
+void MainWindow::updateAnnounceWidgets()
+{
+    const Player::AnnounceState state = m_player.announceState();
+    const QSignalBlocker blocker(m_announceArm);
+    m_announceArm->setChecked(state != Player::AnnounceState::Off);
+    switch (state) {
+    case Player::AnnounceState::Off:
+        m_announceArm->setText(tr("Time announce"));
+        break;
+    case Player::AnnounceState::Armed:
+        m_announceArm->setText(tr("Ready for %1").arg(m_player.nextAnnounce().time().toString(QStringLiteral("HH:mm:ss"))));
+        break;
+    case Player::AnnounceState::Signal:
+    case Player::AnnounceState::Jingle:
+        m_announceArm->setText(tr("Time signal on air"));
+        break;
+    }
+}
+
+void MainWindow::toggleStream(bool on)
+{
+    if (!on) {
+        m_player.stopStream();
+        return;
+    }
+    const QString url = m_streamUrl->currentText().trimmed();
+    if (url.isEmpty() || !url.contains(QLatin1String("://"))) {
+        showMessage(tr("Enter the address of the stream, for example http://example.org:8000/live"));
+        const QSignalBlocker blocker(m_streamPlay);
+        m_streamPlay->setChecked(false);
+        return;
+    }
+    m_player.playStream(url);
+    m_settings.addStreamUrl(url);
+    const QSignalBlocker blocker(m_streamUrl);
+    m_streamUrl->clear();
+    m_streamUrl->addItems(m_settings.streamHistory());
+    m_streamUrl->setCurrentText(url);
+}
+
+// ---------------------------------------------------------------------------
+// Settings
+
+void MainWindow::applySettings()
+{
+    m_timeFormat = m_settings.timeFormat();
+    m_dateFormat = m_settings.dateFormat();
+    m_warningSeconds = m_settings.remainingWarning();
+    m_warningColor = m_settings.warningColor();
+    m_player.setFadeMilliseconds(m_settings.fadeMilliseconds());
+    const bool onTop = m_settings.alwaysOnTop();
+    if (onTop != bool(windowFlags() & Qt::WindowStaysOnTopHint)) {
+        const bool visible = isVisible();
+        setWindowFlag(Qt::WindowStaysOnTopHint, onTop);
+        if (visible)
+            show();
+    }
+}
+
+void MainWindow::openSettings()
+{
+    SettingsDialog dialog(m_settings, this);
+    const QString previousDevice = m_settings.outputDevice();
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    dialog.apply();
+    if (m_settings.outputDevice() != previousDevice) {
+        QString message;
+        if (!m_player.startAudio(m_settings.outputDevice(), &message))
+            QMessageBox::warning(this, windowTitle(), message);
+    }
+    applySettings();
+    if (dialog.languageChanged())
+        QMessageBox::information(this, windowTitle(), tr("The new language will be used after a restart."));
+}
+
+void MainWindow::showAbout()
+{
+    AboutDialog dialog(this);
+    dialog.exec();
+}
+
+// ---------------------------------------------------------------------------
+
+void MainWindow::showMessage(const QString &text, int timeoutMs)
+{
+    statusBar()->showMessage(text, timeoutMs);
+}
+
+void MainWindow::onTick()
+{
+    if (m_current < 0)
+        return;
+    const bool blink = (QTime::currentTime().msec() / 250) % 2 == 0;
+    QColor modeColor;
+    if (m_mode == Mode::Assign)
+        modeColor = theme::kModeAssign;
+    else if (m_mode == Mode::PickAnnounceJingle)
+        modeColor = theme::kModeAnnounce;
+
+    const Palette &palette = currentPalette();
+    for (int slot = 0; slot < Palette::kSize; ++slot) {
+        const Jingle &jingle = palette.jingles[slot];
+        const Player::SlotInfo info = m_player.slotInfo(slot);
+        JingleButton::View view;
+        view.caption = jingle.displayName();
+        view.state = info.state;
+        view.position = info.position;
+        view.duration = info.duration;
+        view.fadingOut = info.fadingOut;
+        view.loop = jingle.loop;
+        view.customGain = jingle.gainDb != 0.0;
+        view.blinkOn = blink;
+        view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
+                       && info.duration > 0.0 && info.duration - info.position < m_warningSeconds && !info.fadingOut;
+        if (m_mode == Mode::Assign || (m_mode == Mode::PickAnnounceJingle && !jingle.isEmpty()))
+            view.modeColor = modeColor;
+        if (!jingle.isEmpty()) {
+            view.toolTip = QDir::toNativeSeparators(jingle.path);
+            if (!info.error.isEmpty())
+                view.toolTip += QLatin1Char('\n') + info.error;
+        }
+        m_buttons[slot]->setView(view);
+    }
+
+    const QDateTime now = QDateTime::currentDateTime();
+    const Player::DisplayInfo info = m_player.displayInfo();
+    DisplayPanel::View view;
+    view.palette = palette.name;
+    view.title = info.title;
+    view.active = info.active;
+    view.looping = info.looping;
+    view.remaining = info.remaining;
+    view.warning = info.active && !info.looping && info.duration > 0.0 && m_warningSeconds > 0
+                   && info.remaining < m_warningSeconds && blink;
+    view.warningColor = m_warningColor;
+    view.clock = QLocale().toString(now.time(), m_timeFormat);
+    view.date = QLocale().toString(now.date(), m_dateFormat);
+    view.week = tr("Week %1").arg(now.date().weekNumber());
+
+    switch (m_player.announceState()) {
+    case Player::AnnounceState::Off:
+        break;
+    case Player::AnnounceState::Armed:
+        view.announce = tr("Time signal at %1").arg(m_player.nextAnnounce().time().toString(QStringLiteral("HH:mm:ss")));
+        break;
+    default:
+        view.announce = tr("Time signal on air");
+        break;
+    }
+
+    const Player::StreamState stream = m_player.streamState();
+    QString streamText;
+    switch (stream) {
+    case Player::StreamState::Stopped:
+        streamText = m_player.streamError().isEmpty() ? tr("Not connected") : m_player.streamError();
+        if (m_streamPlay->isChecked()) {
+            const QSignalBlocker blocker(m_streamPlay);
+            m_streamPlay->setChecked(false);
+        }
+        break;
+    case Player::StreamState::Connecting:
+        streamText = tr("Connecting…");
+        view.stream = tr("Stream: connecting…");
+        break;
+    case Player::StreamState::Playing:
+        streamText = tr("Playing");
+        view.stream = tr("Stream on air");
+        break;
+    case Player::StreamState::Error:
+        streamText = tr("Connection failed: %1").arg(m_player.streamError());
+        view.stream = tr("Stream error");
+        break;
+    }
+    if (m_streamStatus->text() != streamText)
+        m_streamStatus->setText(streamText);
+    m_display->setView(view);
+
+    float left = 0.0f;
+    float right = 0.0f;
+    m_player.takeMasterPeak(left, right);
+    m_vu->addPeaks(left, right);
+}
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    bool onAir = false;
+    for (int slot = 0; slot < Palette::kSize; ++slot)
+        onAir = onAir || m_player.isSlotActive(slot);
+    onAir = onAir || m_player.streamState() == Player::StreamState::Playing;
+    if (onAir
+        && QMessageBox::question(this, windowTitle(), tr("Sound is on air. Quit anyway?")) != QMessageBox::Yes) {
+        event->ignore();
+        return;
+    }
+    saveLibrary();
+    m_settings.setWindowGeometry(saveGeometry());
+    event->accept();
+}
+
+} // namespace ojp

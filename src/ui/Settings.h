@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include <QColor>
+#include <QSettings>
+#include <QString>
+#include <QStringList>
+
+namespace ojp {
+
+// Typed access to the user preferences.
+class Settings {
+public:
+    Settings();
+
+    // Where the palettes are stored.
+    static QString libraryFile();
+    // Built-in time signal, extracted to disk so that the decoder can read it.
+    static QString builtinTimeSignal();
+
+    QString outputDevice() const;
+    void setOutputDevice(const QString &name);
+    int masterVolume() const;
+    void setMasterVolume(int percent);
+    int fadeMilliseconds() const;
+    void setFadeMilliseconds(int ms);
+
+    int remainingWarning() const;
+    void setRemainingWarning(int seconds);
+    QColor warningColor() const;
+    void setWarningColor(const QColor &color);
+    QString timeFormat() const;
+    void setTimeFormat(const QString &format);
+    QString dateFormat() const;
+    void setDateFormat(const QString &format);
+    bool alwaysOnTop() const;
+    void setAlwaysOnTop(bool on);
+    QString language() const; // empty: follow the system
+    void setLanguage(const QString &code);
+
+    QString currentPalette() const;
+    void setCurrentPalette(const QString &id);
+    bool autoMix() const;
+    void setAutoMix(bool on);
+    bool autoRepeat() const;
+    void setAutoRepeat(bool on);
+    bool touchPlay() const;
+    void setTouchPlay(bool on);
+
+    int announceMinute() const;
+    int announceSecond() const;
+    int announceDelay() const;
+    QString announceSignal() const; // empty: built-in signal
+    QString announceJingle() const;
+    double announceJingleGain() const;
+    bool announceEveryHour() const;
+    bool announceFadeStream() const;
+    void setAnnounce(int minute, int second, int delay, const QString &signal, const QString &jingle,
+                     double jingleGainDb, bool everyHour, bool fadeStream);
+
+    QStringList streamHistory() const;
+    void addStreamUrl(const QString &url);
+
+    QByteArray windowGeometry() const;
+    void setWindowGeometry(const QByteArray &geometry);
+    int sideTab() const;
+    void setSideTab(int index);
+    QString lastFolder() const;
+    void setLastFolder(const QString &folder);
+
+private:
+    mutable QSettings m_settings;
+};
+
+} // namespace ojp

@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#include "Palette.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QSaveFile>
+#include <QUrl>
+#include <QUuid>
+
+#include <cmath>
+
+namespace ojp {
+
+namespace {
+constexpr int kFormatVersion = 1;
+}
+
+double gainFromDb(double db)
+{
+    return std::pow(10.0, db / 20.0);
+}
+
+double dbFromGain(double gain)
+{
+    if (gain <= 0.0)
+        return -96.0;
+    return 20.0 * std::log10(gain);
+}
+
+QString Jingle::displayName() const
+{
+    if (path.isEmpty())
+        return {};
+    QString name;
+    if (path.contains(QLatin1String("://"))) {
+        const QUrl url(path);
+        name = QFileInfo(url.path()).completeBaseName();
+        if (name.isEmpty())
+            name = url.host();
+    } else {
+        // Accept both separators: palettes may come from Windows.
+        QString normalized = path;
+        normalized.replace(QLatin1Char('\\'), QLatin1Char('/'));
+        name = QFileInfo(normalized).completeBaseName();
+    }
+    name.replace(QLatin1Char('_'), QLatin1Char(' '));
+    return name.trimmed();
+}
+
+QJsonObject Jingle::toJson() const
+{
+    QJsonObject object;
+    object.insert(QStringLiteral("path"), path);
+    if (gainDb != 0.0)
+        object.insert(QStringLiteral("gainDb"), gainDb);
+    if (loop)
+        object.insert(QStringLiteral("loop"), true);
+    return object;
+}
+
+Jingle Jingle::fromJson(const QJsonObject &object)
+{
+    Jingle jingle;
+    jingle.path = object.value(QStringLiteral("path")).toString();
+    jingle.gainDb = object.value(QStringLiteral("gainDb")).toDouble(0.0);
+    jingle.loop = object.value(QStringLiteral("loop")).toBool(false);
+    return jingle;
+}
+
+bool Jingle::operator==(const Jingle &other) const
+{
+    return path == other.path && gainDb == other.gainDb && loop == other.loop;
+}
+
+Palette Palette::create(const QString &name)
+{
+    Palette palette;
+    palette.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    palette.name = name;
+    return palette;
+}
+
+QJsonObject Palette::toJson() const
+{
+    QJsonObject object;
+    object.insert(QStringLiteral("id"), id);
+    object.insert(QStringLiteral("name"), name);
+    QJsonArray buttons;
+    for (int i = 0; i < kSize; ++i) {
+        if (jingles[i].isEmpty())
+            continue;
+        QJsonObject button = jingles[i].toJson();
+        button.insert(QStringLiteral("slot"), i);
+        buttons.append(button);
+    }
+    object.insert(QStringLiteral("jingles"), buttons);
+    return object;
+}
+
+Palette Palette::fromJson(const QJsonObject &object)
+{
+    Palette palette;
+    palette.id = object.value(QStringLiteral("id")).toString();
+    if (palette.id.isEmpty())
+        palette.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    palette.name = object.value(QStringLiteral("name")).toString();
+    const QJsonArray buttons = object.value(QStringLiteral("jingles")).toArray();
+    for (const QJsonValue &value : buttons) {
+        const QJsonObject button = value.toObject();
+        const int slot = button.value(QStringLiteral("slot")).toInt(-1);
+        if (slot >= 0 && slot < kSize)
+            palette.jingles[slot] = Jingle::fromJson(button);
+    }
+    return palette;
+}
+
+int Library::indexOfId(const QString &id) const
+{
+    for (int i = 0; i < palettes.size(); ++i) {
+        if (palettes[i].id == id)
+            return i;
+    }
+    return -1;
+}
+
+int Library::indexOfName(const QString &name) const
+{
+    for (int i = 0; i < palettes.size(); ++i) {
+        if (palettes[i].name.compare(name, Qt::CaseInsensitive) == 0)
+            return i;
+    }
+    return -1;
+}
+
+QString Library::uniqueName(const QString &base) const
+{
+    const QString trimmed = base.trimmed().isEmpty() ? QStringLiteral("Palette") : base.trimmed();
+    if (indexOfName(trimmed) < 0)
+        return trimmed;
+    for (int n = 2;; ++n) {
+        const QString candidate = QStringLiteral("%1 (%2)").arg(trimmed).arg(n);
+        if (indexOfName(candidate) < 0)
+            return candidate;
+    }
+}
+
+QByteArray Library::toJson() const
+{
+    QJsonObject root;
+    root.insert(QStringLiteral("format"), QStringLiteral("open-jingle-palette"));
+    root.insert(QStringLiteral("version"), kFormatVersion);
+    QJsonArray list;
+    for (const Palette &palette : palettes)
+        list.append(palette.toJson());
+    root.insert(QStringLiteral("palettes"), list);
+    return QJsonDocument(root).toJson(QJsonDocument::Indented);
+}
+
+bool Library::fromJson(const QByteArray &data, QString *error)
+{
+    QJsonParseError parseError;
+    const QJsonDocument document = QJsonDocument::fromJson(data, &parseError);
+    if (document.isNull() || !document.isObject()) {
+        if (error)
+            *error = parseError.errorString();
+        return false;
+    }
+    const QJsonObject root = document.object();
+    if (root.value(QStringLiteral("version")).toInt() > kFormatVersion) {
+        if (error)
+            *error = QStringLiteral("This file was written by a newer version of the program.");
+        return false;
+    }
+    palettes.clear();
+    const QJsonArray list = root.value(QStringLiteral("palettes")).toArray();
+    for (const QJsonValue &value : list) {
+        Palette palette = Palette::fromJson(value.toObject());
+        if (palette.name.isEmpty())
+            palette.name = uniqueName(QStringLiteral("Palette"));
+        else if (indexOfName(palette.name) >= 0)
+            palette.name = uniqueName(palette.name);
+        if (indexOfId(palette.id) >= 0)
+            palette.id = Palette::create(palette.name).id;
+        palettes.append(palette);
+    }
+    return true;
+}
+
+bool Library::load(const QString &fileName, QString *error)
+{
+    QFile file(fileName);
+    if (!file.open(QIODevice::ReadOnly)) {
+        if (error)
+            *error = file.errorString();
+        return false;
+    }
+    return fromJson(file.readAll(), error);
+}
+
+bool Library::save(const QString &fileName, QString *error) const
+{
+    QDir().mkpath(QFileInfo(fileName).absolutePath());
+    QSaveFile file(fileName);
+    if (!file.open(QIODevice::WriteOnly)) {
+        if (error)
+            *error = file.errorString();
+        return false;
+    }
+    file.write(toJson());
+    if (!file.commit()) {
+        if (error)
+            *error = file.errorString();
+        return false;
+    }
+    return true;
+}
+
+} // namespace ojp

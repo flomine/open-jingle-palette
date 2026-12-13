@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Open Jingle Palette
+GenericName=Jingle Player
+GenericName[fr]=Lecteur de jingles
+Comment=Instant jingle player for radio studios
+Comment[fr]=Cartoucheur instantané pour studios de radio
+Exec=openjp
+Icon=io.github.flomine.OpenJinglePalette
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=jingle;radio;cart;soundboard;broadcast;

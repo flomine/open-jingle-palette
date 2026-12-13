@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include "Decoder.h"
+#include "RingBuffer.h"
+
+#include <atomic>
+#include <condition_variable>
+#include <cstdint>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <thread>
+
+namespace ojp {
+
+// One playable sound (a jingle file or a network stream).
+//
+// Each voice owns a decoding thread that keeps a small ring buffer filled
+// with ready-to-play samples, so that playback starts instantly when the
+// button is pressed. The audio thread only reads from the ring buffer and
+// never blocks.
+//
+// Control methods are called from the GUI thread; render() is called from
+// the audio thread.
+class Voice {
+public:
+    enum class State { Stopped, Playing, Paused };
+
+    Voice(std::string source, int sampleRate);
+    ~Voice();
+    Voice(const Voice &) = delete;
+    Voice &operator=(const Voice &) = delete;
+
+    const std::string &source() const { return m_source; }
+
+    // --- Control (GUI thread) ---
+    void play();            // start from the beginning, or resume if paused
+    void stop();            // stop immediately and rewind
+    void restart();         // rewind and play
+    void pause();
+    void resume();
+    void fadeOutAndStop(int milliseconds);
+    void setGain(float linear) { m_targetGain.store(linear); }
+    float gain() const { return m_targetGain.load(); }
+    void setLoop(bool loop) { m_loop.store(loop); }
+    bool loop() const { return m_loop.load(); }
+
+    // --- Status (any thread) ---
+    State state() const { return m_state.load(); }
+    bool isPlaying() const { return state() == State::Playing; }
+    bool isPaused() const { return state() == State::Paused; }
+    bool isActive() const { return state() != State::Stopped || m_pendingPlay.load(); }
+    bool isFadingOut() const { return m_fadingOut.load(); }
+    bool isLoaded() const { return m_loaded.load(); }
+    bool hasError() const { return m_failed.load(); }
+    std::string errorMessage() const;
+    bool isStream() const { return m_isStream; }
+    double duration() const { return m_duration.load(); }
+    double position() const;
+    double remaining() const;
+    // Returns true once after the sound reached its end by itself.
+    bool takeEnded() { return m_ended.exchange(false); }
+    // Returns and resets the peak levels measured since the last call.
+    void takePeak(float &left, float &right);
+
+    // --- Audio thread ---
+    void render(float *mix, unsigned frames);
+
+private:
+    void decodeLoop();
+    void wake();
+    bool startIfPrimed();
+
+    const std::string m_source;
+    const int m_sampleRate;
+    const bool m_isStream;
+
+    std::unique_ptr<Decoder> m_decoder;
+    RingBuffer m_ring;
+    std::thread m_thread;
+    std::mutex m_mutex;
+    std::condition_variable m_cv;
+    std::atomic<bool> m_quit{false};
+
+    // Shared state.
+    std::atomic<State> m_state{State::Stopped};
+    std::atomic<bool> m_pendingPlay{false};
+    std::atomic<bool> m_loop{false};
+    std::atomic<float> m_targetGain{1.0f};
+    std::atomic<bool> m_loaded{false};
+    std::atomic<bool> m_failed{false};
+    std::atomic<bool> m_ended{false};
+    std::atomic<bool> m_eof{false};
+    std::atomic<bool> m_needsRewind{false};
+    std::atomic<double> m_duration{0.0};
+    std::atomic<uint64_t> m_consumed{0}; // frames played since the last rewind
+    std::atomic<float> m_peakLeft{0.0f};
+    std::atomic<float> m_peakRight{0.0f};
+
+    // Rewind protocol: the GUI bumps m_resetEpoch, the audio thread
+    // acknowledges it once it no longer reads the ring buffer, then the
+    // decoding thread rewinds, refills the buffer and publishes m_primedEpoch.
+    std::atomic<uint32_t> m_resetEpoch{1};
+    std::atomic<uint32_t> m_audioAckEpoch{0};
+    std::atomic<uint32_t> m_primedEpoch{0};
+
+    // Fades.
+    std::atomic<int> m_fadeRequestFrames{0};
+    std::atomic<bool> m_cancelFade{false};
+    std::atomic<bool> m_fadingOut{false};
+
+    // Audio thread only.
+    float m_currentGain = 1.0f;
+    bool m_gainInitialised = false;
+    float m_fadeLevel = 1.0f;
+    float m_fadeStep = 0.0f;
+
+    mutable std::mutex m_errorMutex;
+    std::string m_error;
+};
+
+} // namespace ojp

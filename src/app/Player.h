@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#pragma once
+
+#include "audio/Engine.h"
+#include "model/Palette.h"
+
+#include <QDateTime>
+#include <QHash>
+#include <QObject>
+#include <QString>
+#include <QTimer>
+
+#include <memory>
+
+namespace ojp {
+
+class Voice;
+
+// Playback logic of the application: what happens when a button is pressed,
+// automatic mixing, time announce and stream playback. The GUI polls the
+// state after each tick() signal.
+class Player : public QObject {
+    Q_OBJECT
+public:
+    enum class SlotState { Empty, Missing, Loading, Ready, Playing, Paused, Error };
+
+    struct SlotInfo {
+        SlotState state = SlotState::Empty;
+        double position = 0.0;
+        double duration = 0.0;
+        bool fadingOut = false;
+        QString error;
+    };
+
+    struct DisplayInfo {
+        bool active = false;  // something is being counted down
+        QString title;
+        double remaining = 0.0;
+        double duration = 0.0;
+        bool looping = false;
+    };
+
+    enum class StreamState { Stopped, Connecting, Playing, Error };
+    enum class AnnounceState { Off, Armed, Signal, Jingle };
+
+    explicit Player(QObject *parent = nullptr);
+    ~Player() override;
+
+    // --- Audio output ---
+    bool startAudio(const QString &deviceName, QString *message = nullptr);
+    QString deviceName() const;
+    bool isSilentOutput() const;
+    void setMasterVolume(int percent);
+    int masterVolume() const { return m_masterVolume; }
+    void takeMasterPeak(float &left, float &right);
+
+    // --- Palette ---
+    void setPalette(const Palette &palette);
+    const Palette &palette() const { return m_palette; }
+    SlotInfo slotInfo(int slot) const;
+    bool isSlotActive(int slot) const;
+
+    // --- Modes ---
+    void setAutoMix(bool on) { m_autoMix = on; }
+    bool autoMix() const { return m_autoMix; }
+    void setAutoRepeat(bool on);
+    bool autoRepeat() const { return m_autoRepeat; }
+    void setTouchPlay(bool on);
+    bool touchPlay() const { return m_touchPlay; }
+    void setFadeMilliseconds(int ms) { m_fadeMs = ms; }
+    int fadeMilliseconds() const { return m_fadeMs; }
+
+    // --- Buttons ---
+    // Mouse/key press on a button: start, restart or stop depending on modes.
+    void press(int slot);
+    // Mouse/key release: stops the jingle in touch-play mode.
+    void release(int slot);
+    void togglePause(int slot);
+    void stopSlot(int slot);
+    void stopAll();
+
+    DisplayInfo displayInfo() const;
+
+    // --- Time announce ---
+    struct AnnounceSettings {
+        int minute = 59;
+        int second = 55;
+        int jingleDelay = 4;   // seconds between the signal and the jingle
+        QString signalPath;    // time signal sound
+        Jingle jingle;         // optional jingle played after the signal
+        bool fadeStream = false;
+        bool everyHour = false;
+    };
+    void setAnnounceSettings(const AnnounceSettings &settings);
+    const AnnounceSettings &announceSettings() const { return m_announce; }
+    void setAnnounceArmed(bool armed);
+    AnnounceState announceState() const { return m_announceState; }
+    QDateTime nextAnnounce() const { return m_nextAnnounce; }
+
+    // --- Network stream ---
+    void playStream(const QString &url);
+    void stopStream();
+    StreamState streamState() const;
+    QString streamError() const;
+
+    // Used by tests to drive time.
+    void setClockOverride(const QDateTime &now) { m_clockOverride = now; }
+    void poll();
+
+signals:
+    void tick();
+    void announceStateChanged();
+
+private:
+    struct Entry {
+        std::shared_ptr<Voice> voice;
+        QString source;
+        QString title;
+        bool missing = false;
+    };
+
+    QString keyFor(int slot) const;
+    Entry *entryFor(const QString &key);
+    const Entry *entryFor(const QString &key) const;
+    Entry *ensureEntry(const QString &key, const Jingle &jingle);
+    void releaseEntry(const QString &key);
+    void applyJingle(Entry &entry, const Jingle &jingle);
+    void syncPalette();
+    void finishAnnounce();
+    void startKey(const QString &key, bool fadeOthers);
+    void fadeOutOthers(const QString &keepKey);
+    void noteStarted(const QString &key);
+    bool isJingleKey(const QString &key) const;
+    QDateTime now() const;
+    QDateTime computeNextAnnounce(const QDateTime &from) const;
+    void pollAnnounce();
+
+    Engine m_engine;
+    QTimer m_timer;
+    Palette m_palette;
+    QHash<QString, Entry> m_entries;
+    QStringList m_startOrder; // most recent last
+    QString m_streamUrl;
+    QString m_streamError;
+
+    bool m_autoMix = false;
+    bool m_autoRepeat = false;
+    bool m_touchPlay = false;
+    int m_fadeMs = 1500;
+    int m_masterVolume = 100;
+
+    AnnounceSettings m_announce;
+    AnnounceState m_announceState = AnnounceState::Off;
+    QDateTime m_nextAnnounce;
+    QDateTime m_jingleAt;
+    QDateTime m_clockOverride;
+};
+
+} // namespace ojp
