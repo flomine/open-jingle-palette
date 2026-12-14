@@ -3,6 +3,7 @@
 
 #include "TestUtils.h"
 #include "app/UpdateChecker.h"
+#include "model/Collect.h"
 #include "model/LegacyImport.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
@@ -361,6 +362,78 @@ private slots:
         QCOMPARE(project.library.hot.jingles[0].path, door2);
         QCOMPARE(jingles[3].path, QStringLiteral("/old/gone.wav"));
         QCOMPARE(findMissingSounds(project).size(), 1);
+    }
+
+    void collectProject()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto write = [&](const QString &relative, const QByteArray &content) {
+            const QString path = dir.filePath(relative);
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            QFile file(path);
+            const bool opened = file.open(QIODevice::WriteOnly);
+            file.write(content);
+            return opened ? path : QString();
+        };
+        const QString a = write(QStringLiteral("disk1/door.wav"), QByteArray(1000, 'a'));
+        const QString b = write(QStringLiteral("disk2/door.wav"), QByteArray(2000, 'b')); // same name, other sound
+        const QString c = write(QStringLiteral("disk2/music.mp3"), QByteArray(3000, 'c'));
+        const QString inside = write(QStringLiteral("show/Sounds/here.wav"), QByteArray(500, 'd'));
+        const QString twin = write(QStringLiteral("show/Sounds/music.mp3"), QByteArray(3000, 'c')); // same content as c
+        QVERIFY(!a.isEmpty() && !b.isEmpty() && !c.isEmpty() && !inside.isEmpty() && !twin.isEmpty());
+
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("P")));
+        auto &jingles = project.library.palettes[0].jingles;
+        jingles[0].path = a;
+        jingles[1].path = b;
+        jingles[2].path = c;
+        jingles[3].path = a; // used twice
+        jingles[4].path = inside;
+        jingles[5].path = QStringLiteral("http://x.org/live");
+        jingles[6].path = dir.filePath(QStringLiteral("gone.wav"));
+        project.library.hot.jingles[0].path = b;
+
+        const QString folder = dir.filePath(QStringLiteral("show/Sounds"));
+        const CollectPlan plan = planCollect(project, folder);
+        QCOMPARE(plan.items.size(), 4); // a, b, c, inside: each once
+        QCOMPARE(plan.missing, QStringList{dir.filePath(QStringLiteral("gone.wav"))});
+        QCOMPARE(plan.copyCount(), 2); // c is already there with the same content, inside stays
+        QCOMPARE(plan.bytesToCopy, qint64(3000));
+        QCOMPARE(plan.items[0].target, folder + QStringLiteral("/door.wav"));
+        QCOMPARE(plan.items[1].target, folder + QStringLiteral("/door (2).wav")); // name clash
+        QCOMPARE(plan.items[2].target, twin);
+        QVERIFY(!plan.items[2].needsCopy);
+        QCOMPARE(plan.items[3].target, inside);
+
+        int calls = 0;
+        const CollectResult result = runCollect(plan, [&](int, int) { ++calls; return true; });
+        QCOMPARE(result.copied, 2);
+        QVERIFY(result.errors.isEmpty());
+        QVERIFY(!result.cancelled);
+        QVERIFY(calls >= 2);
+        QVERIFY(QFileInfo(folder + QStringLiteral("/door.wav")).size() == 1000);
+        QVERIFY(QFileInfo(folder + QStringLiteral("/door (2).wav")).size() == 2000);
+
+        // a (2 buttons), b (a button and a hot jingle) and c (it uses the identical copy) change.
+        QCOMPARE(applyCollect(project, plan), 5);
+        QCOMPARE(jingles[0].path, folder + QStringLiteral("/door.wav"));
+        QCOMPARE(jingles[3].path, folder + QStringLiteral("/door.wav"));
+        QCOMPARE(jingles[1].path, folder + QStringLiteral("/door (2).wav"));
+        QCOMPARE(project.library.hot.jingles[0].path, folder + QStringLiteral("/door (2).wav"));
+        QCOMPARE(jingles[2].path, twin);
+        QCOMPARE(jingles[4].path, inside);
+        QCOMPARE(jingles[5].path, QStringLiteral("http://x.org/live"));
+        QCOMPARE(project.soundRoot, folder);
+
+        // Cancelling stops before the next copy and nothing is overwritten.
+        QTemporaryDir other;
+        const CollectPlan second = planCollect(project, other.filePath(QStringLiteral("Sounds")));
+        QVERIFY(second.copyCount() > 0);
+        const CollectResult cancelled = runCollect(second, [](int, int) { return false; });
+        QVERIFY(cancelled.cancelled);
+        QCOMPARE(cancelled.copied, 0);
     }
 
     void relinkMovedFolder()

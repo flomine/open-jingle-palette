@@ -57,6 +57,8 @@ Set for each button and heard live while adjusting them:
 - The **sound folder** of a project makes the paths of its sounds relative, so the project
   can be moved to another computer or operating system together with its sounds
 - Recent projects list; the last project opens again at start-up
+- **Collect sounds**: copies every sound of the project into a `Sounds` folder next to the
+  project file, to carry a complete show in one folder
 - **Missing sounds** window: lists the sounds that cannot be found and relinks them by
   searching a folder (by name, then by size and content fingerprint) or by pointing to one
   file, which also relinks the other sounds of the same moved folder

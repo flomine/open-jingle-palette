@@ -60,6 +60,29 @@ Si plusieurs fichiers portent le même nom et que rien ne permet de les distingu
 programme ne devine pas : utilisez **Désigner…**. Rien ne change avant de cliquer sur
 **Relocaliser**.
 
+## Rassembler les sons
+
+Pour emporter un spectacle complet dans un seul dossier, utilisez **Rassembler les sons…**
+dans l'onglet Projet. Le projet doit d'abord avoir été enregistré. Le programme copie
+chaque fichier son utilisé par le projet dans un dossier **Sounds** à côté du fichier de
+projet, puis fait de ce dossier le dossier des sons du projet. Ensuite, le dossier du
+projet seul (le fichier `.ojp` et `Sounds`) est tout le spectacle : copiez-le sur une clé
+USB ou un autre ordinateur et ouvrez-le.
+
+- Chaque fichier est copié une seule fois, même si plusieurs boutons l'utilisent. Deux
+  fichiers différents de même nom reçoivent « (2) », « (3) »… dans la copie.
+- Un son déjà présent dans le dossier **Sounds**, ou qui y a une copie identique, n'est pas
+  recopié.
+- Les fichiers d'origine ne sont pas touchés, et rien n'est écrasé.
+- Le programme affiche la taille à copier avant de commencer, vérifie la place libre, et
+  peut être annulé ; dans ce cas, ou si un fichier ne peut pas être copié, le projet reste
+  inchangé.
+- Les sons introuvables restent tels quels (voir *Les sons manquants* plus haut) ; les
+  flux web ne sont pas copiés.
+
+Les sons du top horaire (le signal et le jingle joué après) sont des réglages du programme
+et non du projet : ils ne sont pas rassemblés.
+
 ## Ce que contient un projet
 
 - toutes les palettes, avec la taille de leur grille, et les jingles permanents ;

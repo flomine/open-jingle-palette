@@ -93,7 +93,7 @@ A show becomes a self-contained project that can be moved to another computer.
       searches a chosen folder for them, by name, then by size and content
       fingerprint to tell apart files with the same name; one choice can relink all
       the files of a moved folder at once
-- [ ] **Collect project:** copy every sound used by the project into its folder, to
+- [x] **Collect project:** copy every sound used by the project into its folder, to
       carry a complete show in one folder
 - [x] Import the current palettes into a first project (migration from 1.1)
 

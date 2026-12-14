@@ -16,6 +16,7 @@
 
 #ifdef OJP_HAVE_MIDI
 #include "MidiDialog.h"
+#include "model/Collect.h"
 #include "RelinkDialog.h"
 #include "app/MidiInput.h"
 #endif
@@ -39,9 +40,11 @@
 #include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
+#include <QProgressDialog>
 #include <QPushButton>
 #include <QShortcut>
 #include <QSlider>
+#include <QStorageInfo>
 #include <QSpinBox>
 #include <QStatusBar>
 #include <QTabWidget>
@@ -347,6 +350,11 @@ QWidget *MainWindow::buildProjectTab()
     missing->setFocusPolicy(Qt::NoFocus);
     connect(missing, &QPushButton::clicked, this, &MainWindow::relinkMissing);
     layout->addWidget(missing);
+    auto *collect = new QPushButton(tr("Collect sounds…"), page);
+    collect->setToolTip(tr("Copy every sound of the project into a Sounds folder next to the project file"));
+    collect->setFocusPolicy(Qt::NoFocus);
+    connect(collect, &QPushButton::clicked, this, &MainWindow::collectSounds);
+    layout->addWidget(collect);
 
     layout->addWidget(new QLabel(tr("Recent projects"), page));
     m_recentProjects = new QListWidget(page);
@@ -830,6 +838,64 @@ void MainWindow::relinkMissing()
     const int count = applyRelinks(m_project, dialog.changes());
     paletteChanged();
     showMessage(tr("%n button(s) relinked.", nullptr, count));
+}
+
+void MainWindow::collectSounds()
+{
+    if (m_project.fileName.isEmpty()) {
+        QMessageBox::information(this, windowTitle(),
+                                 tr("Save the palettes as a project first (“Save as…”): the sounds are gathered "
+                                    "next to the project file."));
+        return;
+    }
+    if (refuseIfAnyOnAir())
+        return;
+    const QString projectFolder = QFileInfo(m_project.fileName).absolutePath();
+    const CollectPlan plan = planCollect(m_project, projectFolder + QStringLiteral("/Sounds"));
+    if (plan.items.isEmpty()) {
+        QMessageBox::information(this, windowTitle(), tr("This project has no sound file to collect."));
+        return;
+    }
+    const QStorageInfo storage(projectFolder);
+    if (storage.isValid() && storage.bytesAvailable() >= 0 && storage.bytesAvailable() < plan.bytesToCopy) {
+        QMessageBox::warning(this, windowTitle(),
+                             tr("There is not enough free space for the %1 to copy (%2 available).")
+                                 .arg(QLocale().formattedDataSize(plan.bytesToCopy),
+                                      QLocale().formattedDataSize(storage.bytesAvailable())));
+        return;
+    }
+    QString question = tr("Copy %n sound(s) (%1) into %2? The sounds already there are not copied again, and the "
+                          "original files are left in place.", nullptr, plan.copyCount())
+                           .arg(QLocale().formattedDataSize(plan.bytesToCopy), QDir::toNativeSeparators(plan.folder));
+    if (!plan.missing.isEmpty())
+        question += QLatin1Char('\n') + tr("%n sound(s) cannot be found and will stay as they are.", nullptr,
+                                          static_cast<int>(plan.missing.size()));
+    if (QMessageBox::question(this, windowTitle(), question) != QMessageBox::Yes)
+        return;
+
+    QProgressDialog progress(tr("Copying the sounds…"), tr("Cancel"), 0, plan.copyCount(), this);
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(0);
+    const CollectResult result = runCollect(plan, [&progress](int done, int) {
+        progress.setValue(done);
+        QCoreApplication::processEvents();
+        return !progress.wasCanceled();
+    });
+    progress.close();
+    if (result.cancelled) {
+        showMessage(tr("Collecting stopped: %n file(s) copied, the project was not changed.", nullptr, result.copied));
+        return;
+    }
+    if (!result.errors.isEmpty()) {
+        QMessageBox::warning(this, windowTitle(),
+                             tr("These files could not be copied, so the project was not changed:") + QLatin1Char('\n')
+                                 + result.errors.join(QLatin1Char('\n')));
+        return;
+    }
+    const int count = applyCollect(m_project, plan);
+    paletteChanged();
+    updateProjectWidgets();
+    showMessage(tr("%n button(s) now use the sounds of the project folder.", nullptr, count));
 }
 
 void MainWindow::chooseSoundRoot(bool none)

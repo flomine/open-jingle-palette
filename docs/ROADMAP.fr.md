@@ -102,7 +102,7 @@ Un spectacle devient un projet autonome, qu'on peut déplacer sur un autre ordin
       et les cherche dans un dossier choisi, par nom, puis par taille et empreinte du
       contenu pour distinguer les fichiers homonymes ; un seul choix peut relocaliser
       tous les fichiers d'un dossier déplacé
-- [ ] **Rassembler le projet :** copier tous les sons utilisés dans le dossier du projet,
+- [x] **Rassembler le projet :** copier tous les sons utilisés dans le dossier du projet,
       pour emporter un spectacle complet dans un seul dossier
 - [x] Importer les palettes actuelles dans un premier projet (migration depuis la 1.1)
 

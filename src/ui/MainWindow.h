@@ -69,6 +69,8 @@ private:
     void chooseSoundRoot(bool none);
     // Lists the sounds that cannot be found and helps to find them again.
     void relinkMissing();
+    // Copies every sound of the project into a Sounds folder next to the project file.
+    void collectSounds();
     void updateProjectWidgets();
     // Stops here, with a message, if a sound is playing.
     bool refuseIfAnyOnAir();

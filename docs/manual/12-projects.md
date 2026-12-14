@@ -54,6 +54,27 @@ with missing sounds.
 If several files have the same name and nothing tells them apart, the program does not
 guess: use **Locate…**. Nothing changes until you click **Relink**.
 
+## Collecting the sounds
+
+To carry a complete show in one folder, use **Collect sounds…** in the Project tab. The
+project must have been saved first. The program copies every sound file the project
+uses into a **Sounds** folder next to the project file, then makes that folder the sound
+folder of the project. After that, the project folder alone (the `.ojp` file and
+`Sounds`) is the whole show: copy it to a USB stick or another computer and open it.
+
+- Each file is copied once, even if several buttons use it. Two different files with the
+  same name get "(2)", "(3)"… in the copy.
+- A sound that is already in the **Sounds** folder, or that has an identical copy there, is
+  not copied again.
+- The original files are not touched, and nothing is overwritten.
+- The program shows the size to copy before it starts, checks the free space, and can be
+  cancelled; in that case, or if a file cannot be copied, the project is left unchanged.
+- Sounds that cannot be found stay as they are (see *Missing sounds* above); web streams
+  are not copied.
+
+The time announce sounds (the time signal and the jingle played after it) are program
+settings, not part of the project, so they are not collected.
+
 ## What a project holds
 
 - all the palettes, with the size of their grid, and the hot jingles;
