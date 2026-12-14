@@ -12,7 +12,8 @@ la [feuille de route](ROADMAP.fr.md).
 - Palettes de 1 à 12 rangées de boutons (5 rangées de 6 par défaut), autant de palettes
   que nécessaire, changées d'un clic ou avec Page précédente / Page suivante ; ajout,
   insertion et suppression de rangées et
-  de colonnes (3 à 10 colonnes)
+  de colonnes (3 à 10 colonnes) ; une rangée ou colonne
+  avec des sons n'est supprimée qu'après les avoir déplacés vers des boutons libres
 - **Jingles permanents** : une ou deux rangées de boutons qui restent disponibles quelle
   que soit la palette affichée
 - Libellé et couleur personnalisés pour chaque bouton ; choix de la police et de la taille

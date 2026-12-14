@@ -1008,18 +1008,30 @@ void MainWindow::deleteRow(int row)
         showMessage(tr("A palette has at least one row."));
         return;
     }
-    // A row holding sounds is never deleted.
-    const QVector<int> assigned = palette.assignedInRow(row);
-    if (!assigned.isEmpty()) {
-        QMessageBox::information(this, windowTitle(),
-                                 tr("Row %1 cannot be deleted: %n button(s) assigned (%2).", nullptr,
-                                    static_cast<int>(assigned.size()))
-                                     .arg(row + 1)
-                                     .arg(buttonNumbers(assigned)));
-        return;
-    }
     if (!gridChangeAllowed())
         return;
+    // A row holding sounds is never deleted before its sounds have been moved.
+    const QVector<int> assigned = palette.assignedInRow(row);
+    if (!assigned.isEmpty()) {
+        const int count = static_cast<int>(assigned.size());
+        Palette moved = palette;
+        if (!moved.freeRow(row)) {
+            QMessageBox::information(this, windowTitle(),
+                                     tr("Row %1 cannot be deleted: %n button(s) assigned (%2), and there are not "
+                                        "enough free buttons to move them.", nullptr, count)
+                                         .arg(row + 1)
+                                         .arg(buttonNumbers(assigned)));
+            return;
+        }
+        if (QMessageBox::question(this, windowTitle(),
+                                  tr("Row %1 holds %n sound(s) (button(s) %2). Move them to free buttons and "
+                                     "delete the row?", nullptr, count)
+                                      .arg(row + 1)
+                                      .arg(buttonNumbers(assigned)))
+            != QMessageBox::Yes)
+            return;
+        palette = moved;
+    }
     palette.removeRow(row);
     buildGrid(palette.rows, palette.columns);
     paletteChanged();
@@ -1045,17 +1057,29 @@ void MainWindow::deleteColumn(int column)
         showMessage(tr("A palette has at least %1 columns.").arg(Palette::kMinColumns));
         return;
     }
-    const QVector<int> assigned = palette.assignedInColumn(column);
-    if (!assigned.isEmpty()) {
-        QMessageBox::information(this, windowTitle(),
-                                 tr("Column %1 cannot be deleted: %n button(s) assigned (%2).", nullptr,
-                                    static_cast<int>(assigned.size()))
-                                     .arg(column + 1)
-                                     .arg(buttonNumbers(assigned)));
-        return;
-    }
     if (!gridChangeAllowed())
         return;
+    const QVector<int> assigned = palette.assignedInColumn(column);
+    if (!assigned.isEmpty()) {
+        const int count = static_cast<int>(assigned.size());
+        Palette moved = palette;
+        if (!moved.freeColumn(column)) {
+            QMessageBox::information(this, windowTitle(),
+                                     tr("Column %1 cannot be deleted: %n button(s) assigned (%2), and there are "
+                                        "not enough free buttons to move them.", nullptr, count)
+                                         .arg(column + 1)
+                                         .arg(buttonNumbers(assigned)));
+            return;
+        }
+        if (QMessageBox::question(this, windowTitle(),
+                                  tr("Column %1 holds %n sound(s) (button(s) %2). Move them to free buttons and "
+                                     "delete the column?", nullptr, count)
+                                      .arg(column + 1)
+                                      .arg(buttonNumbers(assigned)))
+            != QMessageBox::Yes)
+            return;
+        palette = moved;
+    }
     palette.removeColumn(column);
     buildGrid(palette.rows, palette.columns);
     paletteChanged();

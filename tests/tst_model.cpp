@@ -138,6 +138,42 @@ private slots:
         QVERIFY(!p.removeColumn(0));
     }
 
+    void freeLineBeforeDelete()
+    {
+        Palette p = Palette::create(QStringLiteral("Free"));
+        p.jingles[18].path = QStringLiteral("/x.wav"); // row 3, column 0
+        p.jingles[21].path = QStringLiteral("/y.wav"); // row 3, column 3
+        p.jingles[24].path = QStringLiteral("/z.wav"); // row 4, column 0 (in the way)
+        QVERIFY(p.freeRow(3));
+        QVERIFY(p.assignedInRow(3).isEmpty());
+        // The nearest free buttons after the row are used, in order.
+        QCOMPARE(p.jingles[25].path, QStringLiteral("/x.wav"));
+        QCOMPARE(p.jingles[26].path, QStringLiteral("/y.wav"));
+        QCOMPARE(p.jingles[24].path, QStringLiteral("/z.wav"));
+        QVERIFY(p.removeRow(3));
+        QCOMPARE(p.rows, 4);
+        QCOMPARE(p.jingles.size(), 24);
+
+        // Columns, wrapping around at the end of the palette.
+        Palette q = Palette::create(QStringLiteral("Free2"));
+        q.jingles[5].path = QStringLiteral("/a.wav");  // row 0, column 5
+        q.jingles[29].path = QStringLiteral("/b.wav"); // row 4, column 5
+        QVERIFY(q.freeColumn(5));
+        QVERIFY(q.assignedInColumn(5).isEmpty());
+        QCOMPARE(q.jingles[0].path, QStringLiteral("/a.wav")); // wrapped around, order kept
+        QCOMPARE(q.jingles[1].path, QStringLiteral("/b.wav"));
+
+        // Not enough room: nothing changes.
+        Palette full = Palette::create(QStringLiteral("Full"));
+        full.setGrid(1, 3);
+        for (Jingle &jingle : full.jingles)
+            jingle.path = QStringLiteral("/f.wav");
+        const Palette before = full;
+        QVERIFY(!full.freeColumn(1));
+        QCOMPARE(full.jingles, before.jingles);
+        QVERIFY(!full.freeRow(5));
+    }
+
     void gridRoundTripAndOldFiles()
     {
         Library library;

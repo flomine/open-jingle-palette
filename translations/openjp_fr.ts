@@ -345,7 +345,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="298"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1266"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1290"/>
         <source>Time announce</source>
         <translation>Top horaire</translation>
     </message>
@@ -401,7 +401,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="347"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1255"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1279"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
@@ -437,7 +437,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="392"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1531"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1555"/>
         <source>Not connected</source>
         <translation>Non connecté</translation>
     </message>
@@ -856,150 +856,134 @@
         <source>A palette has at least one row.</source>
         <translation>Une palette a au moins une rangée.</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="1015"/>
-        <source>Row %1 cannot be deleted: %n button(s) assigned (%2).</source>
-        <translation>
-            <numerusform>La rangée %1 ne peut pas être supprimée : %n bouton est affecté (%2).</numerusform>
-            <numerusform>La rangée %1 ne peut pas être supprimée : %n boutons sont affectés (%2).</numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1031"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1043"/>
         <source>A palette has at most %1 columns.</source>
         <translation>Une palette a au plus %1 colonnes.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1045"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1057"/>
         <source>A palette has at least %1 columns.</source>
         <translation>Une palette a au moins %1 colonnes.</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="1051"/>
-        <source>Column %1 cannot be deleted: %n button(s) assigned (%2).</source>
-        <translation>
-            <numerusform>La colonne %1 ne peut pas être supprimée : %n bouton est affecté (%2).</numerusform>
-            <numerusform>La colonne %1 ne peut pas être supprimée : %n boutons sont affectés (%2).</numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1072"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1096"/>
         <source>Assign to button %1</source>
         <translation>Affecter au bouton %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1102"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1126"/>
         <source>Not enough free buttons: %1 of %2 files assigned.</source>
         <translation>Pas assez de boutons libres : %1 fichiers affectés sur %2.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1130"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1154"/>
         <source>Start position</source>
         <translation>Point de départ</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1131"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1155"/>
         <source>Start “%1” after this many seconds (loops also come back here):</source>
         <translation>Démarrer « %1 » après ce nombre de secondes (les boucles reviennent aussi ici) :</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1164"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1188"/>
         <source>Label</source>
         <translation>Libellé</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1165"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1189"/>
         <source>Text shown on the button (leave empty to show the file name):</source>
         <translation>Texte affiché sur le bouton (laisser vide pour afficher le nom du fichier) :</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1215"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1239"/>
         <source>“%1” will play after the time signal.</source>
         <translation>« %1 » sera joué après le signal horaire.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1253"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1277"/>
         <source>Built-in pips</source>
         <translation>Bips intégrés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1269"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1293"/>
         <source>Ready for %1</source>
         <translation>Prêt pour %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1273"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1523"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1297"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1547"/>
         <source>Time signal on air</source>
         <translation>Top horaire à l’antenne</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1286"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1310"/>
         <source>Enter the address of the stream, for example http://example.org:8000/live</source>
         <translation>Saisissez l’adresse du flux, par exemple http://example.org:8000/live</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1345"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1369"/>
         <source>The new language will be used after a restart.</source>
         <translation>La nouvelle langue sera utilisée au prochain démarrage.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1479"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1503"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1482"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1506"/>
         <source>REP</source>
         <translation>REL</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1485"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1509"/>
         <source>HOLD</source>
         <translation>MAINT</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1514"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1538"/>
         <source>Week %1</source>
         <translation>Semaine %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1520"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1544"/>
         <source>Time signal at %1</source>
         <translation>Top horaire à %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1538"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1562"/>
         <source>Connecting…</source>
         <translation>Connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1539"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1563"/>
         <source>Stream: connecting…</source>
         <translation>Flux : connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1542"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1566"/>
         <source>Playing</source>
         <translation>Lecture en cours</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1543"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1567"/>
         <source>Stream on air</source>
         <translation>Flux à l’antenne</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1546"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1570"/>
         <source>Connection failed: %1</source>
         <translation>Échec de la connexion : %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1547"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1571"/>
         <source>Stream error</source>
         <translation>Erreur de flux</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1567"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1591"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Du son est à l’antenne. Quitter quand même ?</translation>
     </message>
@@ -1013,18 +997,50 @@
         <source>Stop here (%1)</source>
         <translation>Arrêter ici (%1)</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/ui/MainWindow.cpp" line="1020"/>
+        <source>Row %1 cannot be deleted: %n button(s) assigned (%2), and there are not enough free buttons to move them.</source>
+        <translation>
+            <numerusform>La rangée %1 ne peut pas être supprimée : %n bouton est affecté (%2) et il n’y a pas assez de boutons libres pour le déplacer.</numerusform>
+            <numerusform>La rangée %1 ne peut pas être supprimée : %n boutons sont affectés (%2) et il n’y a pas assez de boutons libres pour les déplacer.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/MainWindow.cpp" line="1027"/>
+        <source>Row %1 holds %n sound(s) (button(s) %2). Move them to free buttons and delete the row?</source>
+        <translation>
+            <numerusform>La rangée %1 contient %n son (bouton %2). Le déplacer vers un bouton libre et supprimer la rangée ?</numerusform>
+            <numerusform>La rangée %1 contient %n sons (boutons %2). Les déplacer vers des boutons libres et supprimer la rangée ?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/MainWindow.cpp" line="1068"/>
+        <source>Column %1 cannot be deleted: %n button(s) assigned (%2), and there are not enough free buttons to move them.</source>
+        <translation>
+            <numerusform>La colonne %1 ne peut pas être supprimée : %n bouton est affecté (%2) et il n’y a pas assez de boutons libres pour le déplacer.</numerusform>
+            <numerusform>La colonne %1 ne peut pas être supprimée : %n boutons sont affectés (%2) et il n’y a pas assez de boutons libres pour les déplacer.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/MainWindow.cpp" line="1075"/>
+        <source>Column %1 holds %n sound(s) (button(s) %2). Move them to free buttons and delete the column?</source>
+        <translation>
+            <numerusform>La colonne %1 contient %n son (bouton %2). Le déplacer vers un bouton libre et supprimer la colonne ?</numerusform>
+            <numerusform>La colonne %1 contient %n sons (boutons %2). Les déplacer vers des boutons libres et supprimer la colonne ?</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1146"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1170"/>
         <source>End position</source>
         <translation>Point de fin</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1147"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1171"/>
         <source>Stop “%1” at this many seconds from the beginning of the file (0: play to the end):</source>
         <translation>Arrêter « %1 » à ce nombre de secondes depuis le début du fichier (0 : jouer jusqu’au bout) :</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1153"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1177"/>
         <source>The end position must come after the start position.</source>
         <translation>Le point de fin doit être après le point de départ.</translation>
     </message>

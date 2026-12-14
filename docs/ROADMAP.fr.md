@@ -63,7 +63,7 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       suivantes se décalent avec elle
 - [x] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
       les petits portables
-- [ ] **Sécurité :** une rangée ou une colonne qui contient au moins un son affecté ne
+- [x] **Sécurité :** une rangée ou une colonne qui contient au moins un son affecté ne
       peut pas être supprimée. Le programme indique les boutons concernés (« Rangée 4 :
       boutons 19 et 22 affectés ») et propose d'abord de les déplacer vers des boutons
       libres

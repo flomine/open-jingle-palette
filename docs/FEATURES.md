@@ -9,7 +9,8 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 
 - Palettes of 1 to 12 rows of buttons (5 rows of 6 by default), as many palettes as you
   like, switched with one click or with Page Up / Page Down; add, insert and delete rows and
-  columns (3 to 10 columns)
+  columns (3 to 10 columns); a row or column
+  with sounds is only deleted after moving them to free buttons
 - **Hot jingles**: one or two rows of buttons that stay available whatever the palette
 - Custom label and colour for each button; choice of the label font and size, of the
   button numbers and of the jingle lengths shown on the buttons

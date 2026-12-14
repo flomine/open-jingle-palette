@@ -86,6 +86,12 @@ struct Palette {
     QVector<int> assignedInRow(int row) const;
     // The same for columns: the columns from `at` on move to the right, and
     // there are from kMinColumns to kMaxColumns of them.
+    // Moves the sounds of a row or column to free buttons elsewhere in the
+    // palette (the nearest ones, going down then wrapping around), so that
+    // the row or column can be deleted. Returns false, and changes nothing,
+    // if there are not enough free buttons.
+    bool freeRow(int row);
+    bool freeColumn(int column);
     bool insertColumn(int at);
     bool removeColumn(int column);
     QVector<int> assignedInColumn(int column) const;

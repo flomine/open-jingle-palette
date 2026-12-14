@@ -29,9 +29,11 @@ To work in the middle of the palette, right-click a button and use its **Row** o
 **Column** submenu: insert before or after it, or delete it. The following rows or
 columns move with it, and the buttons keep their settings.
 
-A row or column that holds at least one sound is never deleted: the program names the
-buttons in the way (for example "Row 4 cannot be deleted: 2 buttons assigned (19, 22)").
-Clear them first. The grid does not change while a sound of the palette is playing.
+A row or column that holds sounds is never deleted with its sounds. The program names
+the buttons in the way (for example "Row 4 holds 2 sounds (buttons 19, 22)") and offers
+to move them to free buttons, the nearest ones after the row or column, before deleting
+it. If there are not enough free buttons, nothing changes. The grid does not change while
+a sound of the palette is playing.
 
 Buttons are numbered row by row, so inserting or deleting a row or column changes the
 number of the buttons that follow, which matters for MIDI bindings.

@@ -204,6 +204,57 @@ QVector<int> Palette::assignedInRow(int row) const
     return found;
 }
 
+namespace {
+
+// Moves the jingles at `line` to free slots outside of it.
+bool moveOut(QVector<Jingle> &jingles, const QVector<int> &line)
+{
+    QVector<int> assigned;
+    for (int slot : line) {
+        if (!jingles[slot].isEmpty())
+            assigned.append(slot);
+    }
+    if (assigned.isEmpty())
+        return true;
+    // Free slots, starting after the last slot of the line and wrapping around.
+    QVector<int> free;
+    const int total = jingles.size();
+    for (int step = 1; step <= total; ++step) {
+        const int slot = (line.last() + step) % total;
+        if (jingles[slot].isEmpty() && !line.contains(slot))
+            free.append(slot);
+    }
+    if (free.size() < assigned.size())
+        return false;
+    for (int i = 0; i < assigned.size(); ++i) {
+        jingles[free[i]] = jingles[assigned[i]];
+        jingles[assigned[i]] = Jingle();
+    }
+    return true;
+}
+
+} // namespace
+
+bool Palette::freeRow(int row)
+{
+    if (row < 0 || row >= rows)
+        return false;
+    QVector<int> line;
+    for (int column = 0; column < columns; ++column)
+        line.append(row * columns + column);
+    return moveOut(jingles, line);
+}
+
+bool Palette::freeColumn(int column)
+{
+    if (column < 0 || column >= columns)
+        return false;
+    QVector<int> line;
+    for (int row = 0; row < rows; ++row)
+        line.append(row * columns + column);
+    return moveOut(jingles, line);
+}
+
 bool Palette::insertColumn(int at)
 {
     if (columns >= kMaxColumns)
