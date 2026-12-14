@@ -126,7 +126,12 @@ AppImage and a zip of the Windows version attached.
 
 ### Windows
 
-The simplest way is [MSYS2](https://www.msys2.org) with the UCRT64 environment:
+Ready-made downloads are attached to each release: an installer
+(`OpenJinglePalette-<version>-setup.exe`) and a portable zip. The installer is not
+signed yet, so Windows SmartScreen may warn about it: choose *More info*, then
+*Run anyway*.
+
+To build it yourself, the simplest way is [MSYS2](https://www.msys2.org) with the UCRT64 environment:
 
 ```sh
 pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,qt6-base,qt6-tools,qt6-svg,qt6-translations,ffmpeg,soundtouch,rtmidi}
@@ -136,7 +141,8 @@ windeployqt6 build/openjp.exe
 ```
 
 Every push to GitHub also builds a ready-to-run Windows folder (see the *Actions* tab),
-and releases include it as a zip.
+and releases include it as a zip and as an installer made with
+[Inno Setup](https://jrsoftware.org/isinfo.php) (`packaging/windows/openjp.iss`).
 
 ## Where the data is stored
 

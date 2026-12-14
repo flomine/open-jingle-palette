@@ -1,0 +1,248 @@
+# Roadmap
+
+This roadmap describes where Open Jingle Palette is heading. It is meant both for
+radio studios and for theatre companies, who need to run the sound of a show from
+a cue list with no room for mistakes.
+
+Versions follow [semantic versioning](https://semver.org): a minor version (1.x)
+adds features and always opens files made by earlier 1.x versions; a patch version
+(1.x.y) only fixes bugs; 2.0 will only come if a change breaks compatibility.
+
+Status: ✅ done · 🚧 in progress · ⬜ planned
+
+---
+
+## 1.0 — First public release
+
+The full feature set of Jingle Palette 4.4.5, plus the additions below, tested on
+real hardware. Pre-releases are published as `1.0.0-beta.N`.
+
+### Already in the code ✅
+
+- Palettes of 30 buttons, palette list, import of Jingle Palette `palette.ini` files
+- Auto mix, auto repeat, touch play; loop, pause and resume
+- Per-button play mode and no-stop protection
+- Per-button start position
+- Per-button effects: volume, 7-band equalizer, reverb, tempo, pitch and rate
+- Custom colours and labels, label font and size settings
+- Hot jingles (one or two rows always visible)
+- Time announce, network streams
+- Display with countdown and end warning, clock, date, week; stereo peak meter
+- Auxiliary output for a streaming encoder
+- MIDI control with learning
+- Update check, English and French interface
+- Builds for Linux (AppImage) and Windows, published on every `v*` tag
+
+### Before 1.0.0 ⬜
+
+- [ ] Test on real sound cards: PipeWire, PulseAudio, ALSA, WASAPI, USB interfaces
+- [ ] Test MIDI with real controllers on Linux and Windows
+- [ ] Windows installer (Inno Setup) next to the portable zip
+- [ ] User guide (README and a short illustrated manual)
+- [ ] Project website on GitHub Pages
+- [ ] Fix what the beta testers report
+
+---
+
+## 1.1 — Flexible grid and button editing
+
+Palettes are no longer limited to 30 buttons, and buttons can be reorganised freely.
+
+### Variable grid
+
+- [ ] Number of rows per palette, from 1 to 12, with **+ row** and **− row** buttons
+      and the same commands in the grid's right-click menu
+- [ ] Insert or delete a row at any position; the following rows move with it
+- [ ] Number of columns per palette (for example 4, 6 or 8), for touch screens and
+      small laptops
+- [ ] **Safety:** a row or column holding at least one assigned sound cannot be
+      deleted. The program names the buttons in the way ("Row 4: buttons 19 and 22
+      are assigned") and offers to move them to free buttons first
+- [ ] Old palettes open as 5 rows of 6 buttons; the palette file keeps a format
+      version so that older files are always readable
+- [ ] MIDI learning and keyboard shortcuts cover the extra buttons
+
+### Copy, paste and move
+
+- [ ] Copy and paste a button with all its settings (sound, label, colour, volume,
+      effects, start, play mode): right-click menu and Ctrl+C / Ctrl+V
+- [ ] Paste into another palette or into the hot jingles
+- [ ] Drag and drop to move a button (swaps with the target), Ctrl+drag to copy
+- [ ] **Paste settings only:** apply volume, effects and colour of one button to
+      others without changing their sounds
+- [ ] **Safety:** pasting over an assigned button asks for confirmation; nothing can
+      be changed while the button is on air or while show mode is on (see 1.6)
+- [ ] Undo for these operations (see 1.6)
+
+---
+
+## 1.2 — Projects
+
+A show becomes a self-contained project that can be moved to another computer.
+
+- [ ] **Project file** per show, holding its palettes, hot jingles, cue lists and
+      settings
+- [ ] **Sound root folder** per project: sounds inside it are stored with paths
+      relative to it, so the whole project can move (USB stick, another PC, another
+      operating system)
+- [ ] Recent projects list; open the last project at start-up
+- [ ] **Relink missing files:** a window lists the sounds that cannot be found and
+      searches a chosen folder for them, by name, then by size and content
+      fingerprint to tell apart files with the same name; one choice can relink all
+      the files of a moved folder at once
+- [ ] **Collect project:** copy every sound used by the project into its folder, to
+      carry a complete show in one folder
+- [ ] Import the current palettes into a first project (migration from 1.1)
+
+---
+
+## 1.3 — Sound editing
+
+Precise control over how each sound starts and ends.
+
+- [ ] **Waveform editor** for each button, with zoom and playback cursor
+- [ ] **Trim:** in and out points (cut the beginning and/or the end)
+- [ ] **Offset:** start a little later than the in point, kept separate from the
+      trim so that loops still use the trimmed region
+- [ ] **Fade in and fade out** per button, with a choice of curve (linear,
+      logarithmic, S-curve)
+- [ ] **Volume slider on each button**, locked by default; right-click locks or
+      unlocks it, and a padlock shows its state; a locked slider ignores the mouse
+      and the wheel
+- [ ] **Loudness normalisation** (EBU R128) per button or for a whole palette, so
+      that all sounds start at the same level
+- [ ] Pan (left / right)
+- [ ] Preview inside the editor on the pre-listen output (see 1.7)
+
+---
+
+## 1.4 — Linked sounds
+
+One press starts a whole sequence of sounds.
+
+- [ ] **Groups:** link two or more buttons; pressing any of them (or a group button)
+      starts all of them
+- [ ] Each member has its own **delay**, volume and effects (for example: thunder,
+      rain 2 s later, a door slam at 5 s)
+- [ ] **Actions on other sounds:** a group step can stop a sound, fade it to a given
+      level (an ambience down to −12 dB), fade it out, or restart it
+- [ ] Stopping a group stops all its pending and playing members
+- [ ] Linked buttons show a badge with the group name
+- [ ] Groups can include hot jingles and sounds of other palettes of the project
+
+---
+
+## 1.5 — Cue list
+
+Run a show from a numbered list that follows the script, with one **GO** button.
+This is how theatre sound is usually operated.
+
+- [ ] **Cue list** per project: numbered cues ("Q12 — the postman enters") with a
+      note for the operator and the page or line of the script
+- [ ] A cue is a button, a group (1.4) or a list of actions (play, stop, fade,
+      set volume)
+- [ ] Large **GO** button and key (Space by default); shows the current cue and the
+      next one
+- [ ] **Auto-follow:** a cue can start by itself when the previous one ends, or after
+      a delay
+- [ ] Move the cursor back or forward without playing; jump to a cue for rehearsals
+- [ ] **Fade all:** bring everything down over a chosen time, for a blackout or an
+      interval
+- [ ] Print or export the cue list (PDF) for the stage manager
+- [ ] MIDI and remote control of GO, back and fade all
+
+---
+
+## 1.6 — Show safety
+
+Nothing should go wrong during a performance.
+
+- [ ] **Show mode:** locks every editing action (assign, delete, move, paste,
+      settings); only playing remains possible; unlocked by a long press or a code
+- [ ] **Autosave** after every change, with history: undo / redo
+- [ ] **Crash recovery:** reopen the project as it was, with a report of what
+      happened
+- [ ] **Pre-show check:** one button checks that every sound of the project exists
+      and decodes, and that the audio outputs respond
+- [ ] **Audio device reconnection:** if a USB sound card disappears and comes back,
+      playback resumes on it without restarting the program
+- [ ] **Preloading:** load a whole project into memory (a show typically uses a few
+      dozen sounds) so that no disk access happens while playing
+- [ ] Clear warning when a sound cannot play, without stopping the others
+
+---
+
+## 1.7 — Listening and outputs
+
+- [ ] **Pre-listen** on headphones through a second output, without sending anything
+      to the house
+- [ ] **Multiple outputs:** send each button, group or cue to chosen outputs or
+      channels (front of house, monitors, a backstage speaker for a "real" phone
+      ring)
+- [ ] Level meter per output
+- [ ] **Sound library:** browse the folders of sound effects and ambiences, with
+      tags, favourites and instant search; drag a sound onto a button; preview on
+      the pre-listen output
+
+---
+
+## 1.8 — Remote control
+
+Sounds can be triggered away from the computer: by the operator from the wings,
+or by an actor on stage (a phone ring, a doorbell, a gunshot that must match the
+gesture exactly).
+
+### Operator remote
+
+- [ ] **Web remote:** a page served on the local network to run GO, the buttons and
+      fade all from a phone or tablet in the wings
+
+### Actor triggers
+
+- [ ] **Actor page:** a phone web page with one to four very large buttons, each
+      linked to a chosen sound, group or cue; usable without looking at the screen,
+      with a vibration when the sound starts
+- [ ] **Wireless remotes:** Bluetooth presentation clickers and camera shutter
+      remotes send key presses; any key they send can be linked to a sound
+      (see the keyboard shortcuts below), so a remote hidden in a pocket or a prop
+      becomes a trigger
+- [ ] **DIY buttons:** a simple HTTP or OSC message (for example from an ESP32 Wi-Fi
+      button built into a prop) can trigger a sound
+- [ ] **Safety for actor triggers:**
+  - each trigger only reaches the sounds it is linked to, never the rest of the show
+  - the operator **arms** each trigger for the scene where it is needed and sees
+    when it fires; a disarmed trigger does nothing
+  - protection against double presses (configurable dead time)
+  - triggers keep working in show mode, which only locks editing
+  - access to the web pages is protected by a code shown on the operator's screen
+
+### Other controls
+
+- [ ] **OSC** control, for lighting desks and show controllers
+- [ ] **Keyboard shortcut per button**
+- [ ] USB foot pedal support (as a keyboard or MIDI device)
+- [ ] Optional MIDI feedback to light the pads of a controller
+
+---
+
+## Throughout: performance and stability
+
+These items are worked on alongside the versions above.
+
+- [ ] Real-time priority for the audio thread where the system allows it
+- [ ] Log of events and audio dropouts, easy to attach to a bug report
+- [ ] Automated tests extended to the new features; tests run on Linux and Windows
+      for every change
+- [ ] Measure and reduce start latency and memory use with large palettes
+- [ ] Packages: AUR, Flathub, Windows installer
+
+---
+
+## Ideas for later
+
+Not scheduled yet; feedback welcome.
+
+- Timecode (LTC / MIDI timecode) to follow a video or a light show
+- Video playback cues
+- Several operators on one show (shared project over the network)
+- Recording of the program output

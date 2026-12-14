@@ -88,6 +88,23 @@ jobs:
         with:
           name: OpenJinglePalette-windows
           path: dist/OpenJinglePalette
+      - name: Installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $version = $env:GITHUB_REF_NAME.Substring(1)
+          } else {
+            $version = (Select-String -Path CMakeLists.txt -Pattern '^\s*VERSION ([0-9.]+)$').Matches[0].Groups[1].Value
+          }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$version" `
+            "/DSourceDir=$PWD\dist\OpenJinglePalette" "/O$PWD\installer" packaging\windows\openjp.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenJinglePalette-windows-installer
+          path: installer/*.exe
 
   # On a v* tag, once everything built and passed its tests, publish the
   # release with the AppImage and the Windows version attached.
@@ -105,6 +122,7 @@ jobs:
         run: |
           mkdir release
           cp artifacts/OpenJinglePalette-linux-appimage/*.AppImage release/
+          cp artifacts/OpenJinglePalette-windows-installer/*.exe release/
           mv artifacts/OpenJinglePalette-windows artifacts/OpenJinglePalette
           (cd artifacts && zip -qr "../release/OpenJinglePalette-${GITHUB_REF_NAME#v}-windows-x64.zip" OpenJinglePalette)
           ls -l release

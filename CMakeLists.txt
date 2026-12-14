@@ -111,6 +111,11 @@ qt_add_translations(openjp
     RESOURCE_PREFIX "/i18n"
     LUPDATE_OPTIONS -no-obsolete)
 target_link_libraries(openjp PRIVATE ojp_core Qt6::Widgets)
+if(WIN32)
+    # Icon and version information of openjp.exe.
+    configure_file(resources/openjp.rc.in ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc @ONLY)
+    target_sources(openjp PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc)
+endif()
 if(RTMIDI_FOUND)
     target_sources(openjp PRIVATE
         src/app/MidiInput.cpp
