@@ -245,7 +245,7 @@ Chacun devrait ne voir que les fonctions dont il se sert.
 
 Rien ne doit mal tourner pendant une représentation.
 
-- [ ] **Mode spectacle :** verrouille toute modification (affecter, supprimer, déplacer,
+- [x] **Mode spectacle :** verrouille toute modification (affecter, supprimer, déplacer,
       coller, réglages) ; seul le jeu reste possible ; déverrouillage par un appui long
       ou un code
 - [ ] **Sauvegarde automatique** après chaque modification, avec historique :

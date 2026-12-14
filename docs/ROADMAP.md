@@ -230,7 +230,7 @@ should see only the features they work with.
 
 Nothing should go wrong during a performance.
 
-- [ ] **Show mode:** locks every editing action (assign, delete, move, paste,
+- [x] **Show mode:** locks every editing action (assign, delete, move, paste,
       settings); only playing remains possible; unlocked by a long press or a code
 - [ ] **Autosave** after every change, with history: undo / redo
 - [ ] **Crash recovery:** reopen the project as it was, with a report of what

@@ -524,6 +524,8 @@ void JingleButton::mousePressEvent(QMouseEvent *event)
         // Right-click locks or unlocks the slider; a locked one lets the press through
         // to the button, so that it still plays.
         if (event->button() == Qt::RightButton) {
+            if (m_editingLocked)
+                return;
             m_sliderLocked = !m_sliderLocked;
             update();
             return;
@@ -541,7 +543,7 @@ void JingleButton::mousePressEvent(QMouseEvent *event)
         // A plain press plays at once. With Shift or Ctrl the button is picked up
         // instead, to be moved (Shift) or copied (Ctrl) by dragging it.
         if (event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier)) {
-            m_dragCandidate = m_view.state != Player::SlotState::Empty;
+            m_dragCandidate = m_view.state != Player::SlotState::Empty && !m_editingLocked;
             m_dragStart = event->position().toPoint();
             return;
         }

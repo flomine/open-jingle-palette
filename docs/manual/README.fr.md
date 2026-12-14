@@ -20,6 +20,7 @@ Un guide court et illustré d'Open Jingle Palette, organisé par tâche.
 12. [Les projets](12-projects.fr.md) : un fichier par spectacle, avec ses sons
 13. [Les sons liés](13-linked-sounds.fr.md) : un appui lance toute une scène
 14. [La conduite](14-cue-list.fr.md) : jouer un spectacle avec un bouton GO
+15. [La sécurité du spectacle](15-show-safety.fr.md) : mode spectacle, sauvegardes, vérifications
 
 Voir aussi la [liste des fonctions et des raccourcis clavier](../FEATURES.fr.md).
 

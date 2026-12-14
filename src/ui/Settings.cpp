@@ -3,6 +3,8 @@
 
 #include "Settings.h"
 
+#include <QCryptographicHash>
+
 #include <QDir>
 #include <QFile>
 #include <QStandardPaths>
@@ -203,6 +205,20 @@ void Settings::setCueUndoKey(const QString &key) { m_settings.setValue("cues/und
 void Settings::setCueGoKey(const QString &key) { m_settings.setValue("cues/goKey", key); }
 double Settings::fadeAllSeconds() const { return m_settings.value("cues/fadeAllSeconds", 3.0).toDouble(); }
 void Settings::setFadeAllSeconds(double seconds) { m_settings.setValue("cues/fadeAllSeconds", seconds); }
+bool Settings::showMode() const { return m_settings.value("show/mode", false).toBool(); }
+void Settings::setShowMode(bool on) { m_settings.setValue("show/mode", on); }
+QString Settings::showCodeHash() const { return m_settings.value("show/codeHash").toString(); }
+void Settings::setShowCode(const QString &code)
+{
+    if (code.isEmpty())
+        m_settings.remove("show/codeHash");
+    else
+        m_settings.setValue("show/codeHash", hashCode(code));
+}
+QString Settings::hashCode(const QString &code)
+{
+    return QString::fromLatin1(QCryptographicHash::hash(code.toUtf8(), QCryptographicHash::Sha256).toHex());
+}
 int Settings::sideTab() const { return m_settings.value("window/sideTab", 0).toInt(); }
 void Settings::setSideTab(int index) { m_settings.setValue("window/sideTab", index); }
 QString Settings::lastFolder() const { return m_settings.value("state/lastFolder").toString(); }

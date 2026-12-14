@@ -336,6 +336,22 @@ private slots:
         QVERIFY(button.grab().toImage() != plainLetters);
     }
 
+    void showModeKeepsTheSliderLocked()
+    {
+        JingleButton button(0);
+        button.resize(200, 100);
+        button.setView(readyView());
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QVERIFY(!button.sliderLocked());
+        button.setEditingLocked(true); // show mode locks it again
+        QVERIFY(button.sliderLocked());
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QVERIFY(button.sliderLocked()); // and cannot be unlocked
+        button.setEditingLocked(false);
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QVERIFY(!button.sliderLocked());
+    }
+
     void emptyButtonsAndTheSettingHaveNoSlider()
     {
         JingleButton button(0);

@@ -111,6 +111,12 @@ public:
     void setCueGoKey(const QString &key);
     double fadeAllSeconds() const;
     void setFadeAllSeconds(double seconds);
+    // Show mode survives a restart; the optional code that unlocks it is kept as a hash.
+    bool showMode() const;
+    void setShowMode(bool on);
+    QString showCodeHash() const;
+    void setShowCode(const QString &code); // empty: no code, a long press unlocks
+    static QString hashCode(const QString &code);
     int sideTab() const;
     void setSideTab(int index);
     QString lastFolder() const;

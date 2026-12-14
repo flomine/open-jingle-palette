@@ -142,6 +142,7 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     loadLibrary();
     loadAnnounceSettings();
     setupMidi();
+    setShowMode(m_settings.showMode()); // a show stays locked after a restart
 
     if (m_settings.checkUpdatesAtStartup()) {
         auto *checker = new UpdateChecker(this);
@@ -588,6 +589,16 @@ QWidget *MainWindow::buildControlBar()
     about->setObjectName(QStringLiteral("about"));
     about->setFocusPolicy(Qt::NoFocus);
     connect(about, &QPushButton::clicked, this, &MainWindow::showAbout);
+    m_showModeButton = new QPushButton(tr("Show mode"), bar);
+    m_showModeButton->setObjectName(QStringLiteral("showmode"));
+    m_showModeButton->setFocusPolicy(Qt::NoFocus);
+    m_showModeButton->setMinimumHeight(38);
+    m_showModeButton->setToolTip(tr("Lock every editing action: only playing remains possible"));
+    m_unlockTimer.setSingleShot(true);
+    connect(&m_unlockTimer, &QTimer::timeout, this, [this] { setShowMode(false); });
+    connect(m_showModeButton, &QPushButton::pressed, this, &MainWindow::showModeButtonPressed);
+    connect(m_showModeButton, &QPushButton::released, this, &MainWindow::showModeButtonReleased);
+    layout->addWidget(m_showModeButton);
     layout->addWidget(stop);
 #ifdef OJP_HAVE_MIDI
     layout->addWidget(midi);
@@ -798,6 +809,8 @@ bool MainWindow::openProject(const QString &file)
 
 void MainWindow::openProjectDialog()
 {
+    if (refuseIfLocked())
+        return;
     const QString file = QFileDialog::getOpenFileName(
         this, tr("Open a project"), m_settings.lastFolder(),
         tr("Projects") + QStringLiteral(" (*.%1);;").arg(Project::fileExtension()) + tr("All files")
@@ -823,6 +836,8 @@ QString askProjectFile(QWidget *parent, const QString &title, const QString &fol
 
 void MainWindow::newProject()
 {
+    if (refuseIfLocked())
+        return;
     if (refuseIfAnyOnAir())
         return;
     const QString file = askProjectFile(this, tr("New project"), m_settings.lastFolder(), tr("My show"));
@@ -843,6 +858,8 @@ void MainWindow::newProject()
 
 void MainWindow::saveProjectAs()
 {
+    if (refuseIfLocked())
+        return;
     const QString current = m_project.fileName.isEmpty() ? tr("My show")
                                                          : QFileInfo(m_project.fileName).completeBaseName();
     const QString file = askProjectFile(this, tr("Save the project as"), m_settings.lastFolder(), current);
@@ -867,6 +884,8 @@ void MainWindow::saveProjectAs()
 
 void MainWindow::closeProject()
 {
+    if (refuseIfLocked())
+        return;
     if (m_project.fileName.isEmpty() || refuseIfAnyOnAir())
         return;
     saveLibrary();
@@ -878,6 +897,8 @@ void MainWindow::closeProject()
 
 void MainWindow::relinkMissing()
 {
+    if (refuseIfLocked())
+        return;
     const QVector<MissingSound> missing = findMissingSounds(m_project);
     if (missing.isEmpty()) {
         QMessageBox::information(this, windowTitle(), tr("All the sounds of the project were found."));
@@ -897,6 +918,8 @@ void MainWindow::relinkMissing()
 
 void MainWindow::collectSounds()
 {
+    if (refuseIfLocked())
+        return;
     if (m_project.fileName.isEmpty()) {
         QMessageBox::information(this, windowTitle(),
                                  tr("Save the palettes as a project first (“Save as…”): the sounds are gathered "
@@ -955,6 +978,8 @@ void MainWindow::collectSounds()
 
 void MainWindow::chooseSoundRoot(bool none)
 {
+    if (refuseIfLocked())
+        return;
     QString folder;
     if (!none) {
         folder = QFileDialog::getExistingDirectory(
@@ -1022,6 +1047,7 @@ JingleButton *MainWindow::buttonAt(int slot)
 
 void MainWindow::wireButton(JingleButton *button)
 {
+    button->setEditingLocked(m_showMode);
     connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
     connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
     connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
@@ -1116,6 +1142,8 @@ void MainWindow::paletteChanged()
 
 void MainWindow::newPalette()
 {
+    if (refuseIfLocked())
+        return;
     bool ok = false;
     const QString name = QInputDialog::getText(this, tr("New palette"), tr("Name of the new palette:"),
                                                QLineEdit::Normal, m_library.uniqueName(tr("New palette")), &ok);
@@ -1129,6 +1157,8 @@ void MainWindow::newPalette()
 
 void MainWindow::renamePalette()
 {
+    if (refuseIfLocked())
+        return;
     if (m_current < 0)
         return;
     bool ok = false;
@@ -1149,6 +1179,8 @@ void MainWindow::renamePalette()
 
 void MainWindow::duplicatePalette()
 {
+    if (refuseIfLocked())
+        return;
     if (m_current < 0)
         return;
     Palette copy = currentPalette();
@@ -1164,6 +1196,8 @@ void MainWindow::duplicatePalette()
 
 void MainWindow::deletePalette()
 {
+    if (refuseIfLocked())
+        return;
     if (m_current < 0)
         return;
     for (int slot = 0; slot < currentPalette().size(); ++slot) {
@@ -1186,6 +1220,8 @@ void MainWindow::deletePalette()
 
 void MainWindow::importPalettes()
 {
+    if (refuseIfLocked())
+        return;
     const QString file = QFileDialog::getOpenFileName(
         this, tr("Import palettes"), m_settings.lastFolder(),
         tr("Palettes") + QStringLiteral(" (*.ini *.json);;") + tr("All files") + QStringLiteral(" (*)"));
@@ -1252,6 +1288,8 @@ void MainWindow::exportPalettes()
 
 void MainWindow::setMode(Mode mode)
 {
+    if (m_showMode && mode != Mode::Normal)
+        mode = Mode::Normal;
     m_mode = mode;
     {
         const QSignalBlocker a(m_assign);
@@ -1314,6 +1352,8 @@ void MainWindow::onButtonReleased(int slot)
 
 void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
 {
+    if (refuseIfLocked())
+        return;
     const Jingle jingle = jingleAt(slot);
     const Player::SlotInfo info = m_player.slotInfo(slot);
     const bool active = m_player.isSlotActive(slot);
@@ -1483,6 +1523,8 @@ void MainWindow::updateGridInfo()
 
 void MainWindow::insertRow(int at)
 {
+    if (refuseIfLocked())
+        return;
     if (currentPalette().rows >= Palette::kMaxRows) {
         showMessage(tr("A palette has at most %1 rows.").arg(Palette::kMaxRows));
         return;
@@ -1496,6 +1538,8 @@ void MainWindow::insertRow(int at)
 
 void MainWindow::deleteRow(int row)
 {
+    if (refuseIfLocked())
+        return;
     Palette &palette = currentPalette();
     if (palette.rows <= Palette::kMinRows) {
         showMessage(tr("A palette has at least one row."));
@@ -1532,6 +1576,8 @@ void MainWindow::deleteRow(int row)
 
 void MainWindow::insertColumn(int at)
 {
+    if (refuseIfLocked())
+        return;
     if (currentPalette().columns >= Palette::kMaxColumns) {
         showMessage(tr("A palette has at most %1 columns.").arg(Palette::kMaxColumns));
         return;
@@ -1545,6 +1591,8 @@ void MainWindow::insertColumn(int at)
 
 void MainWindow::deleteColumn(int column)
 {
+    if (refuseIfLocked())
+        return;
     Palette &palette = currentPalette();
     if (palette.columns <= Palette::kMinColumns) {
         showMessage(tr("A palette has at least %1 columns.").arg(Palette::kMinColumns));
@@ -1580,6 +1628,8 @@ void MainWindow::deleteColumn(int column)
 
 void MainWindow::assignFile(int slot)
 {
+    if (refuseIfLocked())
+        return;
     if (refuseIfOnAir(slot))
         return;
     QString folder = m_settings.lastFolder();
@@ -1595,6 +1645,8 @@ void MainWindow::assignFile(int slot)
 
 void MainWindow::assignFiles(int slot, const QStringList &files)
 {
+    if (refuseIfLocked())
+        return;
     if (refuseIfOnAir(slot))
         return;
     // Several files fill the following empty buttons of the same group.
@@ -1622,6 +1674,8 @@ void MainWindow::assignFiles(int slot, const QStringList &files)
 
 void MainWindow::editEffects(int slot)
 {
+    if (refuseIfLocked())
+        return;
     const QString paletteId = currentPalette().id;
     // Changes are applied live; the palette may not change while the dialog is open.
     auto apply = [this, slot, paletteId](const Jingle &edited) {
@@ -1640,6 +1694,8 @@ void MainWindow::editEffects(int slot)
 
 void MainWindow::editWaveform(int slot)
 {
+    if (refuseIfLocked())
+        return;
     const QString paletteId = currentPalette().id;
     // Like the effects dialog, changes are applied live while the dialog is open.
     auto apply = [this, slot, paletteId](const Jingle &edited) {
@@ -1665,6 +1721,8 @@ void MainWindow::editWaveform(int slot)
 
 void MainWindow::setGroup(int slot, const QString &groupId)
 {
+    if (refuseIfLocked())
+        return;
     Jingle &jingle = jingleAt(slot);
     if (jingle.groupId == groupId)
         return;
@@ -1680,6 +1738,8 @@ void MainWindow::setGroup(int slot, const QString &groupId)
 
 void MainWindow::newGroupFor(int slot)
 {
+    if (refuseIfLocked())
+        return;
     bool ok = false;
     const QString name = QInputDialog::getText(this, tr("New group"), tr("Name of the new group:"),
                                                QLineEdit::Normal, m_library.uniqueGroupName(tr("Group")), &ok);
@@ -1690,6 +1750,8 @@ void MainWindow::newGroupFor(int slot)
 
 void MainWindow::editGroupRole(int slot)
 {
+    if (refuseIfLocked())
+        return;
     const Jingle &jingle = jingleAt(slot);
     const Group *group = m_library.findGroup(jingle.groupId);
     if (!group)
@@ -1880,6 +1942,8 @@ void MainWindow::cueMove(int step)
 
 void MainWindow::addCue()
 {
+    if (refuseIfLocked())
+        return;
     Cue cue;
     // The next number: the one of the previous cue, plus one when it is a plain number.
     const int at = m_cueList->currentRow() >= 0 ? m_cueList->currentRow() + 1 : static_cast<int>(m_library.cues.size());
@@ -1905,6 +1969,8 @@ void MainWindow::addCue()
 
 void MainWindow::editCue()
 {
+    if (refuseIfLocked())
+        return;
     const int row = m_cueList->currentRow();
     if (row < 0 || row >= m_library.cues.size())
         return;
@@ -1918,6 +1984,8 @@ void MainWindow::editCue()
 
 void MainWindow::deleteCue()
 {
+    if (refuseIfLocked())
+        return;
     const int row = m_cueList->currentRow();
     if (row < 0 || row >= m_library.cues.size())
         return;
@@ -1932,6 +2000,8 @@ void MainWindow::deleteCue()
 
 void MainWindow::moveCue(int step)
 {
+    if (refuseIfLocked())
+        return;
     const int row = m_cueList->currentRow();
     const int target = row + step;
     if (row < 0 || target < 0 || target >= m_library.cues.size())
@@ -2066,6 +2136,8 @@ void MainWindow::refreshGroupList()
 
 void MainWindow::newGroup()
 {
+    if (refuseIfLocked())
+        return;
     bool ok = false;
     const QString name = QInputDialog::getText(this, tr("New group"), tr("Name of the new group:"),
                                                QLineEdit::Normal, m_library.uniqueGroupName(tr("Group")), &ok);
@@ -2078,6 +2150,8 @@ void MainWindow::newGroup()
 
 void MainWindow::renameGroup()
 {
+    if (refuseIfLocked())
+        return;
     const QString id = selectedGroup();
     const int index = m_library.indexOfGroup(id);
     if (index < 0)
@@ -2094,6 +2168,8 @@ void MainWindow::renameGroup()
 
 void MainWindow::deleteGroup()
 {
+    if (refuseIfLocked())
+        return;
     const QString id = selectedGroup();
     const Group *group = m_library.findGroup(id);
     if (!group)
@@ -2108,6 +2184,8 @@ void MainWindow::deleteGroup()
 
 void MainWindow::editStart(int slot)
 {
+    if (refuseIfLocked())
+        return;
     Jingle &jingle = jingleAt(slot);
     const double duration = m_player.slotInfo(slot).duration;
     bool ok = false;
@@ -2124,6 +2202,8 @@ void MainWindow::editStart(int slot)
 
 void MainWindow::editEnd(int slot)
 {
+    if (refuseIfLocked())
+        return;
     Jingle &jingle = jingleAt(slot);
     const double duration = m_player.slotInfo(slot).duration;
     bool ok = false;
@@ -2144,6 +2224,8 @@ void MainWindow::editEnd(int slot)
 
 void MainWindow::editOffset(int slot)
 {
+    if (refuseIfLocked())
+        return;
     Jingle &jingle = jingleAt(slot);
     const double length = m_player.slotInfo(slot).duration - jingle.startSeconds;
     bool ok = false;
@@ -2161,6 +2243,8 @@ void MainWindow::editOffset(int slot)
 
 void MainWindow::toggleNormalize(int slot)
 {
+    if (refuseIfLocked())
+        return;
     Jingle &jingle = jingleAt(slot);
     jingle.normalize = !jingle.normalize;
     paletteChanged();
@@ -2168,6 +2252,8 @@ void MainWindow::toggleNormalize(int slot)
 
 void MainWindow::normalizePalette()
 {
+    if (refuseIfLocked())
+        return;
     if (m_current < 0)
         return;
     Palette &palette = currentPalette();
@@ -2231,6 +2317,8 @@ void MainWindow::analysisFinished(const QString &path, bool ok)
 
 void MainWindow::editLabel(int slot)
 {
+    if (refuseIfLocked())
+        return;
     Jingle &jingle = jingleAt(slot);
     bool ok = false;
     const QString label = QInputDialog::getText(this, tr("Label"),
@@ -2244,12 +2332,16 @@ void MainWindow::editLabel(int slot)
 
 void MainWindow::setColor(int slot, const QString &color)
 {
+    if (refuseIfLocked())
+        return;
     jingleAt(slot).color = color;
     paletteChanged();
 }
 
 void MainWindow::toggleLoop(int slot)
 {
+    if (refuseIfLocked())
+        return;
     if (refuseIfOnAir(slot))
         return;
     jingleAt(slot).loop = !jingleAt(slot).loop;
@@ -2258,18 +2350,24 @@ void MainWindow::toggleLoop(int slot)
 
 void MainWindow::setPlayMode(int slot, PlayMode mode)
 {
+    if (refuseIfLocked())
+        return;
     jingleAt(slot).mode = mode;
     paletteChanged();
 }
 
 void MainWindow::toggleNoStop(int slot)
 {
+    if (refuseIfLocked())
+        return;
     jingleAt(slot).noStop = !jingleAt(slot).noStop;
     paletteChanged();
 }
 
 void MainWindow::clearSlot(int slot)
 {
+    if (refuseIfLocked())
+        return;
     if (refuseIfOnAir(slot))
         return;
     jingleAt(slot) = Jingle();
@@ -2278,6 +2376,8 @@ void MainWindow::clearSlot(int slot)
 
 void MainWindow::dropButton(int from, int to, bool copy)
 {
+    if (refuseIfLocked())
+        return;
     if (from == to || !(Player::isHotSlot(from) || (from >= 0 && from < currentPalette().size())))
         return;
     if (refuseIfOnAir(to) || (!copy && refuseIfOnAir(from)))
@@ -2330,6 +2430,8 @@ void MainWindow::copySlot(int slot)
 
 void MainWindow::pasteSlot(int slot)
 {
+    if (refuseIfLocked())
+        return;
     if (slot < 0)
         return;
     if (m_clipboard.isEmpty()) {
@@ -2353,6 +2455,8 @@ void MainWindow::pasteSlot(int slot)
 
 void MainWindow::pasteSettings(int slot)
 {
+    if (refuseIfLocked())
+        return;
     if (slot < 0)
         return;
     if (m_clipboard.isEmpty()) {
@@ -2372,6 +2476,8 @@ void MainWindow::pasteSettings(int slot)
 
 void MainWindow::useForAnnounce(int slot)
 {
+    if (refuseIfLocked())
+        return;
     const Jingle &jingle = jingleAt(slot);
     if (jingle.isEmpty())
         return;
@@ -2587,6 +2693,8 @@ void MainWindow::applySidePanelPosition()
 
 void MainWindow::openSettings()
 {
+    if (refuseIfLocked())
+        return;
     SettingsDialog dialog(m_settings, featureNotes(), this);
     const QString previousDevice = m_settings.outputDevice();
     const QString previousAux = m_settings.auxDevice();
@@ -2638,6 +2746,8 @@ void MainWindow::setupMidi()
 
 void MainWindow::openMidiSettings()
 {
+    if (refuseIfLocked())
+        return;
 #ifdef OJP_HAVE_MIDI
     const QString previousPort = m_midi->portName().isEmpty() ? m_settings.midiPort() : m_midi->portName();
     m_midiDialogOpen = true;
@@ -2715,6 +2825,64 @@ void MainWindow::onMidiMessage(const MidiMessage &message)
     } else if (action == QLatin1String("fade-all")) {
         m_player.fadeAll(m_settings.fadeAllSeconds());
     }
+}
+
+bool MainWindow::refuseIfLocked()
+{
+    if (!m_showMode)
+        return false;
+    showMessage(tr("Show mode: editing is locked."), 3000);
+    return true;
+}
+
+void MainWindow::setShowMode(bool on)
+{
+    m_showMode = on;
+    m_settings.setShowMode(on);
+    if (on)
+        setMode(Mode::Normal);
+    m_assign->setEnabled(!on);
+    for (JingleButton *button : m_buttons)
+        button->setEditingLocked(on);
+    for (JingleButton *button : m_hotButtons)
+        button->setEditingLocked(on);
+    m_showModeButton->setText(on ? tr("Show mode: ON") : tr("Show mode"));
+    m_showModeButton->setStyleSheet(on ? QStringLiteral("QPushButton { background: #b3261e; color: white; "
+                                                         "font-weight: bold; }")
+                                       : QString());
+    m_showModeButton->setToolTip(on ? (m_settings.showCodeHash().isEmpty()
+                                           ? tr("Editing is locked. Hold this button for two seconds to unlock.")
+                                           : tr("Editing is locked. Click to enter the code and unlock."))
+                                    : tr("Lock every editing action: only playing remains possible"));
+    showMessage(on ? tr("Show mode: editing is locked.") : tr("Editing unlocked."), 4000);
+}
+
+void MainWindow::showModeButtonPressed()
+{
+    if (!m_showMode) {
+        setShowMode(true);
+        return;
+    }
+    if (m_settings.showCodeHash().isEmpty())
+        m_unlockTimer.start(2000); // a long press unlocks
+}
+
+void MainWindow::showModeButtonReleased()
+{
+    const bool wasTiming = m_unlockTimer.isActive();
+    m_unlockTimer.stop();
+    if (!m_showMode || m_settings.showCodeHash().isEmpty()) {
+        if (wasTiming)
+            showMessage(tr("Hold the button for two seconds to unlock."), 4000);
+        return;
+    }
+    bool ok = false;
+    const QString code = QInputDialog::getText(this, tr("Show mode"), tr("Code to unlock editing:"),
+                                               QLineEdit::Password, QString(), &ok);
+    if (ok && Settings::hashCode(code) == m_settings.showCodeHash())
+        setShowMode(false);
+    else if (ok)
+        showMessage(tr("Wrong code."), 4000);
 }
 
 void MainWindow::showAbout()

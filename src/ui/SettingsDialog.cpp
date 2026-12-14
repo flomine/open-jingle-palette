@@ -132,6 +132,17 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
             cues->setEnabled(on);
     });
 
+    // Show mode
+    auto *showGroup = new QGroupBox(tr("Show mode"), this);
+    auto *showForm = new QFormLayout(showGroup);
+    m_showCode = new QLineEdit(showGroup);
+    m_showCode->setEchoMode(QLineEdit::Password);
+    m_showCode->setPlaceholderText(settings.showCodeHash().isEmpty() ? tr("none: hold the button to unlock")
+                                                                      : tr("a code is set; type a new one to change it"));
+    m_showCode->setToolTip(tr("Code asked to unlock editing. Leave empty to unlock with a long press instead."));
+    showForm->addRow(tr("Unlock code:"), m_showCode);
+    layout->addWidget(showGroup);
+
     // Display
     auto *display = new QGroupBox(tr("Display"), this);
     auto *displayForm = new QFormLayout(display);
@@ -288,6 +299,8 @@ void SettingsDialog::apply()
     m_settings.setOutputDevice(m_device->currentData().toString());
     m_settings.setAuxDevice(m_auxDevice->currentData().toString());
     m_settings.setAuxLevel(m_auxLevel->value());
+    if (!m_showCode->text().isEmpty())
+        m_settings.setShowCode(m_showCode->text());
     m_settings.setFadeMilliseconds(m_fade->value());
     m_settings.setCueUndoKey(m_undoKey->keySequence().isEmpty() ? QString() : QKeySequence(m_undoKey->keySequence()[0]).toString());
     m_settings.setCueGoKey(m_goKey->keySequence().isEmpty() ? QString() : QKeySequence(m_goKey->keySequence()[0]).toString());

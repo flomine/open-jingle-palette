@@ -123,6 +123,12 @@ private:
     void editEnd(int slot);
     void editOffset(int slot);
     void editWaveform(int slot);
+    // Show mode: every editing action is locked, only playing remains.
+    bool editingLocked() const { return m_showMode; }
+    bool refuseIfLocked();
+    void setShowMode(bool on);
+    void showModeButtonPressed();
+    void showModeButtonReleased();
     // Cue list
     QWidget *buildCuesTab();
     void refreshCues();
@@ -251,6 +257,9 @@ private:
     QLabel *m_cueCurrent = nullptr;
     QLabel *m_cueNext = nullptr;
     QPushButton *m_goButton = nullptr;
+    QPushButton *m_showModeButton = nullptr;
+    QTimer m_unlockTimer;
+    bool m_showMode = false;
     QShortcut *m_goShortcut = nullptr;
     QShortcut *m_undoShortcut = nullptr;
     QPushButton *m_undoGoButton = nullptr;

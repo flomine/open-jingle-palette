@@ -100,6 +100,14 @@ public:
     static constexpr double kSliderMinDb = -30.0;
     static constexpr double kSliderMaxDb = 10.0;
     bool sliderLocked() const { return m_sliderLocked; }
+    // Show mode: the slider stays locked and buttons cannot be picked up to be moved.
+    void setEditingLocked(bool locked)
+    {
+        m_editingLocked = locked;
+        if (locked)
+            m_sliderLocked = true;
+        update();
+    }
 
 private:
     bool hasSlider() const { return m_appearance.volumeSlider && m_view.state != Player::SlotState::Empty; }
@@ -114,6 +122,7 @@ private:
     // The slider ignores the mouse and the wheel until unlocked (right-click on it).
     bool m_sliderLocked = true;
     bool m_sliding = false;
+    bool m_editingLocked = false;
     QString m_numberText;
     View m_view;
     Appearance m_appearance;
