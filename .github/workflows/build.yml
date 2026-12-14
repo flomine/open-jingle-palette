@@ -39,7 +39,7 @@ jobs:
             qt6-l10n-tools qt6-svg-dev qt6-translations-l10n libgl1-mesa-dev pkg-config curl \
             libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev
       - name: Build the AppImage
-        run: packaging/build-appimage.sh build-appimage
+        run: bash packaging/build-appimage.sh build-appimage
       - uses: actions/upload-artifact@v4
         with:
           name: OpenJinglePalette-linux-appimage
