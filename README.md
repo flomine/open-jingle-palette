@@ -34,8 +34,9 @@ Palettes made with Jingle Palette can be imported as they are.
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
 - Imports Jingle Palette palettes as they are; English and French
 
-See the [full list of features and keyboard shortcuts](docs/FEATURES.md) and what
-comes next in the [roadmap](docs/ROADMAP.md).
+Learn how to use it in the [illustrated user manual](docs/manual/README.md), see the
+[full list of features and keyboard shortcuts](docs/FEATURES.md) and what comes next in
+the [roadmap](docs/ROADMAP.md).
 
 ## Installation
 

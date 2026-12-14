@@ -36,8 +36,9 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
 - Importe les palettes de Jingle Palette telles quelles ; interface en français et en anglais
 
-Voir la [liste complète des fonctions et des raccourcis clavier](docs/FEATURES.fr.md) et
-la suite dans la [feuille de route](docs/ROADMAP.fr.md).
+Découvrez son utilisation dans le [manuel illustré](docs/manual/README.fr.md), la
+[liste complète des fonctions et des raccourcis clavier](docs/FEATURES.fr.md) et la suite
+dans la [feuille de route](docs/ROADMAP.fr.md).
 
 ## Installation
 

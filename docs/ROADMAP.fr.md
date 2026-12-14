@@ -45,7 +45,7 @@ vrai matériel. Les pré-versions sont publiées sous la forme `1.0.0-beta.N`.
 - [ ] Tester le MIDI avec de vrais contrôleurs sous Linux et Windows
 - [ ] 🚧 Installeur Windows (Inno Setup) à côté du zip portable : produit par
       l'intégration continue, à tester
-- [ ] Mode d'emploi (README et court manuel illustré)
+- [x] Mode d'emploi (README et manuel illustré)
 - [ ] Site du projet sur GitHub Pages
 - [ ] Corriger ce que signalent les testeurs de la bêta
 

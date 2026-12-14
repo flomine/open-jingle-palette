@@ -1,0 +1,65 @@
+# 1. Getting started
+
+English | [Français](01-getting-started.fr.md) · [Contents](README.md) · Next: [Filling a palette](02-filling-a-palette.md)
+
+## Install and start
+
+Download the latest version from the
+[releases page](https://github.com/flomine/open-jingle-palette/releases):
+
+- **Windows**: run the installer (`…-setup.exe`), then start *Open Jingle Palette* from
+  the Start menu. The portable zip works too: unzip it and run `openjp.exe`.
+- **Linux**: make the AppImage executable (`chmod +x OpenJinglePalette-*.AppImage`) and
+  run it.
+
+On first start, the window shows an empty palette called *My palette*.
+
+## The window
+
+![The main window](images/en/overview.png)
+
+1. **Display**: the countdown of the sound on air, its name and the palette, the time,
+   the date and the week number. The countdown turns red a few seconds before the end.
+2. **Peak meter**: the level of the left and right channels.
+3. **Hot jingles**: buttons that stay on screen whatever the palette
+   (see [chapter 5](05-palettes-and-hot-jingles.md)).
+4. **Palette buttons**: 30 buttons, one sound each. The number is in the top-left
+   corner, the length or the time left in the bottom-right corner.
+5. **Side panel**: the list of palettes, the time announce and the network stream.
+6. **Modes**: *Auto mix*, *Auto repeat*, *Touch play* and *Assign*
+   (see [chapter 3](03-playing.md)).
+7. **Volume**: the master volume of the main output.
+8. **Stop all**: stops every sound at once (key **Esc**). Next to it: *MIDI*,
+   *Settings* and *About*.
+
+## Reading a button
+
+![Buttons in different states](images/en/buttons.png)
+
+- **Grey**: a sound is assigned and ready.
+- **Green**: playing. The part already played is darker, and the time left is shown
+  in the corner. A light green button is fading out.
+- **Coloured**: a colour chosen for the button. While it plays, a stripe of its colour
+  stays visible on the left.
+- **Red with "file not found"**: the sound file has moved or been deleted.
+- **Dark**: empty button.
+- **Red outline**: the sound ends in a few seconds.
+
+Small badges in the top-right corner show the settings of the button:
+
+| Badge | Meaning |
+|-------|---------|
+| ⟳ | Loop |
+| dB | Individual volume |
+| FX | Effects (equalizer, reverb, speed) |
+| CUE | Start position |
+| STOP / REP / HOLD | Own play mode: press again to stop, to restart, or play while held down |
+| KEEP | Protected: not stopped by a second press nor by auto mix |
+
+## Saving
+
+There is nothing to save: every change is written to disk immediately. To keep a copy
+of all your palettes, use **Export…** in the *Palettes* tab
+(see [chapter 5](05-palettes-and-hot-jingles.md)).
+
+When you close the window while a sound is playing, the program asks for confirmation.

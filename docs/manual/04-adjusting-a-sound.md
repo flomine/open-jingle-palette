@@ -1,0 +1,58 @@
+# 4. Adjusting a sound
+
+English | [Français](04-adjusting-a-sound.fr.md) · [Contents](README.md) · Previous: [Playing](03-playing.md) · Next: [Palettes and hot jingles](05-palettes-and-hot-jingles.md)
+
+All these settings belong to one button and are saved with the palette.
+
+## Volume and effects
+
+Right-click a button and choose **Volume and effects…**:
+
+![The volume and effects window](images/en/effects.png)
+
+- **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
+- **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
+- **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
+- **Speed**:
+  - *Tempo* makes the sound faster or slower without changing its pitch;
+  - *Pitch* makes it higher or lower, in semitones, without changing its tempo;
+  - *Rate* changes both together, like a turntable.
+
+  Countdowns show the real playing time, speed included.
+
+Changes are heard immediately while the sound plays; speed changes take about one
+second. **Play / Stop** plays the button without leaving the window. **Reset all**
+returns to the original sound, **Cancel** forgets the changes, **OK** keeps them.
+
+Buttons with a volume show **dB**, buttons with effects show **FX**.
+
+## Start position
+
+**Start position…** skips the beginning of the sound: silence, a count-in, a long intro.
+Enter the number of seconds. While the sound plays, the menu also offers
+**Start here**, which takes the current position.
+
+Loops come back to the start position, not to the beginning of the file. The button
+shows **CUE**.
+
+## Loop
+
+**Loop** (in the menu) plays the sound again and again until it is stopped: ideal for
+ambiences and music beds. The button shows **⟳** and the display shows *LOOP*.
+
+## Play mode
+
+**Play mode** gives the button its own behaviour, whatever the main mode buttons say:
+
+![The play mode menu](images/en/play-mode-menu.png)
+
+- **Follow the main buttons** (default): auto repeat and touch play decide.
+- **Press again to stop** (badge **STOP**).
+- **Press again to restart** (badge **REP**).
+- **Play while held down** (badge **HOLD**): for a sound that must last exactly as long
+  as a gesture.
+
+**Keep playing (ignore presses and auto mix)** (badge **KEEP**) protects a sound: a
+second press does nothing and auto mix does not fade it. Only **Stop** in its menu,
+**Stop all** or the end of the sound stop it. Useful for an ambience that must survive
+the effects played over it.

@@ -1,0 +1,66 @@
+<!-- Traduction de 04-adjusting-a-sound.md : garder les deux fichiers à jour dans le même commit. -->
+
+# 4. Régler un son
+
+[English](04-adjusting-a-sound.md) | Français · [Sommaire](README.fr.md) · Précédent : [Jouer](03-playing.fr.md) · Suivant : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md)
+
+Tous ces réglages appartiennent à un bouton et sont enregistrés avec la palette.
+
+## Volume et effets
+
+Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
+
+![La fenêtre Volume et effets](images/fr/effects.png)
+
+- **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
+- **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
+  à zéro.
+- **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
+  *Amortissement*.
+- **Vitesse** :
+  - *Tempo* rend le son plus rapide ou plus lent sans changer sa hauteur ;
+  - *Hauteur* le rend plus aigu ou plus grave, en demi-tons, sans changer son tempo ;
+  - *Vitesse de lecture* change les deux ensemble, comme une platine.
+
+  Les comptes à rebours indiquent la durée réelle, vitesse comprise.
+
+Les changements s'entendent immédiatement pendant la lecture ; ceux de vitesse prennent
+environ une seconde. **Lecture / Arrêt** joue le bouton sans quitter la fenêtre.
+**Tout réinitialiser** revient au son d'origine, **Annuler** oublie les changements,
+**OK** les garde.
+
+Les boutons avec un volume propre affichent **dB**, ceux avec des effets **FX**.
+
+## Point de départ
+
+**Point de départ…** saute le début du son : un silence, un décompte, une longue
+introduction. Indiquez le nombre de secondes. Pendant la lecture, le menu propose aussi
+**Démarrer ici**, qui reprend la position actuelle.
+
+Les boucles reviennent au point de départ, pas au début du fichier. Le bouton affiche
+**DÉB**.
+
+## Boucle
+
+**En boucle** (dans le menu) rejoue le son sans fin jusqu'à ce qu'on l'arrête : idéal
+pour les ambiances et les fonds musicaux. Le bouton affiche **⟳** et l'afficheur
+*BOUCLE*.
+
+## Mode de lecture
+
+**Mode de lecture** donne au bouton son propre comportement, quels que soient les
+boutons de mode principaux :
+
+![Le menu Mode de lecture](images/fr/play-mode-menu.png)
+
+- **Suivre les boutons principaux** (par défaut) : relance auto et lecture maintenue
+  décident.
+- **Nouvel appui : arrêt** (badge **STOP**).
+- **Nouvel appui : relance** (badge **REL**).
+- **Lecture tant que maintenu** (badge **MAINT**) : pour un son qui doit durer exactement
+  le temps d'un geste.
+
+**Ne pas interrompre (ignore les appuis et le mixage auto)** (badge **PROT.**) protège
+un son : un nouvel appui ne fait rien et le mixage auto ne le baisse pas. Seuls
+**Arrêter** dans son menu, **Tout arrêter** ou la fin du son l'arrêtent. Utile pour une
+ambiance qui doit survivre aux bruitages joués par-dessus.

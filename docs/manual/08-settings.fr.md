@@ -1,0 +1,43 @@
+<!-- Traduction de 08-settings.md : garder les deux fichiers à jour dans le même commit. -->
+
+# 8. Réglages
+
+[English](08-settings.md) | Français · [Sommaire](README.fr.md) · Précédent : [Pilotage MIDI](07-midi.fr.md) · Suivant : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md)
+
+Cliquez sur **Réglages** en bas à droite.
+
+![La fenêtre Réglages](images/fr/settings.png)
+
+## Audio
+
+- **Sortie audio** : la carte son ou la sortie utilisée. *Périphérique par défaut* suit
+  les réglages du système. Si le périphérique choisi est absent, le programme utilise
+  celui par défaut et le signale ; sans aucun périphérique, il continue de fonctionner
+  sans son.
+- **Sortie auxiliaire** : un second périphérique qui reçoit une copie des sons, par
+  exemple un câble audio virtuel relié à un encodeur de diffusion, ou un enregistreur.
+  Le curseur **Volume** principal ne l'affecte pas : baisser les enceintes du studio ne
+  change jamais ce qui est envoyé. **Niveau auxiliaire** règle son propre niveau.
+- **Fondu du mixage auto** : le temps que met le mixage auto pour baisser les autres sons.
+
+## Affichage
+
+- **Alerte de fin** : combien de secondes avant la fin l'afficheur et le bouton passent
+  au rouge ; 0 désactive l'alerte. **Couleur d'alerte** choisit sa couleur.
+- **Format de l'heure** et **Format de la date** : par exemple `HH:mm:ss` et
+  `dddd d MMMM yyyy` ; l'**Aperçu** montre le résultat.
+- **Garder la fenêtre au premier plan** : utile quand un autre programme tourne sur le
+  même écran.
+- **Langue** : français, anglais ou la langue du système. Le changement s'applique au
+  prochain démarrage.
+- **Rechercher une nouvelle version au démarrage** : demande à GitHub la dernière
+  version publiée et affiche un lien s'il en existe une plus récente. Rien d'autre n'est
+  envoyé. La même recherche est disponible à tout moment dans **À propos**.
+
+## Boutons de jingles
+
+- **Police des libellés**, **Gras** et **Taille maximale des libellés** : les libellés
+  rétrécissent dans les petits boutons mais ne dépassent jamais cette taille.
+- **Afficher le numéro des boutons** et **Afficher la durée des jingles à l'arrêt** : les
+  petits textes dans les coins.
+- **Jingles permanents** : aucun, une rangée (6 boutons) ou deux rangées (12 boutons).

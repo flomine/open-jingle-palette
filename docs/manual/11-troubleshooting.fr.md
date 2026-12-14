@@ -1,0 +1,74 @@
+<!-- Traduction de 11-troubleshooting.md : garder les deux fichiers à jour dans le même commit. -->
+
+# 11. Dépannage
+
+[English](11-troubleshooting.md) | Français · [Sommaire](README.fr.md) · Précédent : [Au théâtre](10-theatre.fr.md)
+
+## Pas de son
+
+- Regardez le message en bas de la fenêtre. *Aucun périphérique audio n'a pu être
+  ouvert ; fonctionnement sans son* signifie qu'aucune sortie ne fonctionne : vérifiez
+  que la carte son est branchée et qu'un autre programme ne l'utilise pas en exclusivité,
+  puis choisissez-la à nouveau dans **Réglages → Sortie audio**.
+- Vérifiez le curseur **Volume** principal, le volume du bouton (**Volume et effets…**)
+  et le volume du système.
+- Pour une carte son USB branchée après le démarrage du programme, choisissez-la dans les
+  réglages.
+
+## Un bouton est rouge
+
+- **fichier introuvable** : le fichier a été déplacé, renommé ou supprimé. Faites un clic
+  droit sur le bouton et choisissez **Affecter un fichier…** pour le retrouver. Le chemin
+  complet attendu s'affiche en bas du menu du bouton.
+- **lecture impossible** : le fichier existe mais ne peut pas être décodé. Survolez le
+  bouton pour voir la raison, et essayez de convertir le fichier en WAV ou en MP3.
+
+## Le flux ne joue pas
+
+- Vérifiez l'adresse dans un navigateur ou un autre lecteur.
+- *Échec de la connexion* est suivi de la raison donnée par le serveur. Certaines
+  stations demandent l'adresse exacte du flux (finissant souvent par `.mp3`, `.aac` ou
+  `/live`), pas celle de leur site web.
+
+## Le MIDI ne fait rien
+
+- Branchez le contrôleur avant d'ouvrir la fenêtre MIDI, puis choisissez-le dans
+  **Entrée MIDI**.
+- Appuyez sur un pad pendant que la fenêtre MIDI est ouverte : si rien n'est *Reçu*, le
+  système ne voit pas le contrôleur. Sous Windows, fermez les autres programmes qui
+  pourraient l'utiliser.
+- Tant que la fenêtre MIDI est ouverte, le contrôleur ne joue rien : fermez-la.
+
+## Windows met en garde contre l'installeur
+
+L'installeur n'est pas encore signé : Windows SmartScreen affiche *Windows a protégé
+votre ordinateur*. Cliquez sur **Informations complémentaires**, puis sur **Exécuter
+quand même**.
+
+## L'AppImage ne démarre pas (Linux)
+
+- Rendez-la exécutable : `chmod +x OpenJinglePalette-*.AppImage`.
+- Si une erreur parle de FUSE, installez-le (`libfuse2` sur la plupart des distributions,
+  `libfuse2t64` sur Ubuntu 24.04) ou lancez l'AppImage avec `--appimage-extract-and-run`.
+
+## La langue n'a pas changé
+
+La langue choisie dans les réglages s'applique au prochain démarrage.
+
+## Repartir de zéro
+
+Les palettes et les réglages sont gardés ici :
+
+| Quoi | Linux | Windows |
+|------|-------|---------|
+| Palettes | `~/.local/share/OpenJinglePalette/OpenJinglePalette/palettes.json` | `%APPDATA%\OpenJinglePalette\OpenJinglePalette\palettes.json` |
+| Réglages | `~/.config/OpenJinglePalette/OpenJinglePalette.conf` | Registre, `HKCU\Software\OpenJinglePalette` |
+
+Fermez le programme et renommez ces fichiers (ne les supprimez pas, ils peuvent servir
+pour signaler un problème) : il redémarre comme au premier jour.
+
+## Toujours bloqué ?
+
+Ouvrez un [ticket](https://github.com/flomine/open-jingle-palette/issues/new?template=bug_report.yml),
+en français ou en anglais, avec votre version (indiquée dans **À propos**) et votre
+système.

@@ -1,0 +1,40 @@
+# 8. Settings
+
+English | [Français](08-settings.fr.md) · [Contents](README.md) · Previous: [MIDI control](07-midi.md) · Next: [Coming from Jingle Palette](09-coming-from-jingle-palette.md)
+
+Click **Settings** at the bottom right.
+
+![The settings window](images/en/settings.png)
+
+## Audio
+
+- **Output device**: the sound card or output used. *System default* follows the system
+  settings. If the chosen device is missing, the program uses the default one and says
+  so; without any device, it keeps working silently.
+- **Auxiliary output**: a second device that receives a copy of the sounds, for example
+  a virtual audio cable feeding a streaming encoder, or a recorder. The main **Volume**
+  slider does not affect it, so turning down the studio speakers never changes what is
+  sent. **Auxiliary level** sets its own level.
+- **Auto mix fade**: how long auto mix takes to fade out the other sounds.
+
+## Display
+
+- **End warning**: how many seconds before the end the display and the button turn red;
+  0 turns the warning off. **Warning colour** chooses its colour.
+- **Time format** and **Date format**: for example `HH:mm:ss` and `dddd d MMMM yyyy`; the
+  **Preview** shows the result.
+- **Keep the window above the others**: useful when another program runs on the same
+  screen.
+- **Language**: English, French or the language of the system. It changes at the next
+  start.
+- **Check for a new version at startup**: asks GitHub for the latest release and shows a
+  link when there is a newer one. Nothing else is sent. The same check is available at
+  any time in **About**.
+
+## Jingle buttons
+
+- **Label font**, **Bold** and **Largest label size**: labels shrink to fit small
+  buttons but never grow beyond this size.
+- **Show button numbers** and **Show the length of idle jingles**: the small texts in the
+  corners.
+- **Hot jingles**: none, one row (6 buttons) or two rows (12 buttons).

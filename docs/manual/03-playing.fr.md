@@ -1,0 +1,59 @@
+<!-- Traduction de 03-playing.md : garder les deux fichiers à jour dans le même commit. -->
+
+# 3. Jouer
+
+[English](03-playing.md) | Français · [Sommaire](README.fr.md) · Précédent : [Remplir une palette](02-filling-a-palette.fr.md) · Suivant : [Régler un son](04-adjusting-a-sound.fr.md)
+
+## Lancer et arrêter
+
+- **Cliquez** sur un bouton pour jouer son son. Il part immédiatement : le début de
+  chaque son est gardé prêt en mémoire.
+- **Cliquez à nouveau** pour l'arrêter (sauf si les modes ci-dessous en décident autrement).
+- Plusieurs boutons peuvent jouer en même temps.
+- **Tout arrêter** (touche **Échap**) arrête tous les sons d'un coup. Il n'arrête pas le
+  flux réseau.
+
+Au clavier, passez d'un bouton à l'autre avec **Tab** et appuyez sur **Espace** ou
+**Entrée**.
+
+## Pause
+
+Faites un clic droit sur un bouton en lecture et choisissez **Pause**. Le bouton
+clignote ; cliquez dessus (ou choisissez **Reprendre**) pour continuer là où il s'était
+arrêté.
+
+## L'afficheur
+
+![L'afficheur](images/fr/display.png)
+
+Le grand compte à rebours indique le temps restant du dernier son lancé. Quand ce son
+se termine, il affiche le précédent encore en lecture. Un son en boucle affiche
+*BOUCLE* au lieu d'une durée.
+
+Quelques secondes avant la fin (3 par défaut, voir le [chapitre 8](08-settings.fr.md)),
+l'afficheur clignote en rouge et le bouton prend un contour rouge : c'est le moment de
+préparer le son suivant.
+
+## Les modes
+
+Les quatre boutons en bas à gauche changent la façon dont les boutons réagissent. Leur
+raccourci clavier est indiqué dans leur info-bulle.
+
+- **Mixage auto** (touche **M**) : lancer un son baisse en fondu ceux qui jouent déjà.
+  Le fondu dure 1,5 seconde par défaut (voir le [chapitre 8](08-settings.fr.md)). Utile
+  à l'antenne pour enchaîner les jingles ; souvent désactivé au théâtre, où une ambiance
+  et un bruitage jouent ensemble.
+- **Relance auto** (touche **R**) : cliquer sur un bouton en lecture le relance depuis
+  le début au lieu de l'arrêter.
+- **Lecture maintenue** (touche **H**) : le son ne joue que tant que le bouton est
+  maintenu, comme un bouton de sonnette. Relance auto et lecture maintenue s'excluent.
+- **Affecter** (touche **A**) : le prochain clic choisit le fichier d'un bouton
+  (voir le [chapitre 2](02-filling-a-palette.fr.md)).
+
+Chaque bouton peut aussi avoir son propre mode, quels que soient ces boutons
+(voir le [chapitre 4](04-adjusting-a-sound.fr.md)).
+
+## Volume
+
+Le curseur **Volume** règle le niveau de la sortie principale. Il ne change ni le volume
+propre à chaque bouton, ni la sortie auxiliaire (voir le [chapitre 8](08-settings.fr.md)).

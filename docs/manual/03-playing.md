@@ -1,0 +1,54 @@
+# 3. Playing
+
+English | [Français](03-playing.fr.md) · [Contents](README.md) · Previous: [Filling a palette](02-filling-a-palette.md) · Next: [Adjusting a sound](04-adjusting-a-sound.md)
+
+## Play and stop
+
+- **Click** a button to play its sound. It starts immediately: the beginning of every
+  sound is kept ready in memory.
+- **Click again** to stop it (unless the modes below say otherwise).
+- Several buttons can play at the same time.
+- **Stop all** (key **Esc**) stops every sound at once. It does not stop the network
+  stream.
+
+From the keyboard, move between buttons with **Tab** and press **Space** or **Enter**.
+
+## Pause
+
+Right-click a playing button and choose **Pause**. The button blinks; click it (or
+choose **Resume**) to continue where it stopped.
+
+## The display
+
+![The display](images/en/display.png)
+
+The large countdown shows the time left of the last sound started. When that sound
+ends, it shows the previous one still playing. A loop shows *LOOP* instead of a time.
+
+A few seconds before the end (3 by default, see [chapter 8](08-settings.md)), the
+display blinks red and the button gets a red outline: time to get the next sound ready.
+
+## The modes
+
+The four buttons at the bottom left change how buttons react. Their keyboard shortcut
+is shown in their tooltip.
+
+- **Auto mix** (key **M**): starting a sound fades out those already playing. The
+  fade lasts 1.5 seconds by default (see [chapter 8](08-settings.md)). Useful on air
+  to chain jingles; often left off in the theatre, where an ambience and an effect play
+  together.
+- **Auto repeat** (key **R**): clicking a playing button restarts it from the beginning
+  instead of stopping it.
+- **Touch play** (key **H**): the sound plays only while the button is held down, like
+  a bell push. Auto repeat and touch play exclude each other.
+- **Assign** (key **A**): the next click chooses the file of a button
+  (see [chapter 2](02-filling-a-palette.md)).
+
+Each button can also have its own mode, whatever these buttons say
+(see [chapter 4](04-adjusting-a-sound.md)).
+
+## Volume
+
+The **Volume** slider sets the level of the main output. It does not change the
+individual volume of the buttons, nor the auxiliary output
+(see [chapter 8](08-settings.md)).
