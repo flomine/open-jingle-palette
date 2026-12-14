@@ -13,6 +13,7 @@
 
 class QCheckBox;
 class QComboBox;
+class QGridLayout;
 class QLabel;
 class QListWidget;
 class QPushButton;
@@ -82,6 +83,8 @@ private:
     void editEffects(int slot);
     void editStart(int slot);
     void editEnd(int slot);
+    // Shows a grid of `rows` x `columns` buttons for the current palette.
+    void buildGrid(int rows, int columns);
     void toggleLoop(int slot);
     void editLabel(int slot);
     void setColor(int slot, const QString &color);
@@ -126,6 +129,8 @@ private:
     DisplayPanel *m_display = nullptr;
     VuMeter *m_vu = nullptr;
     QVector<JingleButton *> m_buttons;
+    QGridLayout *m_grid = nullptr;
+    int m_gridColumns = 0;
     QVector<JingleButton *> m_hotButtons;
     QWidget *m_hotPanel = nullptr;
     QVBoxLayout *m_buttonsColumn = nullptr;

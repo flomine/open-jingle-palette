@@ -38,6 +38,70 @@ private slots:
         QCOMPARE(std::lround(gainFromDb(-40.0) * 100.0), 1L);
     }
 
+    void gridResize()
+    {
+        Palette p = Palette::create(QStringLiteral("Grid"));
+        QCOMPARE(p.rows, 5);
+        QCOMPARE(p.columns, 6);
+        QCOMPARE(p.jingles.size(), 30);
+        p.jingles[7].path = QStringLiteral("/row1-col1.wav"); // row 1, column 1
+        p.jingles[29].path = QStringLiteral("/last.wav");     // row 4, column 5
+        // Buttons keep their row and column when the grid changes.
+        p.setGrid(6, 8);
+        QCOMPARE(p.jingles.size(), 48);
+        QCOMPARE(p.jingles[1 * 8 + 1].path, QStringLiteral("/row1-col1.wav"));
+        QCOMPARE(p.jingles[4 * 8 + 5].path, QStringLiteral("/last.wav"));
+        QVERIFY(p.jingles[7].isEmpty());
+        // Shrinking drops what is outside.
+        p.setGrid(2, 3);
+        QCOMPARE(p.jingles.size(), 6);
+        QCOMPARE(p.jingles[1 * 3 + 1].path, QStringLiteral("/row1-col1.wav"));
+        // The size is limited.
+        p.setGrid(50, 50);
+        QCOMPARE(p.rows, Palette::kMaxRows);
+        QCOMPARE(p.columns, Palette::kMaxColumns);
+        p.setGrid(0, 0);
+        QCOMPARE(p.rows, Palette::kMinRows);
+        QCOMPARE(p.columns, Palette::kMinColumns);
+    }
+
+    void gridRoundTripAndOldFiles()
+    {
+        Library library;
+        Palette wide = Palette::create(QStringLiteral("Wide"));
+        wide.setGrid(3, 10);
+        wide.jingles[29].path = QStringLiteral("/end.wav");
+        library.palettes.append(wide);
+        Library copy;
+        QVERIFY(copy.fromJson(library.toJson()));
+        QCOMPARE(copy.palettes[0].rows, 3);
+        QCOMPARE(copy.palettes[0].columns, 10);
+        QCOMPARE(copy.palettes[0].jingles[29].path, QStringLiteral("/end.wav"));
+        QCOMPARE(copy.hot.jingles.size(), 12);
+        QCOMPARE(MidiMap::allActions(120).size(), 120 + 12 + 8);
+
+        // A version 1 file has no grid: 5 rows of 6 buttons, hot jingles in the first slots.
+        const QByteArray v1 = R"({"format":"open-jingle-palette","version":1,
+            "hot":{"id":"hot","name":"Hot jingles","jingles":[{"slot":11,"path":"/h.wav"}]},
+            "palettes":[{"id":"a","name":"Old","jingles":[{"slot":29,"path":"/old.wav"}]}]})";
+        Library old;
+        QVERIFY(old.fromJson(v1));
+        QCOMPARE(old.palettes[0].rows, 5);
+        QCOMPARE(old.palettes[0].columns, 6);
+        QCOMPARE(old.palettes[0].jingles[29].path, QStringLiteral("/old.wav"));
+        QCOMPARE(old.hot.jingles.size(), 12);
+        QCOMPARE(old.hot.jingles[11].path, QStringLiteral("/h.wav"));
+
+        // A grid outside the limits is brought back inside, buttons outside are ignored.
+        const QByteArray odd = R"({"format":"open-jingle-palette","version":2,
+            "palettes":[{"id":"b","name":"Odd","rows":99,"columns":1,
+            "jingles":[{"slot":5000,"path":"/x.wav"}]}]})";
+        Library clamped;
+        QVERIFY(clamped.fromJson(odd));
+        QCOMPARE(clamped.palettes[0].rows, Palette::kMaxRows);
+        QCOMPARE(clamped.palettes[0].columns, Palette::kMinColumns);
+    }
+
     void jsonRoundTrip()
     {
         Library library;

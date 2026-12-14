@@ -22,7 +22,8 @@ class MidiInput;
 class MidiDialog : public QDialog {
     Q_OBJECT
 public:
-    MidiDialog(MidiInput &input, const MidiMap &map, bool programChangesPalette, QWidget *parent = nullptr);
+    MidiDialog(MidiInput &input, const MidiMap &map, bool programChangesPalette,
+               int buttonCount, QWidget *parent = nullptr);
 
     const MidiMap &map() const { return m_map; }
     bool programChangesPalette() const;
@@ -42,6 +43,7 @@ private:
     QLabel *m_status = nullptr;
     QTableWidget *m_table = nullptr;
     QPushButton *m_learn = nullptr;
+    int m_buttonCount = 30;
     QCheckBox *m_programChange = nullptr;
 };
 

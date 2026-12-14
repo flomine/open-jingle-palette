@@ -67,9 +67,9 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       peut pas être supprimée. Le programme indique les boutons concernés (« Rangée 4 :
       boutons 19 et 22 affectés ») et propose d'abord de les déplacer vers des boutons
       libres
-- [ ] Les anciennes palettes s'ouvrent en 5 rangées de 6 boutons ; le fichier des
+- [x] Les anciennes palettes s'ouvrent en 5 rangées de 6 boutons ; le fichier des
       palettes garde un numéro de format pour que les anciens fichiers restent lisibles
-- [ ] L'apprentissage MIDI et les raccourcis clavier couvrent les boutons supplémentaires
+- [x] L'apprentissage MIDI et les raccourcis clavier couvrent les boutons supplémentaires
 
 ### Copier, coller et déplacer
 

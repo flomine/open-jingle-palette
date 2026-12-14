@@ -18,7 +18,7 @@
 namespace ojp {
 
 namespace {
-constexpr int kFormatVersion = 1;
+constexpr int kFormatVersion = 2; // 2: palettes have a variable grid
 }
 
 QString playModeName(PlayMode mode)
@@ -159,6 +159,20 @@ bool Jingle::operator==(const Jingle &other) const
            && label == other.label && color == other.color;
 }
 
+void Palette::setGrid(int newRows, int newColumns)
+{
+    newRows = std::clamp(newRows, kMinRows, kMaxRows);
+    newColumns = std::clamp(newColumns, kMinColumns, kMaxColumns);
+    QVector<Jingle> grid(newRows * newColumns);
+    for (int row = 0; row < std::min(rows, newRows); ++row) {
+        for (int column = 0; column < std::min(columns, newColumns); ++column)
+            grid[row * newColumns + column] = jingles.value(row * columns + column);
+    }
+    jingles = grid;
+    rows = newRows;
+    columns = newColumns;
+}
+
 Palette Palette::create(const QString &name)
 {
     Palette palette;
@@ -172,8 +186,10 @@ QJsonObject Palette::toJson() const
     QJsonObject object;
     object.insert(QStringLiteral("id"), id);
     object.insert(QStringLiteral("name"), name);
+    object.insert(QStringLiteral("rows"), rows);
+    object.insert(QStringLiteral("columns"), columns);
     QJsonArray buttons;
-    for (int i = 0; i < kSize; ++i) {
+    for (int i = 0; i < size(); ++i) {
         if (jingles[i].isEmpty())
             continue;
         QJsonObject button = jingles[i].toJson();
@@ -191,11 +207,14 @@ Palette Palette::fromJson(const QJsonObject &object)
     if (palette.id.isEmpty())
         palette.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     palette.name = object.value(QStringLiteral("name")).toString();
+    // Files of version 1 have no grid: they are always 5 rows of 6 buttons.
+    palette.setGrid(object.value(QStringLiteral("rows")).toInt(kDefaultRows),
+                    object.value(QStringLiteral("columns")).toInt(kDefaultColumns));
     const QJsonArray buttons = object.value(QStringLiteral("jingles")).toArray();
     for (const QJsonValue &value : buttons) {
         const QJsonObject button = value.toObject();
         const int slot = button.value(QStringLiteral("slot")).toInt(-1);
-        if (slot >= 0 && slot < kSize)
+        if (slot >= 0 && slot < palette.size())
             palette.jingles[slot] = Jingle::fromJson(button);
     }
     return palette;
@@ -264,6 +283,9 @@ bool Library::fromJson(const QByteArray &data, QString *error)
     if (root.contains(QStringLiteral("hot"))) {
         const Palette loaded = Palette::fromJson(root.value(QStringLiteral("hot")).toObject());
         hot.jingles = loaded.jingles;
+        hot.rows = loaded.rows;
+        hot.columns = loaded.columns;
+        hot.setGrid(kHotRows, kHotColumns);
     }
     const QJsonArray list = root.value(QStringLiteral("palettes")).toArray();
     for (const QJsonValue &value : list) {

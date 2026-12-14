@@ -60,9 +60,9 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 - [ ] **Safety:** a row or column holding at least one assigned sound cannot be
       deleted. The program names the buttons in the way ("Row 4: buttons 19 and 22
       are assigned") and offers to move them to free buttons first
-- [ ] Old palettes open as 5 rows of 6 buttons; the palette file keeps a format
+- [x] Old palettes open as 5 rows of 6 buttons; the palette file keeps a format
       version so that older files are always readable
-- [ ] MIDI learning and keyboard shortcuts cover the extra buttons
+- [x] MIDI learning and keyboard shortcuts cover the extra buttons
 
 ### Copy, paste and move
 

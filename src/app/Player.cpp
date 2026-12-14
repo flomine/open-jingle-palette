@@ -116,7 +116,7 @@ QString Player::keyFor(int slot) const
 const Jingle &Player::jingleAt(int slot) const
 {
     static const Jingle none;
-    if (slot >= 0 && slot < Palette::kSize)
+    if (slot >= 0 && slot < m_palette.size())
         return m_palette.jingles[slot];
     if (isHotSlot(slot))
         return m_hot.jingles[slot - kFirstHotSlot];
@@ -208,7 +208,7 @@ void Player::setHotJingles(const Palette &hot)
 
 void Player::syncPalette()
 {
-    for (int slot = 0; slot < kTotalSlots; ++slot) {
+    auto sync = [this](int slot) {
         const QString key = keyFor(slot);
         const Jingle &jingle = jingleAt(slot);
         if (jingle.isEmpty()) {
@@ -218,7 +218,11 @@ void Player::syncPalette()
         } else {
             ensureEntry(key, jingle);
         }
-    }
+    };
+    for (int slot = 0; slot < m_palette.size(); ++slot)
+        sync(slot);
+    for (int i = 0; i < kHotSlots; ++i)
+        sync(kFirstHotSlot + i);
 
     // Free the sounds of other palettes once they are silent.
     const QString currentPrefix = kJinglePrefix + m_palette.id + QLatin1Char(':');
@@ -329,7 +333,7 @@ PlayMode Player::effectiveMode(const Jingle &jingle) const
 
 void Player::press(int slot)
 {
-    if (slot < 0 || slot >= kTotalSlots)
+    if (!isValidSlot(slot))
         return;
     const Jingle &jingle = jingleAt(slot);
     const QString key = keyFor(slot);
@@ -365,7 +369,7 @@ void Player::press(int slot)
 
 void Player::release(int slot)
 {
-    if (slot < 0 || slot >= kTotalSlots || effectiveMode(jingleAt(slot)) != PlayMode::Touch)
+    if (!isValidSlot(slot) || effectiveMode(jingleAt(slot)) != PlayMode::Touch)
         return;
     if (Entry *entry = entryFor(keyFor(slot))) {
         if (entry->voice)

@@ -9,8 +9,6 @@
 #include <QString>
 #include <QVector>
 
-#include <array>
-
 namespace ojp {
 
 // How a button reacts to presses.
@@ -54,13 +52,30 @@ struct Jingle {
     bool operator!=(const Jingle &other) const { return !(*this == other); }
 };
 
-// A named page of jingles.
+// A named page of jingles, laid out as a grid of rows and columns.
+// Button numbers count row by row: button `i` is at row `i / columns`,
+// column `i % columns`.
 struct Palette {
-    static constexpr int kSize = 30;
+    static constexpr int kMinRows = 1;
+    static constexpr int kMaxRows = 12;
+    static constexpr int kMinColumns = 3;
+    static constexpr int kMaxColumns = 10;
+    static constexpr int kDefaultRows = 5;
+    static constexpr int kDefaultColumns = 6;
+    static constexpr int kDefaultSize = kDefaultRows * kDefaultColumns;
+    static constexpr int kMaxSize = kMaxRows * kMaxColumns;
 
     QString id;   // stable identifier, survives renaming
     QString name;
-    std::array<Jingle, kSize> jingles;
+    int rows = kDefaultRows;
+    int columns = kDefaultColumns;
+    // Always rows * columns entries.
+    QVector<Jingle> jingles = QVector<Jingle>(kDefaultSize);
+
+    int size() const { return rows * columns; }
+    // Changes the grid; every button keeps its row and column. Buttons
+    // outside the new grid are dropped.
+    void setGrid(int newRows, int newColumns);
 
     static Palette create(const QString &name);
     QJsonObject toJson() const;
@@ -71,7 +86,11 @@ struct Palette {
 class Library {
 public:
     QVector<Palette> palettes;
-    // Jingles shown on every palette (only the first rows are used).
+    // The hot jingles are always 2 rows of 6 buttons; only the first rows
+    // may be shown.
+    static constexpr int kHotRows = 2;
+    static constexpr int kHotColumns = 6;
+    // Jingles shown on every palette.
     Palette hot = hotPalette();
 
     static Palette hotPalette()
@@ -79,6 +98,7 @@ public:
         Palette palette;
         palette.id = QStringLiteral("hot");
         palette.name = QStringLiteral("Hot jingles");
+        palette.setGrid(kHotRows, kHotColumns);
         return palette;
     }
 

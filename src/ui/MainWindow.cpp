@@ -52,7 +52,7 @@ namespace ojp {
 
 namespace {
 
-constexpr int kColumns = 6;
+constexpr int kHotColumns = Library::kHotColumns;
 
 QString audioFileFilter()
 {
@@ -180,7 +180,7 @@ void MainWindow::buildUi()
         connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
         connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
         connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
-        hotLayout->addWidget(button, i / kColumns, i % kColumns);
+        hotLayout->addWidget(button, i / kHotColumns, i % kHotColumns);
         m_hotButtons.append(button);
     }
     m_hotPanel->setToolTip(tr("Hot jingles: available whatever the palette"));
@@ -190,18 +190,10 @@ void MainWindow::buildUi()
     hotColumn->addWidget(separator);
     buttonsColumn->addWidget(m_hotPanel, 1);
     m_buttonsColumn = buttonsColumn;
-    auto *grid = new QGridLayout;
-    grid->setSpacing(4);
-    for (int slot = 0; slot < Palette::kSize; ++slot) {
-        auto *button = new JingleButton(slot, central);
-        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
-        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
-        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
-        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
-        grid->addWidget(button, slot / kColumns, slot % kColumns);
-        m_buttons.append(button);
-    }
-    buttonsColumn->addLayout(grid, 5);
+    m_grid = new QGridLayout;
+    m_grid->setSpacing(4);
+    buildGrid(Palette::kDefaultRows, Palette::kDefaultColumns);
+    buttonsColumn->addLayout(m_grid, 5);
     middle->addLayout(buttonsColumn, 1);
 
     m_tabs = new QTabWidget(central);
@@ -559,9 +551,42 @@ JingleButton *MainWindow::buttonAt(int slot)
     return m_buttons[slot];
 }
 
+void MainWindow::buildGrid(int rows, int columns)
+{
+    if (m_buttons.size() == rows * columns && m_gridColumns == columns)
+        return;
+    for (JingleButton *button : m_buttons) {
+        m_grid->removeWidget(button);
+        button->hide();
+        button->deleteLater();
+    }
+    m_buttons.clear();
+    const JingleButton::Appearance appearance = m_settings.buttonAppearance();
+    for (int slot = 0; slot < rows * columns; ++slot) {
+        auto *button = new JingleButton(slot, centralWidget());
+        button->setAppearance(appearance);
+        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
+        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
+        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
+        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+        m_grid->addWidget(button, slot / columns, slot % columns);
+        m_buttons.append(button);
+    }
+    // Every row and column shares the space equally.
+    for (int row = 0; row < rows; ++row)
+        m_grid->setRowStretch(row, 1);
+    for (int column = 0; column < columns; ++column)
+        m_grid->setColumnStretch(column, 1);
+    for (int row = rows; row < Palette::kMaxRows; ++row)
+        m_grid->setRowStretch(row, 0);
+    for (int column = columns; column < Palette::kMaxColumns; ++column)
+        m_grid->setColumnStretch(column, 0);
+    m_gridColumns = columns;
+}
+
 void MainWindow::applyHotRows()
 {
-    m_hotRows = std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kColumns);
+    m_hotRows = std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kHotColumns);
     m_hotPanel->setVisible(m_hotRows > 0);
     // Hot rows get the same height as the palette rows.
     m_buttonsColumn->setStretch(0, std::max(1, m_hotRows));
@@ -579,6 +604,7 @@ void MainWindow::selectPalette(int index)
         m_paletteList->setCurrentRow(index);
     }
     m_settings.setCurrentPalette(currentPalette().id);
+    buildGrid(currentPalette().rows, currentPalette().columns);
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
     onTick();
@@ -650,7 +676,7 @@ void MainWindow::deletePalette()
 {
     if (m_current < 0)
         return;
-    for (int slot = 0; slot < Palette::kSize; ++slot) {
+    for (int slot = 0; slot < currentPalette().size(); ++slot) {
         if (m_player.isSlotActive(slot)) {
             QMessageBox::information(this, windowTitle(), tr("This palette has jingles on air."));
             return;
@@ -907,7 +933,7 @@ void MainWindow::assignFiles(int slot, const QStringList &files)
     if (refuseIfOnAir(slot))
         return;
     // Several files fill the following empty buttons of the same group.
-    const int end = Player::isHotSlot(slot) ? Player::kFirstHotSlot + visibleHotSlots() : Palette::kSize;
+    const int end = Player::isHotSlot(slot) ? Player::kFirstHotSlot + visibleHotSlots() : currentPalette().size();
     int target = slot;
     int assigned = 0;
     for (const QString &file : files) {
@@ -1189,7 +1215,10 @@ void MainWindow::openMidiSettings()
 #ifdef OJP_HAVE_MIDI
     const QString previousPort = m_midi->portName().isEmpty() ? m_settings.midiPort() : m_midi->portName();
     m_midiDialogOpen = true;
-    MidiDialog dialog(*m_midi, m_midiMap, m_midiProgramChange, this);
+    int buttonCount = 0;
+    for (const Palette &palette : m_library.palettes)
+        buttonCount = std::max(buttonCount, palette.size());
+    MidiDialog dialog(*m_midi, m_midiMap, m_midiProgramChange, buttonCount, this);
     const bool accepted = dialog.exec() == QDialog::Accepted;
     m_midiDialogOpen = false;
     if (!accepted) {
@@ -1276,9 +1305,8 @@ void MainWindow::onTick()
         modeColor = theme::kModeAnnounce;
 
     const Palette &palette = currentPalette();
-    for (int slot = 0; slot < Player::kTotalSlots; ++slot) {
-        if (Player::isHotSlot(slot) && slot - Player::kFirstHotSlot >= visibleHotSlots())
-            continue;
+    for (int index = 0; index < palette.size() + visibleHotSlots(); ++index) {
+        const int slot = index < palette.size() ? index : Player::kFirstHotSlot + index - palette.size();
         const Jingle &jingle = jingleAt(slot);
         const Player::SlotInfo info = m_player.slotInfo(slot);
         JingleButton::View view;
@@ -1384,7 +1412,7 @@ void MainWindow::onTick()
 void MainWindow::closeEvent(QCloseEvent *event)
 {
     bool onAir = false;
-    for (int slot = 0; slot < Palette::kSize; ++slot)
+    for (int slot = 0; slot < currentPalette().size(); ++slot)
         onAir = onAir || m_player.isSlotActive(slot);
     onAir = onAir || m_player.streamState() == Player::StreamState::Playing;
     if (onAir
