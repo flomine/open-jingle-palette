@@ -187,10 +187,7 @@ void MainWindow::buildUi()
         auto *button = new JingleButton(Player::kFirstHotSlot + i, m_hotPanel);
         button->setNumberText(QStringLiteral("H%1").arg(i + 1));
         button->setMinimumHeight(40);
-        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
-        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
-        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
-        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+        wireButton(button);
         hotLayout->addWidget(button, i / kHotColumns, i % kHotColumns);
         m_hotButtons.append(button);
     }
@@ -589,6 +586,15 @@ JingleButton *MainWindow::buttonAt(int slot)
     return m_buttons[slot];
 }
 
+void MainWindow::wireButton(JingleButton *button)
+{
+    connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
+    connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
+    connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
+    connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+    connect(button, &JingleButton::buttonDropped, this, &MainWindow::dropButton);
+}
+
 void MainWindow::buildGrid(int rows, int columns)
 {
     if (m_buttons.size() == rows * columns && m_gridColumns == columns)
@@ -603,10 +609,7 @@ void MainWindow::buildGrid(int rows, int columns)
     for (int slot = 0; slot < rows * columns; ++slot) {
         auto *button = new JingleButton(slot, centralWidget());
         button->setAppearance(appearance);
-        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
-        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
-        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
-        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+        wireButton(button);
         m_grid->addWidget(button, slot / columns, slot % columns);
         m_buttons.append(button);
     }
@@ -1237,6 +1240,31 @@ void MainWindow::clearSlot(int slot)
     if (refuseIfOnAir(slot))
         return;
     jingleAt(slot) = Jingle();
+    paletteChanged();
+}
+
+void MainWindow::dropButton(int from, int to, bool copy)
+{
+    if (from == to || !(Player::isHotSlot(from) || (from >= 0 && from < currentPalette().size())))
+        return;
+    if (refuseIfOnAir(to) || (!copy && refuseIfOnAir(from)))
+        return;
+    Jingle &source = jingleAt(from);
+    Jingle &target = jingleAt(to);
+    if (copy) {
+        if (source == target)
+            return;
+        if (!target.isEmpty()
+            && QMessageBox::question(this, windowTitle(),
+                                     tr("Replace “%1” on this button with “%2”?").arg(target.caption(),
+                                                                                    source.caption()))
+                   != QMessageBox::Yes)
+            return;
+        target = source;
+    } else {
+        // The target takes the place of the moved button.
+        std::swap(source, target);
+    }
     paletteChanged();
 }
 

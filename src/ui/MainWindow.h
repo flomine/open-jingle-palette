@@ -98,6 +98,9 @@ private:
     void setPlayMode(int slot, PlayMode mode);
     void toggleNoStop(int slot);
     void clearSlot(int slot);
+    // A button was dropped on another one (moved, swapping them, or copied).
+    void dropButton(int from, int to, bool copy);
+    void wireButton(JingleButton *button);
     // Copy and paste of a button with all its settings.
     void copySlot(int slot);
     void pasteSlot(int slot);

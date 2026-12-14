@@ -56,6 +56,19 @@ plusieurs boutons.
 
 Un bouton qui joue ne peut pas être modifié : rien n'est collé dessus.
 
+## Déplacer et copier par glisser-déposer
+
+Un simple appui joue le bouton tout de suite : pour en glisser un, maintenez **Maj** (pour
+le déplacer) ou **Ctrl** (pour le copier) pendant que vous appuyez et glissez, puis
+déposez-le sur un autre bouton, dans la palette ou parmi les jingles permanents.
+
+- **Maj + glisser** déplace le bouton. Si la cible a un son, les deux boutons échangent
+  leur place : rien n'est perdu.
+- **Ctrl + glisser** copie le bouton avec tous ses réglages. Si la cible a un son, le
+  programme demande confirmation avant de le remplacer.
+
+Un bouton qui joue ne peut être ni déplacé ni remplacé.
+
 ## Libellés et couleurs
 
 Par défaut, un bouton affiche le nom de son fichier, les tirets bas remplacés par des

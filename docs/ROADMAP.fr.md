@@ -76,8 +76,9 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 - [x] Copier et coller un bouton avec tous ses réglages (son, libellé, couleur, volume,
       effets, point de départ, mode de lecture) : menu du clic droit et Ctrl+C / Ctrl+V
 - [x] Coller dans une autre palette ou dans les jingles permanents
-- [ ] Glisser-déposer pour déplacer un bouton (échange avec la case visée), Ctrl+glisser
-      pour le copier
+- [x] Glisser-déposer pour déplacer un bouton (échange avec la case visée), Ctrl+glisser
+      pour le copier. Un simple appui joue tout de suite : le glissement commence avec
+      **Maj** (déplacer) ou **Ctrl** (copier) maintenu
 - [x] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
       d'un bouton à d'autres sans changer leurs sons
 - [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne

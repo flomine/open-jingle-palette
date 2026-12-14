@@ -19,6 +19,8 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - Copy and paste of a button with all its settings (Ctrl+C / Ctrl+V), also between palettes
   and to the hot jingles; **paste settings only** (Ctrl+Shift+V) applies volume, effects and
   colour without changing the sound
+- Move a button by dragging it with Shift held (swaps with the target), copy it with
+  Ctrl held
 - Right-click menu on every button (or the Menu key): play, pause, assign a file,
   label, colour, volume and effects, start position, loop, play mode, use after the
   time signal, clear

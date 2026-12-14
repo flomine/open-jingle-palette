@@ -68,10 +68,13 @@ signals:
     void released(int slot);
     void contextMenuRequested(int slot, const QPoint &globalPos);
     void filesDropped(int slot, const QStringList &files);
+    // Another button was dropped here: move it (swapping with this one) or copy it.
+    void buttonDropped(int fromSlot, int toSlot, bool copy);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
@@ -86,6 +89,9 @@ private:
     Appearance m_appearance;
     bool m_down = false;
     bool m_dropHover = false;
+    // Shift or Ctrl held while pressing: the press does not play, it can start a drag.
+    bool m_dragCandidate = false;
+    QPoint m_dragStart;
 };
 
 } // namespace ojp

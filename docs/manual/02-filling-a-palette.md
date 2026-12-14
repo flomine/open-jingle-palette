@@ -50,6 +50,19 @@ It is a quick way to give the same volume and effects to several buttons.
 
 A button that is playing cannot be changed, so nothing is pasted onto it.
 
+## Move and copy by dragging
+
+A plain press plays the button at once, so to drag one, hold **Shift** (to move it) or
+**Ctrl** (to copy it) while you press and drag, then drop it on another button, in the
+palette or among the hot jingles.
+
+- **Shift + drag** moves the button. If the target has a sound, the two buttons swap
+  places, so nothing is lost.
+- **Ctrl + drag** copies the button with all its settings. If the target has a sound,
+  the program asks before replacing it.
+
+A button that is playing cannot be moved or replaced.
+
 ## Labels and colours
 
 By default a button shows the name of its file, with underscores replaced by spaces

@@ -24,6 +24,8 @@ la [feuille de route](ROADMAP.fr.md).
   volume, les effets et la couleur sans changer le son
 - Glisser-déposer de fichiers audio sur les boutons (plusieurs fichiers remplissent les
   boutons libres suivants)
+- Déplacement d'un bouton par glisser-déposer avec Maj (échange avec la cible), copie
+  avec Ctrl
 - Menu du clic droit sur chaque bouton (ou touche Menu) : lire, mettre en pause, affecter
   un fichier, libellé, couleur, volume et effets, point de départ, boucle, mode de
   lecture, jouer après le top horaire, vider
