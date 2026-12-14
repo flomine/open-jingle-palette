@@ -121,7 +121,8 @@ sudo cmake --install build      # installs openjp, its icon and desktop entry
 
 To make a portable AppImage instead, run `packaging/build-appimage.sh` (it downloads
 [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy)). GitHub Actions builds one on
-every push, and attaches it to the release when a `v*` tag is pushed.
+every push. Pushing a `v*` tag (for example `v0.1.0`) publishes a release with the
+AppImage and a zip of the Windows version attached.
 
 ### Windows
 
@@ -134,7 +135,8 @@ cmake --build build
 windeployqt6 build/openjp.exe
 ```
 
-Every push to GitHub also builds a ready-to-run Windows folder (see the *Actions* tab).
+Every push to GitHub also builds a ready-to-run Windows folder (see the *Actions* tab),
+and releases include it as a zip.
 
 ## Where the data is stored
 
