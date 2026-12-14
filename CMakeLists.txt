@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(OpenJinglePalette
-    VERSION 0.1.0
+    VERSION 1.0.0
     DESCRIPTION "Instant jingle player for radio studios"
     HOMEPAGE_URL "https://github.com/flomine/open-jingle-palette"
     LANGUAGES C CXX)
