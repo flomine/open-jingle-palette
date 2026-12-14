@@ -232,6 +232,17 @@ void JingleButton::paintEvent(QPaintEvent *)
     const double maxPixels = std::max(9.0, m_appearance.maxPointSize * logicalDpiY() / 72.0);
     captionFont.setPixelSize(static_cast<int>(
         std::clamp(std::min(textBox.height() / 2.5, box.width() / 8.5), 9.0, maxPixels)));
+    // Shrink the text rather than cut a long word in two.
+    const QStringList words = m_view.caption.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    while (captionFont.pixelSize() > 9) {
+        const QFontMetricsF metrics(captionFont);
+        const bool fits = std::all_of(words.begin(), words.end(), [&](const QString &word) {
+            return metrics.horizontalAdvance(word) <= textBox.width();
+        });
+        if (fits)
+            break;
+        captionFont.setPixelSize(captionFont.pixelSize() - 1);
+    }
     painter.setFont(captionFont);
     QColor textColor = lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kText;
     if (m_view.state == S::Missing || m_view.state == S::Error)
