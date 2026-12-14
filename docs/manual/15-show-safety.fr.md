@@ -22,6 +22,14 @@ plus :
   pour en récupérer une, utilisez **Importer…** dans l'onglet *Palettes* et choisissez le
   fichier.
 
+## Si la carte son disparaît
+
+Si une carte son USB est débranchée (ou que son câble se détache) pendant un spectacle, la
+barre d'état le dit et le programme essaie toutes les quelques secondes de rouvrir la sortie.
+Dès que la carte est de retour, la lecture reprend dessus **sans redémarrer le programme** ;
+les sons qui jouaient sont conservés. Il en va de même quand la carte choisie est branchée
+après le démarrage du programme sur une autre. Chaque événement est écrit dans le journal.
+
 ## Après un plantage
 
 Pendant que le programme tourne, il garde un fichier témoin. Si le programme est tué,

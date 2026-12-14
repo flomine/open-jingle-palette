@@ -237,7 +237,7 @@ Nothing should go wrong during a performance.
       happened
 - [ ] **Pre-show check:** one button checks that every sound of the project exists
       and decodes, and that the audio outputs respond
-- [ ] **Audio device reconnection:** if a USB sound card disappears and comes back,
+- [x] **Audio device reconnection:** if a USB sound card disappears and comes back,
       playback resumes on it without restarting the program
 - [ ] **Preloading:** load a whole project into memory (a show typically uses a few
       dozen sounds) so that no disk access happens while playing

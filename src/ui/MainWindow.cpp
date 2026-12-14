@@ -116,6 +116,10 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     connect(&m_saveTimer, &QTimer::timeout, this, &MainWindow::saveLibrary);
     connect(&m_analysis, &AnalysisQueue::finished, this, &MainWindow::analysisFinished);
     connect(&m_player, &Player::cueChanged, this, &MainWindow::refreshCues);
+    connect(&m_player, &Player::audioDeviceChanged, this, [this](bool ok, const QString &message) {
+        EventLog::log(message);
+        showMessage(message, ok ? 8000 : 0);
+    });
     connect(&m_analysis, &AnalysisQueue::pendingChanged, this, [this](int count) {
         if (count > 0)
             showMessage(tr("Measuring loudness… %n sound(s) left", nullptr, count), 0);

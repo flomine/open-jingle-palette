@@ -39,6 +39,7 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
 - Loop, start position (cue point), end position and offset for each button; pause and resume
+- Audio device reconnection: playback resumes when a USB sound card comes back
 - Crash recovery: the show reopens as it was, with a report and a log of events
 - Undo / redo, and dated automatic backups of the palettes
 - Show mode: locks every editing action during a performance; unlocked by a long press or a code

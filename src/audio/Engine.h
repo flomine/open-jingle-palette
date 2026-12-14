@@ -40,6 +40,19 @@ public:
     bool isSilentOutput() const { return m_silent; }
     std::string deviceName() const { return m_deviceName; }
 
+    // --- Reconnection ---
+    // The device the user asked for may disappear (a USB sound card is unplugged)
+    // and come back. Voices keep playing in their own state; only the output is
+    // reopened, by polling tryReconnect() from the control thread.
+    // True while the output is lost or replaced by a fallback.
+    bool needsReconnect() const;
+    // Reopens the requested device if it is back. Returns true when the output
+    // was recovered.
+    bool tryReconnect();
+    bool deviceLost() const { return m_lost.load(); }
+    // For tests and diagnostics: behaves as if the device had just disappeared.
+    void simulateDeviceLoss() { m_lost.store(true); }
+
     // Voices must be registered to be heard. Registration is cheap.
     // False if all the places are taken (kMaxVoices): the voice would never be heard.
     bool addVoice(const std::shared_ptr<Voice> &voice);
@@ -83,6 +96,8 @@ private:
     bool m_deviceReady = false;
     bool m_silent = false;
     std::string m_deviceName;
+    std::string m_requestedName; // what start() was asked for
+    std::atomic<bool> m_lost{false};
 
     std::array<std::atomic<Voice *>, kMaxVoices> m_slots{};
     std::vector<std::shared_ptr<Voice>> m_voices;

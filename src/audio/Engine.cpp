@@ -21,6 +21,7 @@ struct Engine::Device {
     bool deviceReady = false;
     void (*callback)(void *, float *, unsigned) = nullptr;
     void *user = nullptr;
+    std::atomic<bool> *lost = nullptr; // set when the device stops by itself
 
     ~Device()
     {
@@ -39,6 +40,16 @@ void dataCallback(ma_device *device, void *output, const void *, ma_uint32 frame
 {
     auto *owner = static_cast<Engine::Device *>(device->pUserData);
     owner->callback(owner->user, static_cast<float *>(output), frames);
+}
+
+void notificationCallback(const ma_device_notification *notification)
+{
+    // The device was unplugged or its driver stopped: the control thread will reopen it.
+    if (notification->type == ma_device_notification_type_stopped) {
+        auto *owner = static_cast<Engine::Device *>(notification->pDevice->pUserData);
+        if (owner && owner->lost)
+            owner->lost->store(true);
+    }
 }
 
 void mainCallback(void *user, float *out, unsigned frames)
@@ -127,6 +138,7 @@ std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bo
     config.sampleRate = kSampleRate;
     config.performanceProfile = ma_performance_profile_low_latency;
     config.dataCallback = dataCallback;
+    config.notificationCallback = notificationCallback;
     config.pUserData = device.get();
     if (ma_device_init(&device->context, &config, &device->device) != MA_SUCCESS)
         return nullptr;
@@ -144,6 +156,8 @@ bool Engine::openDevice(const std::string &name, bool silent)
     auto device = createDevice(name, silent, mainCallback, this, &actualName);
     if (!device)
         return false;
+    device->lost = &m_lost;
+    m_lost.store(false);
     m_device = std::move(device);
     m_deviceReady = true;
     m_silent = silent;
@@ -215,9 +229,59 @@ void Engine::pullAux(float *out, unsigned frames)
     }
 }
 
+bool Engine::needsReconnect() const
+{
+    if (forceSilentOutput())
+        return m_lost.load();
+    return m_lost.load() || m_silent || (!m_requestedName.empty() && m_deviceName != m_requestedName);
+}
+
+bool Engine::tryReconnect()
+{
+    if (!needsReconnect())
+        return false;
+    const bool wasLost = m_lost.load();
+    const bool silentMode = forceSilentOutput();
+    if (!silentMode && !wasLost) {
+        // The output works, on a fallback: only switch when the wanted device is really back,
+        // because switching is not silent.
+        const auto devices = playbackDevices();
+        const std::string wanted = m_requestedName;
+        const bool back = wanted.empty() ? !devices.empty()
+                                         : std::find(devices.begin(), devices.end(), wanted) != devices.end();
+        if (!back)
+            return false;
+    }
+    // Two devices must never pull the voices at once: close the old one first.
+    m_device.reset();
+    m_deviceReady = false;
+    std::string actualName;
+    std::unique_ptr<Device> device;
+    bool silent = silentMode;
+    if (!silentMode)
+        device = createDevice(m_requestedName, false, mainCallback, this, &actualName);
+    if (!device && !silentMode && !m_requestedName.empty())
+        device = createDevice(std::string(), false, mainCallback, this, &actualName);
+    if (!device) {
+        silent = true;
+        actualName.clear();
+        device = createDevice(std::string(), true, mainCallback, this, &actualName);
+    }
+    if (!device)
+        return false;
+    device->lost = &m_lost;
+    m_lost.store(false);
+    m_device = std::move(device);
+    m_deviceReady = true;
+    m_silent = silent;
+    m_deviceName = actualName;
+    return silentMode || (!silent && (m_requestedName.empty() || actualName == m_requestedName));
+}
+
 bool Engine::start(const std::string &deviceName, std::string *message)
 {
     stop();
+    m_requestedName = deviceName;
     if (forceSilentOutput()) {
         openDevice(std::string(), true);
         return true;
@@ -240,6 +304,7 @@ void Engine::stop()
     stopAux();
     m_device.reset();
     m_deviceReady = false;
+    m_lost.store(false);
     // Without a running device, removed voices can be freed right away.
     m_retired.clear();
 }

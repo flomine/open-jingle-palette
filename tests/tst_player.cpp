@@ -816,6 +816,29 @@ private slots:
         player.stopAll();
     }
 
+    void audioDeviceLossIsReportedAndRecovered()
+    {
+        Player player;
+        player.startAudio(QString());
+        QSignalSpy spy(&player, &Player::audioDeviceChanged);
+        QVERIFY(!player.audioDeviceLost());
+        player.simulateAudioDeviceLoss();
+        QVERIFY(player.audioDeviceLost());
+        QVERIFY(waitFor([&] { return spy.count() >= 1; }, 1000));
+        QVERIFY(!spy.at(0).at(0).toBool()); // lost
+        // The reconnection attempt happens within a few seconds.
+        QVERIFY(waitFor([&] { return spy.count() >= 2; }, 6000));
+        QVERIFY(spy.at(1).at(0).toBool()); // back
+        QVERIFY(!player.audioDeviceLost());
+        // Sounds still play afterwards.
+        Palette palette = m_palette;
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        player.press(0);
+        QVERIFY(player.isSlotActive(0));
+        player.stopAll();
+    }
+
     void sessionMarkerDetectsAnUncleanEnd()
     {
         QTemporaryDir dir;

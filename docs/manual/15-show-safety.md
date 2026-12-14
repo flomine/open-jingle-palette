@@ -17,6 +17,14 @@ Every change is saved at once (in the project file if a project is open). On top
   kept (the last 40). **Backups…** opens their folder; to bring one back, use **Import…**
   in the *Palettes* tab and choose the file.
 
+## If the sound card disappears
+
+If a USB sound card is unplugged (or its cable is shaken loose) during a show, the status
+bar says so and the program tries every few seconds to open the output again. As soon as the
+card is back, playback resumes on it **without restarting the program**; the sounds that
+were playing are kept. The same happens when the card you chose is plugged in after the
+program started on another one. Each event is written in the log.
+
 ## After a crash
 
 While the program runs it keeps a marker file. If the program is killed, the computer

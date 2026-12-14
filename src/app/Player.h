@@ -94,6 +94,10 @@ public:
     void toggleGroup(const QString &id);
     bool isGroupActive(const QString &id) const;
 
+    // Pretends that the audio device was unplugged (tests, diagnostics).
+    void simulateAudioDeviceLoss() { m_engine.simulateDeviceLoss(); }
+    bool audioDeviceLost() const { return m_engine.deviceLost(); }
+
     // --- Cue list (the cues are in the library) ---
     // The cue that GO fires next, 0..cues.size() (the end of the list).
     int cueCursor() const { return m_cueCursor; }
@@ -172,6 +176,8 @@ public:
 
 signals:
     void tick();
+    // The audio output was lost, or came back (`ok`); `message` says which.
+    void audioDeviceChanged(bool ok, const QString &message);
     void cueChanged();
     void announceStateChanged();
 
@@ -232,6 +238,7 @@ private:
     void removeRamps(const QString &key);
     void pollGroups();
     void pollDucking(qint64 now);
+    void pollAudioDevice();
     void startMembers(QVector<Member> members, const QString &pendingKey);
     void fireCue(int index);
     void armFollow();
@@ -264,6 +271,8 @@ private:
     QHash<QString, QVector<PendingStep>> m_pendingSteps; // by group id
     QVector<Ramp> m_ramps;
     qint64 m_lastDuckMs = 0;
+    qint64 m_nextDeviceCheckMs = 0;
+    bool m_deviceReportedLost = false;
     int m_cueCursor = 0;
     int m_syncTicks = 0;
     int m_lastCue = -1;

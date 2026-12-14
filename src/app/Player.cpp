@@ -996,6 +996,23 @@ void Player::pollDucking(qint64 now)
     }
 }
 
+void Player::pollAudioDevice()
+{
+    const qint64 now = m_clock.elapsed();
+    if (m_engine.deviceLost() && !m_deviceReportedLost) {
+        m_deviceReportedLost = true;
+        emit audioDeviceChanged(false, tr("The audio device was lost. Trying to reconnect…"));
+    }
+    if (now < m_nextDeviceCheckMs || !m_engine.needsReconnect())
+        return;
+    m_nextDeviceCheckMs = now + 3000; // reopening a device is not free
+    if (m_engine.tryReconnect()) {
+        m_deviceReportedLost = false;
+        emit audioDeviceChanged(true, tr("The audio device is back: playback continues on %1.")
+                                          .arg(QString::fromStdString(m_engine.deviceName())));
+    }
+}
+
 void Player::pollGroups()
 {
     const qint64 now = m_clock.elapsed();
@@ -1210,6 +1227,7 @@ void Player::poll()
     pollVariation();
     pollGroups();
     pollCues();
+    pollAudioDevice();
 
     // A stream that stopped by itself (server gone) is released.
     if (Entry *stream = entryFor(kStreamKey); stream && stream->voice && stream->voice->takeEnded()) {

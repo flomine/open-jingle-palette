@@ -254,7 +254,7 @@ Rien ne doit mal tourner pendant une représentation.
       qui s'est passé
 - [ ] **Vérification avant spectacle :** un bouton vérifie que chaque son du projet existe
       et se décode, et que les sorties audio répondent
-- [ ] **Reconnexion de la carte son :** si une carte son USB disparaît puis revient, la
+- [x] **Reconnexion de la carte son :** si une carte son USB disparaît puis revient, la
       lecture reprend dessus sans redémarrer le programme
 - [ ] **Préchargement :** charger tout un projet en mémoire (un spectacle utilise en
       général quelques dizaines de sons) pour qu'aucun accès disque n'ait lieu pendant
