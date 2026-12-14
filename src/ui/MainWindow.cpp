@@ -936,7 +936,8 @@ void MainWindow::editEffects(int slot)
         jingle.effects = edited.effects;
         paletteChanged();
     };
-    EffectsDialog dialog(jingleAt(slot), apply, [this, slot] { m_player.press(slot); }, this);
+    EffectsDialog dialog(jingleAt(slot), apply, [this, slot] { m_player.press(slot); },
+                         m_settings.buttonAppearance().volumeInPercent, this);
     if (dialog.exec() == QDialog::Accepted)
         apply(dialog.jingle());
 }

@@ -37,4 +37,6 @@ Click **Settings** at the bottom right.
   buttons but never grow beyond this size.
 - **Show button numbers** and **Show the length of idle jingles**: the small texts in the
   corners.
+- **Show the volume of each button in % instead of dB**: the volume slider and the badge
+  use percent of the original level (100 % is 0 dB). Files are not affected.
 - **Hot jingles**: none, one row (6 buttons) or two rows (12 buttons).

@@ -15,6 +15,7 @@ la [feuille de route](ROADMAP.fr.md).
   que soit la palette affichée
 - Libellé et couleur personnalisés pour chaque bouton ; choix de la police et de la taille
   des libellés, de l'affichage des numéros de bouton et de la durée des jingles
+- Volume de chaque bouton affiché en dB ou en % (réglage global)
 - Glisser-déposer de fichiers audio sur les boutons (plusieurs fichiers remplissent les
   boutons libres suivants)
 - Menu du clic droit sur chaque bouton (ou touche Menu) : lire, mettre en pause, affecter

@@ -1216,6 +1216,16 @@
         <translation>Afficher la durée des jingles à l’arrêt</translation>
     </message>
     <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="163" />
+        <source>Show the volume of each button in % instead of dB</source>
+        <translation>Afficher le volume des boutons en % plutôt qu’en dB</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="165" />
+        <source>100 % is the original level of the file (0 dB).</source>
+        <translation>100 % correspond au niveau d’origine du fichier (0 dB).</translation>
+    </message>
+    <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="56" />
         <location filename="../src/ui/SettingsDialog.cpp" line="164" />
         <source>None</source>

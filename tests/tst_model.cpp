@@ -7,6 +7,7 @@
 #include "model/MidiMap.h"
 #include "model/Palette.h"
 
+#include <cmath>
 #include <QDir>
 #include <QTemporaryDir>
 #include <QTest>
@@ -25,6 +26,16 @@ private slots:
         QCOMPARE(j.displayName(), QStringLiteral("Morning show"));
         j.path = QStringLiteral("http://radio.example.org:8000/live.mp3");
         QCOMPARE(j.displayName(), QStringLiteral("live"));
+    }
+
+    void volumePercentConversion()
+    {
+        // 100 % is the original level; the percent scale is the linear amplitude.
+        QCOMPARE(std::lround(gainFromDb(0.0) * 100.0), 100L);
+        QCOMPARE(std::lround(gainFromDb(dbFromGain(0.5)) * 100.0), 50L);
+        QCOMPARE(std::lround(gainFromDb(-6.0) * 100.0), 50L);
+        QCOMPARE(std::lround(gainFromDb(12.0) * 100.0), 398L);
+        QCOMPARE(std::lround(gainFromDb(-40.0) * 100.0), 1L);
     }
 
     void jsonRoundTrip()

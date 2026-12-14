@@ -12,6 +12,7 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **Hot jingles**: one or two rows of buttons that stay available whatever the palette
 - Custom label and colour for each button; choice of the label font and size, of the
   button numbers and of the jingle lengths shown on the buttons
+- Per-button volume shown in dB or in % (global setting)
 - Drag and drop audio files onto the buttons (several files fill the next free buttons)
 - Right-click menu on every button (or the Menu key): play, pause, assign a file,
   label, colour, volume and effects, start position, loop, play mode, use after the

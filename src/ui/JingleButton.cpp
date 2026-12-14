@@ -204,7 +204,7 @@ void JingleButton::paintEvent(QPaintEvent *)
     if (m_view.start > 0.0)
         badges << tr("CUE");
     if (m_view.customGain)
-        badges << QStringLiteral("dB");
+        badges << (m_appearance.volumeInPercent ? QStringLiteral("%") : QStringLiteral("dB"));
     if (m_view.effects)
         badges << QStringLiteral("FX");
     if (m_view.loop)

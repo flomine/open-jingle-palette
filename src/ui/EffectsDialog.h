@@ -23,7 +23,7 @@ class EffectsDialog : public QDialog {
     Q_OBJECT
 public:
     EffectsDialog(const Jingle &jingle, std::function<void(const Jingle &)> preview,
-                  std::function<void()> playToggle, QWidget *parent = nullptr);
+                  std::function<void()> playToggle, bool volumeInPercent = false, QWidget *parent = nullptr);
 
     const Jingle &jingle() const { return m_jingle; }
 
@@ -42,6 +42,7 @@ private:
     const Jingle m_original;
     std::function<void(const Jingle &)> m_preview;
     bool m_loading = false;
+    bool m_percent = false; // volume slider in % of the original level instead of dB
 
     QSlider *m_volume = nullptr;
     QLabel *m_volumeLabel = nullptr;

@@ -29,7 +29,11 @@ environ une seconde. **Lecture / Arrêt** joue le bouton sans quitter la fenêtr
 **Tout réinitialiser** revient au son d'origine, **Annuler** oublie les changements,
 **OK** les garde.
 
-Les boutons avec un volume propre affichent **dB**, ceux avec des effets **FX**.
+Avec **Afficher le volume des boutons en % plutôt qu'en dB** (Réglages), le curseur
+travaille en pourcentage du niveau d'origine : 100 % vaut 0 dB, 50 % environ −6 dB, jusqu'à
+400 %.
+
+Les boutons avec un volume propre affichent **dB** (ou **%**), ceux avec des effets **FX**.
 
 ## Point de départ
 

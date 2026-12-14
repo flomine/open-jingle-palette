@@ -24,7 +24,10 @@ Changes are heard immediately while the sound plays; speed changes take about on
 second. **Play / Stop** plays the button without leaving the window. **Reset all**
 returns to the original sound, **Cancel** forgets the changes, **OK** keeps them.
 
-Buttons with a volume show **dB**, buttons with effects show **FX**.
+With **Show the volume of each button in % instead of dB** (Settings), the slider works in
+percent of the original level instead: 100 % is 0 dB, 50 % is about −6 dB, up to 400 %.
+
+Buttons with a volume show **dB** (or **%**), buttons with effects show **FX**.
 
 ## Start position
 

@@ -160,6 +160,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_showLengths->setChecked(appearance.showLengths);
     buttonForm->addRow(QString(), m_showNumbers);
     buttonForm->addRow(QString(), m_showLengths);
+    m_volumePercent = new QCheckBox(tr("Show the volume of each button in % instead of dB"), buttonGroup);
+    m_volumePercent->setChecked(appearance.volumeInPercent);
+    m_volumePercent->setToolTip(tr("100 % is the original level of the file (0 dB)."));
+    buttonForm->addRow(QString(), m_volumePercent);
     m_hotRows = new QComboBox(buttonGroup);
     m_hotRows->addItem(tr("None"), 0);
     m_hotRows->addItem(tr("One row (6 buttons)"), 1);
@@ -200,6 +204,7 @@ void SettingsDialog::apply()
     appearance.maxPointSize = m_buttonMaxSize->value();
     appearance.showNumbers = m_showNumbers->isChecked();
     appearance.showLengths = m_showLengths->isChecked();
+    appearance.volumeInPercent = m_volumePercent->isChecked();
     m_settings.setButtonAppearance(appearance);
     m_settings.setHotRows(m_hotRows->currentData().toInt());
     const QString language = m_language->currentData().toString();

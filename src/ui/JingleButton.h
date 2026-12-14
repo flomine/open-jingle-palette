@@ -49,10 +49,12 @@ public:
         double maxPointSize = 20.0;
         bool showNumbers = true;
         bool showLengths = true;
+        bool volumeInPercent = false; // per-button volume shown in % instead of dB
         bool operator==(const Appearance &o) const
         {
             return fontFamily == o.fontFamily && bold == o.bold && maxPointSize == o.maxPointSize
-                   && showNumbers == o.showNumbers && showLengths == o.showLengths;
+                   && showNumbers == o.showNumbers && showLengths == o.showLengths
+                   && volumeInPercent == o.volumeInPercent;
         }
     };
     void setAppearance(const Appearance &appearance);

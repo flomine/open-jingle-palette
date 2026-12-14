@@ -40,4 +40,6 @@ Cliquez sur **Réglages** en bas à droite.
   rétrécissent dans les petits boutons mais ne dépassent jamais cette taille.
 - **Afficher le numéro des boutons** et **Afficher la durée des jingles à l'arrêt** : les
   petits textes dans les coins.
+- **Afficher le volume des boutons en % plutôt qu'en dB** : le curseur de volume et le badge
+  utilisent le pourcentage du niveau d'origine (100 % vaut 0 dB). Les fichiers ne changent pas.
 - **Jingles permanents** : aucun, une rangée (6 boutons) ou deux rangées (12 boutons).

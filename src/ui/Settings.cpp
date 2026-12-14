@@ -73,6 +73,7 @@ JingleButton::Appearance Settings::buttonAppearance() const
     a.maxPointSize = m_settings.value("buttons/maxSize", 20.0).toDouble();
     a.showNumbers = m_settings.value("buttons/showNumbers", true).toBool();
     a.showLengths = m_settings.value("buttons/showLengths", true).toBool();
+    a.volumeInPercent = m_settings.value("buttons/volumeInPercent", false).toBool();
     return a;
 }
 
@@ -83,6 +84,7 @@ void Settings::setButtonAppearance(const JingleButton::Appearance &a)
     m_settings.setValue("buttons/maxSize", a.maxPointSize);
     m_settings.setValue("buttons/showNumbers", a.showNumbers);
     m_settings.setValue("buttons/showLengths", a.showLengths);
+    m_settings.setValue("buttons/volumeInPercent", a.volumeInPercent);
 }
 
 int Settings::hotRows() const { return m_settings.value("buttons/hotRows", 1).toInt(); }

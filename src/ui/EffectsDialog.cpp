@@ -12,6 +12,7 @@
 #include <QSlider>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <cmath>
 
 namespace ojp {
@@ -20,12 +21,20 @@ namespace {
 
 // Sliders work in half decibels.
 constexpr int kSteps = 2;
+// In percent mode the volume slider covers the same range (-40 dB to +12 dB), in %.
+constexpr int kMinPercent = 1;
+constexpr int kMaxPercent = 400;
 
 QString formatDb(double db)
 {
     if (std::abs(db) < 0.05)
         return QStringLiteral("0 dB");
     return QStringLiteral("%1%2 dB").arg(db > 0 ? QStringLiteral("+") : QString()).arg(db, 0, 'f', 1);
+}
+
+QString formatPercent(double db)
+{
+    return QStringLiteral("%1 %").arg(std::lround(gainFromDb(db) * 100.0));
 }
 
 QString formatFrequency(double hz)
@@ -40,11 +49,12 @@ QString formatFrequency(double hz)
 } // namespace
 
 EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jingle &)> preview,
-                             std::function<void()> playToggle, QWidget *parent)
+                             std::function<void()> playToggle, bool volumeInPercent, QWidget *parent)
     : QDialog(parent)
     , m_jingle(jingle)
     , m_original(jingle)
     , m_preview(std::move(preview))
+    , m_percent(volumeInPercent)
 {
     setWindowTitle(tr("Volume and effects – %1").arg(jingle.caption()));
     auto *layout = new QVBoxLayout(this);
@@ -82,12 +92,21 @@ QWidget *EffectsDialog::buildVolume()
     auto *group = new QGroupBox(tr("Volume"), this);
     auto *row = new QHBoxLayout(group);
     m_volume = new QSlider(Qt::Horizontal, group);
-    m_volume->setRange(-40 * kSteps, 12 * kSteps);
-    m_volume->setPageStep(kSteps * 3);
+    if (m_percent) {
+        m_volume->setRange(kMinPercent, kMaxPercent);
+        m_volume->setPageStep(10);
+    } else {
+        m_volume->setRange(-40 * kSteps, 12 * kSteps);
+        m_volume->setPageStep(kSteps * 3);
+    }
     m_volumeLabel = new QLabel(group);
     m_volumeLabel->setMinimumWidth(64);
     connect(m_volume, &QSlider::valueChanged, this, [this](int value) {
-        m_jingle.gainDb = static_cast<double>(value) / kSteps;
+        // Loading values must not round the stored volume.
+        if (m_loading)
+            return;
+        m_jingle.gainDb = m_percent ? std::round(dbFromGain(value / 100.0) * 100.0) / 100.0
+                                    : static_cast<double>(value) / kSteps;
         changed();
     });
     row->addWidget(m_volume, 1);
@@ -191,7 +210,9 @@ QWidget *EffectsDialog::buildReverb()
 void EffectsDialog::loadValues()
 {
     m_loading = true;
-    m_volume->setValue(static_cast<int>(std::lround(m_jingle.gainDb * kSteps)));
+    m_volume->setValue(m_percent ? std::clamp(static_cast<int>(std::lround(gainFromDb(m_jingle.gainDb) * 100.0)),
+                                              kMinPercent, kMaxPercent)
+                                 : static_cast<int>(std::lround(m_jingle.gainDb * kSteps)));
     for (int band = 0; band < Effects::kBands; ++band)
         m_bands[band]->setValue(static_cast<int>(std::lround(m_jingle.effects.eq[band] * kSteps)));
     for (const ValueRow &row : m_rows)
@@ -202,7 +223,7 @@ void EffectsDialog::loadValues()
 
 void EffectsDialog::changed()
 {
-    m_volumeLabel->setText(formatDb(m_jingle.gainDb));
+    m_volumeLabel->setText(m_percent ? formatPercent(m_jingle.gainDb) : formatDb(m_jingle.gainDb));
     for (int band = 0; band < Effects::kBands; ++band)
         m_bandLabels[band]->setText(formatDb(m_jingle.effects.eq[band]));
     for (const ValueRow &row : m_rows)
