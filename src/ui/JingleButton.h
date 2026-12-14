@@ -34,6 +34,7 @@ public:
         bool customGain = false;
         bool effects = false;
         double gainDb = 0.0;     // volume of the button, shown by its slider
+        QString groupName;       // name of the linked group, if any
         bool normalized = false; // loudness normalisation is on
         QString modeBadge;      // short text for a per-button play mode
         bool noStop = false;

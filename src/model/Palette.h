@@ -19,6 +19,23 @@ enum class PlayMode {
     Touch,      // plays only while the button is held down
 };
 
+// What a button does when the group it belongs to is started.
+enum class GroupAction {
+    Play,    // starts, after its delay (the buttons that start a group)
+    Stop,    // stops the sound
+    FadeTo,  // fades the sound to a level, relative to its own volume
+    FadeOut, // fades the sound out and stops it
+    Restart, // starts the sound again from its beginning
+};
+
+// A set of buttons started by one press. The members are the buttons that
+// carry the id of the group (see Jingle::groupId); the group itself only
+// has a name.
+struct Group {
+    QString id;
+    QString name;
+};
+
 // One button of a palette.
 struct Jingle {
     QString path;        // local file path or URL; empty means an unassigned button
@@ -39,6 +56,21 @@ struct Jingle {
     double loudness = 0.0;
     QString loudnessPath;
     Effects effects;
+    // Linked sounds: the group this button belongs to (empty: none) and its part
+    // in it. Pressing a member that plays starts the whole group.
+    QString groupId;
+    GroupAction groupAction = GroupAction::Play;
+    double groupDelay = 0.0;   // seconds between the start of the group and this action
+    double groupGainDb = 0.0;  // Play: added to the button volume; FadeTo: the level to reach
+    double groupFade = 0.0;    // FadeTo / FadeOut: duration in seconds (0: the auto mix fade)
+    // Whether pressing the button starts its group.
+    bool startsGroup() const { return !groupId.isEmpty() && groupAction == GroupAction::Play; }
+    void leaveGroup()
+    {
+        groupId.clear();
+        groupAction = GroupAction::Play;
+        groupDelay = groupGainDb = groupFade = 0.0;
+    }
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default
     // Size and content fingerprint of the file (see Project::fingerprint), kept
@@ -151,6 +183,19 @@ public:
         return palette;
     }
 
+    // Groups of linked sounds, shared by all palettes and the hot jingles.
+    QVector<Group> groups;
+    int indexOfGroup(const QString &id) const;
+    const Group *findGroup(const QString &id) const;
+    QString uniqueGroupName(const QString &base) const;
+    // Creates a group; its name is made unique.
+    Group addGroup(const QString &name);
+    // Deletes a group; its members stay on their buttons but leave it.
+    void removeGroup(const QString &id);
+    // Makes the buttons whose group does not exist leave it.
+    void pruneGroups();
+    int memberCount(const QString &groupId) const;
+
     int indexOfId(const QString &id) const;
     int indexOfName(const QString &name) const;
     // Returns `base`, or `base (2)`, `base (3)`... so that names stay unique.
@@ -162,6 +207,8 @@ public:
     bool save(const QString &fileName, QString *error = nullptr) const;
 };
 
+QString groupActionName(GroupAction action);
+GroupAction groupActionFromName(const QString &name);
 QString playModeName(PlayMode mode);
 PlayMode playModeFromName(const QString &name);
 double gainFromDb(double db);

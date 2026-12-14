@@ -247,6 +247,54 @@ private slots:
         QVERIFY(!Jingle::fromPath(QStringLiteral("/d.wav")).toJson().contains(QStringLiteral("normalize")));
     }
 
+    void groupsRoundTripAndAreCleanedUp()
+    {
+        Library library;
+        library.palettes.append(Palette::create(QStringLiteral("A")));
+        library.palettes.append(Palette::create(QStringLiteral("B")));
+        const Group storm = library.addGroup(QStringLiteral("Storm"));
+        QCOMPARE(library.addGroup(QStringLiteral("storm")).name, QStringLiteral("storm (2)"));
+        library.palettes[0].jingles[0] = Jingle::fromPath(QStringLiteral("/thunder.wav"));
+        library.palettes[0].jingles[0].groupId = storm.id;
+        library.palettes[1].jingles[7] = Jingle::fromPath(QStringLiteral("/rain.wav"));
+        library.palettes[1].jingles[7].groupId = storm.id;
+        library.palettes[1].jingles[7].groupAction = GroupAction::FadeTo;
+        library.palettes[1].jingles[7].groupDelay = 2.0;
+        library.palettes[1].jingles[7].groupGainDb = -12.0;
+        library.palettes[1].jingles[7].groupFade = 1.5;
+        library.hot.jingles[3] = Jingle::fromPath(QStringLiteral("/door.wav"));
+        library.hot.jingles[3].groupId = storm.id;
+        QCOMPARE(library.memberCount(storm.id), 3);
+        QVERIFY(library.palettes[0].jingles[0].startsGroup());
+        QVERIFY(!library.palettes[1].jingles[7].startsGroup());
+
+        Library back;
+        QVERIFY(back.fromJson(library.toJson()));
+        QCOMPARE(back.groups.size(), 2);
+        QCOMPARE(back.palettes[1].jingles[7], library.palettes[1].jingles[7]);
+        QVERIFY(back.palettes[1].jingles[7].groupAction == GroupAction::FadeTo);
+        QCOMPARE(back.palettes[1].jingles[7].groupGainDb, -12.0);
+        QCOMPARE(back.memberCount(storm.id), 3);
+
+        // A button of an unknown group leaves it when loaded.
+        Library odd = library;
+        odd.groups.clear();
+        Library loaded;
+        QVERIFY(loaded.fromJson(odd.toJson()));
+        QVERIFY(loaded.palettes[0].jingles[0].groupId.isEmpty());
+
+        // Deleting a group frees its members, who keep their sounds and settings.
+        back.removeGroup(storm.id);
+        QCOMPARE(back.groups.size(), 1);
+        QCOMPARE(back.memberCount(storm.id), 0);
+        QCOMPARE(back.palettes[1].jingles[7].path, QStringLiteral("/rain.wav"));
+        QVERIFY(back.palettes[1].jingles[7].groupId.isEmpty());
+        QCOMPARE(back.palettes[1].jingles[7].groupDelay, 0.0);
+
+        // Nothing about groups is written for a plain button.
+        QVERIFY(!Jingle::fromPath(QStringLiteral("/x.wav")).toJson().contains(QStringLiteral("group")));
+    }
+
     void pasteSettingsOnly()
     {
         Jingle source = Jingle::fromPath(QStringLiteral("/source.wav"));

@@ -39,6 +39,8 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
 - Loop, start position (cue point), end position and offset for each button; pause and resume
+- Linked sounds: groups of buttons (also from other palettes and the hot jingles) started by one
+  press, each with its own delay, volume and action (stop, fade to a level, fade out, restart)
 - Waveform editor: zoom, playback cursor, and draggable start, end, offset and fade markers
 - Volume slider on each button, locked by default (right-click to unlock) so that it
   cannot be moved by accident

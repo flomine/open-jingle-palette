@@ -44,6 +44,9 @@ la [feuille de route](ROADMAP.fr.md).
 - **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
   nouveau dessus ou quand le mixage auto lance un autre jingle
 - Boucle, point de départ, point de fin et décalage pour chaque bouton ; pause et reprise
+- Sons liés : des groupes de boutons (même d'autres palettes et des jingles permanents) lancés
+  par un seul appui, chacun avec son délai, son volume et son action (arrêt, baisse à un
+  niveau, fondu de sortie, relance)
 - Éditeur de forme d'onde : zoom, curseur de lecture, et repères de début, fin, décalage et fondus à faire glisser
 - Curseur de volume sur chaque bouton, verrouillé par défaut (clic droit pour le
   déverrouiller) pour ne pas être déplacé par accident

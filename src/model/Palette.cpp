@@ -22,6 +22,36 @@ namespace {
 constexpr int kFormatVersion = 2; // 2: palettes have a variable grid
 }
 
+QString groupActionName(GroupAction action)
+{
+    switch (action) {
+    case GroupAction::Stop:
+        return QStringLiteral("stop");
+    case GroupAction::FadeTo:
+        return QStringLiteral("fadeTo");
+    case GroupAction::FadeOut:
+        return QStringLiteral("fadeOut");
+    case GroupAction::Restart:
+        return QStringLiteral("restart");
+    case GroupAction::Play:
+        break;
+    }
+    return QStringLiteral("play");
+}
+
+GroupAction groupActionFromName(const QString &name)
+{
+    if (name == QLatin1String("stop"))
+        return GroupAction::Stop;
+    if (name == QLatin1String("fadeTo"))
+        return GroupAction::FadeTo;
+    if (name == QLatin1String("fadeOut"))
+        return GroupAction::FadeOut;
+    if (name == QLatin1String("restart"))
+        return GroupAction::Restart;
+    return GroupAction::Play;
+}
+
 QString playModeName(PlayMode mode)
 {
     switch (mode) {
@@ -102,6 +132,18 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("normalize"), true);
     if (hasLoudness())
         object.insert(QStringLiteral("loudness"), std::round(loudness * 10.0) / 10.0);
+    if (!groupId.isEmpty()) {
+        QJsonObject group;
+        group.insert(QStringLiteral("id"), groupId);
+        group.insert(QStringLiteral("action"), groupActionName(groupAction));
+        if (groupDelay > 0.0)
+            group.insert(QStringLiteral("delay"), groupDelay);
+        if (groupGainDb != 0.0)
+            group.insert(QStringLiteral("gainDb"), groupGainDb);
+        if (groupFade > 0.0)
+            group.insert(QStringLiteral("fade"), groupFade);
+        object.insert(QStringLiteral("group"), group);
+    }
     if (!label.isEmpty())
         object.insert(QStringLiteral("label"), label);
     if (!color.isEmpty())
@@ -152,6 +194,16 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.endSeconds = std::max(0.0, object.value(QStringLiteral("end")).toDouble(0.0));
     jingle.offsetSeconds = std::max(0.0, object.value(QStringLiteral("offset")).toDouble(0.0));
     jingle.normalize = object.value(QStringLiteral("normalize")).toBool(false);
+    if (object.contains(QStringLiteral("group"))) {
+        const QJsonObject group = object.value(QStringLiteral("group")).toObject();
+        jingle.groupId = group.value(QStringLiteral("id")).toString();
+        if (!jingle.groupId.isEmpty()) {
+            jingle.groupAction = groupActionFromName(group.value(QStringLiteral("action")).toString());
+            jingle.groupDelay = std::clamp(group.value(QStringLiteral("delay")).toDouble(0.0), 0.0, 600.0);
+            jingle.groupGainDb = std::clamp(group.value(QStringLiteral("gainDb")).toDouble(0.0), -60.0, 24.0);
+            jingle.groupFade = std::clamp(group.value(QStringLiteral("fade")).toDouble(0.0), 0.0, 60.0);
+        }
+    }
     if (object.contains(QStringLiteral("loudness")))
         jingle.setLoudness(std::clamp(object.value(QStringLiteral("loudness")).toDouble(), -100.0, 20.0));
     jingle.label = object.value(QStringLiteral("label")).toString();
@@ -193,6 +245,8 @@ bool Jingle::operator==(const Jingle &other) const
     return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
            && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
+           && groupId == other.groupId && groupAction == other.groupAction && groupDelay == other.groupDelay
+           && groupGainDb == other.groupGainDb && groupFade == other.groupFade
            && normalize == other.normalize && loudness == other.loudness && loudnessPath == other.loudnessPath
            && label == other.label && color == other.color;
 }
@@ -391,6 +445,91 @@ Palette Palette::fromJson(const QJsonObject &object)
     return palette;
 }
 
+int Library::indexOfGroup(const QString &id) const
+{
+    for (int i = 0; i < groups.size(); ++i) {
+        if (groups[i].id == id)
+            return i;
+    }
+    return -1;
+}
+
+const Group *Library::findGroup(const QString &id) const
+{
+    const int index = indexOfGroup(id);
+    return index < 0 ? nullptr : &groups[index];
+}
+
+QString Library::uniqueGroupName(const QString &base) const
+{
+    auto taken = [this](const QString &name) {
+        for (const Group &group : groups) {
+            if (group.name.compare(name, Qt::CaseInsensitive) == 0)
+                return true;
+        }
+        return false;
+    };
+    QString name = base.trimmed().isEmpty() ? QStringLiteral("Group") : base.trimmed();
+    if (!taken(name))
+        return name;
+    for (int n = 2;; ++n) {
+        const QString candidate = QStringLiteral("%1 (%2)").arg(name).arg(n);
+        if (!taken(candidate))
+            return candidate;
+    }
+}
+
+Group Library::addGroup(const QString &name)
+{
+    Group group;
+    group.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    group.name = uniqueGroupName(name);
+    groups.append(group);
+    return group;
+}
+
+namespace {
+template<typename F>
+void forEachJingle(Library &library, F &&function)
+{
+    for (Palette &palette : library.palettes) {
+        for (Jingle &jingle : palette.jingles)
+            function(jingle);
+    }
+    for (Jingle &jingle : library.hot.jingles)
+        function(jingle);
+}
+} // namespace
+
+void Library::removeGroup(const QString &id)
+{
+    const int index = indexOfGroup(id);
+    if (index >= 0)
+        groups.removeAt(index);
+    forEachJingle(*this, [&](Jingle &jingle) {
+        if (jingle.groupId == id)
+            jingle.leaveGroup();
+    });
+}
+
+void Library::pruneGroups()
+{
+    forEachJingle(*this, [&](Jingle &jingle) {
+        if (!jingle.groupId.isEmpty() && indexOfGroup(jingle.groupId) < 0)
+            jingle.leaveGroup();
+    });
+}
+
+int Library::memberCount(const QString &groupId) const
+{
+    int count = 0;
+    forEachJingle(const_cast<Library &>(*this), [&](Jingle &jingle) {
+        if (jingle.groupId == groupId)
+            ++count;
+    });
+    return count;
+}
+
 int Library::indexOfId(const QString &id) const
 {
     for (int i = 0; i < palettes.size(); ++i) {
@@ -431,6 +570,16 @@ QByteArray Library::toJson() const
         list.append(palette.toJson());
     root.insert(QStringLiteral("palettes"), list);
     root.insert(QStringLiteral("hot"), hot.toJson());
+    if (!groups.isEmpty()) {
+        QJsonArray groupList;
+        for (const Group &group : groups) {
+            QJsonObject object;
+            object.insert(QStringLiteral("id"), group.id);
+            object.insert(QStringLiteral("name"), group.name);
+            groupList.append(object);
+        }
+        root.insert(QStringLiteral("groups"), groupList);
+    }
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
@@ -469,6 +618,18 @@ bool Library::fromJson(const QByteArray &data, QString *error)
             palette.id = Palette::create(palette.name).id;
         palettes.append(palette);
     }
+    groups.clear();
+    for (const QJsonValue &value : root.value(QStringLiteral("groups")).toArray()) {
+        const QJsonObject object = value.toObject();
+        Group group;
+        group.id = object.value(QStringLiteral("id")).toString();
+        group.name = object.value(QStringLiteral("name")).toString();
+        if (group.id.isEmpty() || indexOfGroup(group.id) >= 0)
+            continue;
+        group.name = uniqueGroupName(group.name);
+        groups.append(group);
+    }
+    pruneGroups();
     return true;
 }
 

@@ -2,7 +2,7 @@
 
 # 12. Les projets
 
-[English](12-projects.md) | Français · [Sommaire](README.fr.md) · Précédent : [Dépannage](11-troubleshooting.fr.md)
+[English](12-projects.md) | Français · [Sommaire](README.fr.md) · Précédent : [Dépannage](11-troubleshooting.fr.md) · Suivant : [Les sons liés](13-linked-sounds.fr.md)
 
 Un projet garde tout un spectacle dans un seul fichier : ses palettes, ses jingles
 permanents, le dossier de ses sons et quelques réglages. On peut avoir un projet par

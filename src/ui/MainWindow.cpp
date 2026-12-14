@@ -8,6 +8,7 @@
 #include "EffectsDialog.h"
 #include "JingleButton.h"
 #include "Settings.h"
+#include "GroupRoleDialog.h"
 #include "SettingsDialog.h"
 #include "WaveformDialog.h"
 #include "audio/Decoder.h"
@@ -102,6 +103,7 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
 
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(400);
+    m_player.setLibrary(&m_library);
     connect(&m_saveTimer, &QTimer::timeout, this, &MainWindow::saveLibrary);
     connect(&m_analysis, &AnalysisQueue::finished, this, &MainWindow::analysisFinished);
     connect(&m_analysis, &AnalysisQueue::pendingChanged, this, [this](int count) {
@@ -225,6 +227,7 @@ void MainWindow::buildUi()
     m_tabs->addTab(buildAnnounceTab(), tr("Time"));
     m_tabs->addTab(buildStreamTab(), tr("Stream"));
     m_tabs->addTab(buildProjectTab(), tr("Project"));
+    m_tabs->addTab(buildGroupsTab(), tr("Groups"));
     m_tabs->setCurrentIndex(std::clamp(m_settings.sideTab(), 0, m_tabs->count() - 1));
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) { m_settings.setSideTab(index); });
     middle->addWidget(m_tabs);
@@ -1068,6 +1071,7 @@ void MainWindow::paletteChanged()
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
     requestLoudness();
+    refreshGroupList();
     updateGridInfo();
     scheduleSave();
     onTick();
@@ -1113,6 +1117,8 @@ void MainWindow::duplicatePalette()
     Palette copy = currentPalette();
     copy.id = Palette::create(QString()).id;
     copy.name = m_library.uniqueName(tr("%1 (copy)").arg(currentPalette().name));
+    for (Jingle &jingle : copy.jingles)
+        jingle.leaveGroup(); // the copy is not part of the groups of the original
     m_library.palettes.insert(m_current + 1, copy);
     refreshPaletteList();
     selectPalette(m_current + 1);
@@ -1174,6 +1180,8 @@ void MainWindow::importPalettes()
 
     for (Palette palette : imported) {
         palette.name = m_library.uniqueName(palette.name);
+        for (Jingle &jingle : palette.jingles)
+            jingle.leaveGroup(); // the groups of another library do not exist here
         if (m_library.indexOfId(palette.id) >= 0)
             palette.id = Palette::create(QString()).id;
         m_library.palettes.append(palette);
@@ -1337,6 +1345,19 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         loop->setCheckable(true);
         loop->setChecked(jingle.loop);
         loop->setEnabled(!active);
+        QMenu *groups = menu.addMenu(tr("Group"));
+        for (const Group &group : std::as_const(m_library.groups)) {
+            QAction *action = groups->addAction(group.name, this, [this, slot, id = group.id] { setGroup(slot, id); });
+            action->setCheckable(true);
+            action->setChecked(jingle.groupId == group.id);
+        }
+        if (!m_library.groups.isEmpty())
+            groups->addSeparator();
+        groups->addAction(tr("New group…"), this, [this, slot] { newGroupFor(slot); });
+        groups->addAction(tr("Role in the group…"), this, [this, slot] { editGroupRole(slot); })
+            ->setEnabled(!jingle.groupId.isEmpty());
+        groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
+            ->setEnabled(!jingle.groupId.isEmpty());
         QMenu *modes = menu.addMenu(tr("Play mode"));
         const std::pair<PlayMode, QString> choices[] = {
             {PlayMode::Global, tr("Follow the main buttons")},
@@ -1596,6 +1617,150 @@ void MainWindow::editWaveform(int slot)
         apply(dialog.jingle());
 }
 
+void MainWindow::setGroup(int slot, const QString &groupId)
+{
+    Jingle &jingle = jingleAt(slot);
+    if (jingle.groupId == groupId)
+        return;
+    if (groupId.isEmpty()) {
+        jingle.leaveGroup();
+    } else {
+        // Joining another group starts again with the plain role.
+        jingle.leaveGroup();
+        jingle.groupId = groupId;
+    }
+    paletteChanged();
+}
+
+void MainWindow::newGroupFor(int slot)
+{
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("New group"), tr("Name of the new group:"),
+                                               QLineEdit::Normal, m_library.uniqueGroupName(tr("Group")), &ok);
+    if (!ok || name.trimmed().isEmpty())
+        return;
+    setGroup(slot, m_library.addGroup(name).id);
+}
+
+void MainWindow::editGroupRole(int slot)
+{
+    const Jingle &jingle = jingleAt(slot);
+    const Group *group = m_library.findGroup(jingle.groupId);
+    if (!group)
+        return;
+    GroupRoleDialog dialog(jingle, group->name, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const Jingle edited = dialog.result();
+    Jingle &target = jingleAt(slot);
+    target.groupAction = edited.groupAction;
+    target.groupDelay = edited.groupDelay;
+    target.groupGainDb = edited.groupGainDb;
+    target.groupFade = edited.groupFade;
+    paletteChanged();
+}
+
+QWidget *MainWindow::buildGroupsTab()
+{
+    auto *page = new QWidget;
+    auto *layout = new QVBoxLayout(page);
+    auto *help = new QLabel(tr("A group links buttons, even from other palettes or the hot jingles: pressing one that "
+                               "plays starts them all, each after its own delay. Add a button to a group from its "
+                               "menu."),
+                            page);
+    help->setWordWrap(true);
+    layout->addWidget(help);
+    m_groupList = new QListWidget(page);
+    m_groupList->setFocusPolicy(Qt::NoFocus);
+    layout->addWidget(m_groupList, 1);
+    auto *actions = new QGridLayout;
+    auto add = [&](const QString &text, const QString &tip, int row, int column, std::function<void()> action) {
+        auto *button = new QPushButton(text, page);
+        button->setToolTip(tip);
+        button->setFocusPolicy(Qt::NoFocus);
+        connect(button, &QPushButton::clicked, this, std::move(action));
+        actions->addWidget(button, row, column);
+    };
+    add(tr("Start"), tr("Start the selected group"), 0, 0, [this] {
+        if (const QString id = selectedGroup(); !id.isEmpty())
+            m_player.startGroup(id);
+    });
+    add(tr("Stop"), tr("Stop the selected group, with the sounds still waiting"), 0, 1, [this] {
+        if (const QString id = selectedGroup(); !id.isEmpty())
+            m_player.stopGroup(id);
+    });
+    add(tr("New"), tr("Create an empty group"), 1, 0, [this] { newGroup(); });
+    add(tr("Rename"), tr("Rename the selected group"), 1, 1, [this] { renameGroup(); });
+    add(tr("Delete"), tr("Delete the selected group; its buttons stay where they are"), 2, 0, [this] { deleteGroup(); });
+    layout->addLayout(actions);
+    refreshGroupList();
+    return page;
+}
+
+QString MainWindow::selectedGroup() const
+{
+    const QListWidgetItem *item = m_groupList ? m_groupList->currentItem() : nullptr;
+    return item ? item->data(Qt::UserRole).toString() : QString();
+}
+
+void MainWindow::refreshGroupList()
+{
+    if (!m_groupList)
+        return;
+    const QString selected = selectedGroup();
+    const QSignalBlocker blocker(m_groupList);
+    m_groupList->clear();
+    for (const Group &group : std::as_const(m_library.groups)) {
+        auto *item = new QListWidgetItem(tr("%1 (%n button(s))", nullptr, m_library.memberCount(group.id)).arg(group.name),
+                                         m_groupList);
+        item->setData(Qt::UserRole, group.id);
+        if (group.id == selected)
+            m_groupList->setCurrentItem(item);
+    }
+}
+
+void MainWindow::newGroup()
+{
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("New group"), tr("Name of the new group:"),
+                                               QLineEdit::Normal, m_library.uniqueGroupName(tr("Group")), &ok);
+    if (!ok || name.trimmed().isEmpty())
+        return;
+    m_library.addGroup(name);
+    refreshGroupList();
+    scheduleSave();
+}
+
+void MainWindow::renameGroup()
+{
+    const QString id = selectedGroup();
+    const int index = m_library.indexOfGroup(id);
+    if (index < 0)
+        return;
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("Rename the group"), tr("New name:"), QLineEdit::Normal,
+                                               m_library.groups[index].name, &ok);
+    if (!ok || name.trimmed().isEmpty())
+        return;
+    m_library.groups[index].name.clear(); // so that its own name does not count as taken
+    m_library.groups[index].name = m_library.uniqueGroupName(name);
+    paletteChanged();
+}
+
+void MainWindow::deleteGroup()
+{
+    const QString id = selectedGroup();
+    const Group *group = m_library.findGroup(id);
+    if (!group)
+        return;
+    if (QMessageBox::question(this, windowTitle(), tr("Delete the group “%1”? Its buttons are kept.").arg(group->name))
+        != QMessageBox::Yes)
+        return;
+    m_player.stopGroup(id);
+    m_library.removeGroup(id);
+    paletteChanged();
+}
+
 void MainWindow::editStart(int slot)
 {
     Jingle &jingle = jingleAt(slot);
@@ -1783,6 +1948,7 @@ void MainWindow::dropButton(int from, int to, bool copy)
                    != QMessageBox::Yes)
             return;
         target = source;
+        target.leaveGroup();
     } else {
         // The target takes the place of the moved button.
         std::swap(source, target);
@@ -1812,6 +1978,7 @@ void MainWindow::copySlot(int slot)
         return;
     }
     m_clipboard = jingleAt(slot);
+    m_clipboard.leaveGroup(); // a copy is a new button, not another member
     showMessage(tr("“%1” copied.").arg(m_clipboard.caption()));
 }
 
@@ -2133,6 +2300,10 @@ void MainWindow::onTick()
         view.gainDb = jingle.gainDb;
         view.effects = !jingle.effects.isNeutral();
         view.normalized = jingle.normalize;
+        if (!jingle.groupId.isEmpty()) {
+            if (const Group *group = m_library.findGroup(jingle.groupId))
+                view.groupName = group->name;
+        }
         view.noStop = jingle.noStop;
         switch (jingle.mode) {
         case PlayMode::Global:

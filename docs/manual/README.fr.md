@@ -18,6 +18,7 @@ Un guide court et illustré d'Open Jingle Palette, organisé par tâche.
 10. [Au théâtre](10-theatre.fr.md) : conseils pour la régie son d'un spectacle
 11. [Dépannage](11-troubleshooting.fr.md)
 12. [Les projets](12-projects.fr.md) : un fichier par spectacle, avec ses sons
+13. [Les sons liés](13-linked-sounds.fr.md) : un appui lance toute une scène
 
 Voir aussi la [liste des fonctions et des raccourcis clavier](../FEATURES.fr.md).
 

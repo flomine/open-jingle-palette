@@ -93,7 +93,7 @@ void JingleButton::setView(const View &view)
                          || view.color != m_view.color
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
                          || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects || view.normalized != m_view.normalized
-                         || view.gainDb != m_view.gainDb
+                         || view.gainDb != m_view.gainDb || view.groupName != m_view.groupName
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -300,6 +300,14 @@ void JingleButton::paintEvent(QPaintEvent *)
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
     }
 
+    if (!m_view.groupName.isEmpty()) {
+        // Linked sounds: the name of the group, bottom left.
+        painter.setFont(smallFont);
+        painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23, 200) : theme::kAccent.lighter(130));
+        const QString name = QFontMetricsF(smallFont).elidedText(m_view.groupName, Qt::ElideRight,
+                                                                   corner.width() * 0.5);
+        painter.drawText(corner, Qt::AlignLeft | Qt::AlignBottom, name);
+    }
     if (hasSlider())
         paintSlider(painter, lightFill);
 

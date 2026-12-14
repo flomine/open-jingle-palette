@@ -16,6 +16,7 @@ A short, illustrated guide to Open Jingle Palette, organised by task.
 10. [Using it in the theatre](10-theatre.md): advice for running the sound of a show
 11. [Troubleshooting](11-troubleshooting.md)
 12. [Projects](12-projects.md): one file per show, with its sounds
+13. [Linked sounds](13-linked-sounds.md): one press starts a whole scene
 
 See also the [list of features and keyboard shortcuts](../FEATURES.md).
 

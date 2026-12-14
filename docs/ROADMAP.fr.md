@@ -130,16 +130,16 @@ Un contrôle précis du début et de la fin de chaque son.
 
 Un seul appui lance toute une séquence de sons.
 
-- [ ] **Groupes :** lier deux boutons ou plus ; appuyer sur l'un d'eux (ou sur un bouton
+- [x] **Groupes :** lier deux boutons ou plus ; appuyer sur l'un d'eux (ou sur un bouton
       de groupe) les lance tous
-- [ ] Chaque membre a son propre **délai**, son volume et ses effets (par exemple :
+- [x] Chaque membre a son propre **délai**, son volume et ses effets (par exemple :
       tonnerre, pluie 2 s plus tard, porte qui claque à 5 s)
-- [ ] **Actions sur les autres sons :** une étape d'un groupe peut arrêter un son,
+- [x] **Actions sur les autres sons :** une étape d'un groupe peut arrêter un son,
       l'amener en fondu à un niveau donné (une ambiance à −12 dB), le baisser jusqu'au
       silence ou le relancer
-- [ ] Arrêter un groupe arrête tous ses membres, en attente ou en lecture
-- [ ] Les boutons liés affichent un badge avec le nom du groupe
-- [ ] Un groupe peut contenir des jingles permanents et des sons d'autres palettes du
+- [x] Arrêter un groupe arrête tous ses membres, en attente ou en lecture
+- [x] Les boutons liés affichent un badge avec le nom du groupe
+- [x] Un groupe peut contenir des jingles permanents et des sons d'autres palettes du
       projet
 
 ### Diagnostic

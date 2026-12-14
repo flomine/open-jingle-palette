@@ -96,6 +96,8 @@ add_library(ojp_ui STATIC
     src/ui/DisplayPanel.h
     src/ui/EffectsDialog.cpp
     src/ui/EffectsDialog.h
+    src/ui/GroupRoleDialog.cpp
+    src/ui/GroupRoleDialog.h
     src/ui/JingleButton.cpp
     src/ui/JingleButton.h
     src/ui/MainWindow.cpp

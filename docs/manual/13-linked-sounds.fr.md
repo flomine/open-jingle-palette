@@ -1,0 +1,51 @@
+<!-- Traduction de 13-linked-sounds.md : garder les deux fichiers à jour dans le même commit. -->
+
+# 13. Les sons liés
+
+[English](13-linked-sounds.md) | Français · [Sommaire](README.fr.md) · Précédent : [Les projets](12-projects.fr.md)
+
+Certains effets sont faits de plusieurs sons : le tonnerre, la pluie deux secondes plus
+tard, une porte qui claque à cinq. Un **groupe** relie les boutons d'une telle scène pour
+qu'un seul appui les démarre tous, chacun au bon moment.
+
+## Créer un groupe
+
+1. Clic droit sur un bouton puis **Groupe › Nouveau groupe…** ; donnez un nom au groupe.
+2. Clic droit sur les autres boutons de la scène, puis **Groupe** et le nom du groupe. Des
+   boutons d'autres palettes et des jingles permanents peuvent rejoindre le même groupe.
+
+Chaque bouton d'un groupe affiche le nom du groupe en bas à gauche. L'onglet **Groupes** du
+panneau latéral liste les groupes avec leur nombre de boutons, et propose *Démarrer*,
+*Arrêter*, *Nouveau*, *Renommer* et *Supprimer* (supprimer un groupe garde ses boutons et
+leurs sons).
+
+## Ce que fait chaque bouton
+
+**Groupe › Rôle dans le groupe…** règle ce que fait un bouton quand le groupe démarre :
+
+- **Jouer** : le son démarre après son **délai** (0 : tout de suite). On peut monter ou
+  baisser son volume pour ce groupe (*volume ajouté au sien*) sans toucher au bouton.
+- **Arrêter** : le son est arrêté, par exemple une ambiance calme.
+- **Baisser/monter à un niveau** : le son descend (ou monte) à un niveau, relatif à son
+  propre volume, pendant une **durée de fondu** : une ambiance à −12 dB sous le tonnerre.
+- **Fondu de sortie puis arrêt** : le son disparaît en fondu, puis s'arrête.
+- **Relancer** : le son repart depuis son début.
+
+Chaque bouton garde ses propres effets, son point de départ et ses fondus. Les sons lancés
+par un groupe mais dont le bouton est réglé sur *Ne pas interrompre* ne sont pas arrêtés par
+le groupe.
+
+## Démarrer et arrêter
+
+Appuyer sur un bouton dont le rôle est **Jouer** démarre tout le groupe. Appuyer de nouveau
+pendant que le groupe tourne l'arrête : les sons qui jouent s'arrêtent, et ceux qui
+attendent encore leur délai sont annulés. Le bouton *Tout arrêter* arrête aussi les groupes.
+Un bouton qui fait autre chose que jouer (arrêter, baisser, relancer) ne déclenche pas le
+groupe : un appui dessus se comporte comme sur n'importe quel bouton. En mode *Lecture
+tant que maintenu*, un bouton fonctionne seul.
+
+Avec le *Mixage auto*, démarrer un groupe fait disparaître en fondu les sons qui n'en font
+pas partie.
+
+Copier un bouton, dupliquer une palette ou importer des palettes ne copie pas
+l'appartenance aux groupes : une copie est un nouveau bouton, pas un membre de plus.

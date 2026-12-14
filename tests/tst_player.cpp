@@ -25,6 +25,32 @@ private:
         return QTest::qWaitFor(condition, timeoutMs);
     }
 
+    // A library with a group of three sounds: slot 0 now, slot 1 after 0.4 s, and a
+    // hot jingle after 0.2 s; plus one sound of another palette.
+    struct GroupFixture {
+        Library library;
+        QString groupId;
+        Palette *current = nullptr;
+        Palette *other = nullptr;
+    };
+    void makeGroup(GroupFixture &f)
+    {
+        f.library.palettes.append(m_palette);
+        f.library.palettes.append(Palette::create(QStringLiteral("Other")));
+        f.current = &f.library.palettes[0];
+        f.other = &f.library.palettes[1];
+        f.groupId = f.library.addGroup(QStringLiteral("Storm")).id;
+        f.current->jingles[0].groupId = f.groupId;
+        f.current->jingles[1].groupId = f.groupId;
+        f.current->jingles[1].groupDelay = 0.4;
+        f.library.hot.jingles[0] = Jingle::fromPath(m_long);
+        f.library.hot.jingles[0].groupId = f.groupId;
+        f.library.hot.jingles[0].groupDelay = 0.2;
+        f.other->jingles[5] = Jingle::fromPath(m_long);
+        f.other->jingles[5].groupId = f.groupId;
+        f.other->jingles[5].groupDelay = 0.3;
+    }
+
 private slots:
     void initTestCase()
     {
@@ -352,6 +378,121 @@ private slots:
         player.setNormalizeTarget(-23.0); // must not crash and must re-apply to existing entries
         player.setNormalizeTarget(-14.0);
         QVERIFY(player.slotInfo(0).state != Player::SlotState::Empty);
+    }
+
+    void groupStartsMembersAfterTheirDelays()
+    {
+        GroupFixture f;
+        makeGroup(f);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&f.library);
+        player.setPalette(*f.current);
+        player.setHotJingles(f.library.hot);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+
+        player.press(0); // any member that plays starts the group
+        QVERIFY(player.isSlotActive(0));
+        QVERIFY(!player.isSlotActive(1)); // 0.4 s later
+        QVERIFY(!player.isSlotActive(Player::kFirstHotSlot));
+        QVERIFY(player.isGroupActive(f.groupId));
+        QVERIFY(waitFor([&] { return player.isSlotActive(Player::kFirstHotSlot); }, 1500));
+        QVERIFY(!player.isSlotActive(1));
+        QVERIFY(waitFor([&] { return player.isSlotActive(1); }, 1500));
+
+        // Pressing a member again stops the whole group.
+        player.press(1);
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0) && !player.isSlotActive(1); }));
+        QVERIFY(!player.isGroupActive(f.groupId));
+    }
+
+    void stoppingAGroupCancelsTheMembersStillWaiting()
+    {
+        GroupFixture f;
+        makeGroup(f);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&f.library);
+        player.setPalette(*f.current);
+        player.setHotJingles(f.library.hot);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.startGroup(f.groupId);
+        QVERIFY(player.isGroupActive(f.groupId));
+        player.stopGroup(f.groupId);
+        QVERIFY(!player.isGroupActive(f.groupId));
+        QTest::qWait(700); // longer than every delay: nothing may start
+        QVERIFY(!player.isSlotActive(1));
+        QVERIFY(!player.isSlotActive(Player::kFirstHotSlot));
+        QVERIFY(!player.isSlotActive(0));
+    }
+
+    void groupMembersOfOtherPalettesPlay()
+    {
+        GroupFixture f;
+        makeGroup(f);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&f.library);
+        player.setPalette(*f.current);
+        player.setHotJingles(f.library.hot);
+        QTest::qWait(300); // the sound of the other palette is made ready in advance
+        player.startGroup(f.groupId);
+        // There is no slot number for another palette: it shows in the group state.
+        QTest::qWait(500);
+        QVERIFY(player.isGroupActive(f.groupId));
+        player.stopGroup(f.groupId);
+        QVERIFY(waitFor([&] { return !player.isGroupActive(f.groupId); }));
+    }
+
+    void groupActionsStopFadeAndRestartOtherSounds()
+    {
+        GroupFixture f;
+        f.library.palettes.append(m_palette);
+        Palette &p = f.library.palettes[0];
+        f.groupId = f.library.addGroup(QStringLiteral("Cues")).id;
+        // Slot 0 starts the group; slot 1 is an ambience that the group lowers; slot 2 is stopped.
+        p.jingles[0].groupId = f.groupId;
+        p.jingles[1].groupId = f.groupId;
+        p.jingles[1].groupAction = GroupAction::FadeTo;
+        p.jingles[1].groupGainDb = -12.0;
+        p.jingles[1].groupFade = 0.3;
+        p.jingles[2].groupId = f.groupId;
+        p.jingles[2].groupAction = GroupAction::Stop;
+        p.jingles[2].groupDelay = 0.1;
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&f.library);
+        player.setPalette(p);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.press(1); // pressing a fading member does not start the group: it is a plain sound
+        player.press(2);
+        QVERIFY(waitFor([&] { return player.isSlotActive(1) && player.isSlotActive(2); }));
+        QVERIFY(!player.isGroupActive(f.groupId));
+
+        player.press(0);
+        QVERIFY(player.isSlotActive(0));
+        QVERIFY(waitFor([&] { return !player.isSlotActive(2); }, 1500)); // stopped by the group
+        QVERIFY(player.isSlotActive(1));                                  // still playing, lowered
+        QTest::qWait(500);
+        QVERIFY(player.isSlotActive(1));
+        player.stopAll();
+    }
+
+    void aGroupWithoutItsDefinitionIsJustAButton()
+    {
+        Palette palette = m_palette;
+        palette.jingles[0].groupId = QStringLiteral("gone");
+        Library library; // no such group
+        library.palettes.append(palette);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        player.press(0);
+        QVERIFY(player.isSlotActive(0));
+        player.press(0);
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0); }));
     }
 };
 

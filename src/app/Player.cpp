@@ -33,6 +33,7 @@ Player::Player(QObject *parent)
     connect(&m_timer, &QTimer::timeout, this, &Player::poll);
     m_timer.setTimerType(Qt::PreciseTimer);
     m_timer.start(kTickMs);
+    m_clock.start();
 }
 
 Player::~Player()
@@ -106,6 +107,51 @@ void Player::takeMasterPeak(float &left, float &right)
     m_engine.takePeak(left, right);
 }
 
+QString Player::keyFor(const QString &paletteId, int slot) const
+{
+    if (paletteId == m_hot.id)
+        return kHotPrefix + QString::number(slot);
+    return kJinglePrefix + paletteId + QLatin1Char(':') + QString::number(slot);
+}
+
+const Jingle *Player::findJingle(const QString &paletteId, int slot) const
+{
+    const Palette *palette = nullptr;
+    if (paletteId == m_hot.id)
+        palette = &m_hot;
+    else if (paletteId == m_palette.id)
+        palette = &m_palette;
+    else if (m_library) {
+        const int index = m_library->indexOfId(paletteId);
+        if (index >= 0)
+            palette = &m_library->palettes[index];
+    }
+    if (!palette || slot < 0 || slot >= palette->size())
+        return nullptr;
+    return &palette->jingles[slot];
+}
+
+QVector<Player::Member> Player::membersOf(const QString &groupId) const
+{
+    QVector<Member> found;
+    auto scan = [&](const Palette &palette) {
+        for (int slot = 0; slot < palette.size(); ++slot) {
+            const Jingle &jingle = palette.jingles[slot];
+            if (jingle.groupId == groupId && !jingle.isEmpty())
+                found.append({palette.id, slot, jingle});
+        }
+    };
+    scan(m_palette);
+    scan(m_hot);
+    if (m_library) {
+        for (const Palette &palette : m_library->palettes) {
+            if (palette.id != m_palette.id)
+                scan(palette);
+        }
+    }
+    return found;
+}
+
 QString Player::keyFor(int slot) const
 {
     if (isHotSlot(slot))
@@ -147,12 +193,25 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.speed = jingle.effects.hasSpeedChange() ? jingle.effects.speed() : 1.0;
     if (!entry.voice)
         return;
-    entry.voice->setGain(static_cast<float>(gainFromDb(jingle.effectiveGainDb(m_normalizeTarget))));
+    entry.baseDb = jingle.effectiveGainDb(m_normalizeTarget);
+    applyLevel(entry);
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
     entry.voice->setEnd(jingle.endSeconds);
     entry.voice->setOffset(jingle.offsetSeconds);
     entry.voice->setEffects(jingle.effects);
+}
+
+void Player::applyLevel(Entry &entry)
+{
+    if (entry.voice)
+        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.levelDb)));
+}
+
+void Player::removeRamps(const QString &key)
+{
+    m_ramps.erase(std::remove_if(m_ramps.begin(), m_ramps.end(), [&](const Ramp &r) { return r.key == key; }),
+                  m_ramps.end());
 }
 
 Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
@@ -207,6 +266,12 @@ void Player::setHotJingles(const Palette &hot)
     syncPalette();
 }
 
+void Player::setLibrary(const Library *library)
+{
+    m_library = library;
+    syncPalette();
+}
+
 void Player::setNormalizeTarget(double lufs)
 {
     if (lufs == m_normalizeTarget)
@@ -233,12 +298,30 @@ void Player::syncPalette()
     for (int i = 0; i < kHotSlots; ++i)
         sync(kFirstHotSlot + i);
 
+    // The members of groups in other palettes are kept ready, so that a group
+    // starts as fast as a single button.
+    QSet<QString> groupKeys;
+    if (m_library && !m_library->groups.isEmpty()) {
+        for (const Palette &palette : m_library->palettes) {
+            if (palette.id == m_palette.id)
+                continue;
+            for (int slot = 0; slot < palette.size(); ++slot) {
+                const Jingle &jingle = palette.jingles[slot];
+                if (jingle.groupId.isEmpty() || jingle.isEmpty())
+                    continue;
+                const QString key = keyFor(palette.id, slot);
+                groupKeys.insert(key);
+                ensureEntry(key, jingle);
+            }
+        }
+    }
+
     // Free the sounds of other palettes once they are silent, and those of
     // buttons that left the current palette (a row was deleted).
     const QString currentPrefix = kJinglePrefix + m_palette.id + QLatin1Char(':');
     QStringList unused;
     for (auto it = m_entries.cbegin(); it != m_entries.cend(); ++it) {
-        if (!it.key().startsWith(kJinglePrefix) || (it->voice && it->voice->isActive()))
+        if (!it.key().startsWith(kJinglePrefix) || (it->voice && it->voice->isActive()) || groupKeys.contains(it.key()))
             continue;
         if (!it.key().startsWith(currentPrefix) || it.key().mid(currentPrefix.size()).toInt() >= m_palette.size())
             unused.append(it.key());
@@ -307,23 +390,31 @@ void Player::noteStarted(const QString &key)
     m_startOrder.append(key);
 }
 
-void Player::fadeOutOthers(const QString &keepKey)
+void Player::fadeOutOthers(const QSet<QString> &keep)
 {
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
-        if (it.key() == keepKey || !isJingleKey(it.key()) || !it->voice || it->noStop)
+        if (keep.contains(it.key()) || !isJingleKey(it.key()) || !it->voice || it->noStop)
             continue;
         if (it->voice->isActive() && !it->voice->isFadingOut())
             it->voice->fadeOutAndStop(m_fadeMs);
     }
 }
 
-void Player::startKey(const QString &key, bool fadeOthers)
+void Player::startKey(const QString &key, bool fadeOthers, bool resetLevel)
 {
     Entry *entry = entryFor(key);
     if (!entry || !entry->voice || entry->voice->hasError())
         return;
+    if (resetLevel) {
+        // A group may have lowered this sound; a press of its own starts it normally.
+        removeRamps(key);
+        if (entry->levelDb != 0.0) {
+            entry->levelDb = 0.0;
+            applyLevel(*entry);
+        }
+    }
     if (fadeOthers)
-        fadeOutOthers(key);
+        fadeOutOthers({key});
     if (entry->voice->isActive())
         entry->voice->restart();
     else
@@ -353,6 +444,13 @@ void Player::press(int slot)
         return;
     Voice &voice = *entry->voice;
     const PlayMode mode = effectiveMode(jingle);
+
+    // A button that plays a group starts, or stops, the whole group. Touch mode
+    // keeps its own meaning (the button works alone).
+    if (jingle.startsGroup() && mode != PlayMode::Touch && m_library && m_library->findGroup(jingle.groupId)) {
+        toggleGroup(jingle.groupId);
+        return;
+    }
 
     if (mode == PlayMode::Touch) {
         if (!voice.isActive() || voice.isFadingOut())
@@ -409,6 +507,8 @@ void Player::stopSlot(int slot)
 
 void Player::stopAll()
 {
+    m_pendingSteps.clear();
+    m_ramps.clear();
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
         if (it.key() != kStreamKey && it->voice)
             it->voice->stop();
@@ -612,11 +712,166 @@ QString Player::streamError() const
 }
 
 // ---------------------------------------------------------------------------
+// Groups
+
+bool Player::isGroupActive(const QString &id) const
+{
+    if (!m_pendingSteps.value(id).isEmpty())
+        return true;
+    for (const Member &member : membersOf(id)) {
+        if (member.jingle.groupAction != GroupAction::Play)
+            continue;
+        const Entry *entry = entryFor(keyFor(member.paletteId, member.slot));
+        if (entry && entry->voice && entry->voice->isActive())
+            return true;
+    }
+    return false;
+}
+
+void Player::toggleGroup(const QString &id)
+{
+    if (isGroupActive(id))
+        stopGroup(id);
+    else
+        startGroup(id);
+}
+
+void Player::startGroup(const QString &id)
+{
+    QVector<Member> members = membersOf(id);
+    if (members.isEmpty())
+        return;
+    m_pendingSteps.remove(id);
+    if (m_autoMix) {
+        // Auto mix fades the sounds that are not part of the group.
+        QSet<QString> keep;
+        for (const Member &member : std::as_const(members)) {
+            if (member.jingle.groupAction == GroupAction::Play)
+                keep.insert(keyFor(member.paletteId, member.slot));
+        }
+        fadeOutOthers(keep);
+    }
+    std::stable_sort(members.begin(), members.end(),
+                     [](const Member &a, const Member &b) { return a.jingle.groupDelay < b.jingle.groupDelay; });
+    const qint64 now = m_clock.elapsed();
+    QVector<PendingStep> later;
+    for (const Member &member : std::as_const(members)) {
+        if (member.jingle.groupDelay <= 0.0)
+            runStep(member); // no waiting: as fast as a single button
+        else
+            later.append({now + static_cast<qint64>(member.jingle.groupDelay * 1000.0), member});
+    }
+    if (!later.isEmpty())
+        m_pendingSteps.insert(id, later);
+}
+
+void Player::stopGroup(const QString &id)
+{
+    m_pendingSteps.remove(id);
+    for (const Member &member : membersOf(id)) {
+        if (member.jingle.groupAction != GroupAction::Play)
+            continue;
+        const QString key = keyFor(member.paletteId, member.slot);
+        removeRamps(key);
+        Entry *entry = entryFor(key);
+        if (entry && entry->voice && !entry->noStop)
+            entry->voice->stop();
+    }
+}
+
+void Player::runStep(const Member &member)
+{
+    // The data may have changed while the step was waiting.
+    const Jingle *current = findJingle(member.paletteId, member.slot);
+    if (!current || current->isEmpty() || current->groupId != member.jingle.groupId)
+        return;
+    const Jingle &jingle = *current;
+    const QString key = keyFor(member.paletteId, member.slot);
+    const int fadeMs = jingle.groupFade > 0.0 ? static_cast<int>(jingle.groupFade * 1000.0) : m_fadeMs;
+    Entry *entry = nullptr;
+    switch (jingle.groupAction) {
+    case GroupAction::Play:
+        entry = ensureEntry(key, jingle);
+        if (!entry || !entry->voice)
+            return;
+        removeRamps(key);
+        entry->levelDb = jingle.groupGainDb;
+        applyJingle(*entry, jingle);
+        startKey(key, false, false);
+        break;
+    case GroupAction::Restart:
+        entry = ensureEntry(key, jingle);
+        if (!entry || !entry->voice)
+            return;
+        removeRamps(key);
+        startKey(key, false, true);
+        break;
+    case GroupAction::Stop:
+        removeRamps(key);
+        if (Entry *e = entryFor(key); e && e->voice && !e->noStop)
+            e->voice->stop();
+        break;
+    case GroupAction::FadeOut:
+        removeRamps(key);
+        if (Entry *e = entryFor(key); e && e->voice && !e->noStop && e->voice->isActive() && !e->voice->isFadingOut())
+            e->voice->fadeOutAndStop(fadeMs);
+        break;
+    case GroupAction::FadeTo:
+        if (Entry *e = entryFor(key); e && e->voice && e->voice->isActive()) {
+            removeRamps(key);
+            m_ramps.append({key, e->levelDb, jingle.groupGainDb, m_clock.elapsed(), std::max(1, fadeMs)});
+        }
+        break;
+    }
+}
+
+void Player::pollGroups()
+{
+    const qint64 now = m_clock.elapsed();
+    // Steps whose time has come. Running one may not touch the table being walked.
+    QVector<Member> due;
+    for (auto it = m_pendingSteps.begin(); it != m_pendingSteps.end();) {
+        QVector<PendingStep> &steps = it.value();
+        for (int i = 0; i < steps.size();) {
+            if (steps[i].dueMs <= now) {
+                due.append(steps[i].member);
+                steps.removeAt(i);
+            } else {
+                ++i;
+            }
+        }
+        if (steps.isEmpty())
+            it = m_pendingSteps.erase(it);
+        else
+            ++it;
+    }
+    for (const Member &member : std::as_const(due))
+        runStep(member);
+
+    for (int i = 0; i < m_ramps.size();) {
+        const Ramp ramp = m_ramps[i];
+        Entry *entry = entryFor(ramp.key);
+        if (!entry || !entry->voice || !entry->voice->isActive()) {
+            m_ramps.removeAt(i);
+            continue;
+        }
+        const double ratio = std::clamp(static_cast<double>(now - ramp.startMs) / ramp.lengthMs, 0.0, 1.0);
+        entry->levelDb = ramp.fromDb + (ramp.toDb - ramp.fromDb) * ratio;
+        applyLevel(*entry);
+        if (ratio >= 1.0)
+            m_ramps.removeAt(i);
+        else
+            ++i;
+    }
+}
+
+// ---------------------------------------------------------------------------
 
 void Player::poll()
 {
     m_engine.collectGarbage();
     syncPalette();
+    pollGroups();
 
     // A stream that stopped by itself (server gone) is released.
     if (Entry *stream = entryFor(kStreamKey); stream && stream->voice && stream->voice->takeEnded()) {

@@ -122,15 +122,15 @@ Precise control over how each sound starts and ends.
 
 One press starts a whole sequence of sounds.
 
-- [ ] **Groups:** link two or more buttons; pressing any of them (or a group button)
+- [x] **Groups:** link two or more buttons; pressing any of them (or a group button)
       starts all of them
-- [ ] Each member has its own **delay**, volume and effects (for example: thunder,
+- [x] Each member has its own **delay**, volume and effects (for example: thunder,
       rain 2 s later, a door slam at 5 s)
-- [ ] **Actions on other sounds:** a group step can stop a sound, fade it to a given
+- [x] **Actions on other sounds:** a group step can stop a sound, fade it to a given
       level (an ambience down to −12 dB), fade it out, or restart it
-- [ ] Stopping a group stops all its pending and playing members
-- [ ] Linked buttons show a badge with the group name
-- [ ] Groups can include hot jingles and sounds of other palettes of the project
+- [x] Stopping a group stops all its pending and playing members
+- [x] Linked buttons show a badge with the group name
+- [x] Groups can include hot jingles and sounds of other palettes of the project
 
 ### Diagnostics
 

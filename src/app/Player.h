@@ -7,8 +7,10 @@
 #include "model/Palette.h"
 
 #include <QDateTime>
+#include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QString>
 #include <QTimer>
 
@@ -76,6 +78,18 @@ public:
     void setPalette(const Palette &palette);
     const Palette &palette() const { return m_palette; }
     void setHotJingles(const Palette &hot);
+    // The library gives the groups and the other palettes whose sounds can be
+    // members of a group. It must outlive the player; the player never changes it.
+    void setLibrary(const Library *library);
+
+    // --- Groups (linked sounds) ---
+    // Starts every member of a group, each after its own delay; a group that is
+    // running (pending or playing members) is stopped instead by toggleGroup.
+    void startGroup(const QString &id);
+    // Cancels the members still waiting and stops those that play.
+    void stopGroup(const QString &id);
+    void toggleGroup(const QString &id);
+    bool isGroupActive(const QString &id) const;
     const Jingle &jingleAt(int slot) const;
     SlotInfo slotInfo(int slot) const;
     bool isSlotActive(int slot) const;
@@ -141,9 +155,35 @@ private:
         bool missing = false;
         bool noStop = false;
         double speed = 1.0;
+        double baseDb = 0.0;  // the volume of the button, normalisation included
+        double levelDb = 0.0; // set by a group on top of baseDb (see GroupAction)
+    };
+    // A member of a group, found in the library or in the current palettes.
+    struct Member {
+        QString paletteId;
+        int slot = 0; // index in its palette (hot jingles: 0..kHotSlots-1)
+        Jingle jingle;
+    };
+    struct PendingStep {
+        qint64 dueMs = 0;
+        Member member;
+    };
+    struct Ramp {
+        QString key;
+        double fromDb = 0.0;
+        double toDb = 0.0;
+        qint64 startMs = 0;
+        qint64 lengthMs = 0;
     };
 
     QString keyFor(int slot) const;
+    QString keyFor(const QString &paletteId, int slot) const;
+    QVector<Member> membersOf(const QString &groupId) const;
+    const Jingle *findJingle(const QString &paletteId, int slot) const;
+    void runStep(const Member &member);
+    void applyLevel(Entry &entry);
+    void removeRamps(const QString &key);
+    void pollGroups();
     Entry *entryFor(const QString &key);
     const Entry *entryFor(const QString &key) const;
     Entry *ensureEntry(const QString &key, const Jingle &jingle);
@@ -151,9 +191,9 @@ private:
     void applyJingle(Entry &entry, const Jingle &jingle);
     void syncPalette();
     void finishAnnounce();
-    void startKey(const QString &key, bool fadeOthers);
+    void startKey(const QString &key, bool fadeOthers, bool resetLevel = true);
     PlayMode effectiveMode(const Jingle &jingle) const;
-    void fadeOutOthers(const QString &keepKey);
+    void fadeOutOthers(const QSet<QString> &keep);
     void noteStarted(const QString &key);
     bool isJingleKey(const QString &key) const;
     QDateTime now() const;
@@ -165,6 +205,10 @@ private:
     Palette m_palette;
     Palette m_hot;
     QHash<QString, Entry> m_entries;
+    const Library *m_library = nullptr;
+    QElapsedTimer m_clock; // time base of the group steps and ramps
+    QHash<QString, QVector<PendingStep>> m_pendingSteps; // by group id
+    QVector<Ramp> m_ramps;
     QStringList m_startOrder; // most recent last
     QString m_streamUrl;
     QString m_streamError;

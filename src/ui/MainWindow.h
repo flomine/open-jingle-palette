@@ -115,6 +115,16 @@ private:
     void editEnd(int slot);
     void editOffset(int slot);
     void editWaveform(int slot);
+    // Linked sounds
+    void setGroup(int slot, const QString &groupId);
+    void newGroupFor(int slot);
+    void editGroupRole(int slot);
+    QWidget *buildGroupsTab();
+    void refreshGroupList();
+    QString selectedGroup() const;
+    void newGroup();
+    void renameGroup();
+    void deleteGroup();
     void toggleNormalize(int slot);
     // Switches normalisation on for every sound of the current palette, or off
     // if they all have it already.
@@ -202,6 +212,7 @@ private:
     QPushButton *m_addColumn = nullptr;
     QPushButton *m_removeColumn = nullptr;
     QListWidget *m_paletteList = nullptr;
+    QListWidget *m_groupList = nullptr;
     QPushButton *m_autoMix = nullptr;
     QPushButton *m_autoRepeat = nullptr;
     QPushButton *m_touch = nullptr;
