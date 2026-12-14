@@ -61,6 +61,8 @@ add_library(ojp_core STATIC
     src/model/MidiMap.h
     src/model/Palette.cpp
     src/model/Palette.h
+    src/model/Project.cpp
+    src/model/Project.h
     src/app/Player.cpp
     src/app/Player.h
     src/app/UpdateChecker.cpp

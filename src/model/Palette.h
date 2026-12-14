@@ -33,6 +33,9 @@ struct Jingle {
     Effects effects;
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default
+    // Size and content fingerprint of the file (see Project::fingerprint), kept
+    // in project files to find the file again when it was moved or renamed.
+    QString fingerprint;
 
     static Jingle fromPath(const QString &path)
     {
@@ -93,14 +96,14 @@ struct Palette {
     bool removeRow(int row);
     // Numbers (from 0) of the buttons of a row that have a sound.
     QVector<int> assignedInRow(int row) const;
-    // The same for columns: the columns from `at` on move to the right, and
-    // there are from kMinColumns to kMaxColumns of them.
     // Moves the sounds of a row or column to free buttons elsewhere in the
     // palette (the nearest ones, going down then wrapping around), so that
     // the row or column can be deleted. Returns false, and changes nothing,
     // if there are not enough free buttons.
     bool freeRow(int row);
     bool freeColumn(int column);
+    // The same for columns: the columns from `at` on move to the right, and
+    // there are from kMinColumns to kMaxColumns of them.
     bool insertColumn(int at);
     bool removeColumn(int column);
     QVector<int> assignedInColumn(int column) const;

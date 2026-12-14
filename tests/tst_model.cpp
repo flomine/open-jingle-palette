@@ -6,9 +6,12 @@
 #include "model/LegacyImport.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
+#include "model/Project.h"
 
 #include <cmath>
 #include <QDir>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -195,6 +198,105 @@ private slots:
         QCOMPARE(target.label, QStringLiteral("Mine"));
         QCOMPARE(target.startSeconds, 2.0);
         QVERIFY(!target.loop);
+    }
+
+    void projectPaths()
+    {
+        const QString root = QDir::cleanPath(QStringLiteral("/shows/spring/Sounds"));
+        QCOMPARE(Project::storedPath(QStringLiteral("/shows/spring/Sounds/a/b.wav"), root), QStringLiteral("a/b.wav"));
+        // Outside the root, URLs and empty paths are left alone.
+        QCOMPARE(Project::storedPath(QStringLiteral("/music/c.wav"), root), QStringLiteral("/music/c.wav"));
+        QCOMPARE(Project::storedPath(QStringLiteral("/shows/spring/Other/d.wav"), root),
+                 QStringLiteral("/shows/spring/Other/d.wav"));
+        QCOMPARE(Project::storedPath(QStringLiteral("http://x.org/live"), root), QStringLiteral("http://x.org/live"));
+        QCOMPARE(Project::storedPath(QString(), root), QString());
+        // Without a root, everything stays absolute.
+        QCOMPARE(Project::storedPath(QStringLiteral("/shows/spring/Sounds/a.wav"), QString()),
+                 QStringLiteral("/shows/spring/Sounds/a.wav"));
+        QCOMPARE(Project::resolvedPath(QStringLiteral("a/b.wav"), root), QStringLiteral("/shows/spring/Sounds/a/b.wav"));
+        QCOMPARE(Project::resolvedPath(QStringLiteral("/music/c.wav"), root), QStringLiteral("/music/c.wav"));
+        QCOMPARE(Project::resolvedPath(QStringLiteral("http://x.org/live"), root), QStringLiteral("http://x.org/live"));
+    }
+
+    void projectMovesWithItsFolder()
+    {
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("Act 1")));
+        project.library.palettes[0].jingles[0].path = QStringLiteral("/old/Show/Sounds/door.wav");
+        project.library.palettes[0].jingles[1].path = QStringLiteral("/elsewhere/other.wav");
+        project.library.hot.jingles[0].path = QStringLiteral("/old/Show/Sounds/id.wav");
+        project.soundRoot = QStringLiteral("/old/Show/Sounds");
+        project.currentPalette = project.library.palettes[0].id;
+        project.settings.insert(QStringLiteral("autoMix"), true);
+
+        const QByteArray data = project.toJson(QStringLiteral("/old/Show/spring.ojp"));
+        QVERIFY(data.contains("\"soundRoot\": \"Sounds\""));
+        QVERIFY(data.contains("\"path\": \"door.wav\""));
+        QVERIFY(!data.contains("/old/Show/Sounds"));
+
+        // Opened from another place, the sounds follow the project folder.
+        Project moved;
+        QString error;
+        QVERIFY2(moved.fromJson(data, QStringLiteral("/usb/Show/spring.ojp"), &error), qPrintable(error));
+        QCOMPARE(moved.soundRoot, QStringLiteral("/usb/Show/Sounds"));
+        QCOMPARE(moved.library.palettes[0].jingles[0].path, QStringLiteral("/usb/Show/Sounds/door.wav"));
+        QCOMPARE(moved.library.palettes[0].jingles[1].path, QStringLiteral("/elsewhere/other.wav"));
+        QCOMPARE(moved.library.hot.jingles[0].path, QStringLiteral("/usb/Show/Sounds/id.wav"));
+        QCOMPARE(moved.fileName, QStringLiteral("/usb/Show/spring.ojp"));
+        QCOMPARE(moved.currentPalette, project.currentPalette);
+        QVERIFY(moved.settings.value(QStringLiteral("autoMix")).toBool());
+
+        // A plain library file is not a project, and a newer project is refused.
+        QVERIFY(!moved.fromJson(Library().toJson(), QStringLiteral("/x/a.ojp")));
+        QJsonObject newerRoot = QJsonDocument::fromJson(data).object();
+        QJsonObject newerProject = newerRoot.value(QStringLiteral("project")).toObject();
+        newerProject.insert(QStringLiteral("version"), 99);
+        newerRoot.insert(QStringLiteral("project"), newerProject);
+        QVERIFY(!moved.fromJson(QJsonDocument(newerRoot).toJson(), QStringLiteral("/x/a.ojp"), &error));
+        QVERIFY(error.contains(QLatin1String("newer")));
+    }
+
+    void projectSaveAndFingerprint()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto write = [&](const QString &name, const QByteArray &content) {
+            QFile file(dir.filePath(name));
+            const bool opened = file.open(QIODevice::WriteOnly);
+            file.write(content);
+            return opened ? file.fileName() : QString();
+        };
+        const QString a = write(QStringLiteral("a.wav"), QByteArray(200000, 'x'));
+        const QString copy = write(QStringLiteral("copy.wav"), QByteArray(200000, 'x'));
+        QByteArray changedEnd(200000, 'x');
+        changedEnd[199999] = 'y';
+        const QString b = write(QStringLiteral("b.wav"), changedEnd);
+        QVERIFY(!Project::fingerprint(a).isEmpty());
+        QCOMPARE(Project::fingerprint(a), Project::fingerprint(copy));
+        QVERIFY(Project::fingerprint(a) != Project::fingerprint(b));
+        QVERIFY(Project::fingerprint(a).startsWith(QStringLiteral("200000-")));
+        QVERIFY(Project::fingerprint(dir.filePath(QStringLiteral("missing.wav"))).isEmpty());
+        QVERIFY(Project::fingerprint(QStringLiteral("http://x.org/live")).isEmpty());
+
+        // Saving computes the missing fingerprints and keeps the file name.
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("P")));
+        project.library.palettes[0].jingles[0].path = a;
+        project.library.palettes[0].jingles[1].path = dir.filePath(QStringLiteral("missing.wav"));
+        project.soundRoot = dir.path();
+        const QString file = dir.filePath(QStringLiteral("show/test.ojp"));
+        QString error;
+        QVERIFY2(project.save(file, &error), qPrintable(error));
+        QCOMPARE(project.fileName, file);
+        QCOMPARE(project.library.palettes[0].jingles[0].fingerprint, Project::fingerprint(a));
+        QVERIFY(project.library.palettes[0].jingles[1].fingerprint.isEmpty());
+
+        Project reopened;
+        QVERIFY2(reopened.load(file, &error), qPrintable(error));
+        QCOMPARE(reopened.soundRoot, dir.path());
+        QCOMPARE(reopened.library.palettes[0].jingles[0].path, a);
+        QCOMPARE(reopened.library.palettes[0].jingles[0].fingerprint, Project::fingerprint(a));
+        QVERIFY(!reopened.load(dir.filePath(QStringLiteral("none.ojp")), &error));
     }
 
     void gridRoundTripAndOldFiles()

@@ -99,6 +99,8 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("label"), label);
     if (!color.isEmpty())
         object.insert(QStringLiteral("color"), color);
+    if (!fingerprint.isEmpty())
+        object.insert(QStringLiteral("fingerprint"), fingerprint);
     if (effects.hasEq()) {
         QJsonArray eq;
         for (double gain : effects.eq)
@@ -134,6 +136,7 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.endSeconds = std::max(0.0, object.value(QStringLiteral("end")).toDouble(0.0));
     jingle.label = object.value(QStringLiteral("label")).toString();
     jingle.color = object.value(QStringLiteral("color")).toString();
+    jingle.fingerprint = object.value(QStringLiteral("fingerprint")).toString();
     const QJsonArray eq = object.value(QStringLiteral("eq")).toArray();
     for (int i = 0; i < Effects::kBands && i < eq.size(); ++i)
         jingle.effects.eq[i] = std::clamp(eq[i].toDouble(), -Effects::kMaxBandGain, Effects::kMaxBandGain);
