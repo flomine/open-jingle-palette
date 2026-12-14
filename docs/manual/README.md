@@ -17,6 +17,7 @@ A short, illustrated guide to Open Jingle Palette, organised by task.
 11. [Troubleshooting](11-troubleshooting.md)
 12. [Projects](12-projects.md): one file per show, with its sounds
 13. [Linked sounds](13-linked-sounds.md): one press starts a whole scene
+14. [The cue list](14-cue-list.md): run a show with one GO button
 
 See also the [list of features and keyboard shortcuts](../FEATURES.md).
 

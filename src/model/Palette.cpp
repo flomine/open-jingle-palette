@@ -132,6 +132,8 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("normalize"), true);
     if (hasLoudness())
         object.insert(QStringLiteral("loudness"), std::round(loudness * 10.0) / 10.0);
+    if (!uid.isEmpty())
+        object.insert(QStringLiteral("uid"), uid);
     if (!groupId.isEmpty()) {
         QJsonObject group;
         group.insert(QStringLiteral("id"), groupId);
@@ -251,6 +253,7 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.endSeconds = std::max(0.0, object.value(QStringLiteral("end")).toDouble(0.0));
     jingle.offsetSeconds = std::max(0.0, object.value(QStringLiteral("offset")).toDouble(0.0));
     jingle.normalize = object.value(QStringLiteral("normalize")).toBool(false);
+    jingle.uid = object.value(QStringLiteral("uid")).toString();
     if (object.contains(QStringLiteral("group"))) {
         const QJsonObject group = object.value(QStringLiteral("group")).toObject();
         jingle.groupId = group.value(QStringLiteral("id")).toString();
@@ -350,7 +353,7 @@ double Jingle::effectiveGainDb(double targetLufs) const
 
 bool Jingle::operator==(const Jingle &other) const
 {
-    return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
+    return path == other.path && uid == other.uid && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
            && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
            && groupId == other.groupId && groupAction == other.groupAction && groupDelay == other.groupDelay
@@ -556,6 +559,116 @@ Palette Palette::fromJson(const QJsonObject &object)
     return palette;
 }
 
+QJsonObject Cue::toJson() const
+{
+    QJsonObject object;
+    object.insert(QStringLiteral("number"), number);
+    object.insert(QStringLiteral("title"), title);
+    if (!note.isEmpty())
+        object.insert(QStringLiteral("note"), note);
+    if (!script.isEmpty())
+        object.insert(QStringLiteral("script"), script);
+    if (!groupId.isEmpty())
+        object.insert(QStringLiteral("group"), groupId);
+    if (!steps.isEmpty()) {
+        QJsonArray list;
+        for (const CueStep &step : steps) {
+            QJsonObject s;
+            s.insert(QStringLiteral("uid"), step.uid);
+            s.insert(QStringLiteral("action"), groupActionName(step.action));
+            if (step.delay > 0.0)
+                s.insert(QStringLiteral("delay"), step.delay);
+            if (step.gainDb != 0.0)
+                s.insert(QStringLiteral("gainDb"), step.gainDb);
+            if (step.fade > 0.0)
+                s.insert(QStringLiteral("fade"), step.fade);
+            list.append(s);
+        }
+        object.insert(QStringLiteral("steps"), list);
+    }
+    if (follow != CueFollow::None) {
+        object.insert(QStringLiteral("follow"), follow == CueFollow::AfterEnd ? QStringLiteral("end")
+                                                                               : QStringLiteral("start"));
+        if (followDelay > 0.0)
+            object.insert(QStringLiteral("followDelay"), followDelay);
+    }
+    return object;
+}
+
+Cue Cue::fromJson(const QJsonObject &object)
+{
+    Cue cue;
+    cue.number = object.value(QStringLiteral("number")).toString();
+    cue.title = object.value(QStringLiteral("title")).toString();
+    cue.note = object.value(QStringLiteral("note")).toString();
+    cue.script = object.value(QStringLiteral("script")).toString();
+    cue.groupId = object.value(QStringLiteral("group")).toString();
+    for (const QJsonValue &value : object.value(QStringLiteral("steps")).toArray()) {
+        const QJsonObject s = value.toObject();
+        CueStep step;
+        step.uid = s.value(QStringLiteral("uid")).toString();
+        if (step.uid.isEmpty())
+            continue;
+        step.action = groupActionFromName(s.value(QStringLiteral("action")).toString());
+        step.delay = std::clamp(s.value(QStringLiteral("delay")).toDouble(0.0), 0.0, 3600.0);
+        step.gainDb = std::clamp(s.value(QStringLiteral("gainDb")).toDouble(0.0), -60.0, 24.0);
+        step.fade = std::clamp(s.value(QStringLiteral("fade")).toDouble(0.0), 0.0, 60.0);
+        cue.steps.append(step);
+    }
+    const QString follow = object.value(QStringLiteral("follow")).toString();
+    cue.follow = follow == QLatin1String("end")     ? CueFollow::AfterEnd
+                 : follow == QLatin1String("start") ? CueFollow::AfterStart
+                                                    : CueFollow::None;
+    if (cue.follow != CueFollow::None)
+        cue.followDelay = std::clamp(object.value(QStringLiteral("followDelay")).toDouble(0.0), 0.0, 3600.0);
+    return cue;
+}
+
+Library::Location Library::locate(const QString &uid) const
+{
+    if (uid.isEmpty())
+        return {};
+    for (const Palette &palette : palettes) {
+        for (int slot = 0; slot < palette.size(); ++slot) {
+            if (palette.jingles[slot].uid == uid)
+                return {palette.id, slot};
+        }
+    }
+    for (int slot = 0; slot < hot.size(); ++slot) {
+        if (hot.jingles[slot].uid == uid)
+            return {hot.id, slot};
+    }
+    return {};
+}
+
+QString Library::ensureUid(const QString &paletteId, int slot)
+{
+    Palette *palette = paletteId == hot.id ? &hot : nullptr;
+    if (!palette) {
+        const int index = indexOfId(paletteId);
+        if (index >= 0)
+            palette = &palettes[index];
+    }
+    if (!palette || slot < 0 || slot >= palette->size())
+        return {};
+    Jingle &jingle = palette->jingles[slot];
+    if (jingle.uid.isEmpty())
+        jingle.uid = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    return jingle.uid;
+}
+
+void Library::pruneCues()
+{
+    for (Cue &cue : cues) {
+        for (int i = cue.steps.size() - 1; i >= 0; --i) {
+            if (!locate(cue.steps[i].uid).valid())
+                cue.steps.removeAt(i);
+        }
+        if (!cue.groupId.isEmpty() && indexOfGroup(cue.groupId) < 0)
+            cue.groupId.clear();
+    }
+}
+
 int Library::indexOfGroup(const QString &id) const
 {
     for (int i = 0; i < groups.size(); ++i) {
@@ -695,6 +808,12 @@ QByteArray Library::toJson() const
         }
         root.insert(QStringLiteral("groups"), groupList);
     }
+    if (!cues.isEmpty()) {
+        QJsonArray cueList;
+        for (const Cue &cue : cues)
+            cueList.append(cue.toJson());
+        root.insert(QStringLiteral("cues"), cueList);
+    }
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
@@ -745,6 +864,10 @@ bool Library::fromJson(const QByteArray &data, QString *error)
         groups.append(group);
     }
     pruneGroups();
+    cues.clear();
+    for (const QJsonValue &value : root.value(QStringLiteral("cues")).toArray())
+        cues.append(Cue::fromJson(value.toObject()));
+    pruneCues();
     return true;
 }
 

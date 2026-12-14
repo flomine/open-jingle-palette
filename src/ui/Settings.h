@@ -97,6 +97,11 @@ public:
 
     QByteArray windowGeometry() const;
     void setWindowGeometry(const QByteArray &geometry);
+    // Cue list: the key of GO, and how long "fade all" takes.
+    QString cueGoKey() const;
+    void setCueGoKey(const QString &key);
+    double fadeAllSeconds() const;
+    void setFadeAllSeconds(double seconds);
     int sideTab() const;
     void setSideTab(int index);
     QString lastFolder() const;

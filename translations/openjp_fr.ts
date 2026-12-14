@@ -2,6 +2,94 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr_FR">
 <context>
+    <name>CueExport</name>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="28"/>
+        <source>(missing button)</source>
+        <translation>(bouton manquant)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="43"/>
+        <source>Play</source>
+        <translation>Lire</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="46"/>
+        <source>Stop</source>
+        <translation>Arrêter</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="49"/>
+        <source>Fade to %1 dB</source>
+        <translation>Baisser/monter à %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="52"/>
+        <source>Fade out</source>
+        <translation>Fondu de sortie</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="55"/>
+        <source>Restart</source>
+        <translation>Relancer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="60"/>
+        <source> (after %1 s)</source>
+        <translation> (après %1 s)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="72"/>
+        <source>No.</source>
+        <translation>N°</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="72"/>
+        <source>Cue</source>
+        <translation>Repère</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="72"/>
+        <source>Script</source>
+        <translation>Texte</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="72"/>
+        <source>What it does</source>
+        <translation>Ce qu'il fait</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="72"/>
+        <source>Start</source>
+        <translation>Départ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="73"/>
+        <source>Note</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="78"/>
+        <source>Group “%1”</source>
+        <translation>Groupe « %1 »</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="82"/>
+        <source>GO</source>
+        <translation>GO</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="84"/>
+        <source>%1 s after the previous cue starts</source>
+        <translation>%1 s après le départ du repère précédent</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueExport.cpp" line="86"/>
+        <source>%1 s after the previous cue ends</source>
+        <translation>%1 s après la fin du repère précédent</translation>
+    </message>
+</context>
+<context>
     <name>ojp::AboutDialog</name>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="30"/>
@@ -67,6 +155,176 @@
         <location filename="../src/ui/AboutDialog.cpp" line="109"/>
         <source>The diagnostic information was copied.</source>
         <translation>Les informations de diagnostic ont été copiées.</translation>
+    </message>
+</context>
+<context>
+    <name>ojp::CueDialog</name>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="42"/>
+        <source>Cue</source>
+        <translation>Repère</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="46"/>
+        <source>Q12</source>
+        <translation>Q12</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="47"/>
+        <source>Number:</source>
+        <translation>Numéro :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="49"/>
+        <source>The postman enters</source>
+        <translation>Le facteur entre</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="50"/>
+        <source>Title:</source>
+        <translation>Titre :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="52"/>
+        <source>page 14, line 3</source>
+        <translation>page 14, ligne 3</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="53"/>
+        <source>Script:</source>
+        <translation>Texte :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="56"/>
+        <source>Note for the operator</source>
+        <translation>Note pour l'opérateur</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="57"/>
+        <source>Note:</source>
+        <translation>Note :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="66"/>
+        <source>H%1</source>
+        <translation>H%1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="72"/>
+        <source>Hot jingles</source>
+        <translation>Jingles permanents</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="75"/>
+        <source>A list of actions on buttons</source>
+        <translation>Une liste d'actions sur des boutons</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="77"/>
+        <source>The group “%1”</source>
+        <translation>Le groupe « %1 »</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="81"/>
+        <source>The cue starts:</source>
+        <translation>Le repère lance :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <source>Button</source>
+        <translation>Bouton</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <source>Action</source>
+        <translation>Action</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <source>Delay</source>
+        <translation>Délai</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <source>Level / volume</source>
+        <translation>Niveau / volume</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <source>Fade</source>
+        <translation>Fondu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="94"/>
+        <source>Add an action</source>
+        <translation>Ajouter une action</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="95"/>
+        <source>Remove</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="111"/>
+        <source>Only when I press GO</source>
+        <translation>Seulement quand j'appuie sur GO</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="112"/>
+        <source>After the previous cue starts</source>
+        <translation>Après le départ du repère précédent</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="113"/>
+        <source>After the previous cue ends</source>
+        <translation>Après la fin du repère précédent</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="115"/>
+        <source>Starts:</source>
+        <translation>Départ :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="116"/>
+        <location filename="../src/ui/CueDialog.cpp" line="161"/>
+        <location filename="../src/ui/CueDialog.cpp" line="163"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="117"/>
+        <source>Wait:</source>
+        <translation>Attente :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="154"/>
+        <source>Play</source>
+        <translation>Lire</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="155"/>
+        <source>Stop</source>
+        <translation>Arrêter</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="156"/>
+        <source>Fade to a level</source>
+        <translation>Baisser/monter à un niveau</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="157"/>
+        <source>Fade out and stop</source>
+        <translation>Fondu de sortie puis arrêt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="158"/>
+        <source>Restart</source>
+        <translation>Relancer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="162"/>
+        <source> dB</source>
+        <translation> dB</translation>
     </message>
 </context>
 <context>
@@ -2196,7 +2454,7 @@
     </message>
     <message>
         <location filename="../src/ui/MidiDialog.cpp" line="95"/>
-        <location filename="../src/ui/MidiDialog.cpp" line="151"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="159"/>
         <source>Listening to %1.</source>
         <translation>À l’écoute de %1.</translation>
     </message>
@@ -2252,26 +2510,46 @@
     </message>
     <message>
         <location filename="../src/ui/MidiDialog.cpp" line="126"/>
+        <source>Cue list: GO</source>
+        <translation>Conduite : GO</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MidiDialog.cpp" line="128"/>
+        <source>Cue list: back</source>
+        <translation>Conduite : retour</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MidiDialog.cpp" line="130"/>
+        <source>Cue list: forward</source>
+        <translation>Conduite : avancer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MidiDialog.cpp" line="132"/>
+        <source>Fade all</source>
+        <translation>Tout en fondu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MidiDialog.cpp" line="134"/>
         <source>Time announce on/off</source>
         <translation>Top horaire marche/arrêt</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="163"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="171"/>
         <source>Press a key, pad or button for “%1”…</source>
         <translation>Appuyez sur une touche, un pad ou un bouton pour « %1 »…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="165"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="173"/>
         <source>Choose a MIDI input first.</source>
         <translation>Choisissez d’abord une entrée MIDI.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="172"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="180"/>
         <source>Received: %1</source>
         <translation>Reçu : %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="181"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="189"/>
         <source>Learned: %1</source>
         <translation>Appris : %1</translation>
     </message>
@@ -2426,132 +2704,158 @@
 <context>
     <name>ojp::SettingsDialog</name>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="31"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="32"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="35"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="36"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="52"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="53"/>
         <source>System default</source>
         <translation>Périphérique par défaut</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="46"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="47"/>
         <source>%1 (not connected)</source>
         <translation>%1 (non connecté)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="53"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="54"/>
         <source>Output device:</source>
         <translation>Sortie audio :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="57"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="58"/>
         <source>Sends a copy of the jingles to a second device, for example a virtual cable feeding a streaming encoder. The main volume does not affect it.</source>
         <translation>Envoie une copie des jingles vers un second périphérique, par exemple un câble virtuel relié à un encodeur de diffusion. Le volume principal ne l’affecte pas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="59"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="60"/>
         <source>Auxiliary output:</source>
         <translation>Sortie auxiliaire :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="64"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="65"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="69"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="70"/>
         <source>Auxiliary level:</source>
         <translation>Niveau auxiliaire :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="74"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="75"/>
         <source> ms</source>
         <translation> ms</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="76"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="77"/>
         <source>Fade-out time used by automatic mixing.</source>
         <translation>Durée du fondu utilisé par le mixage automatique.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="77"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="78"/>
         <source>Auto mix fade:</source>
         <translation>Fondu du mixage auto :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="83"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="84"/>
         <source> LUFS</source>
         <translation> LUFS</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="85"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="86"/>
         <source>Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 broadcast standard.</source>
         <translation>Niveau sonore auquel sont amenés les boutons normalisés. -23 LUFS est la norme de diffusion EBU R128.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="87"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="88"/>
         <source>Normalisation target:</source>
         <translation>Cible de normalisation :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="91"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="108"/>
         <source>Display</source>
         <translation>Affichage</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="95"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="101"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="112"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="97"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="92"/>
+        <source>Cue list</source>
+        <translation>Conduite</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="95"/>
+        <source>The key that fires the next cue (GO). It is only used when the project has cues.</source>
+        <translation>La touche qui lance le repère suivant (GO). Elle n'est utilisée que si le projet a des repères.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="96"/>
+        <source>GO key:</source>
+        <translation>Touche GO :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="103"/>
+        <source>How long “Fade all” takes to bring everything down.</source>
+        <translation>Durée de « Tout en fondu » pour tout baisser.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="104"/>
+        <source>Fade all duration:</source>
+        <translation>Durée de « Tout en fondu » :</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="114"/>
         <source>Warn when less than this time remains. 0 disables the warning.</source>
         <translation>Avertir quand il reste moins de ce temps. 0 désactive l’avertissement.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="98"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="115"/>
         <source>End warning:</source>
         <translation>Alerte de fin :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="103"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="120"/>
         <source>Warning colour</source>
         <translation>Couleur d’alerte</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="110"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="127"/>
         <source>Warning colour:</source>
         <translation>Couleur d’alerte :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="123"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
         <source>Time format:</source>
         <translation>Format de l’heure :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="124"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="141"/>
         <source>Date format:</source>
         <translation>Format de la date :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="142"/>
         <source>Preview:</source>
         <translation>Aperçu :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="127"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="144"/>
         <source>Keep the window above the others</source>
         <translation>Garder la fenêtre au premier plan</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="132"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="149"/>
         <source>System language</source>
         <translation>Langue du système</translation>
     </message>

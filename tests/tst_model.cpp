@@ -377,6 +377,60 @@ private slots:
         QVERIFY(!Jingle::fromPath(QStringLiteral("/x.wav")).toJson().contains(QStringLiteral("group")));
     }
 
+    void cuesRoundTripAndFollowTheirButtons()
+    {
+        Library library;
+        library.palettes.append(Palette::create(QStringLiteral("A")));
+        library.palettes[0].jingles[4] = Jingle::fromPath(QStringLiteral("/door.wav"));
+        library.hot.jingles[2] = Jingle::fromPath(QStringLiteral("/music.wav"));
+        const QString door = library.ensureUid(library.palettes[0].id, 4);
+        const QString music = library.ensureUid(QStringLiteral("hot"), 2);
+        QVERIFY(!door.isEmpty() && door != music);
+        QCOMPARE(library.ensureUid(library.palettes[0].id, 4), door); // stable
+        QVERIFY(library.ensureUid(library.palettes[0].id, 999).isEmpty());
+
+        Cue cue;
+        cue.number = QStringLiteral("Q12");
+        cue.title = QStringLiteral("The postman enters");
+        cue.note = QStringLiteral("Wait for the line");
+        cue.script = QStringLiteral("p. 14");
+        CueStep step;
+        step.uid = door;
+        step.delay = 1.5;
+        CueStep fade;
+        fade.uid = music;
+        fade.action = GroupAction::FadeTo;
+        fade.gainDb = -12.0;
+        fade.fade = 2.0;
+        cue.steps = {step, fade};
+        cue.follow = CueFollow::AfterEnd;
+        cue.followDelay = 0.5;
+        library.cues = {cue};
+        QCOMPARE(cue.label(), QStringLiteral("Q12 — The postman enters"));
+
+        Library back;
+        QVERIFY(back.fromJson(library.toJson()));
+        QCOMPARE(back.cues.size(), 1);
+        QCOMPARE(back.cues[0], cue);
+        QCOMPARE(back.palettes[0].jingles[4].uid, door);
+
+        // The button keeps its identity when it moves, so the cue still finds it.
+        std::swap(back.palettes[0].jingles[4], back.palettes[0].jingles[9]);
+        QCOMPARE(back.locate(door).slot, 9);
+        QCOMPARE(back.locate(music).paletteId, QStringLiteral("hot"));
+        QVERIFY(!back.locate(QStringLiteral("nope")).valid());
+
+        // A copy is a new button; cues that point nowhere lose that step when loaded.
+        Jingle copy = back.palettes[0].jingles[9];
+        copy.forgetIdentity();
+        QVERIFY(copy.uid.isEmpty());
+        back.palettes[0].jingles[9] = Jingle();
+        Library again;
+        QVERIFY(again.fromJson(back.toJson()));
+        QCOMPARE(again.cues[0].steps.size(), 1);
+        QCOMPARE(again.cues[0].steps[0].uid, music);
+    }
+
     void pasteSettingsOnly()
     {
         Jingle source = Jingle::fromPath(QStringLiteral("/source.wav"));
@@ -664,7 +718,7 @@ private slots:
         QCOMPARE(copy.palettes[0].columns, 10);
         QCOMPARE(copy.palettes[0].jingles[29].path, QStringLiteral("/end.wav"));
         QCOMPARE(copy.hot.jingles.size(), 12);
-        QCOMPARE(MidiMap::allActions(120).size(), 120 + 12 + 8);
+        QCOMPARE(MidiMap::allActions(120).size(), 120 + 12 + 12);
 
         // A version 1 file has no grid: 5 rows of 6 buttons, hot jingles in the first slots.
         const QByteArray v1 = R"({"format":"open-jingle-palette","version":1,
@@ -763,7 +817,7 @@ private slots:
         copy.fromJson(map.toJson());
         QCOMPARE(copy.bindings().size(), 2);
         QCOMPARE(copy.actionFor(*MidiMessage::parse({0xB0, 20, 0})), QStringLiteral("hot:3"));
-        QCOMPARE(MidiMap::allActions().size(), 50);
+        QCOMPARE(MidiMap::allActions().size(), 54);
     }
 
     void logFileKeepsTheRunsAndHidesTheHomeFolder()

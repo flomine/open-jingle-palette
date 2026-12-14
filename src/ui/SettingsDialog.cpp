@@ -9,6 +9,7 @@
 #include <QCheckBox>
 #include <QColorDialog>
 #include <QComboBox>
+#include <QKeySequenceEdit>
 #include <QDateTime>
 #include <QDialogButtonBox>
 #include <QDoubleSpinBox>
@@ -86,6 +87,22 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
                                      "broadcast standard."));
     audioForm->addRow(tr("Normalisation target:"), m_normalizeTarget);
     layout->addWidget(audio);
+
+    // Cue list
+    auto *cues = new QGroupBox(tr("Cue list"), this);
+    auto *cueForm = new QFormLayout(cues);
+    m_goKey = new QKeySequenceEdit(QKeySequence(settings.cueGoKey()), cues);
+    m_goKey->setToolTip(tr("The key that fires the next cue (GO). It is only used when the project has cues."));
+    cueForm->addRow(tr("GO key:"), m_goKey);
+    m_fadeAll = new QDoubleSpinBox(cues);
+    m_fadeAll->setRange(0.2, 120.0);
+    m_fadeAll->setDecimals(1);
+    m_fadeAll->setSingleStep(0.5);
+    m_fadeAll->setSuffix(tr(" s"));
+    m_fadeAll->setValue(settings.fadeAllSeconds());
+    m_fadeAll->setToolTip(tr("How long “Fade all” takes to bring everything down."));
+    cueForm->addRow(tr("Fade all duration:"), m_fadeAll);
+    layout->addWidget(cues);
 
     // Display
     auto *display = new QGroupBox(tr("Display"), this);
@@ -230,6 +247,8 @@ void SettingsDialog::apply()
     m_settings.setAuxDevice(m_auxDevice->currentData().toString());
     m_settings.setAuxLevel(m_auxLevel->value());
     m_settings.setFadeMilliseconds(m_fade->value());
+    m_settings.setCueGoKey(m_goKey->keySequence().isEmpty() ? QString() : QKeySequence(m_goKey->keySequence()[0]).toString());
+    m_settings.setFadeAllSeconds(m_fadeAll->value());
     m_settings.setNormalizeTarget(m_normalizeTarget->value());
     m_settings.setRemainingWarning(m_warning->value());
     m_settings.setWarningColor(m_color);

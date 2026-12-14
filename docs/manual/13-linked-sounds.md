@@ -1,6 +1,6 @@
 # 13. Linked sounds
 
-English | [Français](13-linked-sounds.fr.md) · [Contents](README.md) · Previous: [Projects](12-projects.md)
+English | [Français](13-linked-sounds.fr.md) · [Contents](README.md) · Previous: [Projects](12-projects.md) · Next: [The cue list](14-cue-list.md)
 
 Some effects are made of several sounds: thunder, rain two seconds later, a door slamming
 at five. A **group** links the buttons of such a scene so that one press starts all of

@@ -36,6 +36,46 @@ struct Group {
     QString name;
 };
 
+// What a cue does to one button: the same actions as a member of a group.
+struct CueStep {
+    QString uid; // the button, see Jingle::uid
+    GroupAction action = GroupAction::Play;
+    double delay = 0.0;   // seconds after the cue starts
+    double gainDb = 0.0;  // Play: added to the volume; FadeTo: the level to reach
+    double fade = 0.0;    // FadeTo / FadeOut: duration in seconds (0: the auto mix fade)
+    bool operator==(const CueStep &o) const
+    {
+        return uid == o.uid && action == o.action && delay == o.delay && gainDb == o.gainDb && fade == o.fade;
+    }
+};
+
+// When a cue starts without the operator pressing GO.
+enum class CueFollow {
+    None,       // only on GO
+    AfterStart, // some time after the previous cue was started
+    AfterEnd,   // some time after everything the previous cue started has ended
+};
+
+// One line of the cue list of a show.
+struct Cue {
+    QString number;  // "12", "Q12", "3A": free text, shown in front of the title
+    QString title;
+    QString note;    // for the operator
+    QString script;  // page or line of the script
+    QString groupId; // starts this group (empty: runs `steps` instead)
+    QVector<CueStep> steps;
+    CueFollow follow = CueFollow::None;
+    double followDelay = 0.0;
+    QString label() const { return number.isEmpty() ? title : number + QStringLiteral(" — ") + title; }
+    bool operator==(const Cue &o) const
+    {
+        return number == o.number && title == o.title && note == o.note && script == o.script
+               && groupId == o.groupId && steps == o.steps && follow == o.follow && followDelay == o.followDelay;
+    }
+    QJsonObject toJson() const;
+    static Cue fromJson(const QJsonObject &object);
+};
+
 // One button of a palette.
 struct Jingle {
     QString path;        // local file path or URL; empty means an unassigned button
@@ -64,6 +104,15 @@ struct Jingle {
     double groupGainDb = 0.0;  // Play: added to the button volume; FadeTo: the level to reach
     double groupFade = 0.0;    // FadeTo / FadeOut: duration in seconds (0: the auto mix fade)
     // Whether pressing the button starts its group.
+    // Identity of the button for the cue list: made when a cue first refers to the
+    // button, it follows the button when it moves, and a copy gets none.
+    QString uid;
+    // Becomes a new, independent button: no group, no identity.
+    void forgetIdentity()
+    {
+        leaveGroup();
+        uid.clear();
+    }
     bool startsGroup() const { return !groupId.isEmpty() && groupAction == GroupAction::Play; }
     void leaveGroup()
     {
@@ -203,6 +252,20 @@ public:
     // Makes the buttons whose group does not exist leave it.
     void pruneGroups();
     int memberCount(const QString &groupId) const;
+
+    // The cue list of the show.
+    QVector<Cue> cues;
+    // Where a button is, by its uid; the palette id of the hot jingles is "hot".
+    struct Location {
+        QString paletteId;
+        int slot = -1;
+        bool valid() const { return slot >= 0; }
+    };
+    Location locate(const QString &uid) const;
+    // The uid of a button, made if it has none yet.
+    QString ensureUid(const QString &paletteId, int slot);
+    // Removes the steps of the cues that point at buttons that no longer exist.
+    void pruneCues();
 
     int indexOfId(const QString &id) const;
     int indexOfName(const QString &name) const;

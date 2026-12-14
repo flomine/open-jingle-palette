@@ -1,0 +1,55 @@
+<!-- Traduction de 14-cue-list.md : garder les deux fichiers à jour dans le même commit. -->
+
+# 14. La conduite
+
+[English](14-cue-list.md) | Français · [Sommaire](README.fr.md) · Précédent : [Les sons liés](13-linked-sounds.fr.md)
+
+Au théâtre, le son suit le texte. L'onglet **Conduite** du panneau latéral contient la
+**conduite** du spectacle : des lignes numérotées comme *Q12 — le facteur entre*, jouées l'une
+après l'autre avec un seul grand bouton **GO**. La conduite est enregistrée avec les
+palettes, et avec le projet quand il y en a un.
+
+## Écrire la conduite
+
+**Ajouter** crée un repère après celui qui est sélectionné, avec le numéro suivant. Pour
+chaque repère :
+
+- un **numéro** (texte libre : *12*, *Q12*, *3A*), un **titre**, la référence au **texte**
+  (page ou ligne) et une **note** pour l'opérateur ;
+- ce qu'il **lance** : soit **un groupe** (voir [Les sons liés](13-linked-sounds.fr.md)), soit
+  **une liste d'actions sur des boutons**. Une action est *Jouer*, *Arrêter*, *Baisser/monter à
+  un niveau*, *Fondu de sortie puis arrêt* ou *Relancer*, avec son délai, son volume ou son
+  niveau et sa durée de fondu. N'importe quel bouton convient, de n'importe quelle palette
+  ou parmi les jingles permanents ; un repère retrouve son bouton quand on le déplace, mais
+  pas quand on l'efface ou le remplace par une copie. *Baisser/monter à un niveau* avec une
+  durée de 0 règle simplement le volume ;
+- **quand il part** : *seulement quand j'appuie sur GO*, *après le départ du repère
+  précédent* ou *après la fin du repère précédent*, avec une attente. Un repère qui en suit
+  un autre est marqué **↪** dans la liste.
+
+**Modifier**, **Supprimer**, **Monter** et **Descendre** gèrent la liste.
+
+## Jouer le spectacle
+
+Le panneau montre le repère joué en dernier (*En cours*) et celui que GO va lancer
+(*Suivant*), avec sa référence au texte et sa note.
+
+- **GO**, ou la **barre d'espace** (la touche se change dans les réglages ; elle n'est prise
+  que si le projet a des repères), lance le repère suivant et avance.
+- Un repère réglé pour suivre un autre part tout seul, et le panneau l'indique. Appuyer sur
+  GO entre-temps le lance tout de suite.
+- **Retour** et **Passer** déplacent le curseur sans rien jouer, et un **double-clic** sur un
+  repère y place le curseur : pour les répétitions, ou quand les acteurs sautent une page.
+  Déplacer le curseur annule aussi un repère qui allait partir tout seul.
+- **Tout en fondu** baisse tous les sons pendant la durée fixée dans les réglages (3 s par
+  défaut), même ceux marqués *Ne pas interrompre* : pour un noir ou un entracte.
+
+*Tout arrêter* (Échap) annule aussi les repères sur le point de partir.
+
+## Sur papier et à distance
+
+**PDF…** exporte la liste sous forme de tableau (numéro, repère, texte, ce qu'il fait, départ,
+note) pour le régisseur.
+
+Dans les réglages MIDI, *Conduite : GO*, *Conduite : retour*, *Conduite : avancer* et *Tout en
+fondu* peuvent être liés à une pédale ou à un pad.

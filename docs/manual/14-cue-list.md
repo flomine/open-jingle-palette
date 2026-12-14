@@ -1,0 +1,50 @@
+# 14. The cue list
+
+English | [Français](14-cue-list.fr.md) · [Contents](README.md) · Previous: [Linked sounds](13-linked-sounds.md)
+
+In the theatre, the sound follows the script. The **Cues** tab of the side panel holds the
+**cue list** of the show: numbered lines such as *Q12 — the postman enters*, played one
+after another with a single large **GO** button. The cue list is saved with the palettes,
+and with the project when there is one.
+
+## Writing the list
+
+**Add** creates a cue after the selected one, with the next number. For each cue:
+
+- a **number** (free text: *12*, *Q12*, *3A*), a **title**, the **script** reference (page
+  or line) and a **note** for the operator;
+- what it **starts**: either **a group** (see [Linked sounds](13-linked-sounds.md)) or
+  **a list of actions on buttons**. An action is *Play*, *Stop*, *Fade to a level*,
+  *Fade out and stop* or *Restart*, with its own delay, volume or level and fade time. Any
+  button can be used, in any palette or among the hot jingles; a cue keeps finding its
+  button when the button is moved, but not when it is cleared or replaced by a copy.
+  *Fade to a level* with a fade time of 0 simply sets the volume;
+- when it **starts**: *only when I press GO*, *after the previous cue starts* or *after
+  the previous cue ends*, with a wait. A cue that follows is marked **↪** in the list.
+
+**Edit**, **Delete**, **Up** and **Down** manage the list.
+
+## Running the show
+
+The panel shows the cue that played last (*Now*) and the one GO will fire (*Next*) with its
+script reference and its note.
+
+- **GO**, or the **Space bar** (the key can be changed in the settings; it is only taken
+  while the project has cues), fires the next cue and moves on.
+- A cue set to follow another one starts by itself, and the panel says so. Pressing GO
+  meanwhile fires it at once.
+- **Back** and **Skip** move the cursor without playing anything, and a **double-click**
+  on a cue puts the cursor on it: use them for rehearsals or when the actors skip a page.
+  Moving the cursor also cancels a cue that was about to start by itself.
+- **Fade all** brings every sound down over the duration set in the settings (3 s by
+  default), even sounds marked *Keep playing*: for a blackout or an interval.
+
+*Stop all* (Escape) also cancels the cues that were about to start.
+
+## On paper and by remote
+
+**PDF…** exports the list as a table (number, cue, script, what it does, how it starts,
+note) for the stage manager.
+
+In the MIDI settings, *Cue list: GO*, *Cue list: back*, *Cue list: forward* and *Fade all*
+can be linked to a pedal or a pad.

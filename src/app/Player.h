@@ -90,6 +90,19 @@ public:
     void stopGroup(const QString &id);
     void toggleGroup(const QString &id);
     bool isGroupActive(const QString &id) const;
+
+    // --- Cue list (the cues are in the library) ---
+    // The cue that GO fires next, 0..cues.size() (the end of the list).
+    int cueCursor() const { return m_cueCursor; }
+    void setCueCursor(int index); // without playing anything
+    // The cue fired last, or -1.
+    int lastCue() const { return m_lastCue; }
+    // Fires the cue under the cursor and moves the cursor on.
+    void go();
+    // Brings every sound down to silence over `seconds` (also the protected ones).
+    void fadeAll(double seconds);
+    // A cue is waiting to start by itself (auto-follow).
+    bool isFollowPending() const { return m_followArmed; }
     const Jingle &jingleAt(int slot) const;
     SlotInfo slotInfo(int slot) const;
     bool isSlotActive(int slot) const;
@@ -151,6 +164,7 @@ public:
 
 signals:
     void tick();
+    void cueChanged();
     void announceStateChanged();
 
 private:
@@ -208,6 +222,11 @@ private:
     void removeRamps(const QString &key);
     void pollGroups();
     void pollDucking(qint64 now);
+    void startMembers(QVector<Member> members, const QString &pendingKey);
+    void fireCue(int index);
+    void armFollow();
+    void pollCues();
+    Member memberForStep(const CueStep &step) const;
     Entry *entryFor(const QString &key);
     const Entry *entryFor(const QString &key) const;
     Entry *ensureEntry(const QString &key, const Jingle &jingle);
@@ -234,6 +253,14 @@ private:
     QHash<QString, QVector<PendingStep>> m_pendingSteps; // by group id
     QVector<Ramp> m_ramps;
     qint64 m_lastDuckMs = 0;
+    int m_cueCursor = 0;
+    int m_lastCue = -1;
+    QStringList m_cueKeys;   // sounds the last cue started, to know when it has ended
+    bool m_followArmed = false;
+    bool m_followWaitEnd = false;
+    bool m_followEndSeen = false;
+    qint64 m_followDueMs = 0;
+    qint64 m_cueFiredMs = 0;
     QStringList m_startOrder; // most recent last
     QString m_streamUrl;
     QString m_streamError;

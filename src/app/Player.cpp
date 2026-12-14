@@ -546,6 +546,7 @@ void Player::stopAll()
     log::detail(QStringLiteral("Stop all"));
     m_pendingSteps.clear();
     m_ramps.clear();
+    m_followArmed = false;
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
         if (it.key() != kStreamKey && it->voice)
             it->voice->stop();
@@ -790,6 +791,11 @@ void Player::startGroup(const QString &id)
         }
         fadeOutOthers(keep);
     }
+    startMembers(members, id);
+}
+
+void Player::startMembers(QVector<Member> members, const QString &pendingKey)
+{
     std::stable_sort(members.begin(), members.end(),
                      [](const Member &a, const Member &b) { return a.jingle.groupDelay < b.jingle.groupDelay; });
     const qint64 now = m_clock.elapsed();
@@ -801,7 +807,7 @@ void Player::startGroup(const QString &id)
             later.append({now + static_cast<qint64>(member.jingle.groupDelay * 1000.0), member});
     }
     if (!later.isEmpty())
-        m_pendingSteps.insert(id, later);
+        m_pendingSteps.insert(pendingKey, later);
 }
 
 void Player::stopGroup(const QString &id)
@@ -822,9 +828,15 @@ void Player::runStep(const Member &member)
 {
     // The data may have changed while the step was waiting.
     const Jingle *current = findJingle(member.paletteId, member.slot);
-    if (!current || current->isEmpty() || current->groupId != member.jingle.groupId)
+    if (!current || current->isEmpty()
+        || (!member.jingle.groupId.isEmpty() && current->groupId != member.jingle.groupId))
         return;
-    const Jingle &jingle = *current;
+    Jingle jingle = *current;
+    // The role comes from the group or the cue that started the step.
+    jingle.groupAction = member.jingle.groupAction;
+    jingle.groupDelay = member.jingle.groupDelay;
+    jingle.groupGainDb = member.jingle.groupGainDb;
+    jingle.groupFade = member.jingle.groupFade;
     const QString key = keyFor(member.paletteId, member.slot);
     const int fadeMs = jingle.groupFade > 0.0 ? static_cast<int>(jingle.groupFade * 1000.0) : m_fadeMs;
     Entry *entry = nullptr;
@@ -995,12 +1007,145 @@ void Player::pollGroups()
 }
 
 // ---------------------------------------------------------------------------
+// Cue list
+
+Player::Member Player::memberForStep(const CueStep &step) const
+{
+    Member member;
+    const Library::Location where = m_library ? m_library->locate(step.uid) : Library::Location();
+    // The player's copies of the current palette and of the hot jingles are the most recent.
+    Library::Location found = where;
+    for (const Palette *palette : {&m_palette, &m_hot}) {
+        for (int slot = 0; slot < palette->size(); ++slot) {
+            if (palette->jingles[slot].uid == step.uid)
+                found = {palette->id, slot};
+        }
+    }
+    if (!found.valid())
+        return member; // slot stays 0 with an empty jingle: the step does nothing
+    member.paletteId = found.paletteId;
+    member.slot = found.slot;
+    if (const Jingle *jingle = findJingle(found.paletteId, found.slot))
+        member.jingle = *jingle;
+    member.jingle.groupId.clear();
+    member.jingle.groupAction = step.action;
+    member.jingle.groupDelay = step.delay;
+    member.jingle.groupGainDb = step.gainDb;
+    member.jingle.groupFade = step.fade;
+    return member;
+}
+
+void Player::setCueCursor(int index)
+{
+    const int count = m_library ? static_cast<int>(m_library->cues.size()) : 0;
+    m_cueCursor = std::clamp(index, 0, count);
+    m_followArmed = false; // moving the cursor by hand cancels a cue that waits to follow
+    emit cueChanged();
+}
+
+void Player::fireCue(int index)
+{
+    const Cue &cue = m_library->cues[index];
+    m_cueKeys.clear();
+    m_cueFiredMs = m_clock.elapsed();
+    QVector<Member> members;
+    if (!cue.groupId.isEmpty()) {
+        startGroup(cue.groupId);
+        for (const Member &member : membersOf(cue.groupId)) {
+            if (member.jingle.groupAction == GroupAction::Play)
+                m_cueKeys.append(keyFor(member.paletteId, member.slot));
+        }
+        return;
+    }
+    for (const CueStep &step : cue.steps) {
+        const Member member = memberForStep(step);
+        if (member.jingle.isEmpty())
+            continue;
+        members.append(member);
+        if (step.action == GroupAction::Play || step.action == GroupAction::Restart)
+            m_cueKeys.append(keyFor(member.paletteId, member.slot));
+    }
+    if (m_autoMix) {
+        QSet<QString> keep(m_cueKeys.begin(), m_cueKeys.end());
+        fadeOutOthers(keep);
+    }
+    startMembers(members, QStringLiteral("cue"));
+}
+
+void Player::go()
+{
+    if (!m_library || m_cueCursor < 0 || m_cueCursor >= m_library->cues.size())
+        return;
+    const int index = m_cueCursor;
+    m_followArmed = false;
+    m_lastCue = index;
+    m_cueCursor = index + 1;
+    fireCue(index);
+    armFollow();
+    emit cueChanged();
+}
+
+void Player::armFollow()
+{
+    if (!m_library || m_cueCursor >= m_library->cues.size())
+        return;
+    const Cue &next = m_library->cues[m_cueCursor];
+    if (next.follow == CueFollow::None)
+        return;
+    m_followArmed = true;
+    m_followEndSeen = false;
+    m_followWaitEnd = next.follow == CueFollow::AfterEnd;
+    m_followDueMs = m_cueFiredMs + static_cast<qint64>(next.followDelay * 1000.0);
+}
+
+void Player::pollCues()
+{
+    if (!m_followArmed)
+        return;
+    const qint64 now = m_clock.elapsed();
+    if (m_followWaitEnd) {
+        // Wait until everything the previous cue started has ended.
+        if (!m_pendingSteps.value(QStringLiteral("cue")).isEmpty() || now - m_cueFiredMs < 100)
+            return;
+        for (const QString &key : std::as_const(m_cueKeys)) {
+            const Entry *entry = entryFor(key);
+            if (entry && entry->voice && entry->voice->isActive())
+                return;
+        }
+        if (!m_followEndSeen) {
+            m_followEndSeen = true;
+            m_followDueMs = now + static_cast<qint64>(m_library->cues[m_cueCursor].followDelay * 1000.0);
+        }
+    }
+    if (now >= m_followDueMs) {
+        m_followEndSeen = false;
+        go();
+    }
+}
+
+void Player::fadeAll(double seconds)
+{
+    m_pendingSteps.clear();
+    m_ramps.clear();
+    m_followArmed = false;
+    const int ms = std::max(1, static_cast<int>(seconds * 1000.0));
+    for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
+        if (it.key() == kStreamKey || !it->voice)
+            continue;
+        if (it->voice->isActive() && !it->voice->isFadingOut())
+            it->voice->fadeOutAndStop(ms);
+    }
+    emit cueChanged();
+}
+
+// ---------------------------------------------------------------------------
 
 void Player::poll()
 {
     m_engine.collectGarbage();
     syncPalette();
     pollGroups();
+    pollCues();
 
     // A stream that stopped by itself (server gone) is released.
     if (Entry *stream = entryFor(kStreamKey); stream && stream->voice && stream->voice->takeEnded()) {

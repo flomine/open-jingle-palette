@@ -31,7 +31,8 @@ struct MidiMessage {
 //
 // Actions are strings: "button:1".."button:120", "hot:1".."hot:12",
 // "stop-all", "next-palette", "previous-palette", "auto-mix",
-// "auto-repeat", "touch-play", "assign", "time-announce".
+// "auto-repeat", "touch-play", "assign", "time-announce", and for the cue list
+// "cue-go", "cue-back", "cue-forward", "fade-all".
 class MidiMap {
 public:
     struct Binding {

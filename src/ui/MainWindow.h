@@ -19,6 +19,7 @@ class QComboBox;
 class QGridLayout;
 class QHBoxLayout;
 class QLabel;
+class QShortcut;
 class QListWidget;
 class QPushButton;
 class QSlider;
@@ -116,6 +117,16 @@ private:
     void editEnd(int slot);
     void editOffset(int slot);
     void editWaveform(int slot);
+    // Cue list
+    QWidget *buildCuesTab();
+    void refreshCues();
+    void cueGo();
+    void cueMove(int step);
+    void addCue();
+    void editCue();
+    void deleteCue();
+    void moveCue(int step);
+    void exportCues();
     // Linked sounds
     void setGroup(int slot, const QString &groupId);
     void newGroupFor(int slot);
@@ -217,6 +228,11 @@ private:
     QPushButton *m_removeColumn = nullptr;
     QListWidget *m_paletteList = nullptr;
     QListWidget *m_groupList = nullptr;
+    QListWidget *m_cueList = nullptr;
+    QLabel *m_cueCurrent = nullptr;
+    QLabel *m_cueNext = nullptr;
+    QPushButton *m_goButton = nullptr;
+    QShortcut *m_goShortcut = nullptr;
     QPushButton *m_autoMix = nullptr;
     QPushButton *m_autoRepeat = nullptr;
     QPushButton *m_touch = nullptr;

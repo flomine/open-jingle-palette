@@ -198,19 +198,19 @@ existantes.
 Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul bouton
 **GO**. C'est ainsi que se pilote habituellement le son au théâtre.
 
-- [ ] **Conduite** par projet : événements numérotés (« Q12 — entrée du facteur ») avec
+- [x] **Conduite** par projet : événements numérotés (« Q12 — entrée du facteur ») avec
       une note pour le régisseur et la page ou la réplique du texte
-- [ ] Un événement est un bouton, un groupe (1.4) ou une liste d'actions (lire, arrêter,
+- [x] Un événement est un bouton, un groupe (1.4) ou une liste d'actions (lire, arrêter,
       fondu, régler le volume)
-- [ ] Grand bouton et touche **GO** (Espace par défaut) ; affiche l'événement en cours et
+- [x] Grand bouton et touche **GO** (Espace par défaut) ; affiche l'événement en cours et
       le suivant
-- [ ] **Enchaînement automatique :** un événement peut partir de lui-même à la fin du
+- [x] **Enchaînement automatique :** un événement peut partir de lui-même à la fin du
       précédent, ou après un délai
-- [ ] Reculer ou avancer le curseur sans rien jouer ; aller directement à un événement
+- [x] Reculer ou avancer le curseur sans rien jouer ; aller directement à un événement
       pour les répétitions
-- [ ] **Fondu général :** tout baisser sur une durée choisie, pour un noir ou un entracte
-- [ ] Imprimer ou exporter la conduite (PDF) pour le régisseur général
-- [ ] GO, retour et fondu général pilotables en MIDI et à distance
+- [x] **Fondu général :** tout baisser sur une durée choisie, pour un noir ou un entracte
+- [x] Imprimer ou exporter la conduite (PDF) pour le régisseur général
+- [x] GO, retour et fondu général pilotables en MIDI et à distance
 
 ---
 

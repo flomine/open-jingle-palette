@@ -9,6 +9,8 @@
 #include "EffectsDialog.h"
 #include "JingleButton.h"
 #include "Settings.h"
+#include "CueDialog.h"
+#include "CueExport.h"
 #include "GroupRoleDialog.h"
 #include "SettingsDialog.h"
 #include "WaveformDialog.h"
@@ -108,6 +110,7 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     m_player.setLibrary(&m_library);
     connect(&m_saveTimer, &QTimer::timeout, this, &MainWindow::saveLibrary);
     connect(&m_analysis, &AnalysisQueue::finished, this, &MainWindow::analysisFinished);
+    connect(&m_player, &Player::cueChanged, this, &MainWindow::refreshCues);
     connect(&m_analysis, &AnalysisQueue::pendingChanged, this, [this](int count) {
         if (count > 0)
             showMessage(tr("Measuring loudness… %n sound(s) left", nullptr, count), 0);
@@ -231,6 +234,7 @@ void MainWindow::buildUi()
     m_tabs->addTab(buildStreamTab(), tr("Stream"));
     m_tabs->addTab(buildProjectTab(), tr("Project"));
     m_tabs->addTab(buildGroupsTab(), tr("Groups"));
+    m_tabs->addTab(buildCuesTab(), tr("Cues"));
     m_tabs->setCurrentIndex(std::clamp(m_settings.sideTab(), 0, m_tabs->count() - 1));
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) { m_settings.setSideTab(index); });
     middle->addWidget(m_tabs);
@@ -602,6 +606,10 @@ void MainWindow::buildShortcuts()
         m_player.stopAll();
         setMode(Mode::Normal);
     });
+    m_goShortcut = new QShortcut(QKeySequence(m_settings.cueGoKey()), this);
+    m_goShortcut->setContext(Qt::WindowShortcut);
+    m_goShortcut->setEnabled(!m_library.cues.isEmpty());
+    connect(m_goShortcut, &QShortcut::activated, this, &MainWindow::cueGo);
     shortcut(Qt::Key_M, [this] { m_autoMix->toggle(); });
     shortcut(Qt::Key_R, [this] { m_autoRepeat->toggle(); });
     shortcut(Qt::Key_H, [this] { m_touch->toggle(); });
@@ -1130,7 +1138,7 @@ void MainWindow::duplicatePalette()
     copy.id = Palette::create(QString()).id;
     copy.name = m_library.uniqueName(tr("%1 (copy)").arg(currentPalette().name));
     for (Jingle &jingle : copy.jingles)
-        jingle.leaveGroup(); // the copy is not part of the groups of the original
+        jingle.forgetIdentity(); // the copy is not part of the groups of the original
     m_library.palettes.insert(m_current + 1, copy);
     refreshPaletteList();
     selectPalette(m_current + 1);
@@ -1193,7 +1201,7 @@ void MainWindow::importPalettes()
     for (Palette palette : imported) {
         palette.name = m_library.uniqueName(palette.name);
         for (Jingle &jingle : palette.jingles)
-            jingle.leaveGroup(); // the groups of another library do not exist here
+            jingle.forgetIdentity(); // the groups of another library do not exist here
         if (m_library.indexOfId(palette.id) >= 0)
             palette.id = Palette::create(QString()).id;
         m_library.palettes.append(palette);
@@ -1694,6 +1702,215 @@ void MainWindow::editDucking(int slot)
     paletteChanged();
 }
 
+QWidget *MainWindow::buildCuesTab()
+{
+    auto *page = new QWidget;
+    auto *layout = new QVBoxLayout(page);
+    m_cueCurrent = new QLabel(page);
+    m_cueCurrent->setWordWrap(true);
+    m_cueCurrent->setStyleSheet(QStringLiteral("color: #8a919c;"));
+    layout->addWidget(m_cueCurrent);
+    m_cueNext = new QLabel(page);
+    m_cueNext->setWordWrap(true);
+    QFont big = m_cueNext->font();
+    big.setBold(true);
+    big.setPointSizeF(big.pointSizeF() * 1.15);
+    m_cueNext->setFont(big);
+    layout->addWidget(m_cueNext);
+
+    m_goButton = new QPushButton(tr("GO"), page);
+    m_goButton->setMinimumHeight(84);
+    m_goButton->setFocusPolicy(Qt::NoFocus);
+    m_goButton->setStyleSheet(QStringLiteral(
+        "QPushButton { background: #2e9e47; color: white; font-size: 30px; font-weight: bold; border-radius: 8px; }"
+        "QPushButton:pressed { background: #23773a; } QPushButton:disabled { background: #2a2e35; color: #5b616b; }"));
+    connect(m_goButton, &QPushButton::clicked, this, &MainWindow::cueGo);
+    layout->addWidget(m_goButton);
+
+    auto *move = new QHBoxLayout;
+    auto *back = new QPushButton(tr("◀ Back"), page);
+    back->setToolTip(tr("Move the cursor to the previous cue without playing"));
+    auto *forward = new QPushButton(tr("Skip ▶"), page);
+    forward->setToolTip(tr("Move the cursor to the next cue without playing"));
+    auto *fadeAll = new QPushButton(tr("Fade all"), page);
+    fadeAll->setToolTip(tr("Bring every sound down (blackout, interval); the duration is set in the settings"));
+    for (QPushButton *b : {back, forward, fadeAll}) {
+        b->setFocusPolicy(Qt::NoFocus);
+        move->addWidget(b);
+    }
+    connect(back, &QPushButton::clicked, this, [this] { cueMove(-1); });
+    connect(forward, &QPushButton::clicked, this, [this] { cueMove(1); });
+    connect(fadeAll, &QPushButton::clicked, this, [this] { m_player.fadeAll(m_settings.fadeAllSeconds()); });
+    layout->addLayout(move);
+
+    m_cueList = new QListWidget(page);
+    m_cueList->setFocusPolicy(Qt::NoFocus);
+    m_cueList->setToolTip(tr("Double-click a cue to put the cursor on it (for rehearsals)"));
+    connect(m_cueList, &QListWidget::itemDoubleClicked, this,
+            [this] { m_player.setCueCursor(m_cueList->currentRow()); });
+    layout->addWidget(m_cueList, 1);
+
+    auto *edit = new QGridLayout;
+    auto add = [&](const QString &text, const QString &tip, int row, int column, std::function<void()> action) {
+        auto *button = new QPushButton(text, page);
+        button->setToolTip(tip);
+        button->setFocusPolicy(Qt::NoFocus);
+        connect(button, &QPushButton::clicked, this, std::move(action));
+        edit->addWidget(button, row, column);
+    };
+    add(tr("Add"), tr("Add a cue after the selected one"), 0, 0, [this] { addCue(); });
+    add(tr("Edit"), tr("Edit the selected cue"), 0, 1, [this] { editCue(); });
+    add(tr("Delete"), tr("Delete the selected cue"), 0, 2, [this] { deleteCue(); });
+    add(tr("Up"), tr("Move the selected cue up"), 1, 0, [this] { moveCue(-1); });
+    add(tr("Down"), tr("Move the selected cue down"), 1, 1, [this] { moveCue(1); });
+    add(tr("PDF…"), tr("Export the cue list as a PDF for the stage manager"), 1, 2, [this] { exportCues(); });
+    layout->addLayout(edit);
+    refreshCues();
+    return page;
+}
+
+void MainWindow::refreshCues()
+{
+    if (!m_cueList)
+        return;
+    const int row = m_cueList->currentRow();
+    const int cursor = m_player.cueCursor();
+    const int last = m_player.lastCue();
+    const QVector<Cue> &cues = m_library.cues;
+    {
+        const QSignalBlocker blocker(m_cueList);
+        m_cueList->clear();
+        for (int i = 0; i < cues.size(); ++i) {
+            QString text = cues[i].label();
+            if (text.isEmpty())
+                text = tr("(no title)");
+            if (cues[i].follow != CueFollow::None)
+                text += QStringLiteral("  ↪");
+            auto *item = new QListWidgetItem((i == cursor ? QStringLiteral("▶ ") : QStringLiteral("    ")) + text,
+                                             m_cueList);
+            if (i == cursor) {
+                QFont font = item->font();
+                font.setBold(true);
+                item->setFont(font);
+            }
+            if (i == last)
+                item->setForeground(QColor(0x7c, 0xf0, 0x9a));
+        }
+        m_cueList->setCurrentRow(std::clamp(row, 0, std::max(0, static_cast<int>(cues.size()) - 1)));
+    }
+    m_cueCurrent->setText(last >= 0 && last < cues.size() ? tr("Now: %1").arg(cues[last].label()) : tr("Nothing played yet"));
+    if (cursor < cues.size()) {
+        const Cue &next = cues[cursor];
+        QString text = tr("Next: %1").arg(next.label());
+        if (!next.script.isEmpty())
+            text += QStringLiteral("\n") + tr("Script: %1").arg(next.script);
+        if (!next.note.isEmpty())
+            text += QStringLiteral("\n") + next.note;
+        if (m_player.isFollowPending())
+            text += QStringLiteral("\n") + tr("It starts by itself.");
+        m_cueNext->setText(text);
+    } else {
+        m_cueNext->setText(cues.isEmpty() ? tr("No cue yet: use Add.") : tr("End of the cue list"));
+    }
+    m_goButton->setEnabled(cursor < cues.size());
+    if (m_goShortcut)
+        m_goShortcut->setEnabled(!cues.isEmpty());
+}
+
+void MainWindow::cueGo()
+{
+    m_player.go();
+}
+
+void MainWindow::cueMove(int step)
+{
+    m_player.setCueCursor(m_player.cueCursor() + step);
+}
+
+void MainWindow::addCue()
+{
+    Cue cue;
+    // The next number: the one of the previous cue, plus one when it is a plain number.
+    const int at = m_cueList->currentRow() >= 0 ? m_cueList->currentRow() + 1 : static_cast<int>(m_library.cues.size());
+    if (at > 0) {
+        const QString previous = m_library.cues[at - 1].number;
+        QString digits;
+        for (int i = previous.size() - 1; i >= 0 && previous[i].isDigit(); --i)
+            digits.prepend(previous[i]);
+        if (!digits.isEmpty())
+            cue.number = previous.left(previous.size() - digits.size()) + QString::number(digits.toInt() + 1);
+    }
+    CueDialog dialog(m_library, cue, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    m_library.cues.insert(at, dialog.result());
+    if (at < m_player.cueCursor())
+        m_player.setCueCursor(m_player.cueCursor() + 1);
+    else
+        refreshCues();
+    m_cueList->setCurrentRow(at);
+    paletteChanged();
+}
+
+void MainWindow::editCue()
+{
+    const int row = m_cueList->currentRow();
+    if (row < 0 || row >= m_library.cues.size())
+        return;
+    CueDialog dialog(m_library, m_library.cues[row], this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    m_library.cues[row] = dialog.result();
+    refreshCues();
+    paletteChanged();
+}
+
+void MainWindow::deleteCue()
+{
+    const int row = m_cueList->currentRow();
+    if (row < 0 || row >= m_library.cues.size())
+        return;
+    if (QMessageBox::question(this, windowTitle(), tr("Delete the cue “%1”?").arg(m_library.cues[row].label()))
+        != QMessageBox::Yes)
+        return;
+    m_library.cues.removeAt(row);
+    m_player.setCueCursor(m_player.cueCursor() - (row < m_player.cueCursor() ? 1 : 0));
+    refreshCues();
+    scheduleSave();
+}
+
+void MainWindow::moveCue(int step)
+{
+    const int row = m_cueList->currentRow();
+    const int target = row + step;
+    if (row < 0 || target < 0 || target >= m_library.cues.size())
+        return;
+    std::swap(m_library.cues[row], m_library.cues[target]);
+    refreshCues();
+    m_cueList->setCurrentRow(target);
+    scheduleSave();
+}
+
+void MainWindow::exportCues()
+{
+    if (m_library.cues.isEmpty()) {
+        showMessage(tr("There is no cue to export."));
+        return;
+    }
+    const QString title = m_project.fileName.isEmpty() ? tr("Cue list") : QFileInfo(m_project.fileName).completeBaseName();
+    QString file = QFileDialog::getSaveFileName(this, tr("Export the cue list"),
+                                                QDir(m_settings.lastFolder()).filePath(title + QStringLiteral(".pdf")),
+                                                tr("PDF") + QStringLiteral(" (*.pdf)"));
+    if (file.isEmpty())
+        return;
+    if (!file.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive))
+        file += QStringLiteral(".pdf");
+    if (exportCueListPdf(m_library, title, file))
+        showMessage(tr("Cue list exported to %1").arg(QDir::toNativeSeparators(file)));
+    else
+        QMessageBox::warning(this, windowTitle(), tr("The cue list could not be exported."));
+}
+
 QWidget *MainWindow::buildGroupsTab()
 {
     auto *page = new QWidget;
@@ -1983,7 +2200,7 @@ void MainWindow::dropButton(int from, int to, bool copy)
                    != QMessageBox::Yes)
             return;
         target = source;
-        target.leaveGroup();
+        target.forgetIdentity();
     } else {
         // The target takes the place of the moved button.
         std::swap(source, target);
@@ -2013,7 +2230,7 @@ void MainWindow::copySlot(int slot)
         return;
     }
     m_clipboard = jingleAt(slot);
-    m_clipboard.leaveGroup(); // a copy is a new button, not another member
+    m_clipboard.forgetIdentity(); // a copy is a new button, not another member
     showMessage(tr("“%1” copied.").arg(m_clipboard.caption()));
 }
 
@@ -2162,6 +2379,8 @@ void MainWindow::applySettings()
     m_warningColor = m_settings.warningColor();
     m_player.setFadeMilliseconds(m_settings.fadeMilliseconds());
     m_player.setNormalizeTarget(m_settings.normalizeTarget());
+    if (m_goShortcut)
+        m_goShortcut->setKey(QKeySequence(m_settings.cueGoKey()));
     const JingleButton::Appearance appearance = m_settings.buttonAppearance();
     for (JingleButton *button : m_buttons)
         button->setAppearance(appearance);
@@ -2300,6 +2519,14 @@ void MainWindow::onMidiMessage(const MidiMessage &message)
         m_assign->toggle();
     } else if (action == QLatin1String("time-announce")) {
         m_announceArm->toggle();
+    } else if (action == QLatin1String("cue-go")) {
+        cueGo();
+    } else if (action == QLatin1String("cue-back")) {
+        cueMove(-1);
+    } else if (action == QLatin1String("cue-forward")) {
+        cueMove(1);
+    } else if (action == QLatin1String("fade-all")) {
+        m_player.fadeAll(m_settings.fadeAllSeconds());
     }
 }
 

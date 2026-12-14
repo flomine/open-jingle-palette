@@ -7,6 +7,7 @@
 #include <QDialog>
 
 class QCheckBox;
+class QKeySequenceEdit;
 class QComboBox;
 class QDoubleSpinBox;
 class QFontComboBox;
@@ -35,6 +36,8 @@ private:
     QComboBox *m_auxDevice = nullptr;
     QDoubleSpinBox *m_auxLevel = nullptr;
     QSpinBox *m_fade = nullptr;
+    QKeySequenceEdit *m_goKey = nullptr;
+    QDoubleSpinBox *m_fadeAll = nullptr;
     QDoubleSpinBox *m_normalizeTarget = nullptr;
     QSpinBox *m_warning = nullptr;
     QPushButton *m_warningColor = nullptr;

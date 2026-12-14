@@ -39,6 +39,8 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
 - Loop, start position (cue point), end position and offset for each button; pause and resume
+- Cue list: numbered cues with notes and script references, run with a large GO button (Space),
+  auto-follow, back / skip / jump for rehearsals, fade all, PDF export, MIDI control
 - Linked sounds: groups of buttons (also from other palettes and the hot jingles) started by one
   press, each with its own delay, volume and action (stop, fade to a level, fade out, restart)
 - Ducking: a voice lowers the other sounds (all, those of its palette, or the members of a group) while it plays,

@@ -184,19 +184,19 @@ button and use the existing effects chain and effects dialog.
 Run a show from a numbered list that follows the script, with one **GO** button.
 This is how theatre sound is usually operated.
 
-- [ ] **Cue list** per project: numbered cues ("Q12 — the postman enters") with a
+- [x] **Cue list** per project: numbered cues ("Q12 — the postman enters") with a
       note for the operator and the page or line of the script
-- [ ] A cue is a button, a group (1.4) or a list of actions (play, stop, fade,
+- [x] A cue is a button, a group (1.4) or a list of actions (play, stop, fade,
       set volume)
-- [ ] Large **GO** button and key (Space by default); shows the current cue and the
+- [x] Large **GO** button and key (Space by default); shows the current cue and the
       next one
-- [ ] **Auto-follow:** a cue can start by itself when the previous one ends, or after
+- [x] **Auto-follow:** a cue can start by itself when the previous one ends, or after
       a delay
-- [ ] Move the cursor back or forward without playing; jump to a cue for rehearsals
-- [ ] **Fade all:** bring everything down over a chosen time, for a blackout or an
+- [x] Move the cursor back or forward without playing; jump to a cue for rehearsals
+- [x] **Fade all:** bring everything down over a chosen time, for a blackout or an
       interval
-- [ ] Print or export the cue list (PDF) for the stage manager
-- [ ] MIDI and remote control of GO, back and fade all
+- [x] Print or export the cue list (PDF) for the stage manager
+- [x] MIDI and remote control of GO, back and fade all
 
 ---
 

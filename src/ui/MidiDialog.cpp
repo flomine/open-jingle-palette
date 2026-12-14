@@ -122,6 +122,14 @@ QString MidiDialog::actionLabel(const QString &action)
         return tr("Touch play on/off");
     if (action == QLatin1String("assign"))
         return tr("Assign mode");
+    if (action == QLatin1String("cue-go"))
+        return tr("Cue list: GO");
+    if (action == QLatin1String("cue-back"))
+        return tr("Cue list: back");
+    if (action == QLatin1String("cue-forward"))
+        return tr("Cue list: forward");
+    if (action == QLatin1String("fade-all"))
+        return tr("Fade all");
     if (action == QLatin1String("time-announce"))
         return tr("Time announce on/off");
     return action;

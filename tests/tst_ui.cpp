@@ -2,6 +2,8 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "ui/CueDialog.h"
+#include "ui/CueExport.h"
 #include "ui/JingleButton.h"
 #include "ui/Theme.h"
 #include "ui/WaveformDialog.h"
@@ -51,7 +53,69 @@ private:
         return analysis;
     }
 
+    static Library showLibrary()
+    {
+        Library library;
+        library.palettes.append(Palette::create(QStringLiteral("Act 1")));
+        library.palettes[0].jingles[0] = Jingle::fromPath(QStringLiteral("/rain.wav"));
+        library.palettes[0].jingles[1] = Jingle::fromPath(QStringLiteral("/door.wav"));
+        library.ensureUid(library.palettes[0].id, 0);
+        return library;
+    }
+
 private slots:
+    void cueListExportsToHtmlAndPdf()
+    {
+        Library library = showLibrary();
+        Cue cue;
+        cue.number = QStringLiteral("Q12");
+        cue.title = QStringLiteral("The <postman> enters");
+        cue.note = QStringLiteral("Wait\nfor the line");
+        CueStep step;
+        step.uid = library.palettes[0].jingles[0].uid;
+        step.delay = 2.0;
+        cue.steps = {step};
+        library.cues = {cue};
+        const QString html = cueListHtml(library, QStringLiteral("My show"));
+        QVERIFY(html.contains(QStringLiteral("Q12")));
+        QVERIFY(html.contains(QStringLiteral("The &lt;postman&gt; enters"))); // escaped
+        QVERIFY(html.contains(QStringLiteral("rain")));
+        QVERIFY(html.contains(QStringLiteral("Wait<br>for the line")));
+
+        QTemporaryDir dir;
+        const QString pdf = dir.filePath(QStringLiteral("cues.pdf"));
+        QVERIFY(exportCueListPdf(library, QStringLiteral("My show"), pdf));
+        QFile file(pdf);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        QVERIFY(file.read(5).startsWith("%PDF"));
+    }
+
+    void cueDialogReturnsWhatWasLoaded()
+    {
+        Library library = showLibrary();
+        Cue cue;
+        cue.number = QStringLiteral("3A");
+        cue.title = QStringLiteral("Rain");
+        cue.script = QStringLiteral("p. 4");
+        cue.note = QStringLiteral("soft");
+        CueStep step;
+        step.uid = library.palettes[0].jingles[0].uid;
+        step.action = GroupAction::FadeTo;
+        step.gainDb = -9.0;
+        step.fade = 2.0;
+        step.delay = 1.0;
+        cue.steps = {step};
+        cue.follow = CueFollow::AfterEnd;
+        cue.followDelay = 1.5;
+        CueDialog dialog(library, cue);
+        QCOMPARE(dialog.result(), cue);
+
+        // A button without identity gets one when it is chosen.
+        Cue empty;
+        CueDialog second(library, empty);
+        QVERIFY(second.result().steps.isEmpty());
+    }
+
     void waveformMarkersMoveAndStayConsistent()
     {
         WaveformView view;

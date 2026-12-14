@@ -594,6 +594,154 @@ private slots:
         player.press(0);
         QVERIFY(waitFor([&] { return !player.isSlotActive(0); }));
     }
+
+    // Three cues on a palette: a sound; a stop of it plus another sound; a follower.
+    void makeCues(Library &library, Palette &palette)
+    {
+        library.palettes.append(palette);
+        Palette &p = library.palettes[0];
+        const QString a = library.ensureUid(p.id, 0);
+        const QString b = library.ensureUid(p.id, 1);
+        Cue q1;
+        q1.number = QStringLiteral("Q1");
+        q1.title = QStringLiteral("Start A");
+        q1.steps = {CueStep{a}};
+        Cue q2;
+        q2.number = QStringLiteral("Q2");
+        q2.title = QStringLiteral("Stop A, B later");
+        CueStep stopA;
+        stopA.uid = a;
+        stopA.action = GroupAction::Stop;
+        CueStep playB;
+        playB.uid = b;
+        playB.delay = 0.2;
+        q2.steps = {stopA, playB};
+        Cue q3;
+        q3.number = QStringLiteral("Q3");
+        q3.title = QStringLiteral("Follows");
+        q3.steps = {CueStep{a}};
+        q3.follow = CueFollow::AfterStart;
+        q3.followDelay = 0.3;
+        library.cues = {q1, q2, q3};
+        palette = p;
+    }
+
+private slots:
+    void goFiresCuesInOrderAndMovesTheCursor()
+    {
+        Library library;
+        Palette palette = m_palette;
+        makeCues(library, palette);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        QCOMPARE(player.cueCursor(), 0);
+        QCOMPARE(player.lastCue(), -1);
+
+        player.go(); // Q1
+        QVERIFY(player.isSlotActive(0));
+        QCOMPARE(player.cueCursor(), 1);
+        QCOMPARE(player.lastCue(), 0);
+
+        player.go(); // Q2: stops A, starts B after 0.2 s
+        QVERIFY(!player.isSlotActive(0));
+        QVERIFY(!player.isSlotActive(1));
+        QVERIFY(waitFor([&] { return player.isSlotActive(1); }, 1500));
+        QCOMPARE(player.cueCursor(), 2);
+        QVERIFY(player.isFollowPending()); // Q3 follows by itself
+
+        // Q3 starts 0.3 s after Q2 without GO.
+        QVERIFY(waitFor([&] { return player.isSlotActive(0); }, 1500));
+        QCOMPARE(player.cueCursor(), 3);
+        QVERIFY(!player.isFollowPending());
+        player.go(); // past the end: nothing happens
+        QCOMPARE(player.cueCursor(), 3);
+        player.stopAll();
+    }
+
+    void cursorMovesWithoutPlayingAndCancelsFollow()
+    {
+        Library library;
+        Palette palette = m_palette;
+        makeCues(library, palette);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.setCueCursor(1);
+        QCOMPARE(player.cueCursor(), 1);
+        QVERIFY(!player.isSlotActive(0) && !player.isSlotActive(1));
+        player.go();
+        QVERIFY(player.isFollowPending());
+        player.setCueCursor(0); // rehearsal: back to the start
+        QVERIFY(!player.isFollowPending());
+        QTest::qWait(500);
+        QVERIFY(!player.isSlotActive(0)); // Q3 did not fire
+        player.setCueCursor(99);
+        QCOMPARE(player.cueCursor(), 3);
+        player.stopAll();
+    }
+
+    void autoFollowAfterTheEndWaitsForTheSoundToFinish()
+    {
+        Library library;
+        Palette palette = m_palette;
+        makeCues(library, palette);
+        // Q1 plays the 0.4 s sound; Q2 follows its end.
+        library.cues[0].steps[0].uid = library.ensureUid(library.palettes[0].id, 2);
+        library.cues[1].follow = CueFollow::AfterEnd;
+        library.cues[1].followDelay = 0.1;
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(2).state == Player::SlotState::Ready; }));
+        player.go();
+        QVERIFY(player.isSlotActive(2));
+        QVERIFY(player.isFollowPending());
+        QCOMPARE(player.lastCue(), 0);
+        QVERIFY(waitFor([&] { return player.lastCue() == 1; }, 3000));
+        QVERIFY(!player.isSlotActive(2)); // it had ended before Q2 started
+        player.stopAll();
+    }
+
+    void fadeAllSilencesEverythingIncludingProtectedSounds()
+    {
+        Palette palette = m_palette;
+        palette.jingles[1].noStop = true;
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.press(0);
+        player.press(1);
+        QVERIFY(player.isSlotActive(0) && player.isSlotActive(1));
+        player.fadeAll(0.3);
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0) && !player.isSlotActive(1); }, 2000));
+    }
+
+    void aCueGroupStartsTheGroup()
+    {
+        GroupFixture f;
+        makeGroup(f);
+        Cue cue;
+        cue.title = QStringLiteral("Storm");
+        cue.groupId = f.groupId;
+        f.library.cues = {cue};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&f.library);
+        player.setPalette(*f.current);
+        player.setHotJingles(f.library.hot);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.go();
+        QVERIFY(player.isSlotActive(0));
+        QVERIFY(waitFor([&] { return player.isSlotActive(1); }, 1500));
+        player.stopAll();
+    }
 };
 
 QTEST_GUILESS_MAIN(TestPlayer)
