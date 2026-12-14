@@ -252,14 +252,14 @@ Rien ne doit mal tourner pendant une représentation.
       annuler / rétablir
 - [x] **Reprise après plantage :** rouvrir le projet dans son état, avec un rapport de ce
       qui s'est passé
-- [ ] **Vérification avant spectacle :** un bouton vérifie que chaque son du projet existe
+- [x] **Vérification avant spectacle :** un bouton vérifie que chaque son du projet existe
       et se décode, et que les sorties audio répondent
 - [x] **Reconnexion de la carte son :** si une carte son USB disparaît puis revient, la
       lecture reprend dessus sans redémarrer le programme
 - [x] **Préchargement :** charger tout un projet en mémoire (un spectacle utilise en
       général quelques dizaines de sons) pour qu'aucun accès disque n'ait lieu pendant
       le jeu
-- [ ] Avertissement clair quand un son ne peut pas être lu, sans arrêter les autres
+- [x] Avertissement clair quand un son ne peut pas être lu, sans arrêter les autres
 
 ---
 

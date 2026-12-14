@@ -28,6 +28,17 @@ sound; the **memory limit** (1 GB by default) stops it there, and the sounds tha
 fit are simply played from the disk as before. Streams cannot be loaded. A sound that is
 changed on the disk is read again.
 
+## Pre-show check
+
+In the *Project* tab, **Pre-show check…** opens every sound of the project, reads the
+beginning of it, and reports what is wrong: a file that is missing or damaged, a start
+position beyond the end of the sound, a group or a cue that points to a button that no
+longer exists, and an audio output that does not answer. Streams cannot be checked in
+advance. Run it before going on air.
+
+If a sound still cannot play during the show (a group or a cue starts it), a message in
+the status bar says which one, it is written in the log, and the other sounds carry on.
+
 ## If the sound card disappears
 
 If a USB sound card is unplugged (or its cable is shaken loose) during a show, the status

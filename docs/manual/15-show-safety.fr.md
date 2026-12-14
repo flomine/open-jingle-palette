@@ -33,6 +33,18 @@ de son ; la **limite de mémoire** (1 Go par défaut) l'arrête là, et les sons
 pas sont simplement joués depuis le disque comme avant. Les flux ne peuvent pas être
 chargés. Un son modifié sur le disque est relu.
 
+## Vérification avant le spectacle
+
+Dans l'onglet *Projet*, **Vérification avant spectacle…** ouvre chaque son du projet, en
+lit le début, et signale ce qui ne va pas : un fichier absent ou abîmé, une position de
+départ au-delà de la fin du son, un groupe ou une conduite qui pointe vers un bouton qui
+n'existe plus, une sortie audio qui ne répond pas. Les flux ne peuvent pas être vérifiés
+à l'avance. Lancez-la avant de passer à l'antenne.
+
+Si un son ne peut quand même pas jouer pendant le spectacle (un groupe ou une conduite le
+démarre), un message dans la barre d'état dit lequel, il est écrit dans le journal, et les
+autres sons continuent.
+
 ## Si la carte son disparaît
 
 Si une carte son USB est débranchée (ou que son câble se détache) pendant un spectacle, la

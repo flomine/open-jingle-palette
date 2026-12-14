@@ -885,8 +885,14 @@ void Player::runStep(const Member &member)
     switch (jingle.groupAction) {
     case GroupAction::Play:
         entry = ensureEntry(key, jingle);
-        if (!entry || !entry->voice)
+        if (!entry || !entry->voice || entry->missing || entry->voice->hasError()) {
+            emit soundProblem(tr("“%1” cannot play: %2")
+                                  .arg(jingle.caption(),
+                                       !entry || entry->missing
+                                           ? tr("the file was not found")
+                                           : QString::fromStdString(entry->voice->errorMessage())));
             return;
+        }
         removeRamps(key);
         entry->levelDb = jingle.groupGainDb;
         applyJingle(*entry, jingle);

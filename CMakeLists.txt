@@ -94,6 +94,8 @@ add_library(ojp_core STATIC
     src/model/Relink.h
     src/app/AnalysisQueue.cpp
     src/app/Preloader.cpp
+    src/app/ShowCheck.cpp
+    src/app/ShowCheck.h
     src/app/Preloader.h
     src/app/EventLog.cpp
     src/app/EventLog.h

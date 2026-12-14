@@ -139,6 +139,7 @@ private:
     // Keeps a dated copy of the library now and then, and the last few dozen.
     void rotateBackup();
     void openBackups();
+    void preShowCheck();
     // Loads the sounds of the library into memory, in the background.
     void startPreload();
     // Show mode: every editing action is locked, only playing remains.

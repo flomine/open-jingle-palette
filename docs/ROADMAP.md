@@ -235,13 +235,13 @@ Nothing should go wrong during a performance.
 - [x] **Autosave** after every change, with history: undo / redo
 - [x] **Crash recovery:** reopen the project as it was, with a report of what
       happened
-- [ ] **Pre-show check:** one button checks that every sound of the project exists
+- [x] **Pre-show check:** one button checks that every sound of the project exists
       and decodes, and that the audio outputs respond
 - [x] **Audio device reconnection:** if a USB sound card disappears and comes back,
       playback resumes on it without restarting the program
 - [x] **Preloading:** load a whole project into memory (a show typically uses a few
       dozen sounds) so that no disk access happens while playing
-- [ ] Clear warning when a sound cannot play, without stopping the others
+- [x] Clear warning when a sound cannot play, without stopping the others
 
 ---
 

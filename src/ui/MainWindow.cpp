@@ -2,6 +2,8 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "MainWindow.h"
+#include "app/ShowCheck.h"
+#include <QProgressDialog>
 
 #include "AboutDialog.h"
 #include "DisplayPanel.h"
@@ -134,6 +136,10 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     connect(&m_player, &Player::audioDeviceChanged, this, [this](bool ok, const QString &message) {
         EventLog::log(message);
         showMessage(message, ok ? 8000 : 0);
+    });
+    connect(&m_player, &Player::soundProblem, this, [this](const QString &message) {
+        EventLog::log(message);
+        showMessage(message, 10000);
     });
     connect(&m_analysis, &AnalysisQueue::pendingChanged, this, [this](int count) {
         if (count > 0)
@@ -439,6 +445,11 @@ QWidget *MainWindow::buildProjectTab()
     collect->setFocusPolicy(Qt::NoFocus);
     connect(collect, &QPushButton::clicked, this, &MainWindow::collectSounds);
     layout->addWidget(collect);
+    auto *check = new QPushButton(tr("Pre-show check…"), page);
+    check->setToolTip(tr("Check that every sound exists and plays, and that the audio output answers"));
+    check->setFocusPolicy(Qt::NoFocus);
+    connect(check, &QPushButton::clicked, this, &MainWindow::preShowCheck);
+    layout->addWidget(check);
 
     layout->addWidget(new QLabel(tr("Recent projects"), page));
     m_recentProjects = new QListWidget(page);
@@ -1195,6 +1206,42 @@ void MainWindow::rotateBackup()
     const QStringList old = dir.entryList({QStringLiteral("autosave-*.json")}, QDir::Files, QDir::Name);
     for (int i = 0; i < old.size() - 40; ++i)
         dir.remove(old[i]);
+}
+
+void MainWindow::preShowCheck()
+{
+    QProgressDialog progress(tr("Checking the sounds…"), tr("Cancel"), 0, 100, this);
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(300);
+    std::atomic<bool> cancel{false};
+    const ShowCheckResult result = checkShow(
+        m_library,
+        [&](int done, int total) {
+            progress.setMaximum(total);
+            progress.setValue(done);
+            QCoreApplication::processEvents();
+            if (progress.wasCanceled())
+                cancel = true;
+        },
+        &cancel);
+    if (cancel.load())
+        return;
+    QStringList problems;
+    for (const auto &problem : result.problems)
+        problems << QStringLiteral("• %1: %2").arg(problem.where, problem.message);
+    if (m_player.audioDeviceLost())
+        problems << tr("• Audio output: the device does not answer.");
+    QString summary = tr("%n sound(s) checked on %1 button(s)", nullptr, result.sounds).arg(result.buttons);
+    if (result.streams > 0)
+        summary += QStringLiteral("\n") + tr("%n stream(s) cannot be checked in advance.", nullptr, result.streams);
+    EventLog::log(QStringLiteral("Pre-show check: %1 problem(s)").arg(problems.size()));
+    QMessageBox box(problems.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
+                    tr("Pre-show check"), problems.isEmpty() ? tr("Everything is ready.") : tr("%n problem(s) found.", nullptr, problems.size()),
+                    QMessageBox::Ok, this);
+    box.setInformativeText(summary);
+    if (!problems.isEmpty())
+        box.setDetailedText(problems.join(QLatin1Char('\n')));
+    box.exec();
 }
 
 void MainWindow::openBackups()

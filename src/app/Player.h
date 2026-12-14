@@ -180,6 +180,8 @@ signals:
     void tick();
     // The audio output was lost, or came back (`ok`); `message` says which.
     void audioDeviceChanged(bool ok, const QString &message);
+    // A sound started by a group or a cue cannot play; the others carry on.
+    void soundProblem(const QString &message);
     void cueChanged();
     void announceStateChanged();
 

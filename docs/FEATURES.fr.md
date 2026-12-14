@@ -44,6 +44,8 @@ la [feuille de route](ROADMAP.fr.md).
 - **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
   nouveau dessus ou quand le mixage auto lance un autre jingle
 - Boucle, point de départ, point de fin et décalage pour chaque bouton ; pause et reprise
+- Vérification avant le spectacle : un bouton contrôle que chaque son existe et se décode, et signale ce qui ne va pas
+- Un son qui ne peut pas jouer est signalé dans la barre d'état et le journal ; les autres continuent
 - Préchargement : les sons du projet sont décodés en mémoire, plus rien n'est lu sur le disque pendant la lecture
 - Reconnexion de la carte son : la lecture reprend quand une carte USB revient
 - Reprise après plantage : le spectacle se rouvre tel qu'il était, avec un rapport et un journal des événements

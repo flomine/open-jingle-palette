@@ -5,6 +5,7 @@
 #include "app/AnalysisQueue.h"
 #include "app/EventLog.h"
 #include "app/Preloader.h"
+#include "app/ShowCheck.h"
 #include "audio/PcmCache.h"
 #include "app/Player.h"
 
@@ -867,6 +868,27 @@ private slots:
         QVERIFY(player.isSlotActive(2));
         player.stopAll();
         PcmCache::instance().clear();
+    }
+
+    void preShowCheckFindsWhatCannotPlay()
+    {
+        Library library;
+        Palette palette;
+        palette.id = QStringLiteral("p");
+        palette.name = QStringLiteral("Act 1");
+        palette.jingles[0].path = m_short;
+        palette.jingles[1].path = m_dir.filePath(QStringLiteral("gone.wav"));
+        palette.jingles[2].path = m_short;
+        palette.jingles[2].startSeconds = 99.0;
+        library.palettes.append(palette);
+        const ShowCheckResult result = checkShow(library);
+        QCOMPARE(result.sounds, 2);
+        QCOMPARE(result.buttons, 3);
+        QCOMPARE(result.problems.size(), 2);
+        QVERIFY(result.problems.at(0).where.contains(QStringLiteral("Act 1")));
+        library.palettes[0].jingles[1].path = m_short;
+        library.palettes[0].jingles[2].startSeconds = 0.0;
+        QVERIFY(checkShow(library).ok());
     }
 
     void sessionMarkerDetectsAnUncleanEnd()

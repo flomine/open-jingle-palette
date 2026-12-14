@@ -39,6 +39,8 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
 - Loop, start position (cue point), end position and offset for each button; pause and resume
+- Pre-show check: one button verifies that every sound exists and decodes, and reports what is wrong
+- A sound that cannot play is reported in the status bar and the log; the others keep playing
 - Preloading: the sounds of the project are decoded into memory, so nothing is read from the disk while playing
 - Audio device reconnection: playback resumes when a USB sound card comes back
 - Crash recovery: the show reopens as it was, with a report and a log of events
