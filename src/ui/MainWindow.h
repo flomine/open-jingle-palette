@@ -98,6 +98,12 @@ private:
     void setPlayMode(int slot, PlayMode mode);
     void toggleNoStop(int slot);
     void clearSlot(int slot);
+    // Copy and paste of a button with all its settings.
+    void copySlot(int slot);
+    void pasteSlot(int slot);
+    void pasteSettings(int slot);
+    // The button under the mouse pointer, or -1.
+    int slotUnderCursor() const;
     void useForAnnounce(int slot);
     bool refuseIfOnAir(int slot);
     void setMode(Mode mode);
@@ -144,6 +150,7 @@ private:
     int m_hotRows = 1;
     QTabWidget *m_tabs = nullptr;
     QLabel *m_gridInfo = nullptr;
+    Jingle m_clipboard; // the copied button; empty when nothing was copied
     QPushButton *m_addRow = nullptr;
     QPushButton *m_removeRow = nullptr;
     QPushButton *m_addColumn = nullptr;

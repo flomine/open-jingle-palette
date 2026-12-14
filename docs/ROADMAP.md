@@ -66,11 +66,11 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 
 ### Copy, paste and move
 
-- [ ] Copy and paste a button with all its settings (sound, label, colour, volume,
+- [x] Copy and paste a button with all its settings (sound, label, colour, volume,
       effects, start, play mode): right-click menu and Ctrl+C / Ctrl+V
-- [ ] Paste into another palette or into the hot jingles
+- [x] Paste into another palette or into the hot jingles
 - [ ] Drag and drop to move a button (swaps with the target), Ctrl+drag to copy
-- [ ] **Paste settings only:** apply volume, effects and colour of one button to
+- [x] **Paste settings only:** apply volume, effects and colour of one button to
       others without changing their sounds
 - [ ] **Safety:** pasting over an assigned button asks for confirmation; nothing can
       be changed while the button is on air or while show mode is on (see 1.6)

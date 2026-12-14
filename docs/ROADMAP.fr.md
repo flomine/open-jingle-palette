@@ -73,12 +73,12 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 
 ### Copier, coller et déplacer
 
-- [ ] Copier et coller un bouton avec tous ses réglages (son, libellé, couleur, volume,
+- [x] Copier et coller un bouton avec tous ses réglages (son, libellé, couleur, volume,
       effets, point de départ, mode de lecture) : menu du clic droit et Ctrl+C / Ctrl+V
-- [ ] Coller dans une autre palette ou dans les jingles permanents
+- [x] Coller dans une autre palette ou dans les jingles permanents
 - [ ] Glisser-déposer pour déplacer un bouton (échange avec la case visée), Ctrl+glisser
       pour le copier
-- [ ] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
+- [x] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
       d'un bouton à d'autres sans changer leurs sons
 - [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
       peut être modifié pendant que le bouton est à l'antenne ou que le mode spectacle

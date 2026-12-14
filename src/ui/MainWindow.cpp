@@ -489,11 +489,14 @@ QWidget *MainWindow::buildControlBar()
 
 void MainWindow::buildShortcuts()
 {
-    auto shortcut = [this](int key, auto &&function) {
+    auto shortcut = [this](QKeyCombination key, auto &&function) {
         auto *s = new QShortcut(QKeySequence(key), this);
         s->setContext(Qt::WindowShortcut);
         connect(s, &QShortcut::activated, this, function);
     };
+    shortcut(Qt::CTRL | Qt::Key_C, [this] { copySlot(slotUnderCursor()); });
+    shortcut(Qt::CTRL | Qt::Key_V, [this] { pasteSlot(slotUnderCursor()); });
+    shortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_V, [this] { pasteSettings(slotUnderCursor()); });
     shortcut(Qt::Key_Escape, [this] {
         m_player.stopAll();
         setMode(Mode::Normal);
@@ -947,6 +950,15 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
             path->setEnabled(false);
         }
     }
+    menu.addSeparator();
+    QAction *copy = menu.addAction(tr("Copy\tCtrl+C"), this, [this, slot] { copySlot(slot); });
+    copy->setEnabled(!jingle.isEmpty());
+    QAction *paste = menu.addAction(tr("Paste\tCtrl+V"), this, [this, slot] { pasteSlot(slot); });
+    paste->setEnabled(!m_clipboard.isEmpty() && !active);
+    QAction *pasteSettingsAction = menu.addAction(tr("Paste settings only\tCtrl+Shift+V"), this,
+                                                  [this, slot] { pasteSettings(slot); });
+    pasteSettingsAction->setToolTip(tr("Volume, effects and colour only; the sound stays the same"));
+    pasteSettingsAction->setEnabled(!m_clipboard.isEmpty() && !jingle.isEmpty() && !active);
     if (!Player::isHotSlot(slot)) {
         const int row = slot / currentPalette().columns;
         menu.addSeparator();
@@ -1225,6 +1237,73 @@ void MainWindow::clearSlot(int slot)
     if (refuseIfOnAir(slot))
         return;
     jingleAt(slot) = Jingle();
+    paletteChanged();
+}
+
+int MainWindow::slotUnderCursor() const
+{
+    for (const JingleButton *button : m_buttons) {
+        if (button->underMouse())
+            return button->slot();
+    }
+    for (const JingleButton *button : m_hotButtons) {
+        if (button->isVisible() && button->underMouse())
+            return button->slot();
+    }
+    return -1;
+}
+
+void MainWindow::copySlot(int slot)
+{
+    if (slot < 0)
+        return;
+    if (jingleAt(slot).isEmpty()) {
+        showMessage(tr("Nothing to copy: button %1 is empty.").arg(slot + 1));
+        return;
+    }
+    m_clipboard = jingleAt(slot);
+    showMessage(tr("“%1” copied.").arg(m_clipboard.caption()));
+}
+
+void MainWindow::pasteSlot(int slot)
+{
+    if (slot < 0)
+        return;
+    if (m_clipboard.isEmpty()) {
+        showMessage(tr("Nothing to paste: copy a button first."));
+        return;
+    }
+    if (refuseIfOnAir(slot))
+        return;
+    const Jingle &target = jingleAt(slot);
+    if (target == m_clipboard)
+        return;
+    if (!target.isEmpty()
+        && QMessageBox::question(this, windowTitle(),
+                                 tr("Replace “%1” on this button with “%2”?").arg(target.caption(),
+                                                                                m_clipboard.caption()))
+               != QMessageBox::Yes)
+        return;
+    jingleAt(slot) = m_clipboard;
+    paletteChanged();
+}
+
+void MainWindow::pasteSettings(int slot)
+{
+    if (slot < 0)
+        return;
+    if (m_clipboard.isEmpty()) {
+        showMessage(tr("Nothing to paste: copy a button first."));
+        return;
+    }
+    if (jingleAt(slot).isEmpty()) {
+        showMessage(tr("Button %1 is empty: there is no sound to apply the settings to.").arg(slot + 1));
+        return;
+    }
+    if (refuseIfOnAir(slot))
+        return;
+    Jingle &target = jingleAt(slot);
+    target.copySettingsFrom(m_clipboard);
     paletteChanged();
 }
 

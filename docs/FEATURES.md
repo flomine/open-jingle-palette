@@ -16,6 +16,9 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
   button numbers and of the jingle lengths shown on the buttons
 - Per-button volume shown in dB or in % (global setting)
 - Drag and drop audio files onto the buttons (several files fill the next free buttons)
+- Copy and paste of a button with all its settings (Ctrl+C / Ctrl+V), also between palettes
+  and to the hot jingles; **paste settings only** (Ctrl+Shift+V) applies volume, effects and
+  colour without changing the sound
 - Right-click menu on every button (or the Menu key): play, pause, assign a file,
   label, colour, volume and effects, start position, loop, play mode, use after the
   time signal, clear

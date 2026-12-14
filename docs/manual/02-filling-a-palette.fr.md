@@ -36,7 +36,25 @@ focus) pour ouvrir son menu :
 - **En boucle** et **Mode de lecture** (voir le [chapitre 4](04-adjusting-a-sound.fr.md))
 - **Jouer après le signal horaire** (voir le [chapitre 6](06-time-announce-and-streams.fr.md))
 - **Vider** : retire le son du bouton
+- **Copier**, **Coller** et **Coller les réglages seuls** (voir plus bas)
+- **Rangée** et **Colonne** : insérer ou supprimer une rangée ou une colonne (voir le
+  [chapitre 5](05-palettes-and-hot-jingles.fr.md))
 - En bas, en gris : le chemin complet du fichier
+
+## Copier et coller
+
+**Copier** (**Ctrl+C** avec le pointeur sur le bouton) mémorise un bouton avec tous ses
+réglages : son, libellé, couleur, volume, effets, points de départ et de fin, boucle et
+mode de lecture. **Coller** (**Ctrl+V**) le place sur un autre bouton, dans la même
+palette, dans une autre palette ou parmi les jingles permanents. Si la cible a déjà un
+son, le programme demande confirmation avant de le remplacer.
+
+**Coller les réglages seuls** (**Ctrl+Maj+V**) applique uniquement le volume, les effets
+et la couleur à un bouton qui a déjà un son, lequel garde son son, son libellé et son mode
+de lecture. C'est un moyen rapide de donner le même volume et les mêmes effets à
+plusieurs boutons.
+
+Un bouton qui joue ne peut pas être modifié : rien n'est collé dessus.
 
 ## Libellés et couleurs
 

@@ -46,6 +46,15 @@ struct Jingle {
     // What the button shows: the custom label, or the name of the file.
     QString caption() const { return label.trimmed().isEmpty() ? displayName() : label.trimmed(); }
 
+    // Takes the volume, effects and colour of another button, and keeps
+    // everything else (sound, label, play mode, positions).
+    void copySettingsFrom(const Jingle &other)
+    {
+        gainDb = other.gainDb;
+        effects = other.effects;
+        color = other.color;
+    }
+
     QJsonObject toJson() const;
     static Jingle fromJson(const QJsonObject &object);
     bool operator==(const Jingle &other) const;

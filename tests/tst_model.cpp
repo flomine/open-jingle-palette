@@ -174,6 +174,29 @@ private slots:
         QVERIFY(!full.freeRow(5));
     }
 
+    void pasteSettingsOnly()
+    {
+        Jingle source = Jingle::fromPath(QStringLiteral("/source.wav"));
+        source.gainDb = -4.5;
+        source.effects.reverbMix = 25.0;
+        source.effects.eq[2] = 3.0;
+        source.color = QStringLiteral("#2e7d32");
+        source.label = QStringLiteral("Source label");
+        source.loop = true;
+        Jingle target = Jingle::fromPath(QStringLiteral("/target.wav"));
+        target.label = QStringLiteral("Mine");
+        target.startSeconds = 2.0;
+        target.copySettingsFrom(source);
+        QCOMPARE(target.gainDb, -4.5);
+        QCOMPARE(target.effects, source.effects);
+        QCOMPARE(target.color, QStringLiteral("#2e7d32"));
+        // The sound and the other settings stay.
+        QCOMPARE(target.path, QStringLiteral("/target.wav"));
+        QCOMPARE(target.label, QStringLiteral("Mine"));
+        QCOMPARE(target.startSeconds, 2.0);
+        QVERIFY(!target.loop);
+    }
+
     void gridRoundTripAndOldFiles()
     {
         Library library;
