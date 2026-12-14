@@ -19,6 +19,8 @@ public:
 
     // Where the palettes are stored.
     static QString libraryFile();
+    // Where the automatic backups of the library are kept.
+    static QString backupFolder();
     // Built-in time signal, extracted to disk so that the decoder can read it.
     static QString builtinTimeSignal();
 

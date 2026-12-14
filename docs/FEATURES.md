@@ -39,6 +39,7 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
 - Loop, start position (cue point), end position and offset for each button; pause and resume
+- Undo / redo, and dated automatic backups of the palettes
 - Show mode: locks every editing action during a performance; unlocked by a long press or a code
 - Cue list: numbered cues with notes and script references, run with a large GO button (Space),
   auto-follow, undo GO, back / skip / jump for rehearsals, fade all, PDF export, CSV import / export (spreadsheet), MIDI control

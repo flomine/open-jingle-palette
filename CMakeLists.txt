@@ -74,6 +74,8 @@ add_library(ojp_core STATIC
     src/audio/RingBuffer.h
     src/audio/Voice.cpp
     src/audio/Voice.h
+    src/model/History.cpp
+    src/model/History.h
     src/model/Collect.cpp
     src/model/Collect.h
     src/model/CueCsv.cpp

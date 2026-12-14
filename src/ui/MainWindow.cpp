@@ -37,6 +37,7 @@
 #include <QColorDialog>
 #include <QComboBox>
 #include <QDateTime>
+#include <QDesktopServices>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QFrame>
@@ -291,6 +292,23 @@ QWidget *MainWindow::buildPalettesTab()
         &MainWindow::importPalettes);
     add(tr("Export…"), tr("Save all palettes to a backup file"), 2, 1, &MainWindow::exportPalettes);
     layout->addLayout(actions);
+
+    auto *history = new QHBoxLayout;
+    m_undoButton = new QPushButton(tr("↶ Undo"), page);
+    m_undoButton->setToolTip(tr("Undo the last change (Ctrl+Z)"));
+    m_redoButton = new QPushButton(tr("↷ Redo"), page);
+    m_redoButton->setToolTip(tr("Redo the change that was undone (Ctrl+Shift+Z)"));
+    auto *backups = new QPushButton(tr("Backups…"), page);
+    backups->setToolTip(tr("Open the folder of automatic backups; a backup can be brought back with Import"));
+    for (QPushButton *b : {m_undoButton, m_redoButton, backups}) {
+        b->setFocusPolicy(Qt::NoFocus);
+        history->addWidget(b);
+    }
+    connect(m_undoButton, &QPushButton::clicked, this, &MainWindow::undo);
+    connect(m_redoButton, &QPushButton::clicked, this, &MainWindow::redo);
+    connect(backups, &QPushButton::clicked, this, &MainWindow::openBackups);
+    layout->addLayout(history);
+    updateUndoButtons();
 
     m_normalizeButton = new QPushButton(tr("Normalise the palette"), page);
     m_normalizeButton->setToolTip(
@@ -617,6 +635,9 @@ void MainWindow::buildShortcuts()
     };
     shortcut(Qt::CTRL | Qt::Key_C, [this] { copySlot(slotUnderCursor()); });
     shortcut(Qt::CTRL | Qt::Key_V, [this] { pasteSlot(slotUnderCursor()); });
+    shortcut(Qt::CTRL | Qt::Key_Z, [this] { undo(); });
+    shortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_Z, [this] { redo(); });
+    shortcut(Qt::CTRL | Qt::Key_Y, [this] { redo(); });
     shortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_V, [this] { pasteSettings(slotUnderCursor()); });
     shortcut(Qt::Key_Escape, [this] {
         m_player.stopAll();
@@ -702,6 +723,7 @@ void MainWindow::loadDefaultWorkspace()
 
 void MainWindow::showProject()
 {
+    m_history.reset(m_library.toJson()); // what was loaded is the starting point of undo
     if (m_library.palettes.isEmpty())
         m_library.palettes.append(Palette::create(tr("My palette")));
 
@@ -997,6 +1019,88 @@ void MainWindow::chooseSoundRoot(bool none)
 void MainWindow::scheduleSave()
 {
     m_saveTimer.start();
+    recordHistory(); // every change of the show goes through here
+}
+
+void MainWindow::recordHistory()
+{
+    if (m_restoring)
+        return;
+    if (!m_historyClock.isValid())
+        m_historyClock.start();
+    m_history.record(m_library.toJson(), m_historyClock.elapsed());
+    updateUndoButtons();
+}
+
+void MainWindow::updateUndoButtons()
+{
+    if (m_undoButton)
+        m_undoButton->setEnabled(m_history.canUndo() && !m_showMode);
+    if (m_redoButton)
+        m_redoButton->setEnabled(m_history.canRedo() && !m_showMode);
+}
+
+void MainWindow::undo()
+{
+    if (refuseIfLocked() || !m_history.canUndo())
+        return;
+    restoreState(m_history.undo());
+}
+
+void MainWindow::redo()
+{
+    if (refuseIfLocked() || !m_history.canRedo())
+        return;
+    restoreState(m_history.redo());
+}
+
+void MainWindow::restoreState(const QByteArray &state)
+{
+    if (state.isEmpty())
+        return;
+    const QString currentId = m_current >= 0 ? currentPalette().id : QString();
+    m_restoring = true;
+    // The palettes may be rebuilt: keep the sounds that are on air playing by
+    // letting the player resynchronise with the restored library.
+    Library restored;
+    if (restored.fromJson(state)) {
+        m_library = restored;
+        if (m_library.palettes.isEmpty())
+            m_library.palettes.append(Palette::create(tr("My palette")));
+        const int index = m_library.indexOfId(currentId);
+        m_current = index >= 0 ? index : 0;
+        refreshPaletteList();
+        selectPalette(m_current);
+        paletteChanged();
+        refreshCues();
+        refreshGroupList();
+    }
+    m_restoring = false;
+    updateUndoButtons();
+}
+
+void MainWindow::rotateBackup()
+{
+    const QDateTime now = QDateTime::currentDateTime();
+    if (m_lastBackup.isValid() && m_lastBackup.secsTo(now) < 300)
+        return;
+    m_lastBackup = now;
+    QDir dir(Settings::backupFolder());
+    if (!dir.mkpath(QStringLiteral(".")))
+        return;
+    QFile file(dir.filePath(QStringLiteral("autosave-%1.json").arg(now.toString(QStringLiteral("yyyyMMdd-HHmmss")))));
+    if (file.open(QIODevice::WriteOnly))
+        file.write(m_library.toJson());
+    // Keep the newest ones.
+    const QStringList old = dir.entryList({QStringLiteral("autosave-*.json")}, QDir::Files, QDir::Name);
+    for (int i = 0; i < old.size() - 40; ++i)
+        dir.remove(old[i]);
+}
+
+void MainWindow::openBackups()
+{
+    QDir().mkpath(Settings::backupFolder());
+    QDesktopServices::openUrl(QUrl::fromLocalFile(Settings::backupFolder()));
 }
 
 void MainWindow::saveLibrary()
@@ -1013,6 +1117,8 @@ void MainWindow::saveLibrary()
     if (!saved) {
         log::warning(QStringLiteral("The palettes could not be saved: %1").arg(error));
         showMessage(tr("The palettes could not be saved: %1").arg(error), 15000);
+    } else {
+        rotateBackup();
     }
 }
 
@@ -2842,6 +2948,7 @@ void MainWindow::setShowMode(bool on)
     if (on)
         setMode(Mode::Normal);
     m_assign->setEnabled(!on);
+    updateUndoButtons();
     for (JingleButton *button : m_buttons)
         button->setEditingLocked(on);
     for (JingleButton *button : m_hotButtons)

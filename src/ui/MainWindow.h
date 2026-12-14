@@ -5,11 +5,14 @@
 
 #include "app/AnalysisQueue.h"
 #include "app/Player.h"
+#include "model/History.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
 #include "audio/Spectrum.h"
 #include "model/Project.h"
 
+#include <QDateTime>
+#include <QElapsedTimer>
 #include <QMainWindow>
 #include <QMap>
 #include <QSet>
@@ -123,6 +126,15 @@ private:
     void editEnd(int slot);
     void editOffset(int slot);
     void editWaveform(int slot);
+    // Undo / redo: every change of the library is a step of the history.
+    void recordHistory();
+    void undo();
+    void redo();
+    void restoreState(const QByteArray &state);
+    void updateUndoButtons();
+    // Keeps a dated copy of the library now and then, and the last few dozen.
+    void rotateBackup();
+    void openBackups();
     // Show mode: every editing action is locked, only playing remains.
     bool editingLocked() const { return m_showMode; }
     bool refuseIfLocked();
@@ -260,6 +272,12 @@ private:
     QPushButton *m_showModeButton = nullptr;
     QTimer m_unlockTimer;
     bool m_showMode = false;
+    History m_history;
+    bool m_restoring = false;
+    QElapsedTimer m_historyClock;
+    QDateTime m_lastBackup;
+    QPushButton *m_undoButton = nullptr;
+    QPushButton *m_redoButton = nullptr;
     QShortcut *m_goShortcut = nullptr;
     QShortcut *m_undoShortcut = nullptr;
     QPushButton *m_undoGoButton = nullptr;

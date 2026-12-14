@@ -24,6 +24,12 @@ QString Settings::libraryFile()
     return QDir(dir).filePath(QStringLiteral("palettes.json"));
 }
 
+QString Settings::backupFolder()
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    return QDir(dir).filePath(QStringLiteral("backups"));
+}
+
 QString Settings::builtinTimeSignal()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);

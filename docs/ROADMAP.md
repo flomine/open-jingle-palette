@@ -232,7 +232,7 @@ Nothing should go wrong during a performance.
 
 - [x] **Show mode:** locks every editing action (assign, delete, move, paste,
       settings); only playing remains possible; unlocked by a long press or a code
-- [ ] **Autosave** after every change, with history: undo / redo
+- [x] **Autosave** after every change, with history: undo / redo
 - [ ] **Crash recovery:** reopen the project as it was, with a report of what
       happened
 - [ ] **Pre-show check:** one button checks that every sound of the project exists

@@ -248,7 +248,7 @@ Rien ne doit mal tourner pendant une représentation.
 - [x] **Mode spectacle :** verrouille toute modification (affecter, supprimer, déplacer,
       coller, réglages) ; seul le jeu reste possible ; déverrouillage par un appui long
       ou un code
-- [ ] **Sauvegarde automatique** après chaque modification, avec historique :
+- [x] **Sauvegarde automatique** après chaque modification, avec historique :
       annuler / rétablir
 - [ ] **Reprise après plantage :** rouvrir le projet dans son état, avec un rapport de ce
       qui s'est passé

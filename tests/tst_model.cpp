@@ -7,6 +7,7 @@
 #include "model/Collect.h"
 #include "model/CueCsv.h"
 #include "model/LegacyImport.h"
+#include "model/History.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
 #include "model/Project.h"
@@ -430,6 +431,40 @@ private slots:
         QVERIFY(again.fromJson(back.toJson()));
         QCOMPARE(again.cues[0].steps.size(), 1);
         QCOMPARE(again.cues[0].steps[0].uid, music);
+    }
+
+    void historyUndoesRedoesAndMergesBursts()
+    {
+        History history(3, 500);
+        const QByteArray a("a"), b("b"), c("c"), d("d"), e("e");
+        history.reset(a);
+        QVERIFY(!history.canUndo() && !history.canRedo());
+        QVERIFY(!history.record(a, 0)); // nothing changed
+
+        QVERIFY(history.record(b, 1000));
+        QVERIFY(history.record(c, 1100)); // a burst: replaces b
+        QCOMPARE(history.size(), 2);
+        QCOMPARE(history.undo(), a);
+        QVERIFY(history.canRedo());
+        QCOMPARE(history.redo(), c);
+
+        // A change after an undo cancels the redo.
+        QCOMPARE(history.undo(), a);
+        QVERIFY(history.record(d, 5000));
+        QVERIFY(!history.canRedo());
+        QCOMPARE(history.undo(), a);
+        QCOMPARE(history.redo(), d);
+
+        // The history has a limit: the oldest states go.
+        QVERIFY(history.record(b, 9000));
+        QVERIFY(history.record(c, 12000));
+        QVERIFY(history.record(e, 15000));
+        QCOMPARE(history.size(), 4);
+        QCOMPARE(history.undo(), c);
+        QCOMPARE(history.undo(), b);
+        QCOMPARE(history.undo(), d);
+        QVERIFY(!history.canUndo());
+        QVERIFY(history.undo().isEmpty());
     }
 
     void pasteSettingsOnly()
