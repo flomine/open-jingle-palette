@@ -1,5 +1,7 @@
 # Open Jingle Palette
 
+English | [Français](README.fr.md)
+
 An instant jingle player ("cart machine") for radio studios, for **Linux and Windows**.
 
 Open Jingle Palette plays jingles, beds and sound effects at a single touch.
@@ -111,9 +113,13 @@ The palette file is plain JSON and is written atomically after every change.
 
 ## Translating
 
-Translations live in `translations/`. To add a language, add a `.ts` file to the
-`qt_add_translations` call in `CMakeLists.txt`, run `cmake --build build --target openjp_lupdate`
-and translate the file with Qt Linguist.
+Translations of the interface live in `translations/`. To add a language, add a `.ts`
+file to the `qt_add_translations` call in `CMakeLists.txt`, run
+`cmake --build build --target openjp_lupdate` and translate the file with Qt Linguist.
+
+The documentation exists in English and French. English is the reference: a file
+`NAME.md` has its French translation in `NAME.fr.md`, and both are updated in the same
+commit.
 
 ## License
 

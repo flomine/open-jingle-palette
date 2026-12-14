@@ -1,0 +1,266 @@
+<!-- Traduction de ROADMAP.md : garder les deux fichiers à jour dans le même commit. -->
+
+# Feuille de route
+
+[English](ROADMAP.md) | Français
+
+Cette feuille de route décrit la direction que prend Open Jingle Palette. Elle s'adresse
+aux studios de radio comme aux troupes de théâtre, qui doivent mener le son d'un
+spectacle depuis une conduite, sans droit à l'erreur.
+
+Les versions suivent la [gestion sémantique de version](https://semver.org/lang/fr/) :
+une version mineure (1.x) ajoute des fonctions et ouvre toujours les fichiers des versions
+1.x précédentes ; une version corrective (1.x.y) ne fait que corriger des bugs ; la 2.0
+n'arrivera que si un changement casse la compatibilité.
+
+État : ✅ fait · 🚧 en cours · ⬜ prévu
+
+---
+
+## 1.0 — Première version publique
+
+Toutes les fonctions de Jingle Palette 4.4.5, plus les ajouts ci-dessous, testées sur du
+vrai matériel. Les pré-versions sont publiées sous la forme `1.0.0-beta.N`.
+
+### Déjà dans le code ✅
+
+- Palettes de 30 boutons, liste des palettes, importation des fichiers `palette.ini` de
+  Jingle Palette
+- Mixage auto, relance auto, lecture maintenue ; boucle, pause et reprise
+- Mode de lecture par bouton et protection contre l'arrêt
+- Point de départ par bouton
+- Effets par bouton : volume, égaliseur 7 bandes, réverbération, tempo, hauteur et vitesse
+- Couleurs et libellés personnalisés, réglage de la police et de la taille des libellés
+- Jingles permanents (une ou deux rangées toujours visibles)
+- Top horaire, flux réseau
+- Afficheur avec compte à rebours et alerte de fin, horloge, date, semaine ; VU-mètre stéréo
+- Sortie auxiliaire pour un encodeur de diffusion
+- Pilotage MIDI par apprentissage
+- Recherche de mise à jour, interface en français et en anglais
+- Versions Linux (AppImage) et Windows, publiées à chaque tag `v*`
+
+### Avant la 1.0.0 ⬜
+
+- [ ] Tester sur de vraies cartes son : PipeWire, PulseAudio, ALSA, WASAPI, interfaces USB
+- [ ] Tester le MIDI avec de vrais contrôleurs sous Linux et Windows
+- [ ] 🚧 Installeur Windows (Inno Setup) à côté du zip portable : produit par
+      l'intégration continue, à tester
+- [ ] Mode d'emploi (README et court manuel illustré)
+- [ ] Site du projet sur GitHub Pages
+- [ ] Corriger ce que signalent les testeurs de la bêta
+
+---
+
+## 1.1 — Grille réglable et édition des boutons
+
+Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganisent librement.
+
+### Grille réglable
+
+- [ ] Nombre de rangées par palette, de 1 à 12, avec des boutons **+ rangée** et
+      **− rangée** et les mêmes commandes dans le menu du clic droit de la grille
+- [ ] Insérer ou supprimer une rangée à n'importe quelle position ; les rangées
+      suivantes se décalent avec elle
+- [ ] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
+      les petits portables
+- [ ] **Sécurité :** une rangée ou une colonne qui contient au moins un son affecté ne
+      peut pas être supprimée. Le programme indique les boutons concernés (« Rangée 4 :
+      boutons 19 et 22 affectés ») et propose d'abord de les déplacer vers des boutons
+      libres
+- [ ] Les anciennes palettes s'ouvrent en 5 rangées de 6 boutons ; le fichier des
+      palettes garde un numéro de format pour que les anciens fichiers restent lisibles
+- [ ] L'apprentissage MIDI et les raccourcis clavier couvrent les boutons supplémentaires
+
+### Copier, coller et déplacer
+
+- [ ] Copier et coller un bouton avec tous ses réglages (son, libellé, couleur, volume,
+      effets, point de départ, mode de lecture) : menu du clic droit et Ctrl+C / Ctrl+V
+- [ ] Coller dans une autre palette ou dans les jingles permanents
+- [ ] Glisser-déposer pour déplacer un bouton (échange avec la case visée), Ctrl+glisser
+      pour le copier
+- [ ] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
+      d'un bouton à d'autres sans changer leurs sons
+- [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
+      peut être modifié pendant que le bouton est à l'antenne ou que le mode spectacle
+      est actif (voir 1.6)
+- [ ] Annulation de ces opérations (voir 1.6)
+
+---
+
+## 1.2 — Projets
+
+Un spectacle devient un projet autonome, qu'on peut déplacer sur un autre ordinateur.
+
+- [ ] **Fichier projet** par spectacle, avec ses palettes, ses jingles permanents, ses
+      conduites et ses réglages
+- [ ] **Dossier racine des sons** par projet : les sons qu'il contient sont enregistrés
+      avec des chemins relatifs à ce dossier, donc tout le projet peut être déplacé (clé
+      USB, autre PC, autre système d'exploitation)
+- [ ] Liste des projets récents ; ouverture du dernier projet au démarrage
+- [ ] **Relocalisation des fichiers manquants :** une fenêtre liste les sons introuvables
+      et les cherche dans un dossier choisi, par nom, puis par taille et empreinte du
+      contenu pour distinguer les fichiers homonymes ; un seul choix peut relocaliser
+      tous les fichiers d'un dossier déplacé
+- [ ] **Rassembler le projet :** copier tous les sons utilisés dans le dossier du projet,
+      pour emporter un spectacle complet dans un seul dossier
+- [ ] Importer les palettes actuelles dans un premier projet (migration depuis la 1.1)
+
+---
+
+## 1.3 — Édition des sons
+
+Un contrôle précis du début et de la fin de chaque son.
+
+- [ ] **Éditeur de forme d'onde** pour chaque bouton, avec zoom et curseur de lecture
+- [ ] **Découpe :** points d'entrée et de sortie (couper le début et/ou la fin)
+- [ ] **Décalage (offset) :** démarrer un peu après le point d'entrée, réglé séparément de
+      la découpe pour que les boucles utilisent toujours la zone découpée
+- [ ] **Fondu d'entrée et de sortie** par bouton, avec choix de la courbe (linéaire,
+      logarithmique, en S)
+- [ ] **Curseur de volume sur chaque bouton**, verrouillé par défaut ; le clic droit le
+      verrouille ou le déverrouille, et un cadenas indique son état ; verrouillé, il
+      ignore la souris et la molette
+- [ ] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour
+      que tous les sons partent au même niveau
+- [ ] Panoramique (gauche / droite)
+- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.7)
+
+---
+
+## 1.4 — Sons liés
+
+Un seul appui lance toute une séquence de sons.
+
+- [ ] **Groupes :** lier deux boutons ou plus ; appuyer sur l'un d'eux (ou sur un bouton
+      de groupe) les lance tous
+- [ ] Chaque membre a son propre **délai**, son volume et ses effets (par exemple :
+      tonnerre, pluie 2 s plus tard, porte qui claque à 5 s)
+- [ ] **Actions sur les autres sons :** une étape d'un groupe peut arrêter un son,
+      l'amener en fondu à un niveau donné (une ambiance à −12 dB), le baisser jusqu'au
+      silence ou le relancer
+- [ ] Arrêter un groupe arrête tous ses membres, en attente ou en lecture
+- [ ] Les boutons liés affichent un badge avec le nom du groupe
+- [ ] Un groupe peut contenir des jingles permanents et des sons d'autres palettes du
+      projet
+
+---
+
+## 1.5 — Conduite son
+
+Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul bouton
+**GO**. C'est ainsi que se pilote habituellement le son au théâtre.
+
+- [ ] **Conduite** par projet : événements numérotés (« Q12 — entrée du facteur ») avec
+      une note pour le régisseur et la page ou la réplique du texte
+- [ ] Un événement est un bouton, un groupe (1.4) ou une liste d'actions (lire, arrêter,
+      fondu, régler le volume)
+- [ ] Grand bouton et touche **GO** (Espace par défaut) ; affiche l'événement en cours et
+      le suivant
+- [ ] **Enchaînement automatique :** un événement peut partir de lui-même à la fin du
+      précédent, ou après un délai
+- [ ] Reculer ou avancer le curseur sans rien jouer ; aller directement à un événement
+      pour les répétitions
+- [ ] **Fondu général :** tout baisser sur une durée choisie, pour un noir ou un entracte
+- [ ] Imprimer ou exporter la conduite (PDF) pour le régisseur général
+- [ ] GO, retour et fondu général pilotables en MIDI et à distance
+
+---
+
+## 1.6 — Sécurité en représentation
+
+Rien ne doit mal tourner pendant une représentation.
+
+- [ ] **Mode spectacle :** verrouille toute modification (affecter, supprimer, déplacer,
+      coller, réglages) ; seul le jeu reste possible ; déverrouillage par un appui long
+      ou un code
+- [ ] **Sauvegarde automatique** après chaque modification, avec historique :
+      annuler / rétablir
+- [ ] **Reprise après plantage :** rouvrir le projet dans son état, avec un rapport de ce
+      qui s'est passé
+- [ ] **Vérification avant spectacle :** un bouton vérifie que chaque son du projet existe
+      et se décode, et que les sorties audio répondent
+- [ ] **Reconnexion de la carte son :** si une carte son USB disparaît puis revient, la
+      lecture reprend dessus sans redémarrer le programme
+- [ ] **Préchargement :** charger tout un projet en mémoire (un spectacle utilise en
+      général quelques dizaines de sons) pour qu'aucun accès disque n'ait lieu pendant
+      le jeu
+- [ ] Avertissement clair quand un son ne peut pas être lu, sans arrêter les autres
+
+---
+
+## 1.7 — Écoute et sorties
+
+- [ ] **Pré-écoute** au casque sur une seconde sortie, sans rien envoyer en salle
+- [ ] **Sorties multiples :** envoyer chaque bouton, groupe ou événement vers des sorties
+      ou des canaux choisis (façade, retours, enceinte en coulisse pour une sonnerie de
+      téléphone « réelle »)
+- [ ] VU-mètre par sortie
+- [ ] **Bibliothèque de sons :** parcourir les dossiers de bruitages et d'ambiances, avec
+      mots-clés, favoris et recherche instantanée ; glisser un son sur un bouton ;
+      l'écouter sur la sortie de pré-écoute
+
+---
+
+## 1.8 — Pilotage à distance
+
+Les sons peuvent être déclenchés loin de l'ordinateur : par le régisseur depuis les
+coulisses, ou par un comédien sur scène (une sonnerie de téléphone, une sonnette, un coup
+de feu qui doit coïncider exactement avec le geste).
+
+### Télécommande du régisseur
+
+- [ ] **Télécommande web :** une page servie sur le réseau local pour lancer GO, les
+      boutons et le fondu général depuis un téléphone ou une tablette en coulisse
+
+### Déclenchement par les comédiens
+
+- [ ] **Page comédien :** une page web sur téléphone avec un à quatre très grands
+      boutons, chacun lié à un son, un groupe ou un événement choisi ; utilisable sans
+      regarder l'écran, avec une vibration quand le son part
+- [ ] **Télécommandes sans fil :** les télécommandes de présentation Bluetooth et les
+      déclencheurs photo envoient des touches de clavier ; chaque touche peut être liée à
+      un son (voir les raccourcis clavier ci-dessous), si bien qu'une télécommande cachée
+      dans une poche ou un accessoire devient un déclencheur
+- [ ] **Boutons bricolés :** un simple message HTTP ou OSC (par exemple envoyé par un
+      bouton Wi-Fi ESP32 caché dans un accessoire) peut déclencher un son
+- [ ] **Sécurité des déclencheurs des comédiens :**
+  - chaque déclencheur n'atteint que les sons qui lui sont liés, jamais le reste du
+    spectacle
+  - le régisseur **arme** chaque déclencheur pour la scène où il sert et voit quand il
+    est utilisé ; un déclencheur désarmé ne fait rien
+  - protection contre les doubles appuis (temps mort réglable)
+  - les déclencheurs fonctionnent aussi en mode spectacle, qui ne verrouille que la
+    modification
+  - l'accès aux pages web est protégé par un code affiché chez le régisseur
+
+### Autres commandes
+
+- [ ] Pilotage **OSC**, pour les consoles lumière et les contrôleurs de spectacle
+- [ ] **Raccourci clavier par bouton**
+- [ ] Prise en charge d'une pédale USB (comme clavier ou périphérique MIDI)
+- [ ] Retour MIDI facultatif pour allumer les pads d'un contrôleur
+
+---
+
+## En continu : performance et stabilité
+
+Ces points avancent en parallèle des versions ci-dessus.
+
+- [ ] Priorité temps réel pour le fil audio quand le système le permet
+- [ ] Journal des événements et des décrochages audio, facile à joindre à un rapport de bug
+- [ ] Tests automatiques étendus aux nouvelles fonctions ; tests lancés sous Linux et
+      Windows à chaque modification
+- [ ] Mesurer et réduire la latence de démarrage et la mémoire utilisée avec de grandes
+      palettes
+- [ ] Paquets : AUR, Flathub, installeur Windows
+
+---
+
+## Idées pour plus tard
+
+Pas encore planifiées ; vos retours sont les bienvenus.
+
+- Timecode (LTC / MIDI timecode) pour suivre une vidéo ou un spectacle lumière
+- Événements de lecture vidéo
+- Plusieurs régisseurs sur un même spectacle (projet partagé sur le réseau)
+- Enregistrement de la sortie programme

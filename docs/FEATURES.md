@@ -1,5 +1,7 @@
 # Features
 
+English | [Français](FEATURES.fr.md)
+
 A complete list of what Open Jingle Palette can do. For what is planned, see the
 [roadmap](ROADMAP.md).
 

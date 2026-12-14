@@ -1,0 +1,103 @@
+<!-- Traduction de FEATURES.md : garder les deux fichiers à jour dans le même commit. -->
+
+# Fonctions
+
+[English](FEATURES.md) | Français
+
+La liste complète de ce que sait faire Open Jingle Palette. Pour ce qui est prévu, voir
+la [feuille de route](ROADMAP.fr.md).
+
+## Palettes et boutons
+
+- Palettes de 30 boutons, autant de palettes que nécessaire, changées d'un clic ou avec
+  Page précédente / Page suivante
+- **Jingles permanents** : une ou deux rangées de boutons qui restent disponibles quelle
+  que soit la palette affichée
+- Libellé et couleur personnalisés pour chaque bouton ; choix de la police et de la taille
+  des libellés, de l'affichage des numéros de bouton et de la durée des jingles
+- Glisser-déposer de fichiers audio sur les boutons (plusieurs fichiers remplissent les
+  boutons libres suivants)
+- Menu du clic droit sur chaque bouton (ou touche Menu) : lire, mettre en pause, affecter
+  un fichier, libellé, couleur, volume et effets, point de départ, boucle, mode de
+  lecture, jouer après le top horaire, vider
+
+## Lecture
+
+- Démarrage instantané : le début de chaque bouton est gardé prêt en mémoire, le son part
+  dès l'appui
+- Lit presque tous les formats audio grâce à FFmpeg : MP3, MP2, MP1, OGG/Vorbis, Opus,
+  FLAC, WAV, AIFF, M4A/AAC, WMA, modules de tracker et bien d'autres
+- **Mixage auto** : lancer un jingle baisse en fondu ceux qui jouent déjà
+- **Relance auto** : un appui sur un bouton en lecture le relance au lieu de l'arrêter
+- **Lecture maintenue** : le jingle ne joue que tant que le bouton est maintenu
+- **Mode de lecture par bouton** : suivre les boutons principaux, nouvel appui pour
+  arrêter, nouvel appui pour relancer, ou lecture tant que maintenu
+- **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
+  nouveau dessus ou quand le mixage auto lance un autre jingle
+- Boucle et point de départ pour chaque bouton ; pause et reprise
+- Les sons continuent de jouer quand on affiche une autre palette
+
+## Effets
+
+Réglés bouton par bouton et entendus en direct pendant le réglage :
+
+- Volume
+- Égaliseur graphique 7 bandes (63 Hz à 16 kHz, ±12 dB)
+- Réverbération (dosage, taille de la pièce, amortissement)
+- Changements de tempo, de hauteur et de vitesse de lecture ; les comptes à rebours
+  indiquent le temps réel restant
+
+## Affichage
+
+- Grand compte à rebours du jingle à l'antenne, avec alerte de fin réglable
+- Heure, date et numéro de semaine, aux formats réglables
+- VU-mètre stéréo
+- Thème sombre pensé pour les studios et les régies dans la pénombre
+
+## Top horaire et flux
+
+- **Top horaire** : joue un signal horaire (six bips intégrés ou n'importe quel son) à la
+  minute et à la seconde choisies, suivi éventuellement d'un jingle, une fois ou toutes
+  les heures ; peut d'abord baisser le flux réseau en fondu
+- Lecture de webradios et de flux réseau (HTTP, HTTPS, Icecast, Shoutcast…)
+
+## Sorties audio
+
+- Choix du périphérique de sortie ; fonctionne même sans carte son
+- **Sortie auxiliaire** : une copie des jingles sur un second périphérique, avec son
+  propre niveau et sans dépendre du volume principal, par exemple pour alimenter un
+  encodeur de diffusion par un câble audio virtuel
+
+## Pilotage
+
+- Raccourcis clavier (ci-dessous)
+- **Pilotage MIDI** : lancer les boutons et les jingles permanents, tout arrêter, changer
+  de palette ou activer les modes depuis un clavier MIDI, des pads ou une console, réglé
+  par apprentissage ; les pads maintenus fonctionnent avec la lecture maintenue, et les
+  changements de programme peuvent choisir la palette
+
+### Raccourcis clavier
+
+| Touche                        | Action                                                       |
+|-------------------------------|--------------------------------------------------------------|
+| Espace / Entrée               | Appuyer sur le bouton sélectionné (Tab passe d'un bouton à l'autre) |
+| Échap                         | Arrêter tous les jingles                                     |
+| M                             | Mixage auto marche/arrêt                                     |
+| R                             | Relance auto marche/arrêt                                    |
+| H                             | Lecture maintenue marche/arrêt                               |
+| A                             | Mode affectation : cliquer sur un bouton pour choisir son fichier |
+| E                             | Nouvelle palette                                             |
+| N                             | Top horaire marche/arrêt                                     |
+| C                             | Choisir le jingle joué après le signal horaire               |
+| L                             | Aller à l'adresse du flux                                    |
+| Page préc. / Page suiv.       | Palette précédente / suivante                                |
+
+## Fichiers et réglages
+
+- Importation des fichiers `palette.ini` de Jingle Palette, avec conversion automatique
+  des chemins Windows et recherche des fichiers déplacés
+- Exportation et importation de toutes les palettes dans une sauvegarde JSON
+- Palettes enregistrées automatiquement et de façon sûre après chaque modification
+- Recherche d'une nouvelle version depuis la fenêtre « À propos », ou au démarrage si
+  l'option est activée
+- Interface en français et en anglais
