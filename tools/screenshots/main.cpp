@@ -1,0 +1,481 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+//
+// Generates the screenshots of the user manual.
+//
+// Usage: openjp_screenshots <en|fr> <output folder>
+//
+// The program runs the real interface with a demonstration palette, without
+// sound and without touching the user's settings, performs the actions shown
+// in the manual and saves one PNG image per illustration. Run it with
+// a virtual X display (see run.sh): popup menus need a screen larger than the window.
+
+#include "model/Palette.h"
+#include "ui/JingleButton.h"
+#include "ui/MainWindow.h"
+#include "ui/Settings.h"
+#include "ui/Theme.h"
+
+#include <QAbstractButton>
+#include <QApplication>
+#include <QComboBox>
+#include <QDialog>
+#include <QDir>
+#include <QFile>
+#include <QLibraryInfo>
+#include <QLineEdit>
+#include <QMenu>
+#include <QPainter>
+#include <QPushButton>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QTabWidget>
+#include <QTemporaryDir>
+#include <QTest>
+#include <QTimer>
+#include <QTranslator>
+
+#include <cmath>
+#include <cstdio>
+#include <functional>
+
+using namespace ojp;
+
+namespace {
+
+QString g_language;
+QDir g_output;
+QDir g_sounds; // where the demonstration sounds are written
+
+// Picks the English or the French text.
+QString t(const char *english, const char *french)
+{
+    return QString::fromUtf8(g_language == QLatin1String("fr") ? french : english);
+}
+
+// Writes a short 16-bit mono WAV file with a soft tone.
+QString makeSound(const QString &name, double seconds, double frequency)
+{
+    const int rate = 22050;
+    const auto frames = static_cast<quint32>(seconds * rate);
+    QByteArray data;
+    auto put32 = [&](quint32 v) {
+        for (int i = 0; i < 4; ++i)
+            data.append(static_cast<char>((v >> (8 * i)) & 0xff));
+    };
+    auto put16 = [&](quint16 v) {
+        data.append(static_cast<char>(v & 0xff));
+        data.append(static_cast<char>(v >> 8));
+    };
+    data.append("RIFF");
+    put32(36 + frames * 2);
+    data.append("WAVEfmt ");
+    put32(16);
+    put16(1);
+    put16(1);
+    put32(rate);
+    put32(rate * 2);
+    put16(2);
+    put16(16);
+    data.append("data");
+    put32(frames * 2);
+    for (quint32 i = 0; i < frames; ++i) {
+        // A slow tremolo gives the peak meter something to show.
+        const double envelope = 0.35 + 0.25 * std::sin(2.0 * 3.14159265358979323846 * 1.3 * i / rate);
+        const auto s = static_cast<qint16>(envelope * 32767.0 * std::sin(2.0 * 3.14159265358979323846 * frequency * i / rate));
+        put16(static_cast<quint16>(s));
+    }
+    const QString path = g_sounds.filePath(name + QStringLiteral(".wav"));
+    QFile file(path);
+    if (file.open(QIODevice::WriteOnly))
+        file.write(data);
+    return path;
+}
+
+Jingle jingle(const char *english, const char *french, double seconds, double frequency)
+{
+    Jingle j;
+    QString name = t(english, french);
+    name.replace(QLatin1Char(' '), QLatin1Char('_'));
+    j.path = makeSound(name, seconds, frequency);
+    return j;
+}
+
+// Fills the library used by the screenshots.
+void writeDemoLibrary()
+{
+    Library library;
+    Palette act1 = Palette::create(t("Act 1", "Acte 1"));
+    auto &b = act1.jingles;
+    b[0] = jingle("Doorbell", "Sonnette", 4, 660);
+    b[0].color = QStringLiteral("#1565c0");
+    b[1] = jingle("Thunder", "Orage", 9, 110);
+    b[1].color = QStringLiteral("#6a1b9a");
+    b[2] = jingle("Rain ambience", "Ambiance pluie", 60, 220);
+    b[2].loop = true;
+    b[2].color = QStringLiteral("#00838f");
+    b[3] = jingle("Phone ring", "Telephone", 12, 880);
+    b[3].label = t("Phone ring", "Téléphone");
+    b[4] = jingle("Door slam", "Porte qui claque", 3, 150);
+    b[5] = jingle("Footsteps", "Pas dans le couloir", 14, 300);
+    b[6] = jingle("Applause", "Applaudissements", 21, 500);
+    b[6].gainDb = -4.5;
+    b[7] = jingle("Opening music", "Musique d'ouverture", 95, 440);
+    b[7].color = QStringLiteral("#2e7d32");
+    b[7].startSeconds = 2.5;
+    b[8] = jingle("Clock chime", "Carillon", 8, 523);
+    b[9] = jingle("Car passing", "Voiture qui passe", 7, 180);
+    b[10] = jingle("Birds", "Oiseaux", 45, 1200);
+    b[10].loop = true;
+    b[11] = jingle("Interval", "Entracte", 180, 392);
+    b[11].color = QStringLiteral("#ef6c00");
+    b[12] = jingle("Final bow", "Salut final", 64, 349);
+    b[12].color = QStringLiteral("#c62828");
+    b[13] = jingle("Crowd", "Foule", 30, 260);
+    b[13].effects.reverbMix = 35.0;
+    b[14] = jingle("Gunshot", "Coup de feu", 2, 90);
+    b[14].mode = PlayMode::Touch;
+    b[15].path = g_sounds.filePath(t("Lost_file.wav", "Fichier_perdu.wav"));
+    b[16] = jingle("Night ambience", "Ambiance nuit", 50, 160);
+    b[16].noStop = true;
+    library.palettes.append(act1);
+
+    Palette act2 = Palette::create(t("Act 2", "Acte 2"));
+    act2.jingles[0] = jingle("Storm", "Tempete", 20, 100);
+    library.palettes.append(act2);
+    library.palettes.append(Palette::create(t("Interval", "Entracte")));
+    library.palettes.append(Palette::create(t("Morning show", "Matinale")));
+
+    library.hot.jingles[0] = jingle("Station ID", "Indicatif", 6, 700);
+    library.hot.jingles[0].label = t("Station ID", "Indicatif");
+    library.hot.jingles[0].color = QStringLiteral("#c62828");
+    library.hot.jingles[1] = jingle("Laughter", "Rires", 6, 620);
+    library.hot.jingles[2] = jingle("Blackout", "Noir", 4, 80);
+    library.save(Settings::libraryFile());
+}
+
+// --- Image helpers -------------------------------------------------------------
+
+QRect rectIn(QWidget *widget, QWidget *window, int margin = 0)
+{
+    const QPoint topLeft = widget->mapTo(window, QPoint(0, 0));
+    return QRect(topLeft, widget->size()).adjusted(-margin, -margin, margin, margin).intersected(window->rect());
+}
+
+QPoint centerIn(QWidget *widget, QWidget *window)
+{
+    return rectIn(widget, window).center();
+}
+
+// Draws numbered markers, the ones referred to as (1), (2)... in the manual.
+void annotate(QImage &image, const QList<QPair<QPoint, int>> &marks)
+{
+    QPainter painter(&image);
+    painter.setRenderHint(QPainter::Antialiasing);
+    QFont font = painter.font();
+    font.setBold(true);
+    font.setPixelSize(17);
+    painter.setFont(font);
+    for (const auto &[point, number] : marks) {
+        const QRectF circle(point.x() - 15, point.y() - 15, 30, 30);
+        painter.setPen(QPen(QColor(0x1b, 0x1e, 0x23), 3));
+        painter.setBrush(QColor(0xff, 0xc4, 0x00));
+        painter.drawEllipse(circle);
+        painter.setPen(QColor(0x1b, 0x1e, 0x23));
+        painter.drawText(circle, Qt::AlignCenter, QString::number(number));
+    }
+}
+
+void save(const QImage &image, const QString &name)
+{
+    const QString path = g_output.filePath(name + QStringLiteral(".png"));
+    if (!image.save(path))
+        std::fprintf(stderr, "cannot write %s\n", qPrintable(path));
+    else
+        std::printf("%s\n", qPrintable(path));
+}
+
+QImage grabWindow(QWidget *window)
+{
+    return window->grab().toImage();
+}
+
+// Draws a popup menu (a separate window) onto an image of the main window.
+QImage withPopup(QWidget *window, QWidget *popup)
+{
+    QImage image = grabWindow(window);
+    QPainter painter(&image);
+    const QPoint offset = popup->mapToGlobal(QPoint(0, 0)) - window->mapToGlobal(QPoint(0, 0));
+    painter.drawPixmap(offset, popup->grab());
+    return image;
+}
+
+void wait(int ms)
+{
+    QTest::qWait(ms);
+}
+
+// Runs `action`, which opens a modal dialog, and calls `withDialog` once it is shown.
+void whileModal(const std::function<void()> &action, const std::function<void(QWidget *)> &withDialog)
+{
+    QTimer::singleShot(900, [withDialog] {
+        QWidget *dialog = QApplication::activeModalWidget();
+        if (!dialog) {
+            std::fprintf(stderr, "no dialog to capture\n");
+            return;
+        }
+        withDialog(dialog);
+        if (auto *d = qobject_cast<QDialog *>(dialog))
+            d->reject();
+        else
+            dialog->close();
+    });
+    action();
+}
+
+QMenu *activeMenu()
+{
+    return qobject_cast<QMenu *>(QApplication::activePopupWidget());
+}
+
+QAction *findAction(QMenu *menu, const QString &text)
+{
+    for (QAction *action : menu->actions()) {
+        if (action->text() == text)
+            return action;
+    }
+    return nullptr;
+}
+
+QString tr(const char *context, const char *text)
+{
+    return QCoreApplication::translate(context, text);
+}
+
+} // namespace
+
+int main(int argc, char *argv[])
+{
+    if (argc != 3 || (qstrcmp(argv[1], "en") != 0 && qstrcmp(argv[1], "fr") != 0)) {
+        std::fprintf(stderr, "usage: openjp_screenshots <en|fr> <output folder>\n");
+        return 2;
+    }
+    g_language = QString::fromLatin1(argv[1]);
+
+    // Never touch the real settings and palettes.
+    QTemporaryDir home;
+    qputenv("XDG_CONFIG_HOME", home.filePath(QStringLiteral("config")).toUtf8());
+    qputenv("XDG_DATA_HOME", home.filePath(QStringLiteral("data")).toUtf8());
+    qputenv("OJP_NULL_AUDIO", "1");
+
+    QApplication app(argc, argv);
+    QApplication::setOrganizationName(QStringLiteral("OpenJinglePalette"));
+    QApplication::setApplicationName(QStringLiteral("OpenJinglePalette"));
+    QApplication::setApplicationDisplayName(QStringLiteral("Open Jingle Palette"));
+    g_output = QDir(QString::fromLocal8Bit(argv[2]));
+    g_output.mkpath(QStringLiteral("."));
+    // A readable folder name, since paths appear in some menus.
+    g_sounds = QDir(QDir::temp().filePath(t("Show sounds", "Sons du spectacle")));
+    g_sounds.removeRecursively();
+    g_sounds.mkpath(QStringLiteral("."));
+
+    const QLocale locale(g_language == QLatin1String("fr") ? QLocale::French : QLocale::English,
+                         g_language == QLatin1String("fr") ? QLocale::France : QLocale::UnitedKingdom);
+    QLocale::setDefault(locale);
+    QTranslator qtTranslator;
+    if (qtTranslator.load(locale, QStringLiteral("qtbase"), QStringLiteral("_"),
+                          QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+        QApplication::installTranslator(&qtTranslator);
+    QTranslator appTranslator;
+    if (g_language == QLatin1String("fr")
+        && appTranslator.load(QStringLiteral(":/i18n/openjp_fr.qm")))
+        QApplication::installTranslator(&appTranslator);
+    theme::apply(app);
+
+    Settings settings;
+    settings.setLanguage(g_language);
+    settings.setHotRows(1);
+    settings.setSideTab(0);
+    settings.setRemainingWarning(3);
+    writeDemoLibrary();
+
+    MainWindow window(settings);
+    window.resize(1280, 760);
+    window.show();
+    wait(1500); // let the sounds load
+
+    auto buttons = window.findChildren<JingleButton *>();
+    auto button = [&](int slot) -> JingleButton * {
+        for (JingleButton *b : buttons) {
+            if (b->slot() == slot)
+                return b;
+        }
+        return nullptr;
+    };
+    auto click = [&](int slot) { QTest::mouseClick(button(slot), Qt::LeftButton); };
+    auto *tabs = window.findChild<QTabWidget *>(QStringLiteral("sidePanel"));
+    auto *display = window.findChild<QWidget *>(QStringLiteral("display"));
+    auto *meter = window.findChild<QWidget *>(QStringLiteral("meter"));
+    auto *hot = window.findChild<QWidget *>(QStringLiteral("hotPanel"));
+    auto *bar = window.findChild<QWidget *>(QStringLiteral("controlBar"));
+    auto pushButton = [&](const char *name) { return window.findChild<QPushButton *>(QString::fromLatin1(name)); };
+    const QString ctx = QStringLiteral("ojp::MainWindow");
+
+    // --- Overview ----------------------------------------------------------------
+    click(2);  // rain ambience (loop)
+    click(7);  // opening music
+    click(Player::kFirstHotSlot); // station ID
+    wait(1800);
+    {
+        QImage image = grabWindow(&window);
+        const QRect grid = rectIn(button(0), &window).united(rectIn(button(29), &window));
+        annotate(image, {
+                            {centerIn(display, &window) + QPoint(-200, 0), 1},
+                            {centerIn(meter, &window) + QPoint(0, -30), 2},
+                            {rectIn(hot, &window).topLeft() + QPoint(14, 14), 3},
+                            {grid.topLeft() + QPoint(14, rectIn(button(0), &window).height() + 18), 4},
+                            {rectIn(tabs, &window).topRight() + QPoint(-20, 16), 5},
+                            {centerIn(pushButton("automix"), &window) + QPoint(0, -26), 6},
+                            {centerIn(window.findChild<QWidget *>(QStringLiteral("volume")), &window)
+                                 + QPoint(0, -22),
+                             7},
+                            {centerIn(pushButton("stopall"), &window) + QPoint(0, -26), 8},
+                        });
+        save(image, QStringLiteral("overview"));
+    }
+
+    // --- Buttons in their different states ------------------------------------------
+    {
+        QImage image = grabWindow(&window);
+        const QRect area = rectIn(button(0), &window).united(rectIn(button(17), &window)).adjusted(-4, -4, 4, 4);
+        save(image.copy(area), QStringLiteral("buttons"));
+    }
+
+    // --- Display and meter -----------------------------------------------------------
+    {
+        QImage image = grabWindow(&window);
+        save(image.copy(rectIn(display, &window).united(rectIn(meter, &window)).adjusted(-4, -4, 4, 4)),
+             QStringLiteral("display"));
+    }
+    pushButton("stopall")->click();
+    wait(300);
+
+    // --- Button menu -----------------------------------------------------------------
+    {
+        QTimer::singleShot(700, [&] {
+            if (QMenu *menu = activeMenu()) {
+                QImage image = withPopup(&window, menu);
+                const QRect area = rectIn(button(0), &window)
+                                       .united(QRect(menu->mapToGlobal(QPoint(0, 0)) - window.mapToGlobal(QPoint(0, 0)),
+                                                     menu->size()))
+                                       .adjusted(-8, -8, 8, 8)
+                                       .intersected(window.rect());
+                save(image.copy(area), QStringLiteral("button-menu"));
+                menu->close();
+            }
+        });
+        emit button(1)->contextMenuRequested(1, button(1)->mapToGlobal(button(1)->rect().center()));
+        wait(300);
+    }
+
+    // --- Effects dialog --------------------------------------------------------------
+    {
+        QTimer::singleShot(700, [&] {
+            QMenu *menu = activeMenu();
+            QAction *effects = menu ? findAction(menu, tr("ojp::MainWindow", "Volume and effects…")) : nullptr;
+            if (!effects) {
+                std::fprintf(stderr, "effects action not found\n");
+                if (menu)
+                    menu->close();
+                return;
+            }
+            QTimer::singleShot(900, [] {
+                if (QWidget *dialog = QApplication::activeModalWidget()) {
+                    save(dialog->grab().toImage(), QStringLiteral("effects"));
+                    if (auto *d = qobject_cast<QDialog *>(dialog))
+                        d->reject();
+                }
+            });
+            effects->trigger();
+            menu->close();
+        });
+        emit button(13)->contextMenuRequested(13, button(13)->mapToGlobal(button(13)->rect().center()));
+        wait(2000);
+    }
+
+    // --- Play mode submenu ------------------------------------------------------------
+    {
+        QTimer::singleShot(700, [&] {
+            QMenu *menu = activeMenu();
+            QAction *modes = menu ? findAction(menu, tr("ojp::MainWindow", "Play mode")) : nullptr;
+            if (!modes || !modes->menu()) {
+                if (menu)
+                    menu->close();
+                return;
+            }
+            QMenu *sub = modes->menu();
+            const QRect actionRect = menu->actionGeometry(modes);
+            sub->popup(menu->mapToGlobal(QPoint(menu->width() - 4, actionRect.top())));
+            QTimer::singleShot(500, [&, menu, sub] {
+                QImage image = withPopup(&window, menu);
+                QPainter painter(&image);
+                const QPoint offset = sub->mapToGlobal(QPoint(0, 0)) - window.mapToGlobal(QPoint(0, 0));
+                painter.drawPixmap(offset, sub->grab());
+                painter.end();
+                const QRect menuRect(menu->mapToGlobal(QPoint(0, 0)) - window.mapToGlobal(QPoint(0, 0)), menu->size());
+                const QRect subRect(offset, sub->size());
+                save(image.copy(menuRect.united(subRect).adjusted(-8, -8, 8, 8).intersected(window.rect())),
+                     QStringLiteral("play-mode-menu"));
+                sub->close();
+                menu->close();
+            });
+        });
+        emit button(14)->contextMenuRequested(14, button(14)->mapToGlobal(button(14)->rect().center()));
+        wait(2000);
+    }
+
+    // --- Assign mode -------------------------------------------------------------------
+    pushButton("assign")->click();
+    wait(400);
+    {
+        QImage image = grabWindow(&window);
+        const QRect area = rectIn(button(12), &window)
+                               .united(rectIn(button(29), &window))
+                               .united(rectIn(pushButton("automix"), &window))
+                               .united(rectIn(pushButton("assign"), &window));
+        save(image.copy(area.adjusted(-4, -4, 4, 4)), QStringLiteral("assign-mode"));
+    }
+    pushButton("assign")->click();
+    wait(200);
+
+    // --- Side panel tabs ------------------------------------------------------------------
+    tabs->setCurrentIndex(0);
+    wait(200);
+    save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-palettes"));
+
+    tabs->setCurrentIndex(1);
+    pushButton("announce")->click();
+    wait(300);
+    save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-time"));
+    pushButton("announce")->click();
+
+    tabs->setCurrentIndex(2);
+    if (auto *combo = tabs->currentWidget()->findChild<QComboBox *>())
+        combo->setCurrentText(QStringLiteral("http://radio.example.org:8000/live"));
+    wait(200);
+    save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-stream"));
+    tabs->setCurrentIndex(0);
+
+    // --- Dialogs -----------------------------------------------------------------------
+    whileModal([&] { pushButton("settings")->click(); },
+               [](QWidget *dialog) { save(dialog->grab().toImage(), QStringLiteral("settings")); });
+    if (QPushButton *midi = pushButton("midi")) {
+        whileModal([midi] { midi->click(); },
+                   [](QWidget *dialog) { save(dialog->grab().toImage(), QStringLiteral("midi")); });
+    }
+
+    Q_UNUSED(ctx);
+    window.hide();
+    g_sounds.removeRecursively();
+    return 0;
+}

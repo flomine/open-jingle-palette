@@ -77,8 +77,9 @@ endif()
 
 # --- Application ---------------------------------------------------------------
 if(OJP_BUILD_APP)
-qt_add_executable(openjp WIN32 MACOSX_BUNDLE
-    src/main.cpp
+# The user interface is a library, shared by the application and the
+# documentation screenshot generator.
+add_library(ojp_ui STATIC
     src/ui/AboutDialog.cpp
     src/ui/AboutDialog.h
     src/ui/DisplayPanel.cpp
@@ -98,32 +99,40 @@ qt_add_executable(openjp WIN32 MACOSX_BUNDLE
     src/ui/VuMeter.cpp
     src/ui/VuMeter.h
 )
-qt_add_resources(openjp "resources"
+qt_add_resources(ojp_ui "resources"
     PREFIX "/"
     FILES
         resources/openjp.svg
         resources/time_signal.wav
 )
 file(GLOB_RECURSE OJP_TRANSLATABLE_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.h)
-qt_add_translations(openjp
+qt_add_translations(ojp_ui
     TS_FILES translations/openjp_fr.ts
     SOURCES ${OJP_TRANSLATABLE_SOURCES}
     RESOURCE_PREFIX "/i18n"
     LUPDATE_OPTIONS -no-obsolete)
-target_link_libraries(openjp PRIVATE ojp_core Qt6::Widgets)
-if(WIN32)
-    # Icon and version information of openjp.exe.
-    configure_file(resources/openjp.rc.in ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc @ONLY)
-    target_sources(openjp PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc)
-endif()
+target_link_libraries(ojp_ui PUBLIC ojp_core Qt6::Widgets)
+# Keep the documented name of the target that updates the translation files.
+add_custom_target(openjp_lupdate DEPENDS ojp_ui_lupdate)
 if(RTMIDI_FOUND)
-    target_sources(openjp PRIVATE
+    target_sources(ojp_ui PRIVATE
         src/app/MidiInput.cpp
         src/app/MidiInput.h
         src/ui/MidiDialog.cpp
         src/ui/MidiDialog.h)
-    target_link_libraries(openjp PRIVATE PkgConfig::RTMIDI)
-    target_compile_definitions(openjp PRIVATE OJP_HAVE_MIDI)
+    target_link_libraries(ojp_ui PUBLIC PkgConfig::RTMIDI)
+    target_compile_definitions(ojp_ui PUBLIC OJP_HAVE_MIDI)
+endif()
+if(NOT MSVC)
+    target_compile_options(ojp_ui PRIVATE -Wall -Wextra)
+endif()
+
+qt_add_executable(openjp WIN32 MACOSX_BUNDLE src/main.cpp)
+target_link_libraries(openjp PRIVATE ojp_ui)
+if(WIN32)
+    # Icon and version information of openjp.exe.
+    configure_file(resources/openjp.rc.in ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc @ONLY)
+    target_sources(openjp PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc)
 endif()
 if(NOT MSVC)
     target_compile_options(openjp PRIVATE -Wall -Wextra)
@@ -143,6 +152,14 @@ if(UNIX AND NOT APPLE)
         DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 endif()
 
+endif()
+
+# --- Documentation screenshots ---------------------------------------------------
+option(OJP_BUILD_SCREENSHOTS "Build the generator of the screenshots of the manual" OFF)
+if(OJP_BUILD_APP AND OJP_BUILD_SCREENSHOTS)
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+    qt_add_executable(openjp_screenshots tools/screenshots/main.cpp)
+    target_link_libraries(openjp_screenshots PRIVATE ojp_ui Qt6::Test)
 endif()
 
 # --- Tests -------------------------------------------------------------------

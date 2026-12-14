@@ -150,7 +150,9 @@ void MainWindow::buildUi()
     // Top: display and level meter.
     auto *top = new QHBoxLayout;
     m_display = new DisplayPanel(central);
+    m_display->setObjectName(QStringLiteral("display"));
     m_vu = new VuMeter(central);
+    m_vu->setObjectName(QStringLiteral("meter"));
     m_vu->setFixedWidth(56);
     top->addWidget(m_display, 1);
     top->addWidget(m_vu);
@@ -163,6 +165,7 @@ void MainWindow::buildUi()
     auto *buttonsColumn = new QVBoxLayout;
     buttonsColumn->setSpacing(6);
     m_hotPanel = new QWidget(central);
+    m_hotPanel->setObjectName(QStringLiteral("hotPanel"));
     auto *hotColumn = new QVBoxLayout(m_hotPanel);
     hotColumn->setContentsMargins(0, 0, 0, 0);
     hotColumn->setSpacing(6);
@@ -202,6 +205,7 @@ void MainWindow::buildUi()
     middle->addLayout(buttonsColumn, 1);
 
     m_tabs = new QTabWidget(central);
+    m_tabs->setObjectName(QStringLiteral("sidePanel"));
     m_tabs->setFixedWidth(290);
     m_tabs->addTab(buildPalettesTab(), tr("Palettes"));
     m_tabs->addTab(buildAnnounceTab(), tr("Time"));
@@ -368,6 +372,7 @@ QWidget *MainWindow::buildStreamTab()
 QWidget *MainWindow::buildControlBar()
 {
     auto *bar = new QWidget(this);
+    bar->setObjectName(QStringLiteral("controlBar"));
     auto *layout = new QHBoxLayout(bar);
     layout->setContentsMargins(0, 0, 0, 0);
 
@@ -407,6 +412,7 @@ QWidget *MainWindow::buildControlBar()
     layout->addSpacing(16);
     layout->addWidget(new QLabel(tr("Volume"), bar));
     m_volume = new QSlider(Qt::Horizontal, bar);
+    m_volume->setObjectName(QStringLiteral("volume"));
     m_volume->setRange(0, 100);
     m_volume->setFocusPolicy(Qt::NoFocus);
     m_volume->setMinimumWidth(120);
@@ -432,14 +438,17 @@ QWidget *MainWindow::buildControlBar()
     });
 #ifdef OJP_HAVE_MIDI
     auto *midi = new QPushButton(tr("MIDI"), bar);
+    midi->setObjectName(QStringLiteral("midi"));
     midi->setFocusPolicy(Qt::NoFocus);
     midi->setToolTip(tr("Control the jingles from a MIDI keyboard, pad or console"));
     connect(midi, &QPushButton::clicked, this, &MainWindow::openMidiSettings);
 #endif
     auto *settings = new QPushButton(tr("Settings"), bar);
+    settings->setObjectName(QStringLiteral("settings"));
     settings->setFocusPolicy(Qt::NoFocus);
     connect(settings, &QPushButton::clicked, this, &MainWindow::openSettings);
     auto *about = new QPushButton(tr("About"), bar);
+    about->setObjectName(QStringLiteral("about"));
     about->setFocusPolicy(Qt::NoFocus);
     connect(about, &QPushButton::clicked, this, &MainWindow::showAbout);
     layout->addWidget(stop);
