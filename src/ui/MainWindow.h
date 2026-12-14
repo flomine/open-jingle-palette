@@ -114,6 +114,7 @@ private:
     void editStart(int slot);
     void editEnd(int slot);
     void editOffset(int slot);
+    void editWaveform(int slot);
     void toggleNormalize(int slot);
     // Switches normalisation on for every sound of the current palette, or off
     // if they all have it already.

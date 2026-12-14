@@ -108,6 +108,8 @@ add_library(ojp_ui STATIC
     src/ui/SettingsDialog.h
     src/ui/Theme.cpp
     src/ui/Theme.h
+    src/ui/WaveformDialog.cpp
+    src/ui/WaveformDialog.h
     src/ui/VuMeter.cpp
     src/ui/VuMeter.h
 )

@@ -43,6 +43,25 @@ travaille en pourcentage du niveau d'origine : 100 % vaut 0 dB, 50 % environ −
 
 Les boutons avec un volume propre affichent **dB** (ou **%**), ceux avec des effets **FX**.
 
+## L'éditeur de forme d'onde
+
+**Forme d'onde…** dans le menu du bouton montre la forme du son et permet de tout régler à
+l'œil plutôt qu'en saisissant des secondes :
+
+- les repères de **début** (vert) et de **fin** (rouge) coupent le début et la fin : ce qui
+  est en dehors est assombri. Mettre la fin tout au bout du fichier signifie « jouer
+  jusqu'à la fin » ;
+- le repère de **décalage** (jaune, moitié basse) règle le retard de la première lecture ;
+- les repères de **fondu d'entrée** et de **fondu de sortie** (bleu, moitié haute) règlent
+  les fondus, et la courbe choisie dans *Volume et effets…* est dessinée sur la forme
+  d'onde ;
+- la **molette** zoome autour du pointeur, **Maj + molette** fait défiler, et les boutons
+  sous la forme d'onde zooment, affichent tout le son ou seulement la partie jouée.
+
+*Lecture / Arrêt* joue le bouton sur la sortie principale ; chaque changement s'entend
+tout de suite, et un curseur blanc suit la lecture. *Annuler* remet les valeurs
+précédentes. La forme d'onde n'est disponible que pour les fichiers locaux.
+
 ## Point de départ
 
 **Point de départ…** saute le début du son : un silence, un décompte, une longue

@@ -103,8 +103,8 @@ A show becomes a self-contained project that can be moved to another computer.
 
 Precise control over how each sound starts and ends.
 
-- [ ] **Waveform editor** for each button, with zoom and playback cursor
-- [ ] **Trim:** in and out points (cut the beginning and/or the end)
+- [x] **Waveform editor** for each button, with zoom and playback cursor
+- [x] **Trim:** in and out points (cut the beginning and/or the end)
 - [x] **Offset:** start a little later than the in point, kept separate from the
       trim so that loops still use the trimmed region
 - [x] **Fade in and fade out** per button, with a choice of curve (linear,
@@ -115,7 +115,8 @@ Precise control over how each sound starts and ends.
 - [x] **Loudness normalisation** (EBU R128) per button or for a whole palette, so
       that all sounds start at the same level
 - [x] Pan (left / right)
-- [ ] Preview inside the editor on the pre-listen output (see 1.7)
+- [ ] Preview inside the editor on the pre-listen output (see 1.7; until then the editor
+      plays on the main output)
 
 ---
 

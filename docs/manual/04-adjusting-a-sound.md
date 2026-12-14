@@ -37,6 +37,23 @@ percent of the original level instead: 100 % is 0 dB, 50 % is about −6 dB, up 
 
 Buttons with a volume show **dB** (or **%**), buttons with effects show **FX**.
 
+## The waveform editor
+
+**Waveform…** in the button menu shows the shape of the sound and lets you set
+everything by eye instead of typing seconds:
+
+- the **start** (green) and **end** (red) markers cut the beginning and the end: what is
+  outside is dimmed. Dragging the end to the very end of the file means "play to the end";
+- the **offset** marker (yellow, lower half) sets the delay of the first playback;
+- the **fade in** and **fade out** markers (blue, upper half) set the fades, and the
+  curve chosen in *Volume and effects…* is drawn over the waveform;
+- the mouse **wheel** zooms around the pointer, **Shift + wheel** scrolls, and the buttons
+  under the waveform zoom in or out, show the whole sound or only the part that is played.
+
+*Play / Stop* plays the button on the main output; every change is heard at once, and a
+white cursor follows the playback. *Cancel* puts back the previous values. The waveform
+is only available for local files.
+
 ## Start position
 
 **Start position…** skips the beginning of the sound: silence, a count-in, a long intro.

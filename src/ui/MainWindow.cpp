@@ -9,6 +9,7 @@
 #include "JingleButton.h"
 #include "Settings.h"
 #include "SettingsDialog.h"
+#include "WaveformDialog.h"
 #include "audio/Decoder.h"
 #include "Theme.h"
 #include "VuMeter.h"
@@ -1311,6 +1312,8 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         colors->addAction(tr("No colour"), this, [this, slot] { setColor(slot, QString()); })
             ->setEnabled(!jingle.color.isEmpty());
         menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
+        menu.addAction(tr("Waveform…"), this, [this, slot] { editWaveform(slot); })
+            ->setEnabled(!Decoder::isUrl(jingle.path.toStdString()));
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
         menu.addAction(tr("End position…"), this, [this, slot] { editEnd(slot); });
         menu.addAction(tr("Offset…"), this, [this, slot] { editOffset(slot); });
@@ -1563,6 +1566,31 @@ void MainWindow::editEffects(int slot)
     };
     EffectsDialog dialog(jingleAt(slot), apply, [this, slot] { m_player.press(slot); },
                          m_settings.buttonAppearance().volumeInPercent, this);
+    if (dialog.exec() == QDialog::Accepted)
+        apply(dialog.jingle());
+}
+
+void MainWindow::editWaveform(int slot)
+{
+    const QString paletteId = currentPalette().id;
+    // Like the effects dialog, changes are applied live while the dialog is open.
+    auto apply = [this, slot, paletteId](const Jingle &edited) {
+        if (m_current < 0 || (!Player::isHotSlot(slot) && currentPalette().id != paletteId))
+            return;
+        Jingle &jingle = jingleAt(slot);
+        jingle.startSeconds = edited.startSeconds;
+        jingle.endSeconds = edited.endSeconds;
+        jingle.offsetSeconds = edited.offsetSeconds;
+        jingle.effects.fadeIn = edited.effects.fadeIn;
+        jingle.effects.fadeOut = edited.effects.fadeOut;
+        paletteChanged();
+    };
+    auto position = [this, slot] {
+        const Player::SlotInfo info = m_player.slotInfo(slot);
+        const bool sounding = info.state == Player::SlotState::Playing || info.state == Player::SlotState::Paused;
+        return sounding ? info.position : -1.0;
+    };
+    WaveformDialog dialog(jingleAt(slot), m_analysis, apply, [this, slot] { m_player.press(slot); }, position, this);
     if (dialog.exec() == QDialog::Accepted)
         apply(dialog.jingle());
 }
