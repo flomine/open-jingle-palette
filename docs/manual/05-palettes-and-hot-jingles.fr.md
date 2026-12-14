@@ -6,7 +6,7 @@
 
 ## Les palettes
 
-Une palette est une page de 30 boutons. Créez-en autant que nécessaire : une par
+Une palette est une page de boutons, 5 rangées de 6 par défaut. Créez-en autant que nécessaire : une par
 émission, par spectacle, par acte ou par scène.
 
 ![L'onglet Palettes](images/fr/tab-palettes.png)
@@ -19,6 +19,22 @@ L'onglet **Palettes** du panneau latéral les liste :
 - **Renommer** (ou double-clic sur le nom).
 - **Dupliquer** en fait une copie, par exemple pour préparer une variante d'un spectacle.
 - **Supprimer** demande confirmation, et refuse tant qu'un son de la palette joue.
+
+## Les rangées
+
+Chaque palette a de 1 à 12 rangées. Le cadre **Grille** en bas de l'onglet **Palettes**
+indique la taille et propose **+ rangée**, qui ajoute une rangée en bas, et **− rangée**,
+qui supprime la dernière.
+
+Pour travailler au milieu de la palette, faites un clic droit sur un bouton et utilisez
+son sous-menu **Rangée** : **Insérer une rangée au-dessus**, **Insérer une rangée en
+dessous** ou **Supprimer cette rangée**. Les rangées suivantes suivent le mouvement, et
+les boutons gardent leurs réglages.
+
+Une rangée qui contient au moins un son n'est jamais supprimée : le programme nomme les
+boutons en cause (par exemple « La rangée 4 ne peut pas être supprimée : 2 boutons sont
+affectés (19, 22) »). Videz-les d'abord. La grille ne change pas tant qu'un son de la
+palette joue.
 
 ## Les jingles permanents
 

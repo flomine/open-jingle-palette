@@ -173,6 +173,37 @@ void Palette::setGrid(int newRows, int newColumns)
     columns = newColumns;
 }
 
+bool Palette::insertRow(int at)
+{
+    if (rows >= kMaxRows)
+        return false;
+    at = std::clamp(at, 0, rows);
+    jingles.insert(at * columns, columns, Jingle());
+    ++rows;
+    return true;
+}
+
+bool Palette::removeRow(int row)
+{
+    if (rows <= kMinRows || row < 0 || row >= rows)
+        return false;
+    jingles.remove(row * columns, columns);
+    --rows;
+    return true;
+}
+
+QVector<int> Palette::assignedInRow(int row) const
+{
+    QVector<int> found;
+    if (row < 0 || row >= rows)
+        return found;
+    for (int column = 0; column < columns; ++column) {
+        if (!jingles[row * columns + column].isEmpty())
+            found.append(row * columns + column);
+    }
+    return found;
+}
+
 Palette Palette::create(const QString &name)
 {
     Palette palette;

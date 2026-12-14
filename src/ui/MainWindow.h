@@ -71,6 +71,11 @@ private:
     void renamePalette();
     void duplicatePalette();
     void deletePalette();
+    // Rows of the current palette. Nothing changes while one of its sounds is on air.
+    void insertRow(int at);
+    void deleteRow(int row);
+    bool gridChangeAllowed();
+    void updateGridInfo();
     void importPalettes();
     void exportPalettes();
 
@@ -136,6 +141,9 @@ private:
     QVBoxLayout *m_buttonsColumn = nullptr;
     int m_hotRows = 1;
     QTabWidget *m_tabs = nullptr;
+    QLabel *m_gridInfo = nullptr;
+    QPushButton *m_addRow = nullptr;
+    QPushButton *m_removeRow = nullptr;
     QListWidget *m_paletteList = nullptr;
     QPushButton *m_autoMix = nullptr;
     QPushButton *m_autoRepeat = nullptr;

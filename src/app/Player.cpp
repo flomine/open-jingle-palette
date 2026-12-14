@@ -224,12 +224,14 @@ void Player::syncPalette()
     for (int i = 0; i < kHotSlots; ++i)
         sync(kFirstHotSlot + i);
 
-    // Free the sounds of other palettes once they are silent.
+    // Free the sounds of other palettes once they are silent, and those of
+    // buttons that left the current palette (a row was deleted).
     const QString currentPrefix = kJinglePrefix + m_palette.id + QLatin1Char(':');
     QStringList unused;
     for (auto it = m_entries.cbegin(); it != m_entries.cend(); ++it) {
-        if (it.key().startsWith(kJinglePrefix) && !it.key().startsWith(currentPrefix)
-            && !(it->voice && it->voice->isActive()))
+        if (!it.key().startsWith(kJinglePrefix) || (it->voice && it->voice->isActive()))
+            continue;
+        if (!it.key().startsWith(currentPrefix) || it.key().mid(currentPrefix.size()).toInt() >= m_palette.size())
             unused.append(it.key());
     }
     for (const QString &key : unused)

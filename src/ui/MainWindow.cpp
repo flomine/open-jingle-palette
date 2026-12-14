@@ -29,10 +29,12 @@
 #include <QFileInfo>
 #include <QFrame>
 #include <QGridLayout>
+#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
+#include <QLocale>
 #include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
@@ -252,6 +254,22 @@ QWidget *MainWindow::buildPalettesTab()
         &MainWindow::importPalettes);
     add(tr("Export…"), tr("Save all palettes to a backup file"), 2, 1, &MainWindow::exportPalettes);
     layout->addLayout(actions);
+
+    auto *grid = new QGroupBox(tr("Grid"), page);
+    auto *gridLayout = new QHBoxLayout(grid);
+    m_gridInfo = new QLabel(grid);
+    gridLayout->addWidget(m_gridInfo, 1);
+    m_addRow = new QPushButton(tr("+ row"), grid);
+    m_addRow->setToolTip(tr("Add a row at the bottom of the palette"));
+    m_removeRow = new QPushButton(tr("− row"), grid);
+    m_removeRow->setToolTip(tr("Delete the last row of the palette (it must be empty)"));
+    for (QPushButton *b : {m_addRow, m_removeRow}) {
+        b->setFocusPolicy(Qt::NoFocus);
+        gridLayout->addWidget(b);
+    }
+    connect(m_addRow, &QPushButton::clicked, this, [this] { insertRow(currentPalette().rows); });
+    connect(m_removeRow, &QPushButton::clicked, this, [this] { deleteRow(currentPalette().rows - 1); });
+    layout->addWidget(grid);
     return page;
 }
 
@@ -607,6 +625,7 @@ void MainWindow::selectPalette(int index)
     buildGrid(currentPalette().rows, currentPalette().columns);
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
+    updateGridInfo();
     onTick();
 }
 
@@ -622,6 +641,7 @@ void MainWindow::paletteChanged()
 {
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
+    updateGridInfo();
     scheduleSave();
     onTick();
 }
@@ -910,7 +930,77 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
             path->setEnabled(false);
         }
     }
+    if (!Player::isHotSlot(slot)) {
+        const int row = slot / currentPalette().columns;
+        menu.addSeparator();
+        QMenu *grid = menu.addMenu(tr("Row %1").arg(row + 1));
+        grid->addAction(tr("Insert a row above"), this, [this, row] { insertRow(row); });
+        grid->addAction(tr("Insert a row below"), this, [this, row] { insertRow(row + 1); });
+        grid->addAction(tr("Delete this row"), this, [this, row] { deleteRow(row); });
+    }
     menu.exec(globalPos);
+}
+
+bool MainWindow::gridChangeAllowed()
+{
+    for (int slot = 0; slot < currentPalette().size(); ++slot) {
+        if (m_player.isSlotActive(slot)) {
+            QMessageBox::information(this, windowTitle(),
+                                     tr("The grid cannot change while jingles of this palette are on air."));
+            return false;
+        }
+    }
+    return true;
+}
+
+void MainWindow::updateGridInfo()
+{
+    if (m_current < 0)
+        return;
+    const Palette &palette = currentPalette();
+    m_gridInfo->setText(tr("%1 rows × %2 columns").arg(palette.rows).arg(palette.columns));
+    m_addRow->setEnabled(palette.rows < Palette::kMaxRows);
+    m_removeRow->setEnabled(palette.rows > Palette::kMinRows);
+}
+
+void MainWindow::insertRow(int at)
+{
+    if (currentPalette().rows >= Palette::kMaxRows) {
+        showMessage(tr("A palette has at most %1 rows.").arg(Palette::kMaxRows));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    currentPalette().insertRow(at);
+    buildGrid(currentPalette().rows, currentPalette().columns);
+    paletteChanged();
+}
+
+void MainWindow::deleteRow(int row)
+{
+    Palette &palette = currentPalette();
+    if (palette.rows <= Palette::kMinRows) {
+        showMessage(tr("A palette has at least one row."));
+        return;
+    }
+    // A row holding sounds is never deleted.
+    const QVector<int> assigned = palette.assignedInRow(row);
+    if (!assigned.isEmpty()) {
+        QStringList numbers;
+        for (int slot : assigned)
+            numbers << QString::number(slot + 1);
+        QMessageBox::information(this, windowTitle(),
+                                 tr("Row %1 cannot be deleted: %n button(s) assigned (%2).", nullptr,
+                                    static_cast<int>(assigned.size()))
+                                     .arg(row + 1)
+                                     .arg(QLocale().createSeparatedList(numbers)));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    palette.removeRow(row);
+    buildGrid(palette.rows, palette.columns);
+    paletteChanged();
 }
 
 void MainWindow::assignFile(int slot)

@@ -57,9 +57,9 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 
 ### Grille réglable
 
-- [ ] Nombre de rangées par palette, de 1 à 12, avec des boutons **+ rangée** et
+- [x] Nombre de rangées par palette, de 1 à 12, avec des boutons **+ rangée** et
       **− rangée** et les mêmes commandes dans le menu du clic droit de la grille
-- [ ] Insérer ou supprimer une rangée à n'importe quelle position ; les rangées
+- [x] Insérer ou supprimer une rangée à n'importe quelle position ; les rangées
       suivantes se décalent avec elle
 - [ ] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
       les petits portables

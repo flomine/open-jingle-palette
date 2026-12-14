@@ -65,6 +65,42 @@ private slots:
         QCOMPARE(p.columns, Palette::kMinColumns);
     }
 
+    void rowInsertAndRemove()
+    {
+        Palette p = Palette::create(QStringLiteral("Rows"));
+        p.jingles[0].path = QStringLiteral("/first.wav");   // row 0
+        p.jingles[19].path = QStringLiteral("/fourth.wav"); // row 3, column 1
+        p.jingles[21].path = QStringLiteral("/fourth2.wav"); // row 3, column 3
+        QCOMPARE(p.assignedInRow(3), (QVector<int>{19, 21}));
+        QVERIFY(p.assignedInRow(1).isEmpty());
+        QVERIFY(p.assignedInRow(9).isEmpty());
+
+        // The following rows move down.
+        QVERIFY(p.insertRow(1));
+        QCOMPARE(p.rows, 6);
+        QCOMPARE(p.jingles.size(), 36);
+        QCOMPARE(p.jingles[0].path, QStringLiteral("/first.wav"));
+        QVERIFY(p.assignedInRow(1).isEmpty());
+        QCOMPARE(p.jingles[4 * 6 + 1].path, QStringLiteral("/fourth.wav"));
+
+        // Insert at the bottom, then remove the empty row again.
+        QVERIFY(p.insertRow(p.rows));
+        QCOMPARE(p.rows, 7);
+        QVERIFY(p.removeRow(1));
+        QCOMPARE(p.rows, 6);
+        QCOMPARE(p.jingles[3 * 6 + 1].path, QStringLiteral("/fourth.wav"));
+        QCOMPARE(p.jingles[3 * 6 + 3].path, QStringLiteral("/fourth2.wav"));
+
+        // Limits.
+        while (p.rows < Palette::kMaxRows)
+            QVERIFY(p.insertRow(0));
+        QVERIFY(!p.insertRow(0));
+        while (p.rows > Palette::kMinRows)
+            QVERIFY(p.removeRow(p.rows - 1));
+        QVERIFY(!p.removeRow(0));
+        QCOMPARE(p.jingles.size(), p.columns);
+    }
+
     void gridRoundTripAndOldFiles()
     {
         Library library;

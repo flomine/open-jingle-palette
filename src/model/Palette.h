@@ -76,6 +76,14 @@ struct Palette {
     // Changes the grid; every button keeps its row and column. Buttons
     // outside the new grid are dropped.
     void setGrid(int newRows, int newColumns);
+    // Inserts an empty row so that it becomes row `at` (0..rows); the rows
+    // from `at` on move down. False if the grid is already at its maximum.
+    bool insertRow(int at);
+    // Removes a row, whatever it holds; the following rows move up. False if
+    // there is only one row left.
+    bool removeRow(int row);
+    // Numbers (from 0) of the buttons of a row that have a sound.
+    QVector<int> assignedInRow(int row) const;
 
     static Palette create(const QString &name);
     QJsonObject toJson() const;

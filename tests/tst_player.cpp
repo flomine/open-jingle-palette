@@ -236,6 +236,23 @@ private slots:
         QCOMPARE(player.slotInfo(0).state, Player::SlotState::Playing);
     }
 
+    void rowRemovedMovesSounds()
+    {
+        Player player;
+        player.startAudio(QString());
+        Palette palette = Palette::create(QStringLiteral("Rows"));
+        palette.jingles[24].path = m_long; // row 4, first column
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(24).state == Player::SlotState::Ready; }));
+        // Deleting the empty first row moves the button to number 18.
+        QVERIFY(palette.removeRow(0));
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(18).state == Player::SlotState::Ready; }));
+        QCOMPARE(player.slotInfo(24).state, Player::SlotState::Empty);
+        QVERIFY(!player.isValidSlot(24));
+        QVERIFY(player.isValidSlot(23));
+    }
+
     void timeAnnounce()
     {
         Player player;

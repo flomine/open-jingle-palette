@@ -4,7 +4,7 @@ English | [Français](05-palettes-and-hot-jingles.fr.md) · [Contents](README.md
 
 ## Palettes
 
-A palette is a page of 30 buttons. Use as many as you need: one per programme, per
+A palette is a page of buttons, 5 rows of 6 by default. Use as many as you need: one per programme, per
 show, per act or per scene.
 
 ![The Palettes tab](images/en/tab-palettes.png)
@@ -17,6 +17,20 @@ The **Palettes** tab of the side panel lists them:
 - **Rename** (or double-click the name).
 - **Duplicate** makes a copy, for example to prepare a variant of a show.
 - **Delete** asks for confirmation, and refuses while a sound of the palette is playing.
+
+## Rows
+
+Each palette has from 1 to 12 rows. The **Grid** box at the bottom of the **Palettes**
+tab shows the size and has **+ row**, which adds a row at the bottom, and **− row**,
+which deletes the last one.
+
+To work in the middle of the palette, right-click a button and use its **Row** submenu:
+**Insert a row above**, **Insert a row below** or **Delete this row**. The following
+rows move with it, and the buttons keep their settings.
+
+A row that holds at least one sound is never deleted: the program names the buttons in
+the way (for example "Row 4 cannot be deleted: 2 buttons assigned (19, 22)"). Clear them
+first. The grid does not change while a sound of the palette is playing.
 
 ## Hot jingles
 
