@@ -7,6 +7,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QUrl>
 
 using namespace ojp;
 
@@ -290,7 +291,7 @@ private slots:
     {
         Player player;
         player.startAudio(QString());
-        player.playStream(QStringLiteral("file://") + m_long);
+        player.playStream(QUrl::fromLocalFile(m_long).toString());
         QVERIFY(waitFor([&] { return player.streamState() == Player::StreamState::Playing; }, 5000));
         player.stopStream();
         QCOMPARE(player.streamState(), Player::StreamState::Stopped);

@@ -81,14 +81,33 @@ bool Decoder::open(const std::string &source, int outputRate, std::string *error
     m_format->interrupt_callback.callback = &Decoder::interruptCallback;
     m_format->interrupt_callback.opaque = this;
 
+    // FFmpeg's file protocol does not understand "file:///C:/..." on Windows:
+    // open file URLs as plain paths.
+    std::string location = source;
+    if (location.rfind("file://", 0) == 0) {
+        std::string path;
+        for (size_t i = 7; i < location.size(); ++i) {
+            if (location[i] == '%' && i + 2 < location.size() && std::isxdigit(static_cast<unsigned char>(location[i + 1]))
+                && std::isxdigit(static_cast<unsigned char>(location[i + 2]))) {
+                path += static_cast<char>(std::stoi(location.substr(i + 1, 2), nullptr, 16));
+                i += 2;
+            } else {
+                path += location[i];
+            }
+        }
+        if (path.size() > 2 && path[0] == '/' && path[2] == ':')
+            path.erase(0, 1); // "/C:/..." -> "C:/..."
+        location = path;
+    }
+
     AVDictionary *options = nullptr;
-    if (isUrl(source)) {
+    if (isUrl(location)) {
         // Do not hang forever on a dead server, and follow Icecast/Shoutcast servers.
         av_dict_set(&options, "rw_timeout", "10000000", 0);
         av_dict_set(&options, "reconnect", "1", 0);
         av_dict_set(&options, "user_agent", "OpenJinglePalette", 0);
     }
-    int ret = avformat_open_input(&m_format, source.c_str(), nullptr, &options);
+    int ret = avformat_open_input(&m_format, location.c_str(), nullptr, &options);
     av_dict_free(&options);
     if (ret < 0) {
         m_format = nullptr; // freed by avformat_open_input on failure

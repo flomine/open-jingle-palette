@@ -50,17 +50,16 @@ QString findCaseInsensitive(const QString &baseDir, const QString &relative)
             current = QFileInfo(current).absolutePath();
             continue;
         }
-        const QString direct = QDir(current).filePath(part);
-        if (QFileInfo::exists(direct)) {
-            current = direct;
-            continue;
-        }
+        // Always take the name as written on disk, even on file systems that
+        // ignore letter case (Windows), so that paths are stable.
         const bool last = i == parts.size() - 1;
         const QStringList entries =
             QDir(current).entryList(last ? (QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot)
                                          : (QDir::Dirs | QDir::NoDotAndDotDot));
-        auto it = std::find_if(entries.begin(), entries.end(),
-                               [&](const QString &e) { return e.compare(part, Qt::CaseInsensitive) == 0; });
+        auto it = std::find(entries.begin(), entries.end(), part);
+        if (it == entries.end())
+            it = std::find_if(entries.begin(), entries.end(),
+                              [&](const QString &e) { return e.compare(part, Qt::CaseInsensitive) == 0; });
         if (it == entries.end())
             return {};
         current = QDir(current).filePath(*it);
