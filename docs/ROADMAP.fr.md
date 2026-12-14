@@ -98,7 +98,7 @@ Un spectacle devient un projet autonome, qu'on peut déplacer sur un autre ordin
       avec des chemins relatifs à ce dossier, donc tout le projet peut être déplacé (clé
       USB, autre PC, autre système d'exploitation)
 - [x] Liste des projets récents ; ouverture du dernier projet au démarrage
-- [ ] **Relocalisation des fichiers manquants :** une fenêtre liste les sons introuvables
+- [x] **Relocalisation des fichiers manquants :** une fenêtre liste les sons introuvables
       et les cherche dans un dossier choisi, par nom, puis par taille et empreinte du
       contenu pour distinguer les fichiers homonymes ; un seul choix peut relocaliser
       tous les fichiers d'un dossier déplacé

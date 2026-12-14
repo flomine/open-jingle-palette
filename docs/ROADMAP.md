@@ -89,7 +89,7 @@ A show becomes a self-contained project that can be moved to another computer.
       relative to it, so the whole project can move (USB stick, another PC, another
       operating system)
 - [x] Recent projects list; open the last project at start-up
-- [ ] **Relink missing files:** a window lists the sounds that cannot be found and
+- [x] **Relink missing files:** a window lists the sounds that cannot be found and
       searches a chosen folder for them, by name, then by size and content
       fingerprint to tell apart files with the same name; one choice can relink all
       the files of a moved folder at once

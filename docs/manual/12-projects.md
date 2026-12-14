@@ -35,6 +35,25 @@ again.
 Sounds outside the sound folder keep their full path, and so do web streams. Choose
 another folder with **Choose…**, or **None** to save every path in full.
 
+## Missing sounds
+
+When a sound file has been moved, renamed or deleted, its button shows an error. The
+**Missing sounds…** button of the Project tab lists every sound that cannot be found,
+once, with the buttons that use it. The program also tells you when you open a project
+with missing sounds.
+
+- **Search a folder…** looks for the sounds in a folder and its subfolders. It matches
+  the file name first (the case does not matter, so it also works when a project comes
+  from Windows). If several files have the same name, it keeps the one with the same size
+  and content as the original, using the fingerprint saved with the project. If a file
+  has been renamed, it finds it by its size and content.
+- **Locate…** (or a double-click on a line) lets you choose the file of one sound. If the
+  file has the same name, the program takes it that the whole folder moved and relinks the
+  other sounds that were in that folder, as long as they are there.
+
+If several files have the same name and nothing tells them apart, the program does not
+guess: use **Locate…**. Nothing changes until you click **Relink**.
+
 ## What a project holds
 
 - all the palettes, with the size of their grid, and the hot jingles;

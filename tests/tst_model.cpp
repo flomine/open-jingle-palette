@@ -7,6 +7,7 @@
 #include "model/MidiMap.h"
 #include "model/Palette.h"
 #include "model/Project.h"
+#include "model/Relink.h"
 
 #include <cmath>
 #include <QDir>
@@ -297,6 +298,83 @@ private slots:
         QCOMPARE(reopened.library.palettes[0].jingles[0].path, a);
         QCOMPARE(reopened.library.palettes[0].jingles[0].fingerprint, Project::fingerprint(a));
         QVERIFY(!reopened.load(dir.filePath(QStringLiteral("none.ojp")), &error));
+    }
+
+    void relinkMissingSounds()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto write = [&](const QString &relative, const QByteArray &content) {
+            const QString path = dir.filePath(relative);
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            QFile file(path);
+            const bool opened = file.open(QIODevice::WriteOnly);
+            file.write(content);
+            return opened ? path : QString();
+        };
+        const QByteArray one(5000, '1');
+        const QByteArray two(7000, '2');
+        const QString door1 = write(QStringLiteral("new/take1/door.wav"), one);
+        const QString door2 = write(QStringLiteral("new/take2/door.wav"), two);
+        const QString renamed = write(QStringLiteral("new/other/storm-final.wav"), QByteArray(3000, '3'));
+        const QString unique = write(QStringLiteral("new/music/theme.mp3"), QByteArray(1000, '4'));
+        QVERIFY(!door1.isEmpty() && !door2.isEmpty() && !renamed.isEmpty() && !unique.isEmpty());
+
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("Act 1")));
+        auto &jingles = project.library.palettes[0].jingles;
+        // Written on another computer, one file per case.
+        jingles[0].path = QStringLiteral("/old/door.wav"); // two files share the name
+        jingles[0].fingerprint = Project::fingerprint(door2);
+        jingles[1].path = QStringLiteral("C:\\Sounds\\storm.wav"); // renamed, Windows path
+        jingles[1].fingerprint = Project::fingerprint(renamed);
+        jingles[2].path = QStringLiteral("/old/THEME.mp3"); // unique name, other case
+        jingles[3].path = QStringLiteral("/old/gone.wav");  // nowhere
+        jingles[4].path = renamed;                          // present: not missing
+        jingles[5].path = QStringLiteral("http://x.org/live"); // not a file
+        project.library.hot.jingles[0].path = QStringLiteral("/old/door.wav"); // used twice
+
+        const QVector<MissingSound> missing = findMissingSounds(project);
+        QCOMPARE(missing.size(), 4);
+        QCOMPARE(missing[0].path, QStringLiteral("/old/door.wav"));
+        QCOMPARE(missing[0].usedBy, (QStringList{QStringLiteral("Act 1, 1"), QStringLiteral("H1")}));
+
+        const auto found = searchFolder(missing, dir.filePath(QStringLiteral("new")));
+        QCOMPARE(found[QStringLiteral("/old/door.wav")].found, door2); // told apart by content
+        QCOMPARE(found[QStringLiteral("C:\\Sounds\\storm.wav")].found, renamed);
+        QVERIFY(found[QStringLiteral("C:\\Sounds\\storm.wav")].byContent);
+        QCOMPARE(found[QStringLiteral("/old/THEME.mp3")].found, unique);
+        QVERIFY(found[QStringLiteral("/old/gone.wav")].found.isEmpty());
+
+        // Without a fingerprint, two files with the same name are not guessed.
+        MissingSound plain{QStringLiteral("/old/door.wav"), QString(), {}};
+        const auto ambiguous = searchFolder({plain}, dir.filePath(QStringLiteral("new")));
+        QVERIFY(ambiguous[plain.path].found.isEmpty());
+        QCOMPARE(ambiguous[plain.path].alternatives.size(), 2);
+
+        // The changes apply to every button that used the old path.
+        QHash<QString, QString> changes;
+        for (auto it = found.cbegin(); it != found.cend(); ++it)
+            changes.insert(it.key(), it.value().found);
+        QCOMPARE(applyRelinks(project, changes), 4); // 3 relinked buttons + the hot one
+        QCOMPARE(jingles[0].path, door2);
+        QCOMPARE(project.library.hot.jingles[0].path, door2);
+        QCOMPARE(jingles[3].path, QStringLiteral("/old/gone.wav"));
+        QCOMPARE(findMissingSounds(project).size(), 1);
+    }
+
+    void relinkMovedFolder()
+    {
+        QCOMPARE(remapPath(QStringLiteral("/old/Show/Sounds/a/b.wav"), QStringLiteral("/old/Show/Sounds"),
+                           QStringLiteral("/usb/Sounds")),
+                 QStringLiteral("/usb/Sounds/a/b.wav"));
+        QCOMPARE(remapPath(QStringLiteral("D:\\Show\\a.wav"), QStringLiteral("D:\\Show"), QStringLiteral("/mnt/show")),
+                 QStringLiteral("/mnt/show/a.wav"));
+        QVERIFY(remapPath(QStringLiteral("/other/a.wav"), QStringLiteral("/old"), QStringLiteral("/new")).isEmpty());
+        QVERIFY(remapPath(QStringLiteral("/older/a.wav"), QStringLiteral("/old"), QStringLiteral("/new")).isEmpty());
+        QCOMPARE(folderOf(QStringLiteral("C:\\Sounds\\a.wav")), QStringLiteral("C:\\Sounds"));
+        QCOMPARE(nameOf(QStringLiteral("/x/y/z.wav")), QStringLiteral("z.wav"));
+        QCOMPARE(nameOf(QStringLiteral("z.wav")), QStringLiteral("z.wav"));
     }
 
     void gridRoundTripAndOldFiles()

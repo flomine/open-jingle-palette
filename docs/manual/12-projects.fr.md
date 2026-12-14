@@ -39,6 +39,27 @@ Les sons hors du dossier des sons gardent leur chemin complet, comme les flux we
 Choisissez un autre dossier avec **Choisir…**, ou **Aucun** pour enregistrer tous les
 chemins en entier.
 
+## Les sons manquants
+
+Quand un fichier son a été déplacé, renommé ou supprimé, son bouton affiche une erreur. Le
+bouton **Sons manquants…** de l'onglet Projet liste chaque son introuvable, une seule
+fois, avec les boutons qui l'utilisent. Le programme vous prévient aussi quand vous
+ouvrez un projet dont des sons manquent.
+
+- **Chercher dans un dossier…** cherche les sons dans un dossier et ses sous-dossiers. Il
+  compare d'abord le nom du fichier (sans tenir compte des majuscules, donc cela marche
+  aussi pour un projet venu de Windows). Si plusieurs fichiers portent le même nom, il
+  garde celui qui a la même taille et le même contenu que l'original, grâce à l'empreinte
+  enregistrée avec le projet. Si un fichier a été renommé, il le retrouve par sa taille et
+  son contenu.
+- **Désigner…** (ou un double-clic sur une ligne) permet de choisir le fichier d'un son. Si
+  le fichier porte le même nom, le programme considère que tout le dossier a bougé et
+  relocalise les autres sons qui s'y trouvaient, du moment qu'ils y sont.
+
+Si plusieurs fichiers portent le même nom et que rien ne permet de les distinguer, le
+programme ne devine pas : utilisez **Désigner…**. Rien ne change avant de cliquer sur
+**Relocaliser**.
+
 ## Ce que contient un projet
 
 - toutes les palettes, avec la taille de leur grille, et les jingles permanents ;

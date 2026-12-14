@@ -67,6 +67,8 @@ private:
     void saveProjectAs();
     void closeProject();
     void chooseSoundRoot(bool none);
+    // Lists the sounds that cannot be found and helps to find them again.
+    void relinkMissing();
     void updateProjectWidgets();
     // Stops here, with a message, if a sound is playing.
     bool refuseIfAnyOnAir();

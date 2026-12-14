@@ -16,6 +16,7 @@
 
 #ifdef OJP_HAVE_MIDI
 #include "MidiDialog.h"
+#include "RelinkDialog.h"
 #include "app/MidiInput.h"
 #endif
 
@@ -340,6 +341,12 @@ QWidget *MainWindow::buildProjectTab()
     rootButtons->addWidget(m_noSoundRoot);
     rootLayout->addLayout(rootButtons);
     layout->addWidget(root);
+
+    auto *missing = new QPushButton(tr("Missing sounds…"), page);
+    missing->setToolTip(tr("List the sounds that cannot be found and find them again"));
+    missing->setFocusPolicy(Qt::NoFocus);
+    connect(missing, &QPushButton::clicked, this, &MainWindow::relinkMissing);
+    layout->addWidget(missing);
 
     layout->addWidget(new QLabel(tr("Recent projects"), page));
     m_recentProjects = new QListWidget(page);
@@ -721,6 +728,11 @@ bool MainWindow::openProject(const QString &file)
     m_settings.addRecentProject(m_project.fileName);
     m_settings.setLastFolder(QFileInfo(file).absolutePath());
     showProject();
+    const int missing = static_cast<int>(findMissingSounds(m_project).size());
+    if (missing > 0)
+        showMessage(tr("%n sound(s) of this project cannot be found. See “Missing sounds…” in the Project tab.", nullptr,
+                       missing),
+                    15000);
     return true;
 }
 
@@ -799,6 +811,25 @@ void MainWindow::closeProject()
     m_settings.setLastProject(QString());
     loadDefaultWorkspace();
     showProject();
+}
+
+void MainWindow::relinkMissing()
+{
+    const QVector<MissingSound> missing = findMissingSounds(m_project);
+    if (missing.isEmpty()) {
+        QMessageBox::information(this, windowTitle(), tr("All the sounds of the project were found."));
+        return;
+    }
+    // Start where the project is, or where its sounds are expected.
+    const QString start = !m_project.soundRoot.isEmpty() ? m_project.soundRoot
+                          : !m_project.fileName.isEmpty() ? QFileInfo(m_project.fileName).absolutePath()
+                                                          : m_settings.lastFolder();
+    RelinkDialog dialog(missing, start, this);
+    if (dialog.exec() != QDialog::Accepted || dialog.changes().isEmpty())
+        return;
+    const int count = applyRelinks(m_project, dialog.changes());
+    paletteChanged();
+    showMessage(tr("%n button(s) relinked.", nullptr, count));
 }
 
 void MainWindow::chooseSoundRoot(bool none)
