@@ -61,7 +61,7 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       **− rangée** et les mêmes commandes dans le menu du clic droit de la grille
 - [x] Insérer ou supprimer une rangée à n'importe quelle position ; les rangées
       suivantes se décalent avec elle
-- [ ] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
+- [x] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
       les petits portables
 - [ ] **Sécurité :** une rangée ou une colonne qui contient au moins un son affecté ne
       peut pas être supprimée. Le programme indique les boutons concernés (« Rangée 4 :

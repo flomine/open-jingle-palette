@@ -84,6 +84,11 @@ struct Palette {
     bool removeRow(int row);
     // Numbers (from 0) of the buttons of a row that have a sound.
     QVector<int> assignedInRow(int row) const;
+    // The same for columns: the columns from `at` on move to the right, and
+    // there are from kMinColumns to kMaxColumns of them.
+    bool insertColumn(int at);
+    bool removeColumn(int column);
+    QVector<int> assignedInColumn(int column) const;
 
     static Palette create(const QString &name);
     QJsonObject toJson() const;

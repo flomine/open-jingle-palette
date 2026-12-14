@@ -20,21 +20,24 @@ L'onglet **Palettes** du panneau latéral les liste :
 - **Dupliquer** en fait une copie, par exemple pour préparer une variante d'un spectacle.
 - **Supprimer** demande confirmation, et refuse tant qu'un son de la palette joue.
 
-## Les rangées
+## Les rangées et les colonnes
 
-Chaque palette a de 1 à 12 rangées. Le cadre **Grille** en bas de l'onglet **Palettes**
-indique la taille et propose **+ rangée**, qui ajoute une rangée en bas, et **− rangée**,
-qui supprime la dernière.
+Chaque palette a de 1 à 12 rangées et de 3 à 10 colonnes, par exemple 4 colonnes sur un
+petit écran tactile. Le cadre **Grille** en bas de l'onglet **Palettes** indique la
+taille. **+ rangée** et **+ colonne** en ajoutent une en bas ou à droite ; **− rangée** et
+**− colonne** suppriment la dernière.
 
 Pour travailler au milieu de la palette, faites un clic droit sur un bouton et utilisez
-son sous-menu **Rangée** : **Insérer une rangée au-dessus**, **Insérer une rangée en
-dessous** ou **Supprimer cette rangée**. Les rangées suivantes suivent le mouvement, et
-les boutons gardent leurs réglages.
+son sous-menu **Rangée** ou **Colonne** : insérer avant ou après, ou supprimer. Les
+rangées ou colonnes suivantes suivent le mouvement, et les boutons gardent leurs réglages.
 
-Une rangée qui contient au moins un son n'est jamais supprimée : le programme nomme les
-boutons en cause (par exemple « La rangée 4 ne peut pas être supprimée : 2 boutons sont
-affectés (19, 22) »). Videz-les d'abord. La grille ne change pas tant qu'un son de la
-palette joue.
+Une rangée ou une colonne qui contient au moins un son n'est jamais supprimée : le
+programme nomme les boutons en cause (par exemple « La rangée 4 ne peut pas être
+supprimée : 2 boutons sont affectés (19, 22) »). Videz-les d'abord. La grille ne change
+pas tant qu'un son de la palette joue.
+
+Les boutons sont numérotés rangée par rangée : insérer ou supprimer une rangée ou une
+colonne change le numéro des boutons suivants, ce qui compte pour les assignations MIDI.
 
 ## Les jingles permanents
 

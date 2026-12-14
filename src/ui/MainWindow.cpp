@@ -56,6 +56,15 @@ namespace {
 
 constexpr int kHotColumns = Library::kHotColumns;
 
+// "19, 22 and 25" for buttons given by slot (numbers shown start at 1).
+QString buttonNumbers(const QVector<int> &buttons)
+{
+    QStringList numbers;
+    for (int slot : buttons)
+        numbers << QString::number(slot + 1);
+    return QLocale().createSeparatedList(numbers);
+}
+
 QString audioFileFilter()
 {
     return QCoreApplication::translate("ojp::MainWindow", "Audio files")
@@ -256,19 +265,27 @@ QWidget *MainWindow::buildPalettesTab()
     layout->addLayout(actions);
 
     auto *grid = new QGroupBox(tr("Grid"), page);
-    auto *gridLayout = new QHBoxLayout(grid);
+    auto *gridLayout = new QGridLayout(grid);
     m_gridInfo = new QLabel(grid);
-    gridLayout->addWidget(m_gridInfo, 1);
+    gridLayout->addWidget(m_gridInfo, 0, 0, 1, 2);
     m_addRow = new QPushButton(tr("+ row"), grid);
     m_addRow->setToolTip(tr("Add a row at the bottom of the palette"));
     m_removeRow = new QPushButton(tr("− row"), grid);
     m_removeRow->setToolTip(tr("Delete the last row of the palette (it must be empty)"));
-    for (QPushButton *b : {m_addRow, m_removeRow}) {
+    m_addColumn = new QPushButton(tr("+ column"), grid);
+    m_addColumn->setToolTip(tr("Add a column on the right of the palette"));
+    m_removeColumn = new QPushButton(tr("− column"), grid);
+    m_removeColumn->setToolTip(tr("Delete the last column of the palette (it must be empty)"));
+    int index = 0;
+    for (QPushButton *b : {m_addRow, m_removeRow, m_addColumn, m_removeColumn}) {
         b->setFocusPolicy(Qt::NoFocus);
-        gridLayout->addWidget(b);
+        gridLayout->addWidget(b, 1 + index / 2, index % 2);
+        ++index;
     }
     connect(m_addRow, &QPushButton::clicked, this, [this] { insertRow(currentPalette().rows); });
     connect(m_removeRow, &QPushButton::clicked, this, [this] { deleteRow(currentPalette().rows - 1); });
+    connect(m_addColumn, &QPushButton::clicked, this, [this] { insertColumn(currentPalette().columns); });
+    connect(m_removeColumn, &QPushButton::clicked, this, [this] { deleteColumn(currentPalette().columns - 1); });
     layout->addWidget(grid);
     return page;
 }
@@ -937,6 +954,12 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         grid->addAction(tr("Insert a row above"), this, [this, row] { insertRow(row); });
         grid->addAction(tr("Insert a row below"), this, [this, row] { insertRow(row + 1); });
         grid->addAction(tr("Delete this row"), this, [this, row] { deleteRow(row); });
+        const int column = slot % currentPalette().columns;
+        QMenu *columnMenu = menu.addMenu(tr("Column %1").arg(column + 1));
+        columnMenu->addAction(tr("Insert a column on the left"), this, [this, column] { insertColumn(column); });
+        columnMenu->addAction(tr("Insert a column on the right"), this,
+                              [this, column] { insertColumn(column + 1); });
+        columnMenu->addAction(tr("Delete this column"), this, [this, column] { deleteColumn(column); });
     }
     menu.exec(globalPos);
 }
@@ -961,6 +984,8 @@ void MainWindow::updateGridInfo()
     m_gridInfo->setText(tr("%1 rows × %2 columns").arg(palette.rows).arg(palette.columns));
     m_addRow->setEnabled(palette.rows < Palette::kMaxRows);
     m_removeRow->setEnabled(palette.rows > Palette::kMinRows);
+    m_addColumn->setEnabled(palette.columns < Palette::kMaxColumns);
+    m_removeColumn->setEnabled(palette.columns > Palette::kMinColumns);
 }
 
 void MainWindow::insertRow(int at)
@@ -986,19 +1011,52 @@ void MainWindow::deleteRow(int row)
     // A row holding sounds is never deleted.
     const QVector<int> assigned = palette.assignedInRow(row);
     if (!assigned.isEmpty()) {
-        QStringList numbers;
-        for (int slot : assigned)
-            numbers << QString::number(slot + 1);
         QMessageBox::information(this, windowTitle(),
                                  tr("Row %1 cannot be deleted: %n button(s) assigned (%2).", nullptr,
                                     static_cast<int>(assigned.size()))
                                      .arg(row + 1)
-                                     .arg(QLocale().createSeparatedList(numbers)));
+                                     .arg(buttonNumbers(assigned)));
         return;
     }
     if (!gridChangeAllowed())
         return;
     palette.removeRow(row);
+    buildGrid(palette.rows, palette.columns);
+    paletteChanged();
+}
+
+void MainWindow::insertColumn(int at)
+{
+    if (currentPalette().columns >= Palette::kMaxColumns) {
+        showMessage(tr("A palette has at most %1 columns.").arg(Palette::kMaxColumns));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    currentPalette().insertColumn(at);
+    buildGrid(currentPalette().rows, currentPalette().columns);
+    paletteChanged();
+}
+
+void MainWindow::deleteColumn(int column)
+{
+    Palette &palette = currentPalette();
+    if (palette.columns <= Palette::kMinColumns) {
+        showMessage(tr("A palette has at least %1 columns.").arg(Palette::kMinColumns));
+        return;
+    }
+    const QVector<int> assigned = palette.assignedInColumn(column);
+    if (!assigned.isEmpty()) {
+        QMessageBox::information(this, windowTitle(),
+                                 tr("Column %1 cannot be deleted: %n button(s) assigned (%2).", nullptr,
+                                    static_cast<int>(assigned.size()))
+                                     .arg(column + 1)
+                                     .arg(buttonNumbers(assigned)));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    palette.removeColumn(column);
     buildGrid(palette.rows, palette.columns);
     paletteChanged();
 }

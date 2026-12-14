@@ -18,19 +18,23 @@ The **Palettes** tab of the side panel lists them:
 - **Duplicate** makes a copy, for example to prepare a variant of a show.
 - **Delete** asks for confirmation, and refuses while a sound of the palette is playing.
 
-## Rows
+## Rows and columns
 
-Each palette has from 1 to 12 rows. The **Grid** box at the bottom of the **Palettes**
-tab shows the size and has **+ row**, which adds a row at the bottom, and **− row**,
-which deletes the last one.
+Each palette has from 1 to 12 rows and from 3 to 10 columns, for example 4 columns on a
+small touch screen. The **Grid** box at the bottom of the **Palettes** tab shows the
+size. **+ row** and **+ column** add one at the bottom or on the right; **− row** and
+**− column** delete the last one.
 
-To work in the middle of the palette, right-click a button and use its **Row** submenu:
-**Insert a row above**, **Insert a row below** or **Delete this row**. The following
-rows move with it, and the buttons keep their settings.
+To work in the middle of the palette, right-click a button and use its **Row** or
+**Column** submenu: insert before or after it, or delete it. The following rows or
+columns move with it, and the buttons keep their settings.
 
-A row that holds at least one sound is never deleted: the program names the buttons in
-the way (for example "Row 4 cannot be deleted: 2 buttons assigned (19, 22)"). Clear them
-first. The grid does not change while a sound of the palette is playing.
+A row or column that holds at least one sound is never deleted: the program names the
+buttons in the way (for example "Row 4 cannot be deleted: 2 buttons assigned (19, 22)").
+Clear them first. The grid does not change while a sound of the palette is playing.
+
+Buttons are numbered row by row, so inserting or deleting a row or column changes the
+number of the buttons that follow, which matters for MIDI bindings.
 
 ## Hot jingles
 

@@ -55,7 +55,7 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 - [x] Number of rows per palette, from 1 to 12, with **+ row** and **− row** buttons
       and the same commands in the grid's right-click menu
 - [x] Insert or delete a row at any position; the following rows move with it
-- [ ] Number of columns per palette (for example 4, 6 or 8), for touch screens and
+- [x] Number of columns per palette (for example 4, 6 or 8), for touch screens and
       small laptops
 - [ ] **Safety:** a row or column holding at least one assigned sound cannot be
       deleted. The program names the buttons in the way ("Row 4: buttons 19 and 22

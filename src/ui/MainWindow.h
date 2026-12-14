@@ -74,6 +74,8 @@ private:
     // Rows of the current palette. Nothing changes while one of its sounds is on air.
     void insertRow(int at);
     void deleteRow(int row);
+    void insertColumn(int at);
+    void deleteColumn(int column);
     bool gridChangeAllowed();
     void updateGridInfo();
     void importPalettes();
@@ -144,6 +146,8 @@ private:
     QLabel *m_gridInfo = nullptr;
     QPushButton *m_addRow = nullptr;
     QPushButton *m_removeRow = nullptr;
+    QPushButton *m_addColumn = nullptr;
+    QPushButton *m_removeColumn = nullptr;
     QListWidget *m_paletteList = nullptr;
     QPushButton *m_autoMix = nullptr;
     QPushButton *m_autoRepeat = nullptr;

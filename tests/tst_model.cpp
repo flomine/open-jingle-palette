@@ -101,6 +101,43 @@ private slots:
         QCOMPARE(p.jingles.size(), p.columns);
     }
 
+    void columnInsertAndRemove()
+    {
+        Palette p = Palette::create(QStringLiteral("Columns"));
+        p.jingles[0].path = QStringLiteral("/a.wav");  // row 0, column 0
+        p.jingles[8].path = QStringLiteral("/b.wav");  // row 1, column 2
+        p.jingles[29].path = QStringLiteral("/c.wav"); // row 4, column 5
+        QCOMPARE(p.assignedInColumn(2), (QVector<int>{8}));
+        QVERIFY(p.assignedInColumn(1).isEmpty());
+        QVERIFY(p.assignedInColumn(-1).isEmpty());
+
+        // The following columns move to the right.
+        QVERIFY(p.insertColumn(2));
+        QCOMPARE(p.columns, 7);
+        QCOMPARE(p.jingles.size(), 35);
+        QCOMPARE(p.jingles[0].path, QStringLiteral("/a.wav"));
+        QCOMPARE(p.jingles[1 * 7 + 3].path, QStringLiteral("/b.wav"));
+        QCOMPARE(p.jingles[4 * 7 + 6].path, QStringLiteral("/c.wav"));
+        QVERIFY(p.assignedInColumn(2).isEmpty());
+
+        // Remove the empty column again, and a column at the end.
+        QVERIFY(p.removeColumn(2));
+        QCOMPARE(p.columns, 6);
+        QCOMPARE(p.jingles[8].path, QStringLiteral("/b.wav"));
+        QVERIFY(p.insertColumn(p.columns));
+        QVERIFY(p.removeColumn(6));
+        QCOMPARE(p.jingles[29].path, QStringLiteral("/c.wav"));
+
+        // Limits.
+        while (p.columns < Palette::kMaxColumns)
+            QVERIFY(p.insertColumn(0));
+        QVERIFY(!p.insertColumn(0));
+        QCOMPARE(p.jingles.size(), p.rows * Palette::kMaxColumns);
+        while (p.columns > Palette::kMinColumns)
+            QVERIFY(p.removeColumn(0));
+        QVERIFY(!p.removeColumn(0));
+    }
+
     void gridRoundTripAndOldFiles()
     {
         Library library;

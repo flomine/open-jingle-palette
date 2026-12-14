@@ -204,6 +204,57 @@ QVector<int> Palette::assignedInRow(int row) const
     return found;
 }
 
+bool Palette::insertColumn(int at)
+{
+    if (columns >= kMaxColumns)
+        return false;
+    at = std::clamp(at, 0, columns);
+    QVector<Jingle> grid;
+    grid.reserve(rows * (columns + 1));
+    for (int row = 0; row < rows; ++row) {
+        for (int column = 0; column <= columns; ++column) {
+            if (column < at)
+                grid.append(jingles[row * columns + column]);
+            else if (column == at)
+                grid.append(Jingle());
+            else
+                grid.append(jingles[row * columns + column - 1]);
+        }
+    }
+    jingles = grid;
+    ++columns;
+    return true;
+}
+
+bool Palette::removeColumn(int column)
+{
+    if (columns <= kMinColumns || column < 0 || column >= columns)
+        return false;
+    QVector<Jingle> grid;
+    grid.reserve(rows * (columns - 1));
+    for (int row = 0; row < rows; ++row) {
+        for (int c = 0; c < columns; ++c) {
+            if (c != column)
+                grid.append(jingles[row * columns + c]);
+        }
+    }
+    jingles = grid;
+    --columns;
+    return true;
+}
+
+QVector<int> Palette::assignedInColumn(int column) const
+{
+    QVector<int> found;
+    if (column < 0 || column >= columns)
+        return found;
+    for (int row = 0; row < rows; ++row) {
+        if (!jingles[row * columns + column].isEmpty())
+            found.append(row * columns + column);
+    }
+    return found;
+}
+
 Palette Palette::create(const QString &name)
 {
     Palette palette;
