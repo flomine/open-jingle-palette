@@ -17,6 +17,7 @@ Un guide court et illustré d'Open Jingle Palette, organisé par tâche.
 9. [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md) : importer ses palettes
 10. [Au théâtre](10-theatre.fr.md) : conseils pour la régie son d'un spectacle
 11. [Dépannage](11-troubleshooting.fr.md)
+12. [Les projets](12-projects.fr.md) : un fichier par spectacle, avec ses sons
 
 Voir aussi la [liste des fonctions et des raccourcis clavier](../FEATURES.fr.md).
 

@@ -210,6 +210,7 @@ void MainWindow::buildUi()
     m_tabs->addTab(buildPalettesTab(), tr("Palettes"));
     m_tabs->addTab(buildAnnounceTab(), tr("Time"));
     m_tabs->addTab(buildStreamTab(), tr("Stream"));
+    m_tabs->addTab(buildProjectTab(), tr("Project"));
     m_tabs->setCurrentIndex(std::clamp(m_settings.sideTab(), 0, m_tabs->count() - 1));
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) { m_settings.setSideTab(index); });
     middle->addWidget(m_tabs);
@@ -284,6 +285,70 @@ QWidget *MainWindow::buildPalettesTab()
     connect(m_addColumn, &QPushButton::clicked, this, [this] { insertColumn(currentPalette().columns); });
     connect(m_removeColumn, &QPushButton::clicked, this, [this] { deleteColumn(currentPalette().columns - 1); });
     layout->addWidget(grid);
+    return page;
+}
+
+QWidget *MainWindow::buildProjectTab()
+{
+    auto *page = new QWidget;
+    auto *layout = new QVBoxLayout(page);
+
+    m_projectName = new QLabel(page);
+    QFont bold = m_projectName->font();
+    bold.setBold(true);
+    m_projectName->setFont(bold);
+    m_projectName->setWordWrap(true);
+    layout->addWidget(m_projectName);
+    m_projectFile = new QLabel(page);
+    m_projectFile->setWordWrap(true);
+    m_projectFile->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    layout->addWidget(m_projectFile);
+
+    auto *actions = new QGridLayout;
+    auto add = [&](const QString &text, const QString &tip, int row, int column, void (MainWindow::*slot)()) {
+        auto *button = new QPushButton(text, page);
+        button->setToolTip(tip);
+        button->setFocusPolicy(Qt::NoFocus);
+        connect(button, &QPushButton::clicked, this, slot);
+        actions->addWidget(button, row, column);
+        return button;
+    };
+    add(tr("New…"), tr("Create an empty project"), 0, 0, &MainWindow::newProject);
+    add(tr("Open…"), tr("Open a project file"), 0, 1, &MainWindow::openProjectDialog);
+    add(tr("Save as…"),
+        tr("Save the palettes shown as a project file; later changes are saved in that file"), 1, 0,
+        &MainWindow::saveProjectAs);
+    m_closeProject = add(tr("Close"), tr("Go back to the default palettes"), 1, 1, &MainWindow::closeProject);
+    layout->addLayout(actions);
+
+    auto *root = new QGroupBox(tr("Sound folder"), page);
+    auto *rootLayout = new QVBoxLayout(root);
+    m_soundRootLabel = new QLabel(root);
+    m_soundRootLabel->setWordWrap(true);
+    m_soundRootLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_soundRootLabel->setToolTip(tr("Sounds inside this folder are saved with a path relative to it, "
+                                    "so the project can move with its sounds."));
+    rootLayout->addWidget(m_soundRootLabel);
+    auto *rootButtons = new QHBoxLayout;
+    auto *choose = new QPushButton(tr("Choose…"), root);
+    choose->setFocusPolicy(Qt::NoFocus);
+    connect(choose, &QPushButton::clicked, this, [this] { chooseSoundRoot(false); });
+    m_noSoundRoot = new QPushButton(tr("None"), root);
+    m_noSoundRoot->setFocusPolicy(Qt::NoFocus);
+    connect(m_noSoundRoot, &QPushButton::clicked, this, [this] { chooseSoundRoot(true); });
+    rootButtons->addWidget(choose);
+    rootButtons->addWidget(m_noSoundRoot);
+    rootLayout->addLayout(rootButtons);
+    layout->addWidget(root);
+
+    layout->addWidget(new QLabel(tr("Recent projects"), page));
+    m_recentProjects = new QListWidget(page);
+    m_recentProjects->setFocusPolicy(Qt::NoFocus);
+    m_recentProjects->setToolTip(tr("Double-click to open"));
+    connect(m_recentProjects, &QListWidget::itemActivated, this, [this](QListWidgetItem *item) {
+        openProject(item->data(Qt::UserRole).toString());
+    });
+    layout->addWidget(m_recentProjects, 1);
     return page;
 }
 
@@ -524,6 +589,31 @@ void MainWindow::buildShortcuts()
 
 void MainWindow::loadLibrary()
 {
+    // Start with the project that was open last time, if it can still be read.
+    const QString last = m_settings.lastProject();
+    bool opened = false;
+    if (!last.isEmpty()) {
+        QString error;
+        Project project;
+        if (QFileInfo::exists(last) && project.load(last, &error)) {
+            m_project = project;
+            opened = true;
+        } else {
+            QMessageBox::warning(this, windowTitle(),
+                                 tr("The project %1 could not be opened (%2). The default palettes are shown.")
+                                     .arg(QDir::toNativeSeparators(last),
+                                          QFileInfo::exists(last) ? error : tr("the file does not exist")));
+            m_settings.setLastProject(QString());
+        }
+    }
+    if (!opened)
+        loadDefaultWorkspace();
+    showProject();
+}
+
+void MainWindow::loadDefaultWorkspace()
+{
+    m_project = Project();
     QString error;
     const QString file = Settings::libraryFile();
     if (QFileInfo::exists(file) && !m_library.load(file, &error)) {
@@ -533,15 +623,198 @@ void MainWindow::loadLibrary()
                              tr("The palettes could not be read (%1). A copy of the file was kept as %2.")
                                  .arg(error, file + QStringLiteral(".unreadable")));
     }
+    m_project.currentPalette = m_settings.currentPalette();
+}
+
+void MainWindow::showProject()
+{
     if (m_library.palettes.isEmpty())
         m_library.palettes.append(Palette::create(tr("My palette")));
 
+    applyProjectSettings(m_project.settings);
     refreshPaletteList();
-    int index = m_library.indexOfId(m_settings.currentPalette());
+    int index = m_library.indexOfId(m_project.currentPalette);
     if (index < 0)
         index = 0;
     m_paletteList->setCurrentRow(index);
     selectPalette(index);
+    updateProjectWidgets();
+}
+
+bool MainWindow::refuseIfAnyOnAir()
+{
+    bool onAir = false;
+    for (int slot = 0; slot < currentPalette().size(); ++slot)
+        onAir = onAir || m_player.isSlotActive(slot);
+    for (int i = 0; i < Player::kHotSlots; ++i)
+        onAir = onAir || m_player.isSlotActive(Player::kFirstHotSlot + i);
+    if (onAir)
+        QMessageBox::information(this, windowTitle(), tr("Stop the sounds that are on air first."));
+    return onAir;
+}
+
+QJsonObject MainWindow::projectSettings() const
+{
+    QJsonObject settings;
+    settings.insert(QStringLiteral("autoMix"), m_autoMix->isChecked());
+    settings.insert(QStringLiteral("autoRepeat"), m_autoRepeat->isChecked());
+    settings.insert(QStringLiteral("touchPlay"), m_touch->isChecked());
+    settings.insert(QStringLiteral("hotRows"), m_settings.hotRows());
+    return settings;
+}
+
+void MainWindow::applyProjectSettings(const QJsonObject &settings)
+{
+    // A setting missing from the project leaves the current one alone.
+    if (settings.contains(QStringLiteral("autoRepeat")))
+        m_autoRepeat->setChecked(settings.value(QStringLiteral("autoRepeat")).toBool());
+    if (settings.contains(QStringLiteral("touchPlay")))
+        m_touch->setChecked(settings.value(QStringLiteral("touchPlay")).toBool() && !m_autoRepeat->isChecked());
+    if (settings.contains(QStringLiteral("autoMix")))
+        m_autoMix->setChecked(settings.value(QStringLiteral("autoMix")).toBool());
+    if (settings.contains(QStringLiteral("hotRows"))) {
+        m_settings.setHotRows(std::clamp(settings.value(QStringLiteral("hotRows")).toInt(), 0, 2));
+        applyHotRows();
+    }
+}
+
+void MainWindow::updateProjectWidgets()
+{
+    const bool isProject = !m_project.fileName.isEmpty();
+    setWindowTitle(isProject ? tr("%1 – Open Jingle Palette").arg(QFileInfo(m_project.fileName).completeBaseName())
+                             : tr("Open Jingle Palette"));
+    m_projectName->setText(isProject ? QFileInfo(m_project.fileName).completeBaseName()
+                                     : tr("Default palettes (no project)"));
+    m_projectFile->setText(isProject ? QDir::toNativeSeparators(m_project.fileName)
+                                     : tr("Use “Save as…” to keep these palettes in a project file."));
+    m_closeProject->setEnabled(isProject);
+    m_soundRootLabel->setText(m_project.soundRoot.isEmpty() ? tr("None: sounds keep their full path")
+                                                            : QDir::toNativeSeparators(m_project.soundRoot));
+    m_noSoundRoot->setEnabled(!m_project.soundRoot.isEmpty());
+
+    m_recentProjects->clear();
+    for (const QString &file : m_settings.recentProjects()) {
+        auto *item = new QListWidgetItem(QFileInfo(file).completeBaseName(), m_recentProjects);
+        item->setData(Qt::UserRole, file);
+        item->setToolTip(QDir::toNativeSeparators(file));
+        if (file == m_project.fileName)
+            item->setSelected(true);
+    }
+}
+
+bool MainWindow::openProject(const QString &file)
+{
+    if (file.isEmpty() || refuseIfAnyOnAir())
+        return false;
+    Project project;
+    QString error;
+    if (!project.load(file, &error)) {
+        QMessageBox::warning(this, windowTitle(),
+                             tr("The project %1 could not be opened: %2").arg(QDir::toNativeSeparators(file), error));
+        m_settings.removeRecentProject(file);
+        updateProjectWidgets();
+        return false;
+    }
+    saveLibrary(); // what is shown now goes back to its own file
+    m_project = project;
+    m_settings.setLastProject(m_project.fileName);
+    m_settings.addRecentProject(m_project.fileName);
+    m_settings.setLastFolder(QFileInfo(file).absolutePath());
+    showProject();
+    return true;
+}
+
+void MainWindow::openProjectDialog()
+{
+    const QString file = QFileDialog::getOpenFileName(
+        this, tr("Open a project"), m_settings.lastFolder(),
+        tr("Projects") + QStringLiteral(" (*.%1);;").arg(Project::fileExtension()) + tr("All files")
+            + QStringLiteral(" (*)"));
+    openProject(file);
+}
+
+namespace {
+
+// Asks for the file of a project, with the right extension.
+QString askProjectFile(QWidget *parent, const QString &title, const QString &folder, const QString &name)
+{
+    QString file = QFileDialog::getSaveFileName(
+        parent, title, QDir(folder).filePath(name + QLatin1Char('.') + Project::fileExtension()),
+        QCoreApplication::translate("ojp::MainWindow", "Projects")
+            + QStringLiteral(" (*.%1)").arg(Project::fileExtension()));
+    if (!file.isEmpty() && QFileInfo(file).suffix().compare(Project::fileExtension(), Qt::CaseInsensitive) != 0)
+        file += QLatin1Char('.') + Project::fileExtension();
+    return file;
+}
+
+} // namespace
+
+void MainWindow::newProject()
+{
+    if (refuseIfAnyOnAir())
+        return;
+    const QString file = askProjectFile(this, tr("New project"), m_settings.lastFolder(), tr("My show"));
+    if (file.isEmpty())
+        return;
+    Project project;
+    project.library.palettes.append(Palette::create(tr("My palette")));
+    project.currentPalette = project.library.palettes[0].id;
+    project.soundRoot = QFileInfo(file).absolutePath();
+    QString error;
+    if (!project.save(file, &error)) {
+        QMessageBox::warning(this, windowTitle(), tr("The project could not be saved: %1").arg(error));
+        return;
+    }
+    openProject(file);
+}
+
+void MainWindow::saveProjectAs()
+{
+    const QString current = m_project.fileName.isEmpty() ? tr("My show")
+                                                         : QFileInfo(m_project.fileName).completeBaseName();
+    const QString file = askProjectFile(this, tr("Save the project as"), m_settings.lastFolder(), current);
+    if (file.isEmpty())
+        return;
+    // The sounds inside the project folder move with it, unless a sound folder was chosen.
+    if (m_project.soundRoot.isEmpty())
+        m_project.soundRoot = QFileInfo(file).absolutePath();
+    m_project.settings = projectSettings();
+    QString error;
+    if (!m_project.save(file, &error)) {
+        QMessageBox::warning(this, windowTitle(), tr("The project could not be saved: %1").arg(error));
+        return;
+    }
+    m_settings.setLastProject(m_project.fileName);
+    m_settings.addRecentProject(m_project.fileName);
+    m_settings.setLastFolder(QFileInfo(file).absolutePath());
+    updateProjectWidgets();
+    showMessage(tr("Project saved as %1").arg(QDir::toNativeSeparators(file)));
+}
+
+void MainWindow::closeProject()
+{
+    if (m_project.fileName.isEmpty() || refuseIfAnyOnAir())
+        return;
+    saveLibrary();
+    m_settings.setLastProject(QString());
+    loadDefaultWorkspace();
+    showProject();
+}
+
+void MainWindow::chooseSoundRoot(bool none)
+{
+    QString folder;
+    if (!none) {
+        folder = QFileDialog::getExistingDirectory(
+            this, tr("Sound folder of the project"),
+            m_project.soundRoot.isEmpty() ? m_settings.lastFolder() : m_project.soundRoot);
+        if (folder.isEmpty())
+            return;
+        folder = QDir::cleanPath(folder);
+    }
+    m_project.soundRoot = folder;
+    updateProjectWidgets();
+    scheduleSave();
 }
 
 void MainWindow::scheduleSave()
@@ -553,7 +826,14 @@ void MainWindow::saveLibrary()
 {
     m_saveTimer.stop();
     QString error;
-    if (!m_library.save(Settings::libraryFile(), &error))
+    bool saved;
+    if (m_project.fileName.isEmpty()) {
+        saved = m_library.save(Settings::libraryFile(), &error);
+    } else {
+        m_project.settings = projectSettings();
+        saved = m_project.save(m_project.fileName, &error);
+    }
+    if (!saved)
         showMessage(tr("The palettes could not be saved: %1").arg(error), 15000);
 }
 
@@ -644,7 +924,9 @@ void MainWindow::selectPalette(int index)
         const QSignalBlocker blocker(m_paletteList);
         m_paletteList->setCurrentRow(index);
     }
-    m_settings.setCurrentPalette(currentPalette().id);
+    if (m_project.fileName.isEmpty())
+        m_settings.setCurrentPalette(currentPalette().id);
+    m_project.currentPalette = currentPalette().id;
     buildGrid(currentPalette().rows, currentPalette().columns);
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());

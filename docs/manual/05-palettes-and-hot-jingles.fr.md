@@ -50,6 +50,11 @@ Ils fonctionnent comme les autres boutons : glissez-y un fichier, faites un clic
 pour leur menu. Les réglages permettent d'en afficher une rangée (6 boutons), deux
 rangées (12 boutons) ou aucune (voir le [chapitre 8](08-settings.fr.md)).
 
+## Projets
+
+Pour garder tout un spectacle dans un seul fichier et le déplacer sur un autre ordinateur
+avec ses sons, voir le [chapitre 12](12-projects.fr.md).
+
 ## Sauvegardes et transferts
 
 - **Exporter…** enregistre toutes les palettes et les jingles permanents dans un seul

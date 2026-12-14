@@ -1,0 +1,47 @@
+# 12. Projects
+
+English | [Français](12-projects.fr.md) · [Contents](README.md) · Previous: [Troubleshooting](11-troubleshooting.md)
+
+A project keeps a whole show in one file: its palettes, its hot jingles, the folder of
+its sounds and a few settings. You can have one project per programme, play or tour, and
+move a project to another computer with its sounds.
+
+## The Project tab
+
+The **Project** tab of the side panel shows the project that is open and has the
+commands:
+
+- **New…** creates an empty project in a file you choose. The folder of that file
+  becomes the sound folder of the project.
+- **Open…** opens a project file (`.ojp`). The recent projects are listed below;
+  double-click one to open it.
+- **Save as…** keeps the palettes you see in a project file. This is how to turn your
+  current palettes into a first project: nothing is lost, and the default palettes stay
+  as they were.
+- **Close** goes back to the default palettes, the ones you had before using projects.
+
+The program opens the project that was open the last time it ran. Every change is saved
+in the project file as you work, like it was for the default palettes. A project cannot
+be opened, created or closed while a sound is playing.
+
+## The sound folder
+
+The **Sound folder** of a project is the folder its sounds live in. Sounds inside it are
+saved with a path relative to it, and the folder itself is saved relative to the project
+file. So if you copy the whole folder (project file and sounds) to a USB stick, to
+another computer, even under another operating system, the project finds its sounds
+again.
+
+Sounds outside the sound folder keep their full path, and so do web streams. Choose
+another folder with **Choose…**, or **None** to save every path in full.
+
+## What a project holds
+
+- all the palettes, with the size of their grid, and the hot jingles;
+- the button settings: sound, label, colour, volume, effects, positions, play mode;
+- the palette that was shown, **Auto mix**, **Auto repeat**, **Touch play** and the
+  number of rows of hot jingles.
+
+The program also records the size and a fingerprint of each sound file when it saves
+the project. The fingerprint does not change if the file is copied or renamed; it is used
+to find a sound again when it has moved.

@@ -55,6 +55,11 @@ public:
     void setMidiProgramChange(bool on);
     bool checkUpdatesAtStartup() const;
     void setCheckUpdatesAtStartup(bool on);
+    QString lastProject() const; // project opened at start-up; empty: the default palettes
+    void setLastProject(const QString &file);
+    QStringList recentProjects() const;
+    void addRecentProject(const QString &file);
+    void removeRecentProject(const QString &file);
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
 

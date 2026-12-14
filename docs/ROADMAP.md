@@ -83,19 +83,19 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 
 A show becomes a self-contained project that can be moved to another computer.
 
-- [ ] **Project file** per show, holding its palettes, hot jingles, cue lists and
+- [x] **Project file** per show, holding its palettes, hot jingles, cue lists and
       settings
-- [ ] **Sound root folder** per project: sounds inside it are stored with paths
+- [x] **Sound root folder** per project: sounds inside it are stored with paths
       relative to it, so the whole project can move (USB stick, another PC, another
       operating system)
-- [ ] Recent projects list; open the last project at start-up
+- [x] Recent projects list; open the last project at start-up
 - [ ] **Relink missing files:** a window lists the sounds that cannot be found and
       searches a chosen folder for them, by name, then by size and content
       fingerprint to tell apart files with the same name; one choice can relink all
       the files of a moved folder at once
 - [ ] **Collect project:** copy every sound used by the project into its folder, to
       carry a complete show in one folder
-- [ ] Import the current palettes into a first project (migration from 1.1)
+- [x] Import the current palettes into a first project (migration from 1.1)
 
 ---
 
