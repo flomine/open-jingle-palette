@@ -17,6 +17,18 @@ Every change is saved at once (in the project file if a project is open). On top
   kept (the last 40). **Backups…** opens their folder; to bring one back, use **Import…**
   in the *Palettes* tab and choose the file.
 
+## After a crash
+
+While the program runs it keeps a marker file. If the program is killed, the computer
+loses power or it crashes, the marker is still there at the next start, and the program:
+
+- reopens the project that was open, on the palette that was shown, with the cue list
+  cursor where it was and show mode still on if it was;
+- keeps a copy of your files as the crash left them (**Backups…** folder, files named
+  *after-crash-…*);
+- tells you what happened, with the last events of the **log**. The log is the text file
+  `openjp.log` in the program's data folder; attach it to a bug report.
+
 ## Show mode
 
 **Show mode** (button in the bottom bar) locks every editing action: assigning sounds,

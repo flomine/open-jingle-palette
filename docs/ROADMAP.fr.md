@@ -250,7 +250,7 @@ Rien ne doit mal tourner pendant une représentation.
       ou un code
 - [x] **Sauvegarde automatique** après chaque modification, avec historique :
       annuler / rétablir
-- [ ] **Reprise après plantage :** rouvrir le projet dans son état, avec un rapport de ce
+- [x] **Reprise après plantage :** rouvrir le projet dans son état, avec un rapport de ce
       qui s'est passé
 - [ ] **Vérification avant spectacle :** un bouton vérifie que chaque son du projet existe
       et se décode, et que les sorties audio répondent

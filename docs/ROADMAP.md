@@ -233,7 +233,7 @@ Nothing should go wrong during a performance.
 - [x] **Show mode:** locks every editing action (assign, delete, move, paste,
       settings); only playing remains possible; unlocked by a long press or a code
 - [x] **Autosave** after every change, with history: undo / redo
-- [ ] **Crash recovery:** reopen the project as it was, with a report of what
+- [x] **Crash recovery:** reopen the project as it was, with a report of what
       happened
 - [ ] **Pre-show check:** one button checks that every sound of the project exists
       and decodes, and that the audio outputs respond
@@ -303,7 +303,7 @@ gesture exactly).
 These items are worked on alongside the versions above.
 
 - [ ] Real-time priority for the audio thread where the system allows it
-- [ ] Log of events and audio dropouts, easy to attach to a bug report
+- [x] Log of events and audio dropouts, easy to attach to a bug report
 - [ ] Automated tests extended to the new features; tests run on Linux and Windows
       for every change
 - [ ] Measure and reduce start latency and memory use with large palettes

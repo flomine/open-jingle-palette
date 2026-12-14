@@ -140,10 +140,24 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     m_touch->setChecked(m_settings.touchPlay() && !m_settings.autoRepeat());
 
     applySettings();
+    EventLog::setFile(Settings::logFile());
+    const QString lastProject = m_settings.lastProject();
+    const Session::Previous previous = Session::begin(Settings::sessionFile(), lastProject);
+    EventLog::log(QStringLiteral("Session started, version %1").arg(QApplication::applicationVersion()));
+    if (previous.crashed)
+        EventLog::log(QStringLiteral("The previous session (started %1) did not end properly").arg(previous.started));
     loadLibrary();
+    Session::update(m_project.fileName);
+    EventLog::log(m_project.fileName.isEmpty() ? QStringLiteral("Default palettes loaded")
+                                               : QStringLiteral("Project opened: %1").arg(m_project.fileName));
     loadAnnounceSettings();
     setupMidi();
     setShowMode(m_settings.showMode()); // a show stays locked after a restart
+    if (previous.crashed) {
+        m_player.setCueCursor(m_settings.cueCursor()); // the cue list is where it was
+        reportPreviousCrash(previous);
+    }
+    connect(&m_player, &Player::cueChanged, this, [this] { m_settings.setCueCursor(m_player.cueCursor()); });
 
     if (m_settings.checkUpdatesAtStartup()) {
         auto *checker = new UpdateChecker(this);
@@ -820,6 +834,8 @@ bool MainWindow::openProject(const QString &file)
     m_settings.setLastProject(m_project.fileName);
     m_settings.addRecentProject(m_project.fileName);
     m_settings.setLastFolder(QFileInfo(file).absolutePath());
+    Session::update(m_project.fileName);
+    EventLog::log(QStringLiteral("Project opened: %1").arg(m_project.fileName));
     showProject();
     const int missing = static_cast<int>(findMissingSounds(m_project).size());
     if (missing > 0)
@@ -1020,6 +1036,33 @@ void MainWindow::scheduleSave()
 {
     m_saveTimer.start();
     recordHistory(); // every change of the show goes through here
+}
+
+void MainWindow::reportPreviousCrash(const Session::Previous &previous)
+{
+    // Keep the files as the crash left them, apart from the ones we keep saving.
+    QDir().mkpath(Settings::backupFolder());
+    const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"));
+    QStringList kept;
+    for (const QString &source : {Settings::libraryFile(), previous.project}) {
+        if (source.isEmpty() || !QFileInfo::exists(source))
+            continue;
+        const QString target = QDir(Settings::backupFolder())
+                                   .filePath(QStringLiteral("after-crash-%1-%2").arg(stamp, QFileInfo(source).fileName()));
+        if (QFile::copy(source, target))
+            kept << QDir::toNativeSeparators(target);
+    }
+    QMessageBox box(QMessageBox::Warning, windowTitle(),
+                    tr("The program did not close properly last time (it had started on %1).\n\nYour show was "
+                       "reopened as it was: every change is saved at once%2.")
+                        .arg(QDateTime::fromString(previous.started, Qt::ISODate).toString(Qt::TextDate),
+                             m_showMode ? tr(", and show mode is still on") : QString()),
+                    QMessageBox::Ok, this);
+    QString details = tr("Copies of the files, as they were:") + QLatin1Char('\n') + kept.join(QLatin1Char('\n'))
+                      + QStringLiteral("\n\n") + tr("Last events (full log: %1):").arg(QDir::toNativeSeparators(EventLog::file()))
+                      + QLatin1Char('\n') + EventLog::tail(20).join(QLatin1Char('\n'));
+    box.setDetailedText(details);
+    box.exec();
 }
 
 void MainWindow::recordHistory()
@@ -3173,6 +3216,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
     saveLibrary();
     m_settings.setWindowGeometry(saveGeometry());
+    EventLog::log(QStringLiteral("Session ended normally"));
+    Session::end();
     event->accept();
 }
 

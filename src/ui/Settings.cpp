@@ -24,6 +24,16 @@ QString Settings::libraryFile()
     return QDir(dir).filePath(QStringLiteral("palettes.json"));
 }
 
+QString Settings::logFile()
+{
+    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("openjp.log"));
+}
+
+QString Settings::sessionFile()
+{
+    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("session.lock"));
+}
+
 QString Settings::backupFolder()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
@@ -225,6 +235,8 @@ QString Settings::hashCode(const QString &code)
 {
     return QString::fromLatin1(QCryptographicHash::hash(code.toUtf8(), QCryptographicHash::Sha256).toHex());
 }
+int Settings::cueCursor() const { return m_settings.value("cues/cursor", 0).toInt(); }
+void Settings::setCueCursor(int index) { m_settings.setValue("cues/cursor", index); }
 int Settings::sideTab() const { return m_settings.value("window/sideTab", 0).toInt(); }
 void Settings::setSideTab(int index) { m_settings.setValue("window/sideTab", index); }
 QString Settings::lastFolder() const { return m_settings.value("state/lastFolder").toString(); }

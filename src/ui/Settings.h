@@ -19,6 +19,9 @@ public:
 
     // Where the palettes are stored.
     static QString libraryFile();
+    // The event log and the marker of a running session.
+    static QString logFile();
+    static QString sessionFile();
     // Where the automatic backups of the library are kept.
     static QString backupFolder();
     // Built-in time signal, extracted to disk so that the decoder can read it.
@@ -119,6 +122,8 @@ public:
     QString showCodeHash() const;
     void setShowCode(const QString &code); // empty: no code, a long press unlocks
     static QString hashCode(const QString &code);
+    int cueCursor() const;
+    void setCueCursor(int index);
     int sideTab() const;
     void setSideTab(int index);
     QString lastFolder() const;

@@ -22,6 +22,20 @@ plus :
   pour en récupérer une, utilisez **Importer…** dans l'onglet *Palettes* et choisissez le
   fichier.
 
+## Après un plantage
+
+Pendant que le programme tourne, il garde un fichier témoin. Si le programme est tué,
+si l'ordinateur perd le courant ou si le programme plante, le témoin est encore là au
+démarrage suivant, et le programme :
+
+- rouvre le projet qui était ouvert, sur la palette qui était affichée, avec le curseur de la
+  conduite là où il était et le mode spectacle toujours actif s'il l'était ;
+- garde une copie de vos fichiers tels que le plantage les a laissés (dossier de
+  **Sauvegardes…**, fichiers nommés *after-crash-…*) ;
+- vous dit ce qui s'est passé, avec les derniers événements du **journal**. Le journal est le
+  fichier texte `openjp.log` du dossier de données du programme ; joignez-le à un rapport
+  de bogue.
+
 ## Le mode spectacle
 
 Le **mode spectacle** (bouton de la barre du bas) verrouille toute modification : assigner

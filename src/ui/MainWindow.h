@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/AnalysisQueue.h"
+#include "app/EventLog.h"
 #include "app/Player.h"
 #include "model/History.h"
 #include "model/MidiMap.h"
@@ -126,6 +127,8 @@ private:
     void editEnd(int slot);
     void editOffset(int slot);
     void editWaveform(int slot);
+    // After a crash: what to tell the user, and a copy of the files as they were.
+    void reportPreviousCrash(const Session::Previous &previous);
     // Undo / redo: every change of the library is a step of the history.
     void recordHistory();
     void undo();

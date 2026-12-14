@@ -3,6 +3,7 @@
 
 #include "TestUtils.h"
 #include "app/AnalysisQueue.h"
+#include "app/EventLog.h"
 #include "app/Player.h"
 
 #include <QSignalSpy>
@@ -813,6 +814,42 @@ private slots:
         QVERIFY(player.isSlotActive(0));
         QVERIFY(waitFor([&] { return player.isSlotActive(1); }, 1500));
         player.stopAll();
+    }
+
+    void sessionMarkerDetectsAnUncleanEnd()
+    {
+        QTemporaryDir dir;
+        const QString marker = dir.filePath(QStringLiteral("session.lock"));
+        // First run: nothing before it.
+        QVERIFY(!Session::begin(marker, QStringLiteral("/show/a.ojp")).crashed);
+        QVERIFY(QFile::exists(marker));
+        Session::update(QStringLiteral("/show/b.ojp"));
+        // The program dies: the marker stays and the next run notices.
+        const Session::Previous previous = Session::begin(marker, QString());
+        QVERIFY(previous.crashed);
+        QCOMPARE(previous.project, QStringLiteral("/show/b.ojp"));
+        QVERIFY(!previous.started.isEmpty());
+        // A normal end removes the marker.
+        Session::end();
+        QVERIFY(!QFile::exists(marker));
+        QVERIFY(!Session::begin(marker, QString()).crashed);
+        Session::end();
+    }
+
+    void eventLogKeepsLinesAndTheirOrder()
+    {
+        QTemporaryDir dir;
+        EventLog::setFile(dir.filePath(QStringLiteral("sub/openjp.log")));
+        EventLog::log(QStringLiteral("first"));
+        EventLog::log(QStringLiteral("second"));
+        EventLog::log(QStringLiteral("third"));
+        const QStringList last = EventLog::tail(2);
+        QCOMPARE(last.size(), 2);
+        QVERIFY(last[0].endsWith(QStringLiteral("second")));
+        QVERIFY(last[1].endsWith(QStringLiteral("third")));
+        EventLog::setFile(QString()); // off: nothing is written
+        EventLog::log(QStringLiteral("ignored"));
+        QVERIFY(EventLog::tail(5).isEmpty());
     }
 };
 
