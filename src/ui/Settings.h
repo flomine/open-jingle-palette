@@ -124,6 +124,11 @@ public:
     static QString hashCode(const QString &code);
     int cueCursor() const;
     void setCueCursor(int index);
+    // Load every sound of the project into memory.
+    bool preload() const;
+    void setPreload(bool on);
+    int preloadMegabytes() const;
+    void setPreloadMegabytes(int mb);
     int sideTab() const;
     void setSideTab(int index);
     QString lastFolder() const;

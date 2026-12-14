@@ -49,6 +49,8 @@ set_target_properties(ojp_miniaudio PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(ojp_core STATIC
     src/audio/Analyzer.cpp
     src/audio/Analyzer.h
+    src/audio/PcmCache.cpp
+    src/audio/PcmCache.h
     src/audio/Decoder.cpp
     src/audio/Decoder.h
     src/audio/Effects.h
@@ -91,6 +93,8 @@ add_library(ojp_core STATIC
     src/model/Relink.cpp
     src/model/Relink.h
     src/app/AnalysisQueue.cpp
+    src/app/Preloader.cpp
+    src/app/Preloader.h
     src/app/EventLog.cpp
     src/app/EventLog.h
     src/app/AnalysisQueue.h

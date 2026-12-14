@@ -4,6 +4,8 @@
 #include "TestUtils.h"
 #include "app/AnalysisQueue.h"
 #include "app/EventLog.h"
+#include "app/Preloader.h"
+#include "audio/PcmCache.h"
 #include "app/Player.h"
 
 #include <QSignalSpy>
@@ -837,6 +839,34 @@ private slots:
         player.press(0);
         QVERIFY(player.isSlotActive(0));
         player.stopAll();
+    }
+
+    void preloaderFillsTheCacheAndReportsWhatDidNotFit()
+    {
+        PcmCache::instance().clear();
+        Preloader preloader;
+        QSignalSpy loaded(&preloader, &Preloader::fileLoaded);
+        QSignalSpy finished(&preloader, &Preloader::finished);
+        preloader.start({m_long, m_short, m_dir.filePath(QStringLiteral("missing.wav"))}, 48000);
+        QVERIFY(waitFor([&] { return finished.count() == 1; }, 10000));
+        QCOMPARE(loaded.count(), 2);
+        QCOMPARE(finished.at(0).at(0).toInt(), 2);
+        QCOMPARE(finished.at(0).at(1).toStringList().size(), 1);
+        QVERIFY(PcmCache::instance().contains(m_long.toStdString(), 48000));
+        QVERIFY(PcmCache::instance().contains(m_short.toStdString(), 48000));
+
+        // A player rebuilds its idle button from memory and still plays it.
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(m_palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(2).state == Player::SlotState::Ready; }));
+        player.reloadSound(m_short);
+        QVERIFY(waitFor([&] { return player.slotInfo(2).state == Player::SlotState::Ready; }));
+        QVERIFY(qAbs(player.slotInfo(2).duration - 0.4) < 0.01);
+        player.press(2);
+        QVERIFY(player.isSlotActive(2));
+        player.stopAll();
+        PcmCache::instance().clear();
     }
 
     void sessionMarkerDetectsAnUncleanEnd()

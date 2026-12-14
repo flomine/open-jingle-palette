@@ -41,6 +41,8 @@ private:
     QSpinBox *m_fade = nullptr;
     QKeySequenceEdit *m_goKey = nullptr;
     QKeySequenceEdit *m_undoKey = nullptr;
+    QCheckBox *m_preload = nullptr;
+    QSpinBox *m_preloadMb = nullptr;
     QLineEdit *m_showCode = nullptr;
     QDoubleSpinBox *m_fadeAll = nullptr;
     QDoubleSpinBox *m_normalizeTarget = nullptr;

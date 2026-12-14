@@ -106,6 +106,20 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
     m_normalizeTarget->setToolTip(tr("Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 "
                                      "broadcast standard."));
     audioForm->addRow(tr("Normalisation target:"), m_normalizeTarget);
+
+    m_preload = new QCheckBox(tr("Load the sounds of the project into memory"), audio);
+    m_preload->setChecked(settings.preload());
+    m_preload->setToolTip(tr("Nothing is read from the disk while playing. Uses memory: about 23 MB per minute of sound."));
+    audioForm->addRow(QString(), m_preload);
+    m_preloadMb = new QSpinBox(audio);
+    m_preloadMb->setRange(64, 16384);
+    m_preloadMb->setSingleStep(128);
+    m_preloadMb->setSuffix(tr(" MB"));
+    m_preloadMb->setValue(settings.preloadMegabytes());
+    m_preloadMb->setToolTip(tr("Sounds that do not fit are still played from the disk."));
+    audioForm->addRow(tr("Memory limit:"), m_preloadMb);
+    connect(m_preload, &QCheckBox::toggled, m_preloadMb, &QWidget::setEnabled);
+    m_preloadMb->setEnabled(settings.preload());
     addPage(audio, tr("Audio"));
 
     // Cue list
@@ -301,6 +315,8 @@ void SettingsDialog::apply()
     m_settings.setAuxLevel(m_auxLevel->value());
     if (!m_showCode->text().isEmpty())
         m_settings.setShowCode(m_showCode->text());
+    m_settings.setPreload(m_preload->isChecked());
+    m_settings.setPreloadMegabytes(m_preloadMb->value());
     m_settings.setFadeMilliseconds(m_fade->value());
     m_settings.setCueUndoKey(m_undoKey->keySequence().isEmpty() ? QString() : QKeySequence(m_undoKey->keySequence()[0]).toString());
     m_settings.setCueGoKey(m_goKey->keySequence().isEmpty() ? QString() : QKeySequence(m_goKey->keySequence()[0]).toString());

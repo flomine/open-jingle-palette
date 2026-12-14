@@ -12,6 +12,7 @@
 #include "audio/Echo.h"
 #include "audio/Equalizer.h"
 #include "audio/Filters.h"
+#include "audio/PcmCache.h"
 #include "audio/Reverb.h"
 #include "audio/Spectrum.h"
 #include "audio/Voice.h"
@@ -531,6 +532,75 @@ private slots:
         const Analysis c = analyzeFile(tiny.toStdString());
         QVERIFY(c.ok);
         QVERIFY(std::fabs(c.loudness - (-23.0)) < 1.0);
+    }
+
+    void soundsLoadedInAdvancePlayFromMemory()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString file = dir.filePath(QStringLiteral("mem.wav"));
+        QVERIFY(ojp::test::writeSineWav(file, 1.0, 440.0, 48000, 0.5));
+        const std::string path = file.toStdString();
+        PcmCache &cache = PcmCache::instance();
+        cache.clear();
+        QVERIFY(!cache.contains(path, kRate));
+
+        // What the decoder gives from the disk...
+        std::vector<float> fromDisk;
+        {
+            Decoder decoder;
+            QVERIFY(decoder.open(path, kRate));
+            std::vector<float> chunk(4096 * 2);
+            long n;
+            while ((n = decoder.read(chunk.data(), 4096)) > 0)
+                fromDisk.insert(fromDisk.end(), chunk.begin(), chunk.begin() + n * 2);
+        }
+        // ...is what it gives from memory, including after a seek.
+        QVERIFY(cache.load(path, kRate));
+        QVERIFY(cache.contains(path, kRate));
+        QCOMPARE(cache.count(), 1);
+        QVERIFY(cache.bytes() >= fromDisk.size() * sizeof(float));
+        Decoder memory;
+        QVERIFY(memory.open(path, kRate));
+        QVERIFY(std::fabs(memory.duration() - 1.0) < 0.01);
+        std::vector<float> chunk(4096 * 2);
+        std::vector<float> fromMemory;
+        long n;
+        while ((n = memory.read(chunk.data(), 4096)) > 0)
+            fromMemory.insert(fromMemory.end(), chunk.begin(), chunk.begin() + n * 2);
+        QCOMPARE(fromMemory.size(), fromDisk.size());
+        QVERIFY(fromMemory == fromDisk);
+        QVERIFY(memory.seek(0.5));
+        QCOMPARE(memory.read(chunk.data(), 4096), 4096L);
+        QVERIFY(std::fabs(chunk[0] - fromDisk[static_cast<size_t>(0.5 * kRate) * 2]) < 1e-6f);
+        QVERIFY(memory.seek(0.0));
+        QCOMPARE(memory.read(chunk.data(), 16), 16L);
+
+        // A voice plays it from memory.
+        Driver d;
+        auto voice = std::make_shared<Voice>(path, kRate);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        voice->play();
+        QVERIFY(d.run(0.3) > 0.3f);
+        voice->stop();
+
+        // A changed file is forgotten.
+        QTest::qWait(1100);
+        QVERIFY(ojp::test::writeSineWav(file, 0.5, 440.0, 48000, 0.5));
+        QVERIFY(!cache.contains(path, kRate));
+
+        // The memory limit is respected.
+        cache.clear();
+        cache.setBudget(1000);
+        std::string reason;
+        QVERIFY(!cache.load(path, kRate, &reason));
+        QVERIFY(!reason.empty());
+        QCOMPARE(cache.count(), 0);
+        cache.setBudget(static_cast<size_t>(1024) * 1024 * 1024);
+        QVERIFY(!cache.load("http://example.org/a.mp3", kRate, &reason)); // a stream cannot
+        QVERIFY(!cache.load(dir.filePath(QStringLiteral("none.wav")).toStdString(), kRate, &reason));
+        cache.clear();
     }
 
     void gainAndMaster()

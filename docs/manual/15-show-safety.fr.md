@@ -22,6 +22,17 @@ plus :
   pour en récupérer une, utilisez **Importer…** dans l'onglet *Palettes* et choisissez le
   fichier.
 
+## Les sons en mémoire
+
+Avec **Charger les sons du projet en mémoire** (réglages, activé par défaut), le programme
+décode en arrière-plan tous les sons du projet dès son ouverture, en commençant par la
+palette affichée ; la barre d'état montre l'avancement. Joué depuis la mémoire, un son ne
+touche ni le disque ni le décodeur : un disque lent ou en veille, un dossier réseau ou un
+ordinateur occupé ne peuvent plus retarder un jingle. Cela prend environ 23 Mo par minute
+de son ; la **limite de mémoire** (1 Go par défaut) l'arrête là, et les sons qui ne tiennent
+pas sont simplement joués depuis le disque comme avant. Les flux ne peuvent pas être
+chargés. Un son modifié sur le disque est relu.
+
 ## Si la carte son disparaît
 
 Si une carte son USB est débranchée (ou que son câble se détache) pendant un spectacle, la

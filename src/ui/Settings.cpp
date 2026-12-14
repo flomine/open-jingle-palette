@@ -237,6 +237,10 @@ QString Settings::hashCode(const QString &code)
 }
 int Settings::cueCursor() const { return m_settings.value("cues/cursor", 0).toInt(); }
 void Settings::setCueCursor(int index) { m_settings.setValue("cues/cursor", index); }
+bool Settings::preload() const { return m_settings.value("audio/preload", true).toBool(); }
+void Settings::setPreload(bool on) { m_settings.setValue("audio/preload", on); }
+int Settings::preloadMegabytes() const { return m_settings.value("audio/preloadMb", 1024).toInt(); }
+void Settings::setPreloadMegabytes(int mb) { m_settings.setValue("audio/preloadMb", mb); }
 int Settings::sideTab() const { return m_settings.value("window/sideTab", 0).toInt(); }
 void Settings::setSideTab(int index) { m_settings.setValue("window/sideTab", index); }
 QString Settings::lastFolder() const { return m_settings.value("state/lastFolder").toString(); }

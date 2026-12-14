@@ -239,7 +239,7 @@ Nothing should go wrong during a performance.
       and decodes, and that the audio outputs respond
 - [x] **Audio device reconnection:** if a USB sound card disappears and comes back,
       playback resumes on it without restarting the program
-- [ ] **Preloading:** load a whole project into memory (a show typically uses a few
+- [x] **Preloading:** load a whole project into memory (a show typically uses a few
       dozen sounds) so that no disk access happens while playing
 - [ ] Clear warning when a sound cannot play, without stopping the others
 

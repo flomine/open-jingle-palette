@@ -6,6 +6,7 @@
 #include "app/AnalysisQueue.h"
 #include "app/EventLog.h"
 #include "app/Player.h"
+#include "app/Preloader.h"
 #include "model/History.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
@@ -138,6 +139,8 @@ private:
     // Keeps a dated copy of the library now and then, and the last few dozen.
     void rotateBackup();
     void openBackups();
+    // Loads the sounds of the library into memory, in the background.
+    void startPreload();
     // Show mode: every editing action is locked, only playing remains.
     bool editingLocked() const { return m_showMode; }
     bool refuseIfLocked();
@@ -227,6 +230,8 @@ private:
     Player m_player;
     Project m_project;
     AnalysisQueue m_analysis;
+    Preloader m_preloader;
+    QStringList m_preloadPaths;
     QSet<QString> m_analysisSkipped; // files that could not be measured (failed or silent)
     QPushButton *m_normalizeButton = nullptr;
     Library &m_library = m_project.library; // the palettes of the open project

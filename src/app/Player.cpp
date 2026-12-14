@@ -303,6 +303,17 @@ void Player::setLibrary(const Library *library)
     syncPalette();
 }
 
+void Player::reloadSound(const QString &path)
+{
+    QStringList stale;
+    for (auto it = m_entries.cbegin(); it != m_entries.cend(); ++it) {
+        if (it->source == path && isJingleKey(it.key()) && !(it->voice && it->voice->isActive()))
+            stale.append(it.key());
+    }
+    for (const QString &key : stale)
+        releaseEntry(key); // syncPalette makes them again, now from memory
+}
+
 void Player::setNormalizeTarget(double lufs)
 {
     if (lufs == m_normalizeTarget)

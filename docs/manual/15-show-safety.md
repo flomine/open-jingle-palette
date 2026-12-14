@@ -17,6 +17,17 @@ Every change is saved at once (in the project file if a project is open). On top
   kept (the last 40). **Backups…** opens their folder; to bring one back, use **Import…**
   in the *Palettes* tab and choose the file.
 
+## Sounds in memory
+
+With **Load the sounds of the project into memory** (settings, on by default), the program
+decodes every sound of the project in the background as soon as it is opened, starting
+with the palette that is shown; the status bar shows the progress. Played from memory,
+a sound touches neither the disk nor the decoder, so a slow or sleeping disk, a network
+folder or a busy computer cannot make a jingle late. It uses about 23 MB per minute of
+sound; the **memory limit** (1 GB by default) stops it there, and the sounds that do not
+fit are simply played from the disk as before. Streams cannot be loaded. A sound that is
+changed on the disk is read again.
+
 ## If the sound card disappears
 
 If a USB sound card is unplugged (or its cable is shaken loose) during a show, the status

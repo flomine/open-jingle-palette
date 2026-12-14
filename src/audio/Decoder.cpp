@@ -3,6 +3,8 @@
 
 #include "Decoder.h"
 
+#include "PcmCache.h"
+
 extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
@@ -67,6 +69,15 @@ bool Decoder::open(const std::string &source, int outputRate, std::string *error
     initFfmpegOnce();
     close();
     m_outputRate = outputRate;
+    if (!isUrl(source)) {
+        if (auto cached = PcmCache::instance().find(source, outputRate)) {
+            m_memory = std::move(cached);
+            m_memoryPos = 0;
+            m_duration = static_cast<double>(m_memory->size() / kChannels) / outputRate;
+            m_seekable = true;
+            return true;
+        }
+    }
 
     auto fail = [&](const std::string &message) {
         if (error)
@@ -173,6 +184,8 @@ void Decoder::resetConverter()
 
 void Decoder::close()
 {
+    m_memory.reset();
+    m_memoryPos = 0;
     swr_free(&m_swr);
     if (m_codec)
         avcodec_free_context(&m_codec);
@@ -273,6 +286,13 @@ bool Decoder::decodeMore()
 
 long Decoder::read(float *out, long frames)
 {
+    if (m_memory) {
+        const size_t available = (m_memory->size() - m_memoryPos) / kChannels;
+        const size_t take = std::min<size_t>(available, static_cast<size_t>(frames));
+        std::memcpy(out, m_memory->data() + m_memoryPos, take * kChannels * sizeof(float));
+        m_memoryPos += take * kChannels;
+        return static_cast<long>(take);
+    }
     if (!m_format)
         return -1;
     long done = 0;
@@ -295,6 +315,11 @@ long Decoder::read(float *out, long frames)
 
 bool Decoder::seek(double seconds)
 {
+    if (m_memory) {
+        const auto frame = static_cast<size_t>(std::max(0.0, seconds) * m_outputRate);
+        m_memoryPos = std::min(frame * kChannels, m_memory->size());
+        return true;
+    }
     if (!m_format)
         return false;
     seconds = std::max(0.0, seconds);

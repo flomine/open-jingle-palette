@@ -4,6 +4,7 @@
 #pragma once
 
 #include <atomic>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -31,7 +32,7 @@ public:
     // Opens a local file path or a URL (http, https, ...).
     bool open(const std::string &source, int outputRate, std::string *error = nullptr);
     void close();
-    bool isOpen() const { return m_format != nullptr; }
+    bool isOpen() const { return m_format != nullptr || m_memory != nullptr; }
 
     // Reads up to `frames` stereo frames into `out`.
     // Returns the number of frames read, 0 at end of stream, -1 on error.
@@ -56,6 +57,9 @@ private:
     void resetConverter();
     static int interruptCallback(void *opaque);
 
+    // A sound that was loaded in advance (see PcmCache) is read from memory.
+    std::shared_ptr<const std::vector<float>> m_memory;
+    size_t m_memoryPos = 0; // in samples
     AVFormatContext *m_format = nullptr;
     AVCodecContext *m_codec = nullptr;
     SwrContext *m_swr = nullptr;

@@ -81,6 +81,8 @@ public:
     void setPalette(const Palette &palette);
     const Palette &palette() const { return m_palette; }
     void setHotJingles(const Palette &hot);
+    // A sound was loaded in memory: the silent buttons that use it are rebuilt to read it from there.
+    void reloadSound(const QString &path);
     // The library gives the groups and the other palettes whose sounds can be
     // members of a group. It must outlive the player; the player never changes it.
     void setLibrary(const Library *library);

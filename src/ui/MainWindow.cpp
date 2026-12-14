@@ -17,6 +17,7 @@
 #include "SettingsDialog.h"
 #include "WaveformDialog.h"
 #include "audio/Decoder.h"
+#include "audio/PcmCache.h"
 #include "Theme.h"
 #include "VuMeter.h"
 #include "app/Log.h"
@@ -116,6 +117,20 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     connect(&m_saveTimer, &QTimer::timeout, this, &MainWindow::saveLibrary);
     connect(&m_analysis, &AnalysisQueue::finished, this, &MainWindow::analysisFinished);
     connect(&m_player, &Player::cueChanged, this, &MainWindow::refreshCues);
+    connect(&m_preloader, &Preloader::fileLoaded, &m_player, &Player::reloadSound);
+    connect(&m_preloader, &Preloader::progress, this, [this](int done, int total) {
+        showMessage(tr("Loading the sounds into memory… %1 / %2").arg(done).arg(total), 0);
+    });
+    connect(&m_preloader, &Preloader::finished, this, [this](int loaded, const QStringList &skipped) {
+        for (const QString &line : skipped)
+            EventLog::log(QStringLiteral("Not kept in memory: ") + line);
+        showMessage(skipped.isEmpty() ? tr("%n sound(s) loaded in memory (%1 MB).", nullptr, loaded)
+                                            .arg(PcmCache::instance().bytes() / (1024 * 1024))
+                                      : tr("%1 sound(s) loaded in memory; %2 could not be (they play from the disk).")
+                                            .arg(loaded)
+                                            .arg(skipped.size()),
+                    10000);
+    });
     connect(&m_player, &Player::audioDeviceChanged, this, [this](bool ok, const QString &message) {
         EventLog::log(message);
         showMessage(message, ok ? 8000 : 0);
@@ -1069,6 +1084,44 @@ void MainWindow::reportPreviousCrash(const Session::Previous &previous)
     box.exec();
 }
 
+void MainWindow::startPreload()
+{
+    if (!m_settings.preload()) {
+        if (!m_preloadPaths.isEmpty()) {
+            m_preloadPaths.clear();
+            PcmCache::instance().clear();
+        }
+        return;
+    }
+    PcmCache::instance().setBudget(static_cast<size_t>(m_settings.preloadMegabytes()) * 1024 * 1024);
+    QStringList paths;
+    auto scan = [&](const Palette &palette) {
+        for (const Jingle &jingle : palette.jingles) {
+            if (!jingle.path.isEmpty() && !Decoder::isUrl(jingle.path.toStdString()))
+                paths << jingle.path;
+        }
+    };
+    for (const Palette &palette : std::as_const(m_library.palettes))
+        scan(palette);
+    scan(m_library.hot);
+    paths.removeDuplicates();
+    paths.sort();
+    if (paths == m_preloadPaths)
+        return;
+    m_preloadPaths = paths;
+    // The current palette goes first, since it is the one about to be played.
+    QStringList ordered;
+    for (const Jingle &jingle : currentPalette().jingles) {
+        if (paths.contains(jingle.path) && !ordered.contains(jingle.path))
+            ordered << jingle.path;
+    }
+    for (const QString &path : std::as_const(paths)) {
+        if (!ordered.contains(path))
+            ordered << path;
+    }
+    m_preloader.start(ordered, Engine::kSampleRate);
+}
+
 void MainWindow::recordHistory()
 {
     if (m_restoring)
@@ -1287,6 +1340,7 @@ void MainWindow::paletteChanged()
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
     requestLoudness();
+    startPreload();
     refreshGroupList();
     updateGridInfo();
     scheduleSave();
@@ -2818,6 +2872,8 @@ void MainWindow::applySettings()
     m_warningColor = m_settings.warningColor();
     m_player.setFadeMilliseconds(m_settings.fadeMilliseconds());
     m_player.setNormalizeTarget(m_settings.normalizeTarget());
+    m_preloadPaths.clear(); // the memory limit may have changed: look again
+    startPreload();
     if (m_goShortcut)
         m_goShortcut->setKey(QKeySequence(m_settings.cueGoKey()));
     if (m_undoShortcut)
