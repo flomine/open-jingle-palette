@@ -15,64 +15,17 @@ Palettes made with Jingle Palette can be imported as they are.
 What comes next — projects, cue lists, linked sounds, actor triggers for the theatre —
 is described in the [roadmap](docs/ROADMAP.md).
 
-## Features
+## Highlights
 
-- Palettes of 30 jingles, as many palettes as you like, switched with one click
-- **Hot jingles**: one or two rows of buttons that stay available whatever the palette
-- Instant start: the start of every button is kept ready in memory, so the sound starts the moment you press it
-- Plays almost any audio format through FFmpeg: MP3, MP2, MP1, OGG/Vorbis, Opus,
-  FLAC, WAV, AIFF, M4A/AAC, WMA, tracker modules and more
-- **Auto mix**: starting a jingle fades out the ones already playing
-- **Auto repeat**: pressing a playing button restarts it instead of stopping it
-- **Touch play**: the jingle plays only while the button is held down
-- Loop, individual volume and start position (cue point) for each button, pause and
-  resume from the button menu
-- Effects for each button, heard live while adjusting them: volume and a 7-band
-  graphic equalizer (63 Hz to 16 kHz, ±12 dB), a reverb (amount, room size, damping),
-  and tempo, pitch and rate changes; countdowns show the real remaining time
-- Custom label and colour for each button; choice of the label font and size, of the
-  button numbers and of the jingle lengths shown on the buttons
-- Play mode for each button: follow the main buttons, press again to stop, press again
-  to restart, or play while held down; a button can also be protected so that it keeps
-  playing when pressed again or when auto mix starts another jingle
-- **Time announce**: plays a time signal at a chosen minute and second, optionally
-  followed by a jingle, once or every hour; can fade out the network stream first
-- Playback of Internet radio and network streams (HTTP, HTTPS, Icecast, Shoutcast…)
-- Large display with the remaining time of the jingle on air, a configurable
-  end-of-jingle warning, the time, the date and the week number
-- Stereo peak meter
-- **MIDI control**: play the buttons and hot jingles, stop all, change palette or toggle
-  the modes from a MIDI keyboard, pad controller or mixing console, set up by learning;
-  pads held down work with touch play, and program changes can select the palette
-- Drag and drop audio files onto the buttons (several files fill the next free buttons)
-- Import of `palette.ini` files from Jingle Palette, with automatic conversion of
-  Windows paths and lookup of moved files
-- Export and import of all palettes as a JSON backup
-- Choice of the audio output device; keeps running without a sound card
-- **Auxiliary output**: a copy of the jingles on a second device, with its own level and
-  unaffected by the main volume, for example to feed a streaming encoder through a
-  virtual audio cable
-- Check for a new version from the About dialog, or at startup if enabled
-- English and French interface
+- Palettes of 30 large buttons, plus **hot jingles** always on screen
+- Instant start, almost any audio format, sounds keep playing across palettes
+- **Auto mix**, **auto repeat** and **touch play**, globally or per button
+- Per-button effects heard live: volume, 7-band equalizer, reverb, tempo and pitch
+- **Time announce**, network streams, countdown with end warning, peak meter
+- **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
+- Imports Jingle Palette palettes as they are; English and French
 
-## Keyboard shortcuts
-
-| Key                  | Action                                               |
-|----------------------|------------------------------------------------------|
-| Space / Enter        | Press the focused button (Tab moves between buttons) |
-| Esc                  | Stop all jingles                                     |
-| M                    | Auto mix on/off                                      |
-| R                    | Auto repeat on/off                                   |
-| H                    | Touch play on/off                                    |
-| A                    | Assign mode: click a button to choose its file       |
-| E                    | New palette                                          |
-| N                    | Time announce on/off                                 |
-| C                    | Pick the jingle played after the time signal         |
-| L                    | Go to the stream address                             |
-| Page Up / Page Down  | Previous / next palette                              |
-
-Right-click a button (or press the Menu key) for its own menu: play, pause,
-assign a file, label, colour, volume and effects, start position, loop, play mode, use after the time signal, clear.
+See the [full list of features and keyboard shortcuts](docs/FEATURES.md).
 
 ## Importing from Jingle Palette
 

@@ -1,0 +1,94 @@
+# Features
+
+A complete list of what Open Jingle Palette can do. For what is planned, see the
+[roadmap](ROADMAP.md).
+
+## Palettes and buttons
+
+- Palettes of 30 buttons, as many palettes as you like, switched with one click or
+  with Page Up / Page Down
+- **Hot jingles**: one or two rows of buttons that stay available whatever the palette
+- Custom label and colour for each button; choice of the label font and size, of the
+  button numbers and of the jingle lengths shown on the buttons
+- Drag and drop audio files onto the buttons (several files fill the next free buttons)
+- Right-click menu on every button (or the Menu key): play, pause, assign a file,
+  label, colour, volume and effects, start position, loop, play mode, use after the
+  time signal, clear
+
+## Playback
+
+- Instant start: the beginning of every button is kept ready in memory, so the sound
+  starts the moment the button is pressed
+- Plays almost any audio format through FFmpeg: MP3, MP2, MP1, OGG/Vorbis, Opus,
+  FLAC, WAV, AIFF, M4A/AAC, WMA, tracker modules and more
+- **Auto mix**: starting a jingle fades out the ones already playing
+- **Auto repeat**: pressing a playing button restarts it instead of stopping it
+- **Touch play**: the jingle plays only while the button is held down
+- **Play mode for each button**: follow the main buttons, press again to stop, press
+  again to restart, or play while held down
+- **No-stop protection**: a protected button keeps playing when pressed again or when
+  auto mix starts another jingle
+- Loop and start position (cue point) for each button; pause and resume
+- Sounds keep playing when another palette is shown
+
+## Effects
+
+Set for each button and heard live while adjusting them:
+
+- Volume
+- 7-band graphic equalizer (63 Hz to 16 kHz, ±12 dB)
+- Reverb (amount, room size, damping)
+- Tempo, pitch and rate changes; countdowns show the real remaining time
+
+## Display
+
+- Large countdown of the jingle on air, with a configurable end-of-jingle warning
+- Time, date and week number, in configurable formats
+- Stereo peak meter
+- Dark theme designed for dimmed studios and stages
+
+## Time announce and streams
+
+- **Time announce**: plays a time signal (six built-in pips or any sound) at a chosen
+  minute and second, optionally followed by a jingle, once or every hour; can fade
+  out the network stream first
+- Playback of Internet radio and network streams (HTTP, HTTPS, Icecast, Shoutcast…)
+
+## Audio outputs
+
+- Choice of the audio output device; keeps running without a sound card
+- **Auxiliary output**: a copy of the jingles on a second device, with its own level and
+  unaffected by the main volume, for example to feed a streaming encoder through a
+  virtual audio cable
+
+## Control
+
+- Keyboard shortcuts (below)
+- **MIDI control**: play the buttons and hot jingles, stop all, change palette or toggle
+  the modes from a MIDI keyboard, pad controller or mixing console, set up by learning;
+  pads held down work with touch play, and program changes can select the palette
+
+### Keyboard shortcuts
+
+| Key                  | Action                                               |
+|----------------------|------------------------------------------------------|
+| Space / Enter        | Press the focused button (Tab moves between buttons) |
+| Esc                  | Stop all jingles                                     |
+| M                    | Auto mix on/off                                      |
+| R                    | Auto repeat on/off                                   |
+| H                    | Touch play on/off                                    |
+| A                    | Assign mode: click a button to choose its file       |
+| E                    | New palette                                          |
+| N                    | Time announce on/off                                 |
+| C                    | Pick the jingle played after the time signal         |
+| L                    | Go to the stream address                             |
+| Page Up / Page Down  | Previous / next palette                              |
+
+## Files and settings
+
+- Import of `palette.ini` files from Jingle Palette, with automatic conversion of
+  Windows paths and lookup of moved files
+- Export and import of all palettes as a JSON backup
+- Palettes saved automatically and atomically after every change
+- Check for a new version from the About dialog, or at startup if enabled
+- English and French interface
