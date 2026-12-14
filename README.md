@@ -119,6 +119,10 @@ ctest --test-dir build          # optional
 sudo cmake --install build      # installs openjp, its icon and desktop entry
 ```
 
+To make a portable AppImage instead, run `packaging/build-appimage.sh` (it downloads
+[linuxdeploy](https://github.com/linuxdeploy/linuxdeploy)). GitHub Actions builds one on
+every push, and attaches it to the release when a `v*` tag is pushed.
+
 ### Windows
 
 The simplest way is [MSYS2](https://www.msys2.org) with the UCRT64 environment:
