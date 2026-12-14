@@ -39,6 +39,8 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
 - Loop, start position (cue point), end position and offset for each button; pause and resume
+- Volume slider on each button, locked by default (right-click to unlock) so that it
+  cannot be moved by accident
 - Loudness normalisation (EBU R128) per button or for a whole palette, measured in the
   background
 - Sounds keep playing when another palette is shown

@@ -51,6 +51,7 @@ private:
     QCheckBox *m_showNumbers = nullptr;
     QCheckBox *m_showLengths = nullptr;
     QCheckBox *m_volumePercent = nullptr;
+    QCheckBox *m_volumeSlider = nullptr;
     QComboBox *m_hotRows = nullptr;
     bool m_languageChanged = false;
 };

@@ -109,7 +109,7 @@ Precise control over how each sound starts and ends.
       trim so that loops still use the trimmed region
 - [x] **Fade in and fade out** per button, with a choice of curve (linear,
       logarithmic, S-curve)
-- [ ] **Volume slider on each button**, locked by default; right-click locks or
+- [x] **Volume slider on each button**, locked by default; right-click locks or
       unlocks it, and a padlock shows its state; a locked slider ignores the mouse
       and the wheel
 - [x] **Loudness normalisation** (EBU R128) per button or for a whole palette, so

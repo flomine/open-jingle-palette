@@ -984,6 +984,13 @@ void MainWindow::wireButton(JingleButton *button)
     connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
     connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
     connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+    connect(button, &JingleButton::gainEdited, this, [this](int slot, double db) {
+        Jingle &jingle = jingleAt(slot);
+        if (jingle.isEmpty() || jingle.gainDb == db)
+            return;
+        jingle.gainDb = db;
+        paletteChanged();
+    });
     connect(button, &JingleButton::buttonDropped, this, &MainWindow::dropButton);
 }
 
@@ -2088,6 +2095,7 @@ void MainWindow::onTick()
         view.fadingOut = info.fadingOut;
         view.loop = jingle.loop;
         view.customGain = jingle.gainDb != 0.0;
+        view.gainDb = jingle.gainDb;
         view.effects = !jingle.effects.isNeutral();
         view.normalized = jingle.normalize;
         view.noStop = jingle.noStop;

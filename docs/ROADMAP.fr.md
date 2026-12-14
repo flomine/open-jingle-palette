@@ -118,7 +118,7 @@ Un contrôle précis du début et de la fin de chaque son.
       la découpe pour que les boucles utilisent toujours la zone découpée
 - [x] **Fondu d'entrée et de sortie** par bouton, avec choix de la courbe (linéaire,
       logarithmique, en S)
-- [ ] **Curseur de volume sur chaque bouton**, verrouillé par défaut ; le clic droit le
+- [x] **Curseur de volume sur chaque bouton**, verrouillé par défaut ; le clic droit le
       verrouille ou le déverrouille, et un cadenas indique son état ; verrouillé, il
       ignore la souris et la molette
 - [x] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour

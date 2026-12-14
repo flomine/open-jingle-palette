@@ -62,6 +62,16 @@ region: the first playback begins after the offset, then every loop goes back to
 start position. For example, with a start position of 2 s and an offset of 1 s, the
 sound begins at 3 s, and loops return to 2 s.
 
+## The volume slider
+
+Each button carries a thin volume slider along its right edge, with a padlock above it.
+It is **locked** at first, so that a stray touch or wheel movement never changes a
+level during a show: a click on a locked slider simply plays the button. **Right-click
+the slider** to unlock it (the padlock opens and the handle lights up), then drag it or
+use the mouse wheel over it (half a decibel per notch); the line marks 0 dB, the
+original level. Right-click again to lock it. The slider changes the same volume as
+*Volume and effects…*. It can be hidden in the settings.
+
 ## Normalising the level
 
 Sounds come from everywhere and rarely have the same loudness. **Normalise level** (in

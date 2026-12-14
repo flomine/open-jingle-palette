@@ -174,6 +174,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_volumePercent->setChecked(appearance.volumeInPercent);
     m_volumePercent->setToolTip(tr("100 % is the original level of the file (0 dB)."));
     buttonForm->addRow(QString(), m_volumePercent);
+    m_volumeSlider = new QCheckBox(tr("Show a volume slider on each button"), buttonGroup);
+    m_volumeSlider->setChecked(appearance.volumeSlider);
+    m_volumeSlider->setToolTip(tr("The slider is locked at first: right-click it to unlock it, and again to lock it."));
+    buttonForm->addRow(QString(), m_volumeSlider);
     m_hotRows = new QComboBox(buttonGroup);
     m_hotRows->addItem(tr("None"), 0);
     m_hotRows->addItem(tr("One row (6 buttons)"), 1);
@@ -216,6 +220,7 @@ void SettingsDialog::apply()
     appearance.showNumbers = m_showNumbers->isChecked();
     appearance.showLengths = m_showLengths->isChecked();
     appearance.volumeInPercent = m_volumePercent->isChecked();
+    appearance.volumeSlider = m_volumeSlider->isChecked();
     m_settings.setButtonAppearance(appearance);
     m_settings.setHotRows(m_hotRows->currentData().toInt());
     const QString language = m_language->currentData().toString();

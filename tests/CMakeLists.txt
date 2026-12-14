@@ -11,3 +11,9 @@ endfunction()
 ojp_add_test(tst_model)
 ojp_add_test(tst_audio)
 ojp_add_test(tst_player)
+
+# Widgets, driven by synthetic events on the offscreen platform.
+add_executable(tst_ui tst_ui.cpp)
+target_link_libraries(tst_ui PRIVATE ojp_ui Qt6::Test)
+add_test(NAME tst_ui COMMAND tst_ui)
+set_tests_properties(tst_ui PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")

@@ -68,6 +68,17 @@ région découpée : la première lecture commence après le décalage, puis cha
 revient au point de départ. Par exemple, avec un point de départ de 2 s et un décalage de
 1 s, le son commence à 3 s et les boucles reviennent à 2 s.
 
+## Le curseur de volume
+
+Chaque bouton porte un fin curseur de volume sur son bord droit, avec un cadenas au-dessus.
+Il est d'abord **verrouillé**, pour qu'un contact ou un coup de molette malheureux ne
+change jamais un niveau pendant une émission : un clic sur un curseur verrouillé joue
+simplement le bouton. **Clic droit sur le curseur** pour le déverrouiller (le cadenas
+s'ouvre et la poignée s'allume), puis faites-le glisser ou utilisez la molette dessus
+(un demi-décibel par cran) ; le trait marque 0 dB, le niveau d'origine. Un nouveau clic
+droit le reverrouille. Il règle le même volume que *Volume et effets…*. On peut le
+masquer dans les réglages.
+
 ## Normaliser le niveau
 
 Les sons viennent de partout et ont rarement le même niveau sonore. **Normaliser le

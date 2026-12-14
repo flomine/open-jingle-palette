@@ -44,4 +44,5 @@ Cliquez sur **Réglages** en bas à droite.
   petits textes dans les coins.
 - **Afficher le volume des boutons en % plutôt qu'en dB** : le curseur de volume et le badge
   utilisent le pourcentage du niveau d'origine (100 % vaut 0 dB). Les fichiers ne changent pas.
+- **Afficher un curseur de volume sur chaque bouton** : le curseur verrouillable du bord droit.
 - **Jingles permanents** : aucun, une rangée (6 boutons) ou deux rangées (12 boutons).
