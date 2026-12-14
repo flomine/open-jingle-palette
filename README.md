@@ -12,6 +12,9 @@ Palettes made with Jingle Palette can be imported as they are.
 
 ![Open Jingle Palette](docs/screenshot.png)
 
+What comes next — projects, cue lists, linked sounds, actor triggers for the theatre —
+is described in the [roadmap](docs/ROADMAP.md).
+
 ## Features
 
 - Palettes of 30 jingles, as many palettes as you like, switched with one click

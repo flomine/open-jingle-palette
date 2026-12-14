@@ -37,7 +37,7 @@ real hardware. Pre-releases are published as `1.0.0-beta.N`.
 
 - [ ] Test on real sound cards: PipeWire, PulseAudio, ALSA, WASAPI, USB interfaces
 - [ ] Test MIDI with real controllers on Linux and Windows
-- [ ] Windows installer (Inno Setup) next to the portable zip
+- [ ] 🚧 Windows installer (Inno Setup) next to the portable zip: built by CI, to be tested
 - [ ] User guide (README and a short illustrated manual)
 - [ ] Project website on GitHub Pages
 - [ ] Fix what the beta testers report
