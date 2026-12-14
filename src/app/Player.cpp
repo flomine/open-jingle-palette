@@ -147,7 +147,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.speed = jingle.effects.hasSpeedChange() ? jingle.effects.speed() : 1.0;
     if (!entry.voice)
         return;
-    entry.voice->setGain(static_cast<float>(gainFromDb(jingle.gainDb)));
+    entry.voice->setGain(static_cast<float>(gainFromDb(jingle.effectiveGainDb(m_normalizeTarget))));
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
     entry.voice->setEnd(jingle.endSeconds);
@@ -204,6 +204,14 @@ void Player::setPalette(const Palette &palette)
 void Player::setHotJingles(const Palette &hot)
 {
     m_hot = hot;
+    syncPalette();
+}
+
+void Player::setNormalizeTarget(double lufs)
+{
+    if (lufs == m_normalizeTarget)
+        return;
+    m_normalizeTarget = lufs;
     syncPalette();
 }
 

@@ -44,6 +44,8 @@ double Settings::auxLevel() const { return m_settings.value("audio/auxLevel", 0.
 void Settings::setAuxLevel(double db) { m_settings.setValue("audio/auxLevel", db); }
 int Settings::masterVolume() const { return m_settings.value("audio/masterVolume", 100).toInt(); }
 void Settings::setMasterVolume(int percent) { m_settings.setValue("audio/masterVolume", percent); }
+double Settings::normalizeTarget() const { return m_settings.value("audio/normalizeTarget", -23.0).toDouble(); }
+void Settings::setNormalizeTarget(double lufs) { m_settings.setValue("audio/normalizeTarget", lufs); }
 int Settings::fadeMilliseconds() const { return m_settings.value("audio/fadeMs", 1500).toInt(); }
 void Settings::setFadeMilliseconds(int ms) { m_settings.setValue("audio/fadeMs", ms); }
 

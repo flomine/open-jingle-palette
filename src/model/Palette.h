@@ -31,6 +31,13 @@ struct Jingle {
     double startSeconds = 0.0; // playback starts (and loops back) here
     double endSeconds = 0.0;   // playback stops (or loops) here; 0 = end of file
     double offsetSeconds = 0.0; // the first playback starts this long after the start position
+    // Loudness normalisation: when on, the level of the sound is moved to the
+    // target of the settings (see effectiveGainDb), on top of gainDb.
+    bool normalize = false;
+    // Measured integrated loudness of the file in LUFS (EBU R128). It only
+    // counts for the file it was measured on (see hasLoudness).
+    double loudness = 0.0;
+    QString loudnessPath;
     Effects effects;
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default
@@ -45,6 +52,15 @@ struct Jingle {
         return jingle;
     }
     bool isEmpty() const { return path.isEmpty(); }
+    bool hasLoudness() const { return !loudnessPath.isEmpty() && loudnessPath == path; }
+    void setLoudness(double lufs)
+    {
+        loudness = lufs;
+        loudnessPath = path;
+    }
+    // The volume actually applied: gainDb, plus what brings the measured loudness
+    // to `targetLufs` when normalisation is on and the loudness is known.
+    double effectiveGainDb(double targetLufs) const;
     // Caption derived from the file name, like the original program did.
     QString displayName() const;
     // What the button shows: the custom label, or the name of the file.
@@ -55,6 +71,7 @@ struct Jingle {
     void copySettingsFrom(const Jingle &other)
     {
         gainDb = other.gainDb;
+        normalize = other.normalize;
         effects = other.effects;
         color = other.color;
     }

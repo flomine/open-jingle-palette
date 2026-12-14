@@ -9,6 +9,7 @@
 #include "JingleButton.h"
 #include "Settings.h"
 #include "SettingsDialog.h"
+#include "audio/Decoder.h"
 #include "Theme.h"
 #include "VuMeter.h"
 #include "app/UpdateChecker.h"
@@ -100,6 +101,13 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(400);
     connect(&m_saveTimer, &QTimer::timeout, this, &MainWindow::saveLibrary);
+    connect(&m_analysis, &AnalysisQueue::finished, this, &MainWindow::analysisFinished);
+    connect(&m_analysis, &AnalysisQueue::pendingChanged, this, [this](int count) {
+        if (count > 0)
+            showMessage(tr("Measuring loudness… %n sound(s) left", nullptr, count), 0);
+        else
+            statusBar()->clearMessage();
+    });
 
     buildUi();
     buildShortcuts();
@@ -265,6 +273,13 @@ QWidget *MainWindow::buildPalettesTab()
         &MainWindow::importPalettes);
     add(tr("Export…"), tr("Save all palettes to a backup file"), 2, 1, &MainWindow::exportPalettes);
     layout->addLayout(actions);
+
+    m_normalizeButton = new QPushButton(tr("Normalise the palette"), page);
+    m_normalizeButton->setToolTip(
+        tr("Bring every sound of the palette to the same loudness (EBU R128). Click again to switch it off."));
+    m_normalizeButton->setFocusPolicy(Qt::NoFocus);
+    connect(m_normalizeButton, &QPushButton::clicked, this, &MainWindow::normalizePalette);
+    layout->addWidget(m_normalizeButton);
 
     auto *grid = new QGroupBox(tr("Grid"), page);
     auto *gridLayout = new QGridLayout(grid);
@@ -1043,6 +1058,7 @@ void MainWindow::paletteChanged()
 {
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
+    requestLoudness();
     updateGridInfo();
     scheduleSave();
     onTick();
@@ -1291,6 +1307,10 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
         menu.addAction(tr("End position…"), this, [this, slot] { editEnd(slot); });
         menu.addAction(tr("Offset…"), this, [this, slot] { editOffset(slot); });
+        QAction *normalize = menu.addAction(tr("Normalise level"), this, [this, slot] { toggleNormalize(slot); });
+        normalize->setCheckable(true);
+        normalize->setChecked(jingle.normalize);
+        normalize->setToolTip(tr("Bring the sound to the loudness set in the settings (EBU R128)"));
         if (active && info.duration > 0.0) {
             const double here = info.position;
             menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
@@ -1593,6 +1613,75 @@ void MainWindow::editOffset(int slot)
     paletteChanged();
 }
 
+void MainWindow::toggleNormalize(int slot)
+{
+    Jingle &jingle = jingleAt(slot);
+    jingle.normalize = !jingle.normalize;
+    paletteChanged();
+}
+
+void MainWindow::normalizePalette()
+{
+    if (m_current < 0)
+        return;
+    Palette &palette = currentPalette();
+    bool all = true;
+    bool any = false;
+    for (const Jingle &jingle : std::as_const(palette.jingles)) {
+        if (jingle.isEmpty())
+            continue;
+        any = true;
+        all = all && jingle.normalize;
+    }
+    if (!any)
+        return;
+    for (Jingle &jingle : palette.jingles) {
+        if (!jingle.isEmpty())
+            jingle.normalize = !all;
+    }
+    m_analysisSkipped.clear(); // the user asked again: try the failed files once more
+    paletteChanged();
+}
+
+void MainWindow::requestLoudness()
+{
+    auto scan = [this](const Palette &palette) {
+        for (const Jingle &jingle : palette.jingles) {
+            if (!jingle.normalize || jingle.hasLoudness() || jingle.path.isEmpty()
+                || m_analysisSkipped.contains(jingle.path) || Decoder::isUrl(jingle.path.toStdString()))
+                continue;
+            if (QFileInfo(jingle.path).isFile())
+                m_analysis.request(jingle.path);
+        }
+    };
+    for (const Palette &palette : std::as_const(m_library.palettes))
+        scan(palette);
+    scan(m_library.hot);
+}
+
+void MainWindow::analysisFinished(const QString &path, bool ok)
+{
+    const AnalysisQueue::Result result = ok ? m_analysis.cached(path) : AnalysisQueue::Result();
+    if (!result || result->loudness <= -70.0) {
+        m_analysisSkipped.insert(path);
+        if (!result)
+            showMessage(tr("Could not measure the loudness of %1").arg(QFileInfo(path).fileName()));
+        else
+            showMessage(tr("%1 is silent: its level is left unchanged").arg(QFileInfo(path).fileName()));
+        return;
+    }
+    auto apply = [&](Palette &palette) {
+        for (Jingle &jingle : palette.jingles) {
+            if (jingle.path == path)
+                jingle.setLoudness(result->loudness);
+        }
+    };
+    for (Palette &palette : m_library.palettes)
+        apply(palette);
+    apply(m_library.hot);
+    paletteChanged();
+}
+
 void MainWindow::editLabel(int slot)
 {
     Jingle &jingle = jingleAt(slot);
@@ -1834,6 +1923,7 @@ void MainWindow::applySettings()
     m_warningSeconds = m_settings.remainingWarning();
     m_warningColor = m_settings.warningColor();
     m_player.setFadeMilliseconds(m_settings.fadeMilliseconds());
+    m_player.setNormalizeTarget(m_settings.normalizeTarget());
     const JingleButton::Appearance appearance = m_settings.buttonAppearance();
     for (JingleButton *button : m_buttons)
         button->setAppearance(appearance);
@@ -1999,6 +2089,7 @@ void MainWindow::onTick()
         view.loop = jingle.loop;
         view.customGain = jingle.gainDb != 0.0;
         view.effects = !jingle.effects.isNeutral();
+        view.normalized = jingle.normalize;
         view.noStop = jingle.noStop;
         switch (jingle.mode) {
         case PlayMode::Global:

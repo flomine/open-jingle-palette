@@ -2,6 +2,7 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "audio/Analyzer.h"
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
 #include "audio/Equalizer.h"
@@ -389,6 +390,42 @@ private slots:
         d.run(0.7);
         QVERIFY(voice->isPlaying());
         QVERIFY2(voice->position() >= 0.1 && voice->position() <= 0.8, qPrintable(QString::number(voice->position())));
+    }
+
+    void analyzerMeasuresLoudnessAndWaveform()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString quiet = dir.filePath(QStringLiteral("quiet.wav"));
+        const QString loud = dir.filePath(QStringLiteral("loud.wav"));
+        QVERIFY(ojp::test::writeSineWav(quiet, 5.0, 997.0, 48000, 0.0708)); // about -23 dBFS
+        QVERIFY(ojp::test::writeSineWav(loud, 5.0, 997.0, 48000, 0.1416));
+
+        const Analysis a = analyzeFile(quiet.toStdString());
+        QVERIFY2(a.ok, a.error.c_str());
+        QVERIFY(std::fabs(a.loudness - (-23.0)) < 0.3);
+        QVERIFY(std::fabs(a.duration - 5.0) < 0.05);
+        QVERIFY(std::fabs(a.samplePeak - 0.0708f) < 0.002f);
+        const double expectedBuckets = 5.0 * 48000 / a.bucketFrames;
+        QVERIFY(std::fabs(static_cast<double>(a.maximum.size()) - expectedBuckets) < 3.0);
+        QCOMPARE(a.minimum.size(), a.maximum.size());
+        QVERIFY(a.maximum[100] > 0.06f && a.minimum[100] < -0.06f);
+
+        // Twice the amplitude is 6.02 LU louder.
+        const Analysis b = analyzeFile(loud.toStdString());
+        QVERIFY(b.ok);
+        QVERIFY(std::fabs((b.loudness - a.loudness) - 6.02) < 0.05);
+
+        // Silence is below the absolute gate; a missing file fails cleanly.
+        QVERIFY(measureLoudness(std::vector<float>(48000 * 2, 0.0f), 48000) <= Analysis::kSilence);
+        QVERIFY(!analyzeFile(dir.filePath(QStringLiteral("none.wav")).toStdString()).ok);
+
+        // A sound shorter than one gating block still has a loudness.
+        const QString tiny = dir.filePath(QStringLiteral("tiny.wav"));
+        QVERIFY(ojp::test::writeSineWav(tiny, 0.2, 997.0, 48000, 0.0708));
+        const Analysis c = analyzeFile(tiny.toStdString());
+        QVERIFY(c.ok);
+        QVERIFY(std::fabs(c.loudness - (-23.0)) < 1.0);
     }
 
     void gainAndMaster()

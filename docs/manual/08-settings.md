@@ -16,6 +16,8 @@ Click **Settings** at the bottom right.
   slider does not affect it, so turning down the studio speakers never changes what is
   sent. **Auxiliary level** sets its own level.
 - **Auto mix fade**: how long auto mix takes to fade out the other sounds.
+- **Normalisation target**: the loudness, in LUFS, that normalised buttons are brought to
+  (−23 by default).
 
 ## Display
 

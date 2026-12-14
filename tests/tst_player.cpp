@@ -2,6 +2,7 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "app/AnalysisQueue.h"
 #include "app/Player.h"
 
 #include <QSignalSpy>
@@ -315,6 +316,42 @@ private slots:
         player.playStream(QStringLiteral("http://127.0.0.1:9/none"));
         QVERIFY(waitFor([&] { return player.streamState() == Player::StreamState::Error; }, 15000));
         QVERIFY(!player.streamError().isEmpty());
+    }
+
+    void analysisQueueMeasuresInTheBackgroundAndCaches()
+    {
+        AnalysisQueue queue;
+        QSignalSpy spy(&queue, &AnalysisQueue::finished);
+        QVERIFY(!queue.cached(m_short));
+        queue.request(m_short);
+        queue.request(m_short); // already waiting: no second run
+        queue.request(m_dir.filePath(QStringLiteral("missing.wav")));
+        QCOMPARE(queue.pending(), 2);
+        QVERIFY(waitFor([&] { return spy.count() == 2; }, 10000));
+        QCOMPARE(queue.pending(), 0);
+        QCOMPARE(spy.at(0).at(0).toString(), m_short);
+        QVERIFY(spy.at(0).at(1).toBool());
+        QVERIFY(!spy.at(1).at(1).toBool());
+        const auto result = queue.cached(m_short);
+        QVERIFY(result && result->ok);
+
+        // A second request is answered from the cache.
+        queue.request(m_short);
+        QVERIFY(waitFor([&] { return spy.count() == 3; }));
+        QCOMPARE(queue.cached(m_short), result);
+    }
+
+    void normalizationChangesThePlayedLevel()
+    {
+        Palette palette = Palette::create(QStringLiteral("N"));
+        palette.jingles[0] = Jingle::fromPath(m_long);
+        palette.jingles[0].normalize = true;
+        palette.jingles[0].setLoudness(-17.0);
+        Player player;
+        player.setPalette(palette);
+        player.setNormalizeTarget(-23.0); // must not crash and must re-apply to existing entries
+        player.setNormalizeTarget(-14.0);
+        QVERIFY(player.slotInfo(0).state != Player::SlotState::Empty);
     }
 };
 

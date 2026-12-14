@@ -91,7 +91,7 @@ void JingleButton::setView(const View &view)
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
                          || view.color != m_view.color
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
-                         || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects
+                         || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects || view.normalized != m_view.normalized
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -210,6 +210,8 @@ void JingleButton::paintEvent(QPaintEvent *)
         badges << tr("CUE");
     if (m_view.customGain)
         badges << (m_appearance.volumeInPercent ? QStringLiteral("%") : QStringLiteral("dB"));
+    if (m_view.normalized)
+        badges << QStringLiteral("LU");
     if (m_view.effects)
         badges << QStringLiteral("FX");
     if (m_view.loop)

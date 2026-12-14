@@ -75,6 +75,16 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_fade->setValue(settings.fadeMilliseconds());
     m_fade->setToolTip(tr("Fade-out time used by automatic mixing."));
     audioForm->addRow(tr("Auto mix fade:"), m_fade);
+
+    m_normalizeTarget = new QDoubleSpinBox(audio);
+    m_normalizeTarget->setRange(-40.0, -5.0);
+    m_normalizeTarget->setSingleStep(1.0);
+    m_normalizeTarget->setDecimals(1);
+    m_normalizeTarget->setSuffix(tr(" LUFS"));
+    m_normalizeTarget->setValue(settings.normalizeTarget());
+    m_normalizeTarget->setToolTip(tr("Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 "
+                                     "broadcast standard."));
+    audioForm->addRow(tr("Normalisation target:"), m_normalizeTarget);
     layout->addWidget(audio);
 
     // Display
@@ -192,6 +202,7 @@ void SettingsDialog::apply()
     m_settings.setAuxDevice(m_auxDevice->currentData().toString());
     m_settings.setAuxLevel(m_auxLevel->value());
     m_settings.setFadeMilliseconds(m_fade->value());
+    m_settings.setNormalizeTarget(m_normalizeTarget->value());
     m_settings.setRemainingWarning(m_warning->value());
     m_settings.setWarningColor(m_color);
     m_settings.setTimeFormat(m_timeFormat->text());

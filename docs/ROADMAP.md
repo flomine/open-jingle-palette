@@ -112,7 +112,7 @@ Precise control over how each sound starts and ends.
 - [ ] **Volume slider on each button**, locked by default; right-click locks or
       unlocks it, and a padlock shows its state; a locked slider ignores the mouse
       and the wheel
-- [ ] **Loudness normalisation** (EBU R128) per button or for a whole palette, so
+- [x] **Loudness normalisation** (EBU R128) per button or for a whole palette, so
       that all sounds start at the same level
 - [x] Pan (left / right)
 - [ ] Preview inside the editor on the pre-listen output (see 1.7)

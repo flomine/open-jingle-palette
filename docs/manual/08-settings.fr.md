@@ -19,6 +19,8 @@ Cliquez sur **Réglages** en bas à droite.
   Le curseur **Volume** principal ne l'affecte pas : baisser les enceintes du studio ne
   change jamais ce qui est envoyé. **Niveau auxiliaire** règle son propre niveau.
 - **Fondu du mixage auto** : le temps que met le mixage auto pour baisser les autres sons.
+- **Cible de normalisation** : le niveau sonore, en LUFS, auquel sont amenés les boutons
+  normalisés (−23 par défaut).
 
 ## Affichage
 

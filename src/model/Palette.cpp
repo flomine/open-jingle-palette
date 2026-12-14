@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cmath>
 
 namespace ojp {
 
@@ -97,6 +98,10 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("end"), endSeconds);
     if (offsetSeconds > 0.0)
         object.insert(QStringLiteral("offset"), offsetSeconds);
+    if (normalize)
+        object.insert(QStringLiteral("normalize"), true);
+    if (hasLoudness())
+        object.insert(QStringLiteral("loudness"), std::round(loudness * 10.0) / 10.0);
     if (!label.isEmpty())
         object.insert(QStringLiteral("label"), label);
     if (!color.isEmpty())
@@ -146,6 +151,9 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.startSeconds = std::max(0.0, object.value(QStringLiteral("start")).toDouble(0.0));
     jingle.endSeconds = std::max(0.0, object.value(QStringLiteral("end")).toDouble(0.0));
     jingle.offsetSeconds = std::max(0.0, object.value(QStringLiteral("offset")).toDouble(0.0));
+    jingle.normalize = object.value(QStringLiteral("normalize")).toBool(false);
+    if (object.contains(QStringLiteral("loudness")))
+        jingle.setLoudness(std::clamp(object.value(QStringLiteral("loudness")).toDouble(), -100.0, 20.0));
     jingle.label = object.value(QStringLiteral("label")).toString();
     jingle.color = object.value(QStringLiteral("color")).toString();
     jingle.fingerprint = object.value(QStringLiteral("fingerprint")).toString();
@@ -172,11 +180,20 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     return jingle;
 }
 
+double Jingle::effectiveGainDb(double targetLufs) const
+{
+    double db = gainDb;
+    if (normalize && hasLoudness())
+        db += targetLufs - loudness;
+    return std::clamp(db, -60.0, 24.0);
+}
+
 bool Jingle::operator==(const Jingle &other) const
 {
     return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
            && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
+           && normalize == other.normalize && loudness == other.loudness && loudnessPath == other.loudnessPath
            && label == other.label && color == other.color;
 }
 

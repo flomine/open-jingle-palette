@@ -18,6 +18,8 @@ L'onglet **Palettes** du panneau latéral les liste :
 - **Nouvelle** (touche **E**) crée une palette vide.
 - **Renommer** (ou double-clic sur le nom).
 - **Dupliquer** en fait une copie, par exemple pour préparer une variante d'un spectacle.
+- **Normaliser la palette** amène tous ses sons au même niveau sonore (voir *Régler un
+  son*).
 - **Supprimer** demande confirmation, et refuse tant qu'un son de la palette joue.
 
 ## Les rangées et les colonnes

@@ -44,6 +44,8 @@ la [feuille de route](ROADMAP.fr.md).
 - **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
   nouveau dessus ou quand le mixage auto lance un autre jingle
 - Boucle, point de départ, point de fin et décalage pour chaque bouton ; pause et reprise
+- Normalisation du niveau sonore (EBU R128) par bouton ou pour toute une palette, mesurée
+  en arrière-plan
 - Les sons continuent de jouer quand on affiche une autre palette
 
 ## Effets

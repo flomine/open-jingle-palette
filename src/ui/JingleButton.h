@@ -33,6 +33,7 @@ public:
         bool loop = false;
         bool customGain = false;
         bool effects = false;
+        bool normalized = false; // loudness normalisation is on
         QString modeBadge;      // short text for a per-button play mode
         bool noStop = false;
         bool warning = false;   // close to the end

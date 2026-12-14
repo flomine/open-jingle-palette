@@ -16,6 +16,8 @@ The **Palettes** tab of the side panel lists them:
 - **New** (key **E**) creates an empty palette.
 - **Rename** (or double-click the name).
 - **Duplicate** makes a copy, for example to prepare a variant of a show.
+- **Normalise the palette** brings all its sounds to the same loudness (see *Adjusting a
+  sound*).
 - **Delete** asks for confirmation, and refuses while a sound of the palette is playing.
 
 ## Rows and columns

@@ -121,7 +121,7 @@ Un contrôle précis du début et de la fin de chaque son.
 - [ ] **Curseur de volume sur chaque bouton**, verrouillé par défaut ; le clic droit le
       verrouille ou le déverrouille, et un cadenas indique son état ; verrouillé, il
       ignore la souris et la molette
-- [ ] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour
+- [x] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour
       que tous les sons partent au même niveau
 - [x] Panoramique (gauche / droite)
 - [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.7)

@@ -68,6 +68,20 @@ région découpée : la première lecture commence après le décalage, puis cha
 revient au point de départ. Par exemple, avec un point de départ de 2 s et un décalage de
 1 s, le son commence à 3 s et les boucles reviennent à 2 s.
 
+## Normaliser le niveau
+
+Les sons viennent de partout et ont rarement le même niveau sonore. **Normaliser le
+niveau** (dans le menu du bouton) amène le son à une cible commune, mesurée comme le font
+les diffuseurs (EBU R128, en LUFS), en plus du volume propre au bouton. La première fois,
+le programme mesure le fichier en arrière-plan (la barre d'état indique l'avancement) et
+garde le résultat dans la bibliothèque : les lectures suivantes sont immédiates. Le bouton
+affiche **LU** tant qu'il est normalisé.
+
+Pour le faire sur toute une palette d'un coup, utilisez **Normaliser la palette** dans
+l'onglet *Palettes* ; un nouveau clic désactive la normalisation. La cible se règle dans
+les réglages (−23 LUFS par défaut, la norme européenne de diffusion). Un fichier muet, ou
+illisible, reste inchangé.
+
 ## Boucle
 
 **En boucle** (dans le menu) rejoue le son sans fin jusqu'à ce qu'on l'arrête : idéal

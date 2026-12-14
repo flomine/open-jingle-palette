@@ -3,12 +3,14 @@
 
 #pragma once
 
+#include "app/AnalysisQueue.h"
 #include "app/Player.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
 #include "model/Project.h"
 
 #include <QMainWindow>
+#include <QSet>
 #include <QTimer>
 #include <QVector>
 
@@ -112,6 +114,13 @@ private:
     void editStart(int slot);
     void editEnd(int slot);
     void editOffset(int slot);
+    void toggleNormalize(int slot);
+    // Switches normalisation on for every sound of the current palette, or off
+    // if they all have it already.
+    void normalizePalette();
+    // Asks for the loudness of the sounds that are to be normalised and lack it.
+    void requestLoudness();
+    void analysisFinished(const QString &path, bool ok);
     // Shows a grid of `rows` x `columns` buttons for the current palette.
     void buildGrid(int rows, int columns);
     void toggleLoop(int slot);
@@ -155,6 +164,9 @@ private:
     Settings &m_settings;
     Player m_player;
     Project m_project;
+    AnalysisQueue m_analysis;
+    QSet<QString> m_analysisSkipped; // files that could not be measured (failed or silent)
+    QPushButton *m_normalizeButton = nullptr;
     Library &m_library = m_project.library; // the palettes of the open project
     int m_current = -1;
     Mode m_mode = Mode::Normal;

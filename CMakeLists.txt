@@ -43,6 +43,8 @@ set_target_properties(ojp_miniaudio PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # --- Core library: audio engine, model and playback logic --------------------
 add_library(ojp_core STATIC
+    src/audio/Analyzer.cpp
+    src/audio/Analyzer.h
     src/audio/Decoder.cpp
     src/audio/Decoder.h
     src/audio/Effects.h
@@ -67,6 +69,8 @@ add_library(ojp_core STATIC
     src/model/Project.h
     src/model/Relink.cpp
     src/model/Relink.h
+    src/app/AnalysisQueue.cpp
+    src/app/AnalysisQueue.h
     src/app/Player.cpp
     src/app/Player.h
     src/app/UpdateChecker.cpp

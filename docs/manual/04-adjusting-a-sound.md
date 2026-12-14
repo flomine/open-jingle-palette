@@ -62,6 +62,20 @@ region: the first playback begins after the offset, then every loop goes back to
 start position. For example, with a start position of 2 s and an offset of 1 s, the
 sound begins at 3 s, and loops return to 2 s.
 
+## Normalising the level
+
+Sounds come from everywhere and rarely have the same loudness. **Normalise level** (in
+the button menu) brings the sound to a common target, measured the way broadcasters do
+(EBU R128, in LUFS), on top of the button's own volume. The first time, the program
+measures the file in the background (the status bar shows the progress) and keeps the
+result in the library, so the next starts are instant. The button shows **LU** while it
+is normalised.
+
+To do it for a whole palette at once, use **Normalise the palette** in the *Palettes*
+tab; click it again to switch normalisation off. The target is set in the settings
+(−23 LUFS by default, the European broadcast standard). A silent file, or one that
+cannot be read, is left unchanged.
+
 ## Loop
 
 **Loop** (in the menu) plays the sound again and again until it is stopped: ideal for
