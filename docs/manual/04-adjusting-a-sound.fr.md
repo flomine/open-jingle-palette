@@ -44,6 +44,14 @@ introduction. Indiquez le nombre de secondes. Pendant la lecture, le menu propos
 Les boucles reviennent au point de départ, pas au début du fichier. Le bouton affiche
 **DÉB**.
 
+## Point de fin
+
+**Point de fin…** coupe la fin du son : une longue queue, un silence, une conclusion
+indésirable. Indiquez le nombre de secondes, comptées depuis le début du fichier (0 joue
+jusqu'au bout). Pendant la lecture, le menu propose aussi **Arrêter ici**, qui reprend la
+position actuelle. Le changement s'applique au prochain démarrage du son. Les boucles
+reviennent aussi au départ quand elles atteignent le point de fin.
+
 ## Boucle
 
 **En boucle** (dans le menu) rejoue le son sans fin jusqu'à ce qu'on l'arrête : idéal

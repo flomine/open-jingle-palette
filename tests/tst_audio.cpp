@@ -243,6 +243,31 @@ private slots:
         QVERIFY(voice->position() < 0.2);
     }
 
+    void endPosition()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setEnd(0.3);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        d.run(0.05);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        QVERIFY(d.runUntil([&] { return !voice->isActive(); }, 0.5));
+        QVERIFY(voice->takeEnded());
+
+        // Loops stay between the start and end positions.
+        voice->setStart(0.2);
+        voice->setEnd(0.5);
+        voice->setLoop(true);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(1.0);
+        QVERIFY(voice->isPlaying());
+        QVERIFY2(voice->position() >= 0.2 && voice->position() <= 0.5,
+                 qPrintable(QString::number(voice->position())));
+    }
+
     void gainAndMaster()
     {
         Driver d;

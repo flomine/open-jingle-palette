@@ -152,11 +152,37 @@ void Voice::setStart(double seconds)
     seconds = std::max(0.0, seconds);
     if (m_start.exchange(seconds) == seconds)
         return;
-    // A stopped voice is refilled from the new position right away.
+    refillIfStopped();
+}
+
+void Voice::setEnd(double seconds)
+{
+    seconds = std::max(0.0, seconds);
+    if (m_end.exchange(seconds) == seconds)
+        return;
+    refillIfStopped();
+}
+
+// A stopped voice is refilled with the new positions right away.
+void Voice::refillIfStopped()
+{
     if (m_state.load() == State::Stopped && !m_pendingPlay.load()) {
         m_resetEpoch.fetch_add(1);
         wake();
     }
+}
+
+double Voice::effectiveEnd(double start, double end) const
+{
+    const double total = duration();
+    if (m_isStream || end <= start || (total > 0.0 && end >= total))
+        return total;
+    return end;
+}
+
+double Voice::end() const
+{
+    return effectiveEnd(m_start.load(), m_end.load());
 }
 
 double Voice::position() const
@@ -164,7 +190,7 @@ double Voice::position() const
     const double start = m_appliedStart.load();
     // Played time converted back to a position in the file.
     double seconds = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
-    const double total = duration();
+    const double total = effectiveEnd(start, m_appliedEnd.load());
     if (total > start && m_loop.load())
         seconds = std::fmod(seconds, total - start);
     seconds += start;
@@ -175,7 +201,7 @@ double Voice::position() const
 
 double Voice::remaining() const
 {
-    const double total = duration();
+    const double total = effectiveEnd(m_appliedStart.load(), m_appliedEnd.load());
     if (total <= 0.0)
         return 0.0;
     return std::max(0.0, total - position()) / m_speed.load();
@@ -362,6 +388,25 @@ void Voice::decodeLoop()
     TimeStretcher stretcher(m_sampleRate);
     uint32_t stretcherVersion = 0;
     bool inputDone = false; // the decoder has no more input for the stretcher
+    long framesLeft = -1;   // frames before the end position, -1 = no end position
+    long segmentFrames = -1;
+
+    // Like Decoder::read(), but reports the end once the end position is reached.
+    auto readSegment = [&](float *data) -> long {
+        if (framesLeft == 0)
+            return 0;
+        const long want = framesLeft < 0 ? kChunkFrames : std::min(framesLeft, kChunkFrames);
+        const long n = m_decoder->read(data, want);
+        if (n > 0 && framesLeft > 0)
+            framesLeft -= n;
+        return n;
+    };
+    auto rewindSegment = [&] {
+        if (!m_decoder->seek(m_appliedStart.load()))
+            return false;
+        framesLeft = segmentFrames;
+        return true;
+    };
 
     while (!m_quit.load()) {
         if (m_needsRewind.load()) {
@@ -382,6 +427,12 @@ void Voice::decodeLoop()
             m_eof.store(false);
             const double start = m_isStream ? 0.0 : std::min(m_start.load(), std::max(0.0, m_duration.load() - 0.05));
             m_appliedStart.store(start);
+            const double end = m_end.load();
+            m_appliedEnd.store(end);
+            const double stopAt = effectiveEnd(start, end);
+            const bool cut = !m_isStream && end > start && stopAt == end;
+            segmentFrames = cut ? std::lround((end - start) * m_sampleRate) : -1;
+            framesLeft = segmentFrames;
             if (!atStart || start > 0.0) {
                 bool ok = !m_isStream && m_decoder->seek(start);
                 if (!ok) {
@@ -428,13 +479,13 @@ void Voice::decodeLoop()
                 m_ring.write(chunk.data(), static_cast<size_t>(got) * Decoder::kChannels);
                 didWork = got > 0;
             } else if (stretcher.available() == 0 && !inputDone) {
-                const long n = m_decoder->read(chunk.data(), kChunkFrames);
+                const long n = readSegment(chunk.data());
                 if (n > 0) {
                     stretcher.put(chunk.data(), n);
                     atStart = false;
                     didWork = true;
                 } else if (n == 0 && m_loop.load() && m_decoder->isSeekable()
-                           && m_decoder->seek(m_appliedStart.load())) {
+                           && rewindSegment()) {
                     didWork = true;
                 } else {
                     stretcher.flush();
@@ -445,12 +496,12 @@ void Voice::decodeLoop()
                 m_eof.store(true);
             }
         } else if (!m_eof.load() && m_ring.writeAvailable() >= chunk.size()) {
-            const long n = m_decoder->read(chunk.data(), kChunkFrames);
+            const long n = readSegment(chunk.data());
             if (n > 0) {
                 m_ring.write(chunk.data(), static_cast<size_t>(n) * Decoder::kChannels);
                 atStart = false;
                 didWork = true;
-            } else if (n == 0 && m_loop.load() && m_decoder->isSeekable() && m_decoder->seek(m_appliedStart.load())) {
+            } else if (n == 0 && m_loop.load() && m_decoder->isSeekable() && rewindSegment()) {
                 didWork = true;
             } else {
                 m_eof.store(true);

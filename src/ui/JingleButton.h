@@ -26,6 +26,7 @@ public:
         double position = 0.0;
         double duration = 0.0;
         double start = 0.0;
+        double end = 0.0;
         double remaining = 0.0;
         double length = 0.0;
         bool fadingOut = false;

@@ -31,6 +31,7 @@ struct Jingle {
     // nor faded out by auto mix; only Stop and Stop all end it.
     bool noStop = false;
     double startSeconds = 0.0; // playback starts (and loops back) here
+    double endSeconds = 0.0;   // playback stops (or loops) here; 0 = end of file
     Effects effects;
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default

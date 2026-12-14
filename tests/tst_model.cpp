@@ -49,6 +49,7 @@ private slots:
         a.jingles[29].mode = PlayMode::Touch;
         a.jingles[29].noStop = true;
         a.jingles[29].startSeconds = 1.25;
+        a.jingles[29].endSeconds = 4.5;
         a.jingles[29].effects.eq[1] = -3.0;
         a.jingles[29].effects.reverbMix = 30.0;
         a.jingles[29].effects.reverbRoom = 70.0;

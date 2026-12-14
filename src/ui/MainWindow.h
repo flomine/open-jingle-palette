@@ -81,6 +81,7 @@ private:
     void assignFiles(int slot, const QStringList &files);
     void editEffects(int slot);
     void editStart(int slot);
+    void editEnd(int slot);
     void toggleLoop(int slot);
     void editLabel(int slot);
     void setColor(int slot, const QString &color);

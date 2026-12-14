@@ -31,6 +31,7 @@ public:
         double position = 0.0;
         double duration = 0.0;
         double start = 0.0;
+        double end = 0.0;       // end position, or the duration
         double remaining = 0.0; // real time left, speed changes included
         double length = 0.0;    // real playing time from the start position
         bool fadingOut = false;

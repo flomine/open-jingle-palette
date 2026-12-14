@@ -86,7 +86,7 @@ void JingleButton::setView(const View &view)
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
                          || view.color != m_view.color
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
-                         || view.start != m_view.start || view.effects != m_view.effects
+                         || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -152,9 +152,9 @@ void JingleButton::paintEvent(QPaintEvent *)
     const bool lightFill = 0.299 * fill.red() + 0.587 * fill.green() + 0.114 * fill.blue() > 150.0;
 
     // Progress: the played part is darker.
-    if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > m_view.start) {
+    if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.end > m_view.start) {
         const double ratio =
-            std::clamp((m_view.position - m_view.start) / (m_view.duration - m_view.start), 0.0, 1.0);
+            std::clamp((m_view.position - m_view.start) / (m_view.end - m_view.start), 0.0, 1.0);
         painter.save();
         painter.setClipPath(path);
         painter.fillRect(QRectF(box.left(), box.top(), box.width() * ratio, box.height()), QColor(0, 0, 0, 70));

@@ -54,6 +54,12 @@ public:
     // next start.
     void setStart(double seconds);
     double start() const { return m_start.load(); }
+    // Position, in seconds, where playback stops (or loops). 0, or a value
+    // not after the start, means the end of the file. Ignored for streams.
+    // Applied like setStart().
+    void setEnd(double seconds);
+    // Where playback really ends: the end position, or the duration.
+    double end() const;
     // Effects applied while playing. Changes are heard immediately.
     void setEffects(const Effects &effects);
     bool loop() const { return m_loop.load(); }
@@ -86,6 +92,8 @@ private:
     void decodeLoop();
     void wake();
     bool startIfPrimed();
+    void refillIfStopped();
+    double effectiveEnd(double start, double end) const;
 
     const std::string m_source;
     const int m_sampleRate;
@@ -111,6 +119,8 @@ private:
     std::atomic<double> m_duration{0.0};
     std::atomic<double> m_start{0.0};
     std::atomic<double> m_appliedStart{0.0}; // start of the audio in the ring buffer
+    std::atomic<double> m_end{0.0};
+    std::atomic<double> m_appliedEnd{0.0}; // end position of the audio in the ring buffer
     std::atomic<double> m_speed{1.0};
     std::atomic<uint64_t> m_consumed{0}; // frames played since the last rewind
     std::atomic<float> m_peakLeft{0.0f};

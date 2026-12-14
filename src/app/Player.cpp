@@ -150,6 +150,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.voice->setGain(static_cast<float>(gainFromDb(jingle.gainDb)));
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
+    entry.voice->setEnd(jingle.endSeconds);
     entry.voice->setEffects(jingle.effects);
 }
 
@@ -245,9 +246,10 @@ Player::SlotInfo Player::slotInfo(int slot) const
     info.duration = voice.duration();
     info.position = voice.position();
     info.start = voice.start();
+    info.end = voice.end();
     info.remaining = voice.remaining();
     const double speed = voice.isActive() ? voice.speed() : entry->speed;
-    info.length = speed > 0.0 ? std::max(0.0, info.duration - info.start) / speed : 0.0;
+    info.length = speed > 0.0 ? std::max(0.0, info.end - info.start) / speed : 0.0;
     info.fadingOut = voice.isFadingOut();
     if (voice.hasError()) {
         info.state = SlotState::Error;

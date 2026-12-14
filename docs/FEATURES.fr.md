@@ -35,7 +35,7 @@ la [feuille de route](ROADMAP.fr.md).
   arrêter, nouvel appui pour relancer, ou lecture tant que maintenu
 - **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
   nouveau dessus ou quand le mixage auto lance un autre jingle
-- Boucle et point de départ pour chaque bouton ; pause et reprise
+- Boucle, point de départ et point de fin pour chaque bouton ; pause et reprise
 - Les sons continuent de jouer quand on affiche une autre palette
 
 ## Effets

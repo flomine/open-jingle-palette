@@ -866,6 +866,26 @@
         <source>Sound is on air. Quit anyway?</source>
         <translation>Du son est à l’antenne. Quitter quand même ?</translation>
     </message>
+    <message>
+        <source>End position…</source>
+        <translation>Point de fin…</translation>
+    </message>
+    <message>
+        <source>Stop here (%1)</source>
+        <translation>Arrêter ici (%1)</translation>
+    </message>
+    <message>
+        <source>End position</source>
+        <translation>Point de fin</translation>
+    </message>
+    <message>
+        <source>Stop “%1” at this many seconds from the beginning of the file (0: play to the end):</source>
+        <translation>Arrêter « %1 » à ce nombre de secondes depuis le début du fichier (0 : jouer jusqu’au bout) :</translation>
+    </message>
+    <message>
+        <source>The end position must come after the start position.</source>
+        <translation>Le point de fin doit être après le point de départ.</translation>
+    </message>
 </context>
 <context>
     <name>ojp::MidiDialog</name>

@@ -31,7 +31,7 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
   again to restart, or play while held down
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
-- Loop and start position (cue point) for each button; pause and resume
+- Loop, start position (cue point) and end position for each button; pause and resume
 - Sounds keep playing when another palette is shown
 
 ## Effects

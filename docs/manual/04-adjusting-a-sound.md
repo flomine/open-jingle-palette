@@ -38,6 +38,14 @@ Enter the number of seconds. While the sound plays, the menu also offers
 Loops come back to the start position, not to the beginning of the file. The button
 shows **CUE**.
 
+## End position
+
+**End position…** cuts the end of the sound: a long tail, silence, an unwanted outro.
+Enter the number of seconds, counted from the beginning of the file (0 plays to the
+end). While the sound plays, the menu also offers **Stop here**, which takes the
+current position. It takes effect the next time the sound starts. Loops also come
+back to the start when they reach the end position.
+
 ## Loop
 
 **Loop** (in the menu) plays the sound again and again until it is stopped: ideal for

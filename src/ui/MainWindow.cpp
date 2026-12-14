@@ -841,10 +841,15 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
             ->setEnabled(!jingle.color.isEmpty());
         menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
+        menu.addAction(tr("End position…"), this, [this, slot] { editEnd(slot); });
         if (active && info.duration > 0.0) {
             const double here = info.position;
             menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
                 jingleAt(slot).startSeconds = std::floor(here * 10.0) / 10.0;
+                paletteChanged();
+            });
+            menu.addAction(tr("Stop here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
+                jingleAt(slot).endSeconds = std::ceil(here * 10.0) / 10.0;
                 paletteChanged();
             });
         }
@@ -955,6 +960,26 @@ void MainWindow::editStart(int slot)
     if (!ok)
         return;
     jingleAt(slot).startSeconds = value;
+    paletteChanged();
+}
+
+void MainWindow::editEnd(int slot)
+{
+    Jingle &jingle = jingleAt(slot);
+    const double duration = m_player.slotInfo(slot).duration;
+    bool ok = false;
+    const double value = QInputDialog::getDouble(
+        this, tr("End position"),
+        tr("Stop “%1” at this many seconds from the beginning of the file (0: play to the end):")
+            .arg(jingle.caption()),
+        jingle.endSeconds, 0.0, duration > 0.0 ? duration : 3600.0, 2, &ok, Qt::WindowFlags(), 0.1);
+    if (!ok)
+        return;
+    if (value > 0.0 && value <= jingleAt(slot).startSeconds) {
+        showMessage(tr("The end position must come after the start position."));
+        return;
+    }
+    jingleAt(slot).endSeconds = value;
     paletteChanged();
 }
 
@@ -1263,6 +1288,7 @@ void MainWindow::onTick()
         view.position = info.position;
         view.duration = info.duration;
         view.start = info.start;
+        view.end = info.end;
         view.remaining = info.remaining;
         view.length = info.length;
         view.fadingOut = info.fadingOut;
