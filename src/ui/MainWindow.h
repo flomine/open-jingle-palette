@@ -111,6 +111,7 @@ private:
     void editEffects(int slot);
     void editStart(int slot);
     void editEnd(int slot);
+    void editOffset(int slot);
     // Shows a grid of `rows` x `columns` buttons for the current palette.
     void buildGrid(int rows, int columns);
     void toggleLoop(int slot);

@@ -151,6 +151,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
     entry.voice->setEnd(jingle.endSeconds);
+    entry.voice->setOffset(jingle.offsetSeconds);
     entry.voice->setEffects(jingle.effects);
 }
 

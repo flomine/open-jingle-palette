@@ -38,7 +38,7 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
   again to restart, or play while held down
 - **No-stop protection**: a protected button keeps playing when pressed again or when
   auto mix starts another jingle
-- Loop, start position (cue point) and end position for each button; pause and resume
+- Loop, start position (cue point), end position and offset for each button; pause and resume
 - Sounds keep playing when another palette is shown
 
 ## Effects
@@ -48,6 +48,8 @@ Set for each button and heard live while adjusting them:
 - Volume
 - 7-band graphic equalizer (63 Hz to 16 kHz, ±12 dB)
 - Reverb (amount, room size, damping)
+- Pan (left / right)
+- Fade in and fade out for each button (up to 30 s), with a linear, logarithmic or S-curve shape
 - Tempo, pitch and rate changes; countdowns show the real remaining time
 
 ## Projects

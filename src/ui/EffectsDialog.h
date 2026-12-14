@@ -10,6 +10,7 @@
 
 #include <functional>
 
+class QComboBox;
 class QGridLayout;
 class QLabel;
 class QSlider;
@@ -32,6 +33,7 @@ private:
     void loadValues();
     QWidget *buildVolume();
     QWidget *buildEqualizer();
+    QWidget *buildPanAndFades();
     QWidget *buildReverb();
     QWidget *buildSpeed();
     // Adds a labelled slider bound to `value`; the slider moves by 1/steps.
@@ -46,6 +48,7 @@ private:
 
     QSlider *m_volume = nullptr;
     QLabel *m_volumeLabel = nullptr;
+    QComboBox *m_curve = nullptr;
     QVector<QSlider *> m_bands;
     QVector<QLabel *> m_bandLabels;
     struct ValueRow {

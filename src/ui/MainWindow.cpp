@@ -1290,6 +1290,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
         menu.addAction(tr("End position…"), this, [this, slot] { editEnd(slot); });
+        menu.addAction(tr("Offset…"), this, [this, slot] { editOffset(slot); });
         if (active && info.duration > 0.0) {
             const double here = info.position;
             menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
@@ -1572,6 +1573,23 @@ void MainWindow::editEnd(int slot)
         return;
     }
     jingleAt(slot).endSeconds = value;
+    paletteChanged();
+}
+
+void MainWindow::editOffset(int slot)
+{
+    Jingle &jingle = jingleAt(slot);
+    const double length = m_player.slotInfo(slot).duration - jingle.startSeconds;
+    bool ok = false;
+    const double value = QInputDialog::getDouble(
+        this, tr("Offset"),
+        tr("Start “%1” this many seconds after its start position the first time (0: no offset). Loops still go "
+           "back to the start position:")
+            .arg(jingle.caption()),
+        jingle.offsetSeconds, 0.0, length > 0.0 ? length : 3600.0, 2, &ok, Qt::WindowFlags(), 0.1);
+    if (!ok)
+        return;
+    jingleAt(slot).offsetSeconds = value;
     paletteChanged();
 }
 

@@ -12,6 +12,14 @@ Right-click a button and choose **Volume and effects…**:
 
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
 - **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
+- **Pan and fades**:
+  - *Pan* moves the sound to the left or to the right (0 is the centre and leaves the
+    sound as it is);
+  - *Fade in* makes the sound rise from silence when it starts, and *Fade out* makes it
+    fall to silence before its end, from 0 to 30 seconds. A looped sound only fades in
+    the first time and never fades out;
+  - *Curve* is the shape of the fades: *Linear*, *Logarithmic* (quick at first, then
+    slow, close to the way the ear hears) or *S-curve* (slow at both ends).
 - **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
 - **Speed**:
   - *Tempo* makes the sound faster or slower without changing its pitch;
@@ -45,6 +53,14 @@ Enter the number of seconds, counted from the beginning of the file (0 plays to 
 end). While the sound plays, the menu also offers **Stop here**, which takes the
 current position. It takes effect the next time the sound starts. Loops also come
 back to the start when they reach the end position.
+
+## Offset
+
+**Offset…** starts the sound a little later than its start position, only the first
+time. It is separate from the start position so that loops keep using the whole trimmed
+region: the first playback begins after the offset, then every loop goes back to the
+start position. For example, with a start position of 2 s and an offset of 1 s, the
+sound begins at 3 s, and loops return to 2 s.
 
 ## Loop
 

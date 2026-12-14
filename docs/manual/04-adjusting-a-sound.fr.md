@@ -15,6 +15,14 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
 - **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
   à zéro.
+- **Panoramique et fondus** :
+  - *Panoramique* déplace le son vers la gauche ou vers la droite (0 est le centre et
+    laisse le son tel quel) ;
+  - *Fondu d'entrée* fait monter le son depuis le silence quand il démarre, et *Fondu de
+    sortie* le fait descendre jusqu'au silence avant sa fin, de 0 à 30 secondes. Un son en
+    boucle ne fait son fondu d'entrée que la première fois et jamais de fondu de sortie ;
+  - *Courbe* est la forme des fondus : *Linéaire*, *Logarithmique* (rapide au début puis
+    lente, proche de l'oreille) ou *Courbe en S* (lente aux deux bouts).
 - **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
 - **Vitesse** :
@@ -51,6 +59,14 @@ indésirable. Indiquez le nombre de secondes, comptées depuis le début du fich
 jusqu'au bout). Pendant la lecture, le menu propose aussi **Arrêter ici**, qui reprend la
 position actuelle. Le changement s'applique au prochain démarrage du son. Les boucles
 reviennent aussi au départ quand elles atteignent le point de fin.
+
+## Décalage
+
+**Décalage…** fait démarrer le son un peu plus tard que son point de départ, la première
+fois seulement. Il est séparé du point de départ pour que les boucles gardent toute la
+région découpée : la première lecture commence après le décalage, puis chaque boucle
+revient au point de départ. Par exemple, avec un point de départ de 2 s et un décalage de
+1 s, le son commence à 3 s et les boucles reviennent à 2 s.
 
 ## Boucle
 

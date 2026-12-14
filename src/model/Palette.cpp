@@ -95,6 +95,8 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("start"), startSeconds);
     if (endSeconds > 0.0)
         object.insert(QStringLiteral("end"), endSeconds);
+    if (offsetSeconds > 0.0)
+        object.insert(QStringLiteral("offset"), offsetSeconds);
     if (!label.isEmpty())
         object.insert(QStringLiteral("label"), label);
     if (!color.isEmpty())
@@ -113,6 +115,15 @@ QJsonObject Jingle::toJson() const
         reverb.insert(QStringLiteral("room"), effects.reverbRoom);
         reverb.insert(QStringLiteral("damping"), effects.reverbDamping);
         object.insert(QStringLiteral("reverb"), reverb);
+    }
+    if (effects.hasPan())
+        object.insert(QStringLiteral("pan"), effects.pan);
+    if (effects.hasFades()) {
+        QJsonObject fade;
+        fade.insert(QStringLiteral("in"), effects.fadeIn);
+        fade.insert(QStringLiteral("out"), effects.fadeOut);
+        fade.insert(QStringLiteral("curve"), static_cast<int>(effects.fadeCurve));
+        object.insert(QStringLiteral("fade"), fade);
     }
     if (effects.hasSpeedChange()) {
         QJsonObject speed;
@@ -134,6 +145,7 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.noStop = object.value(QStringLiteral("noStop")).toBool(false);
     jingle.startSeconds = std::max(0.0, object.value(QStringLiteral("start")).toDouble(0.0));
     jingle.endSeconds = std::max(0.0, object.value(QStringLiteral("end")).toDouble(0.0));
+    jingle.offsetSeconds = std::max(0.0, object.value(QStringLiteral("offset")).toDouble(0.0));
     jingle.label = object.value(QStringLiteral("label")).toString();
     jingle.color = object.value(QStringLiteral("color")).toString();
     jingle.fingerprint = object.value(QStringLiteral("fingerprint")).toString();
@@ -144,6 +156,12 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.effects.reverbMix = std::clamp(reverb.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
     jingle.effects.reverbRoom = std::clamp(reverb.value(QStringLiteral("room")).toDouble(50.0), 0.0, 100.0);
     jingle.effects.reverbDamping = std::clamp(reverb.value(QStringLiteral("damping")).toDouble(50.0), 0.0, 100.0);
+    jingle.effects.pan = std::clamp(object.value(QStringLiteral("pan")).toDouble(0.0), -100.0, 100.0);
+    const QJsonObject fade = object.value(QStringLiteral("fade")).toObject();
+    jingle.effects.fadeIn = std::clamp(fade.value(QStringLiteral("in")).toDouble(0.0), 0.0, Effects::kMaxFadeSeconds);
+    jingle.effects.fadeOut = std::clamp(fade.value(QStringLiteral("out")).toDouble(0.0), 0.0, Effects::kMaxFadeSeconds);
+    jingle.effects.fadeCurve = static_cast<FadeCurve>(
+        std::clamp(fade.value(QStringLiteral("curve")).toInt(0), 0, static_cast<int>(FadeCurve::SCurve)));
     const QJsonObject speed = object.value(QStringLiteral("speed")).toObject();
     jingle.effects.tempo = std::clamp(speed.value(QStringLiteral("tempo")).toDouble(0.0), Effects::kMinSpeedPercent,
                                       Effects::kMaxSpeedPercent);
@@ -158,7 +176,7 @@ bool Jingle::operator==(const Jingle &other) const
 {
     return path == other.path && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
-           && endSeconds == other.endSeconds && effects == other.effects
+           && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
            && label == other.label && color == other.color;
 }
 

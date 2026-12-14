@@ -30,6 +30,7 @@ struct Jingle {
     bool noStop = false;
     double startSeconds = 0.0; // playback starts (and loops back) here
     double endSeconds = 0.0;   // playback stops (or loops) here; 0 = end of file
+    double offsetSeconds = 0.0; // the first playback starts this long after the start position
     Effects effects;
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default
