@@ -1,0 +1,35 @@
+name: Feature request / Proposer une fonction
+description: An idea to make Open Jingle Palette better. / Une idée pour améliorer Open Jingle Palette.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the [roadmap](https://github.com/flomine/open-jingle-palette/blob/main/docs/ROADMAP.md) first: your idea may already be planned. You can write in English or in French.
+        Vérifiez d'abord la [feuille de route](https://github.com/flomine/open-jingle-palette/blob/main/docs/ROADMAP.fr.md) : votre idée est peut-être déjà prévue. Vous pouvez écrire en français ou en anglais.
+  - type: dropdown
+    id: context
+    attributes:
+      label: Where would you use it? / Dans quel contexte ?
+      multiple: true
+      options:
+        - Radio
+        - Theatre / show — Théâtre / spectacle
+        - Event / sport / school — Événement / sport / école
+        - Podcast / streaming
+        - Other / Autre
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need? / De quoi avez-vous besoin ?
+      description: Describe the situation and the problem to solve rather than a solution. / Décrivez la situation et le problème à résoudre plutôt qu'une solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work? / Comment cela pourrait-il fonctionner ?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you manage today? / Comment faites-vous aujourd'hui ?

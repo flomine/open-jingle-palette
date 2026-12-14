@@ -1,0 +1,53 @@
+name: Bug report / Signaler un bug
+description: Something does not work as expected. / Quelque chose ne fonctionne pas comme prévu.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a problem. You can write in English or in French.
+        Merci de prendre le temps de signaler un problème. Vous pouvez écrire en anglais ou en français.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: What did you do, what happened, and what did you expect? / Qu'avez-vous fait, que s'est-il passé, qu'attendiez-vous ?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Étapes pour reproduire
+      placeholder: |
+        1. …
+        2. …
+  - type: input
+    id: version
+    attributes:
+      label: Open Jingle Palette version / Version d'Open Jingle Palette
+      description: Shown in About. / Indiquée dans « À propos ».
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System / Système
+      options:
+        - Windows (installer / installeur)
+        - Windows (portable zip / zip portable)
+        - Linux (AppImage)
+        - Linux (built from source / compilé depuis les sources)
+        - Other / Autre
+    validations:
+      required: true
+  - type: input
+    id: details
+    attributes:
+      label: System details / Détails du système
+      description: Windows or Linux distribution and version, sound card, MIDI device if relevant. / Version de Windows ou distribution Linux, carte son, périphérique MIDI le cas échéant.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages or screenshots / Messages ou captures d'écran
+      description: Error messages, terminal output, screenshots. / Messages d'erreur, sortie du terminal, captures.

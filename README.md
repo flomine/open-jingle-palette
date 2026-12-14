@@ -2,20 +2,27 @@
 
 English | [Français](README.fr.md)
 
-An instant jingle player ("cart machine") for radio studios, for **Linux and Windows**.
+An instant sound player ("cart machine") for **Linux and Windows**: jingles, beds,
+sound effects and music, each started at a single touch.
 
-Open Jingle Palette plays jingles, beds and sound effects at a single touch.
-Jingles are organised in palettes of 30 large buttons that work equally well
-with a mouse, a keyboard or a touch screen.
+Sounds are organised in palettes of large buttons that work equally well with a mouse,
+a keyboard, a touch screen or a MIDI controller.
+
+![Open Jingle Palette](docs/screenshot.png)
+
+## Who is it for?
+
+- **Radio studios**: jingles, beds and liners on air, time announce, auto mix between
+  jingles, streaming encoder output
+- **Theatre and live shows**: sound effects and ambiences cued from the wings, with
+  instant start, fades, loops and per-sound effects; [cue lists, linked sounds and
+  actor-triggered sounds](docs/ROADMAP.md) are on the way
+- **Events, sports, schools, podcasts and quizzes**: walk-on music, applause, buzzers,
+  stingers…
 
 It is a free C++/Qt rewrite of [Jingle Palette](https://github.com/nagyrobi/Jingle_Palette) 4.4.5,
 a Visual Basic 6 program for Windows whose source code was published under the GNU GPL.
 Palettes made with Jingle Palette can be imported as they are.
-
-![Open Jingle Palette](docs/screenshot.png)
-
-What comes next — projects, cue lists, linked sounds, actor triggers for the theatre —
-is described in the [roadmap](docs/ROADMAP.md).
 
 ## Highlights
 
@@ -27,7 +34,37 @@ is described in the [roadmap](docs/ROADMAP.md).
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
 - Imports Jingle Palette palettes as they are; English and French
 
-See the [full list of features and keyboard shortcuts](docs/FEATURES.md).
+See the [full list of features and keyboard shortcuts](docs/FEATURES.md) and what
+comes next in the [roadmap](docs/ROADMAP.md).
+
+## Installation
+
+Download the latest version from the
+**[releases page](https://github.com/flomine/open-jingle-palette/releases)**.
+
+### Windows
+
+- **Installer**: `OpenJinglePalette-<version>-setup.exe`. Run it and follow the steps;
+  Open Jingle Palette then appears in the Start menu.
+- **Portable version**: `OpenJinglePalette-<version>-windows-x64.zip`. Unzip it
+  anywhere (even on a USB stick) and run `openjp.exe`.
+
+The installer is not signed yet, so Windows SmartScreen may show a warning: click
+*More info*, then *Run anyway*.
+
+### Linux
+
+Download `OpenJinglePalette-<version>-x86_64.AppImage`, make it executable and run it:
+
+```sh
+chmod +x OpenJinglePalette-*.AppImage
+./OpenJinglePalette-*.AppImage
+```
+
+The AppImage works on recent distributions (2024 and later). Packages for Arch Linux
+(AUR) and Flathub are planned.
+
+To build the program yourself, see [Building from source](docs/BUILDING.md).
 
 ## Importing from Jingle Palette
 
@@ -36,71 +73,6 @@ the Jingle Palette folder. All palettes are added with their buttons, volumes an
 loops. Relative paths are resolved from the folder of the INI file; absolute Windows
 paths that do not exist on this computer are looked up next to the INI file, so
 copying the whole Jingle Palette folder (with its sounds) is usually enough.
-
-## Building
-
-Requirements: a C++17 compiler, CMake 3.21 or later, Qt 6.2 or later (Widgets and
-Linguist tools), the FFmpeg libraries (libavformat, libavcodec, libavutil,
-libswresample) and [SoundTouch](https://www.surina.net/soundtouch/).
-[RtMidi](https://www.music.mcgill.ca/~gary/rtmidi/) is optional: without it, MIDI control
-is left out. [miniaudio](https://miniaud.io) is included in `third_party/`.
-
-### Linux
-
-Debian / Ubuntu:
-
-```sh
-sudo apt install build-essential cmake ninja-build pkg-config \
-    qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev \
-    libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev
-```
-
-Arch Linux:
-
-```sh
-sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-tools qt6-svg ffmpeg soundtouch rtmidi
-```
-
-Fedora:
-
-```sh
-sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel \
-    ffmpeg-free-devel soundtouch-devel rtmidi-devel
-```
-
-Then:
-
-```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-ctest --test-dir build          # optional
-sudo cmake --install build      # installs openjp, its icon and desktop entry
-```
-
-To make a portable AppImage instead, run `packaging/build-appimage.sh` (it downloads
-[linuxdeploy](https://github.com/linuxdeploy/linuxdeploy)). GitHub Actions builds one on
-every push. Pushing a `v*` tag (for example `v1.0.0-beta.1`) publishes a release with the
-AppImage and a zip of the Windows version attached.
-
-### Windows
-
-Ready-made downloads are attached to each release: an installer
-(`OpenJinglePalette-<version>-setup.exe`) and a portable zip. The installer is not
-signed yet, so Windows SmartScreen may warn about it: choose *More info*, then
-*Run anyway*.
-
-To build it yourself, the simplest way is [MSYS2](https://www.msys2.org) with the UCRT64 environment:
-
-```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,qt6-base,qt6-tools,qt6-svg,qt6-translations,ffmpeg,soundtouch,rtmidi}
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-windeployqt6 build/openjp.exe
-```
-
-Every push to GitHub also builds a ready-to-run Windows folder (see the *Actions* tab),
-and releases include it as a zip and as an installer made with
-[Inno Setup](https://jrsoftware.org/isinfo.php) (`packaging/windows/openjp.iss`).
 
 ## Where the data is stored
 
@@ -111,15 +83,25 @@ and releases include it as a zip and as an installer made with
 
 The palette file is plain JSON and is written atomically after every change.
 
-## Translating
+## Bugs and ideas
 
-Translations of the interface live in `translations/`. To add a language, add a `.ts`
-file to the `qt_add_translations` call in `CMakeLists.txt`, run
-`cmake --build build --target openjp_lupdate` and translate the file with Qt Linguist.
+Found a bug, or missing a feature for your studio or your show? Please open an
+[issue](https://github.com/flomine/open-jingle-palette/issues) — in English or in
+French:
 
-The documentation exists in English and French. English is the reference: a file
-`NAME.md` has its French translation in `NAME.fr.md`, and both are updated in the same
-commit.
+- [Report a bug](https://github.com/flomine/open-jingle-palette/issues/new?template=bug_report.yml):
+  say what you did, what happened and what you expected, with your version of Open
+  Jingle Palette and of your system
+- [Suggest a feature](https://github.com/flomine/open-jingle-palette/issues/new?template=feature_request.yml):
+  describe how you would use it (on air, during a show…)
+
+Before opening a new issue, check whether it is already listed or planned in the
+[roadmap](docs/ROADMAP.md).
+
+## Contributing
+
+Contributions are welcome: code, translations, documentation and testing on your own
+hardware. See [Building from source](docs/BUILDING.md) to get started.
 
 ## License
 

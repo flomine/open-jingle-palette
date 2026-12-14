@@ -4,20 +4,27 @@
 
 [English](README.md) | Français
 
-Un cartoucheur instantané pour les studios de radio, sous **Linux et Windows**.
+Un lecteur de sons instantané (« cartoucheur ») pour **Linux et Windows** : jingles,
+fonds sonores, bruitages et musiques, chacun lancé d'une simple touche.
 
-Open Jingle Palette joue jingles, fonds sonores et bruitages d'une simple touche.
-Les jingles sont rangés dans des palettes de 30 grands boutons, aussi pratiques à la
-souris qu'au clavier ou sur un écran tactile.
+Les sons sont rangés dans des palettes de grands boutons, aussi pratiques à la souris
+qu'au clavier, sur un écran tactile ou avec un contrôleur MIDI.
+
+![Open Jingle Palette](docs/screenshot.png)
+
+## Pour qui ?
+
+- **Studios de radio** : jingles, fonds et virgules à l'antenne, top horaire, mixage
+  automatique entre jingles, sortie vers un encodeur de diffusion
+- **Théâtre et spectacle vivant** : bruitages et ambiances envoyés depuis la régie, avec
+  démarrage instantané, fondus, boucles et effets par son ; la [conduite son, les sons
+  liés et le déclenchement par les comédiens](docs/ROADMAP.fr.md) sont en préparation
+- **Événements, sport, écoles, podcasts et quiz** : musiques d'entrée, applaudissements,
+  buzzers, ponctuations…
 
 C'est une réécriture libre en C++/Qt de [Jingle Palette](https://github.com/nagyrobi/Jingle_Palette) 4.4.5,
 un programme Visual Basic 6 pour Windows dont le code source a été publié sous licence GNU GPL.
 Les palettes créées avec Jingle Palette s'importent telles quelles.
-
-![Open Jingle Palette](docs/screenshot.png)
-
-La suite (projets, conduite son, sons liés, déclenchement par les comédiens pour le
-théâtre) est décrite dans la [feuille de route](docs/ROADMAP.fr.md).
 
 ## Points forts
 
@@ -29,7 +36,38 @@ théâtre) est décrite dans la [feuille de route](docs/ROADMAP.fr.md).
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
 - Importe les palettes de Jingle Palette telles quelles ; interface en français et en anglais
 
-Voir la [liste complète des fonctions et des raccourcis clavier](docs/FEATURES.fr.md).
+Voir la [liste complète des fonctions et des raccourcis clavier](docs/FEATURES.fr.md) et
+la suite dans la [feuille de route](docs/ROADMAP.fr.md).
+
+## Installation
+
+Téléchargez la dernière version sur la
+**[page des versions](https://github.com/flomine/open-jingle-palette/releases)**.
+
+### Windows
+
+- **Installeur** : `OpenJinglePalette-<version>-setup.exe`. Lancez-le et suivez les
+  étapes ; Open Jingle Palette apparaît ensuite dans le menu Démarrer.
+- **Version portable** : `OpenJinglePalette-<version>-windows-x64.zip`. Décompressez-le
+  où vous voulez (même sur une clé USB) et lancez `openjp.exe`.
+
+L'installeur n'est pas encore signé, Windows SmartScreen peut donc afficher un
+avertissement : cliquez sur *Informations complémentaires*, puis *Exécuter quand même*.
+
+### Linux
+
+Téléchargez `OpenJinglePalette-<version>-x86_64.AppImage`, rendez-le exécutable et
+lancez-le :
+
+```sh
+chmod +x OpenJinglePalette-*.AppImage
+./OpenJinglePalette-*.AppImage
+```
+
+L'AppImage fonctionne sur les distributions récentes (2024 et après). Des paquets pour
+Arch Linux (AUR) et Flathub sont prévus.
+
+Pour compiler le programme vous-même, voir [Compiler depuis les sources](docs/BUILDING.fr.md).
 
 ## Importer depuis Jingle Palette
 
@@ -39,72 +77,6 @@ leurs volumes et leurs boucles. Les chemins relatifs partent du dossier du fichi
 les chemins Windows absolus qui n'existent pas sur cet ordinateur sont recherchés à côté
 du fichier INI. Copier tout le dossier de Jingle Palette (avec ses sons) suffit donc
 en général.
-
-## Compilation
-
-Il faut un compilateur C++17, CMake 3.21 ou plus récent, Qt 6.2 ou plus récent (Widgets
-et outils Linguist), les bibliothèques FFmpeg (libavformat, libavcodec, libavutil,
-libswresample) et [SoundTouch](https://www.surina.net/soundtouch/).
-[RtMidi](https://www.music.mcgill.ca/~gary/rtmidi/) est facultatif : sans lui, le pilotage
-MIDI n'est pas compilé. [miniaudio](https://miniaud.io) est fourni dans `third_party/`.
-
-### Linux
-
-Debian / Ubuntu :
-
-```sh
-sudo apt install build-essential cmake ninja-build pkg-config \
-    qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev \
-    libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev
-```
-
-Arch Linux :
-
-```sh
-sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-tools qt6-svg ffmpeg soundtouch rtmidi
-```
-
-Fedora :
-
-```sh
-sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel \
-    ffmpeg-free-devel soundtouch-devel rtmidi-devel
-```
-
-Puis :
-
-```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-ctest --test-dir build          # facultatif
-sudo cmake --install build      # installe openjp, son icône et son raccourci
-```
-
-Pour obtenir plutôt une AppImage portable, lancez `packaging/build-appimage.sh` (il
-télécharge [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy)). GitHub Actions en
-produit une à chaque envoi. Pousser un tag `v*` (par exemple `v1.0.0-beta.1`) publie une
-release avec l'AppImage et la version Windows en pièces jointes.
-
-### Windows
-
-Chaque release propose des fichiers prêts à l'emploi : un installeur
-(`OpenJinglePalette-<version>-setup.exe`) et un zip portable. L'installeur n'est pas
-encore signé, Windows SmartScreen peut donc afficher un avertissement : choisissez
-*Informations complémentaires*, puis *Exécuter quand même*.
-
-Pour compiler vous-même, le plus simple est [MSYS2](https://www.msys2.org) avec
-l'environnement UCRT64 :
-
-```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,qt6-base,qt6-tools,qt6-svg,qt6-translations,ffmpeg,soundtouch,rtmidi}
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-windeployqt6 build/openjp.exe
-```
-
-Chaque envoi sur GitHub produit aussi un dossier Windows prêt à l'emploi (onglet
-*Actions*), et les releases le proposent en zip et en installeur réalisé avec
-[Inno Setup](https://jrsoftware.org/isinfo.php) (`packaging/windows/openjp.iss`).
 
 ## Emplacement des données
 
@@ -116,15 +88,26 @@ Chaque envoi sur GitHub produit aussi un dossier Windows prêt à l'emploi (ongl
 Le fichier des palettes est en JSON lisible et il est réécrit de façon sûre après chaque
 modification.
 
-## Traduction
+## Bugs et idées
 
-Les traductions de l'interface se trouvent dans `translations/`. Pour ajouter une langue,
-ajoutez un fichier `.ts` à l'appel `qt_add_translations` de `CMakeLists.txt`, lancez
-`cmake --build build --target openjp_lupdate` et traduisez le fichier avec Qt Linguist.
+Vous avez trouvé un bug, ou il vous manque une fonction pour votre studio ou votre
+spectacle ? Ouvrez un [ticket (issue)](https://github.com/flomine/open-jingle-palette/issues),
+en français ou en anglais :
 
-La documentation existe en anglais et en français. L'anglais fait foi : un fichier
-`NOM.md` a sa traduction française dans `NOM.fr.md`, et les deux sont mis à jour dans le
-même commit.
+- [Signaler un bug](https://github.com/flomine/open-jingle-palette/issues/new?template=bug_report.yml) :
+  indiquez ce que vous avez fait, ce qui s'est passé et ce que vous attendiez, avec votre
+  version d'Open Jingle Palette et de votre système
+- [Proposer une fonction](https://github.com/flomine/open-jingle-palette/issues/new?template=feature_request.yml) :
+  décrivez comment vous l'utiliseriez (à l'antenne, pendant un spectacle…)
+
+Avant d'ouvrir un nouveau ticket, vérifiez qu'il n'existe pas déjà ou que la fonction
+n'est pas déjà prévue dans la [feuille de route](docs/ROADMAP.fr.md).
+
+## Contribuer
+
+Les contributions sont les bienvenues : code, traductions, documentation et tests sur
+votre propre matériel. Voir [Compiler depuis les sources](docs/BUILDING.fr.md) pour
+commencer.
 
 ## Licence
 

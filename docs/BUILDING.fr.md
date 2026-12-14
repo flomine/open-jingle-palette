@@ -1,0 +1,81 @@
+<!-- Traduction de BUILDING.md : garder les deux fichiers à jour dans le même commit. -->
+
+# Compiler depuis les sources
+
+[English](BUILDING.md) | Français
+
+La plupart des utilisateurs n'ont pas besoin de cette page : des versions prêtes à
+l'emploi sont disponibles sur la [page des versions](https://github.com/flomine/open-jingle-palette/releases).
+Ces instructions s'adressent aux développeurs, aux empaqueteurs et à ceux qui veulent
+essayer le code le plus récent.
+
+## Prérequis
+
+Il faut un compilateur C++17, CMake 3.21 ou plus récent, Qt 6.2 ou plus récent (Widgets
+et outils Linguist), les bibliothèques FFmpeg (libavformat, libavcodec, libavutil,
+libswresample) et [SoundTouch](https://www.surina.net/soundtouch/).
+[RtMidi](https://www.music.mcgill.ca/~gary/rtmidi/) est facultatif : sans lui, le pilotage
+MIDI n'est pas compilé. [miniaudio](https://miniaud.io) est fourni dans `third_party/`.
+
+## Linux
+
+Debian / Ubuntu :
+
+```sh
+sudo apt install build-essential cmake ninja-build pkg-config \
+    qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev \
+    libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev
+```
+
+Arch Linux :
+
+```sh
+sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-tools qt6-svg ffmpeg soundtouch rtmidi
+```
+
+Fedora :
+
+```sh
+sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel \
+    ffmpeg-free-devel soundtouch-devel rtmidi-devel
+```
+
+Puis :
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build          # facultatif
+sudo cmake --install build      # installe openjp, son icône et son raccourci
+```
+
+Pour obtenir plutôt une AppImage portable, lancez `packaging/build-appimage.sh` (il
+télécharge [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy)). GitHub Actions en
+produit une à chaque envoi. Pousser un tag `v*` (par exemple `v1.0.0-beta.1`) publie une
+release avec l'AppImage et la version Windows en pièces jointes.
+
+## Windows
+
+Le plus simple est [MSYS2](https://www.msys2.org) avec
+l'environnement UCRT64 :
+
+```sh
+pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,qt6-base,qt6-tools,qt6-svg,qt6-translations,ffmpeg,soundtouch,rtmidi}
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+windeployqt6 build/openjp.exe
+```
+
+Chaque envoi sur GitHub produit aussi un dossier Windows prêt à l'emploi (onglet
+*Actions*), et les releases le proposent en zip et en installeur réalisé avec
+[Inno Setup](https://jrsoftware.org/isinfo.php) (`packaging/windows/openjp.iss`).
+
+## Traduction
+
+Les traductions de l'interface se trouvent dans `translations/`. Pour ajouter une langue,
+ajoutez un fichier `.ts` à l'appel `qt_add_translations` de `CMakeLists.txt`, lancez
+`cmake --build build --target openjp_lupdate` et traduisez le fichier avec Qt Linguist.
+
+La documentation existe en anglais et en français. L'anglais fait foi : un fichier
+`NOM.md` a sa traduction française dans `NOM.fr.md`, et les deux sont mis à jour dans le
+même commit.
