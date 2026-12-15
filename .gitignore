@@ -5,3 +5,4 @@ CMakeLists.txt.user*
 .idea/
 *.qm
 compile_commands.json
+/site/
