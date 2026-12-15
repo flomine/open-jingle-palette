@@ -39,16 +39,6 @@ vrai matériel. Les pré-versions sont publiées sous la forme `1.0.0-beta.N`.
 - Recherche de mise à jour, interface en français et en anglais
 - Versions Linux (AppImage) et Windows, publiées à chaque tag `v*`
 
-### Avant la 1.0.0 ⬜
-
-- [ ] Tester sur de vraies cartes son : PipeWire, PulseAudio, ALSA, WASAPI, interfaces USB
-- [ ] Tester le MIDI avec de vrais contrôleurs sous Linux et Windows
-- [ ] 🚧 Installeur Windows (Inno Setup) à côté du zip portable : produit par
-      l'intégration continue, à tester
-- [x] Mode d'emploi (README et manuel illustré)
-- [ ] Site du projet sur GitHub Pages
-- [ ] Corriger ce que signalent les testeurs de la bêta
-
 ---
 
 ## 1.1 — Grille réglable et édition des boutons

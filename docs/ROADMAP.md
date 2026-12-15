@@ -35,15 +35,6 @@ real hardware. Pre-releases are published as `1.0.0-beta.N`.
 - Update check, English and French interface
 - Builds for Linux (AppImage) and Windows, published on every `v*` tag
 
-### Before 1.0.0 ⬜
-
-- [ ] Test on real sound cards: PipeWire, PulseAudio, ALSA, WASAPI, USB interfaces
-- [ ] Test MIDI with real controllers on Linux and Windows
-- [ ] 🚧 Windows installer (Inno Setup) next to the portable zip: built by CI, to be tested
-- [x] User guide (README and an illustrated manual)
-- [ ] Project website on GitHub Pages
-- [ ] Fix what the beta testers report
-
 ---
 
 ## 1.1 — Flexible grid and button editing
