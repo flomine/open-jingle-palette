@@ -402,6 +402,11 @@ private slots:
         d.engine.addVoice(voice);
         voice->play();
         QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        // Waiting for the voice can take longer than the copy buffer holds (half a second of
+        // audio, which is quick when driven by hand): start the copy afresh, so that it holds
+        // what the voice plays and not the silence before it.
+        d.engine.enableAuxBuffer(false);
+        d.engine.enableAuxBuffer(true);
         const float mainPeak = d.run(0.2);
         std::vector<float> aux(480 * 2);
         float auxPeak = 0.0f;
