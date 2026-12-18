@@ -39,16 +39,6 @@ vrai matériel. Les pré-versions sont publiées sous la forme `1.0.0-beta.N`.
 - Recherche de mise à jour, interface en français et en anglais
 - Versions Linux (AppImage) et Windows, publiées à chaque tag `v*`
 
-### Avant la 1.0.0 ⬜
-
-- [ ] Tester sur de vraies cartes son : PipeWire, PulseAudio, ALSA, WASAPI, interfaces USB
-- [ ] Tester le MIDI avec de vrais contrôleurs sous Linux et Windows
-- [ ] 🚧 Installeur Windows (Inno Setup) à côté du zip portable : produit par
-      l'intégration continue, à tester
-- [x] Mode d'emploi (README et manuel illustré)
-- [ ] Site du projet sur GitHub Pages
-- [ ] Corriger ce que signalent les testeurs de la bêta
-
 ---
 
 ## 1.1 — Grille réglable et édition des boutons
@@ -57,28 +47,29 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 
 ### Grille réglable
 
-- [ ] Nombre de rangées par palette, de 1 à 12, avec des boutons **+ rangée** et
+- [x] Nombre de rangées par palette, de 1 à 12, avec des boutons **+ rangée** et
       **− rangée** et les mêmes commandes dans le menu du clic droit de la grille
-- [ ] Insérer ou supprimer une rangée à n'importe quelle position ; les rangées
+- [x] Insérer ou supprimer une rangée à n'importe quelle position ; les rangées
       suivantes se décalent avec elle
-- [ ] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
+- [x] Nombre de colonnes par palette (par exemple 4, 6 ou 8), pour les écrans tactiles et
       les petits portables
-- [ ] **Sécurité :** une rangée ou une colonne qui contient au moins un son affecté ne
+- [x] **Sécurité :** une rangée ou une colonne qui contient au moins un son affecté ne
       peut pas être supprimée. Le programme indique les boutons concernés (« Rangée 4 :
       boutons 19 et 22 affectés ») et propose d'abord de les déplacer vers des boutons
       libres
-- [ ] Les anciennes palettes s'ouvrent en 5 rangées de 6 boutons ; le fichier des
+- [x] Les anciennes palettes s'ouvrent en 5 rangées de 6 boutons ; le fichier des
       palettes garde un numéro de format pour que les anciens fichiers restent lisibles
-- [ ] L'apprentissage MIDI et les raccourcis clavier couvrent les boutons supplémentaires
+- [x] L'apprentissage MIDI et les raccourcis clavier couvrent les boutons supplémentaires
 
 ### Copier, coller et déplacer
 
-- [ ] Copier et coller un bouton avec tous ses réglages (son, libellé, couleur, volume,
+- [x] Copier et coller un bouton avec tous ses réglages (son, libellé, couleur, volume,
       effets, point de départ, mode de lecture) : menu du clic droit et Ctrl+C / Ctrl+V
-- [ ] Coller dans une autre palette ou dans les jingles permanents
-- [ ] Glisser-déposer pour déplacer un bouton (échange avec la case visée), Ctrl+glisser
-      pour le copier
-- [ ] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
+- [x] Coller dans une autre palette ou dans les jingles permanents
+- [x] Glisser-déposer pour déplacer un bouton (échange avec la case visée), Ctrl+glisser
+      pour le copier. Un simple appui joue tout de suite : le glissement commence avec
+      **Maj** (déplacer) ou **Ctrl** (copier) maintenu
+- [x] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
       d'un bouton à d'autres sans changer leurs sons
 - [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
       peut être modifié pendant que le bouton est à l'antenne ou que le mode spectacle

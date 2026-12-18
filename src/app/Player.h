@@ -65,12 +65,13 @@ public:
     void takeMasterPeak(float &left, float &right);
 
     // --- Palette ---
-    // Slots 0..29 are the buttons of the current palette; slots from
+    // Slots 0..size-1 are the buttons of the current palette; slots from
     // kFirstHotSlot are the hot jingles, available whatever the palette.
     static constexpr int kHotSlots = 12;
-    static constexpr int kFirstHotSlot = Palette::kSize;
-    static constexpr int kTotalSlots = Palette::kSize + kHotSlots;
-    static bool isHotSlot(int slot) { return slot >= kFirstHotSlot && slot < kTotalSlots; }
+    static constexpr int kFirstHotSlot = 1000; // above any palette size
+    static_assert(kFirstHotSlot >= Palette::kMaxSize);
+    static bool isHotSlot(int slot) { return slot >= kFirstHotSlot && slot < kFirstHotSlot + kHotSlots; }
+    bool isValidSlot(int slot) const { return isHotSlot(slot) || (slot >= 0 && slot < m_palette.size()); }
 
     void setPalette(const Palette &palette);
     const Palette &palette() const { return m_palette; }

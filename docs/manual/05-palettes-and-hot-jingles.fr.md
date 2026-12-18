@@ -6,7 +6,7 @@
 
 ## Les palettes
 
-Une palette est une page de 30 boutons. Créez-en autant que nécessaire : une par
+Une palette est une page de boutons, 5 rangées de 6 par défaut. Créez-en autant que nécessaire : une par
 émission, par spectacle, par acte ou par scène.
 
 ![L'onglet Palettes](images/fr/tab-palettes.png)
@@ -19,6 +19,26 @@ L'onglet **Palettes** du panneau latéral les liste :
 - **Renommer** (ou double-clic sur le nom).
 - **Dupliquer** en fait une copie, par exemple pour préparer une variante d'un spectacle.
 - **Supprimer** demande confirmation, et refuse tant qu'un son de la palette joue.
+
+## Les rangées et les colonnes
+
+Chaque palette a de 1 à 12 rangées et de 3 à 10 colonnes, par exemple 4 colonnes sur un
+petit écran tactile. Le cadre **Grille** en bas de l'onglet **Palettes** indique la
+taille. **+ rangée** et **+ colonne** en ajoutent une en bas ou à droite ; **− rangée** et
+**− colonne** suppriment la dernière.
+
+Pour travailler au milieu de la palette, faites un clic droit sur un bouton et utilisez
+son sous-menu **Rangée** ou **Colonne** : insérer avant ou après, ou supprimer. Les
+rangées ou colonnes suivantes suivent le mouvement, et les boutons gardent leurs réglages.
+
+Une rangée ou une colonne qui contient des sons n'est jamais supprimée avec eux. Le
+programme nomme les boutons en cause (par exemple « La rangée 4 contient 2 sons (boutons
+19, 22) ») et propose de les déplacer vers des boutons libres, les plus proches après la
+rangée ou la colonne, avant de la supprimer. S'il n'y a pas assez de boutons libres, rien
+ne change. La grille ne change pas tant qu'un son de la palette joue.
+
+Les boutons sont numérotés rangée par rangée : insérer ou supprimer une rangée ou une
+colonne change le numéro des boutons suivants, ce qui compte pour les assignations MIDI.
 
 ## Les jingles permanents
 

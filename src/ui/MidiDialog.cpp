@@ -17,10 +17,12 @@
 
 namespace ojp {
 
-MidiDialog::MidiDialog(MidiInput &input, const MidiMap &map, bool programChangesPalette, QWidget *parent)
+MidiDialog::MidiDialog(MidiInput &input, const MidiMap &map, bool programChangesPalette, int buttonCount,
+                       QWidget *parent)
     : QDialog(parent)
     , m_input(input)
     , m_map(map)
+    , m_buttonCount(buttonCount)
 {
     setWindowTitle(tr("MIDI control"));
     auto *layout = new QVBoxLayout(this);
@@ -128,7 +130,7 @@ QString MidiDialog::actionLabel(const QString &action)
 void MidiDialog::refreshTable()
 {
     const int current = m_table->currentRow();
-    const QStringList actions = MidiMap::allActions();
+    const QStringList actions = MidiMap::allActions(m_buttonCount);
     m_table->setRowCount(actions.size());
     for (int row = 0; row < actions.size(); ++row) {
         auto *action = new QTableWidgetItem(actionLabel(actions[row]));

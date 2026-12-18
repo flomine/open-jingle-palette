@@ -9,8 +9,6 @@
 #include <QString>
 #include <QVector>
 
-#include <array>
-
 namespace ojp {
 
 // How a button reacts to presses.
@@ -48,19 +46,64 @@ struct Jingle {
     // What the button shows: the custom label, or the name of the file.
     QString caption() const { return label.trimmed().isEmpty() ? displayName() : label.trimmed(); }
 
+    // Takes the volume, effects and colour of another button, and keeps
+    // everything else (sound, label, play mode, positions).
+    void copySettingsFrom(const Jingle &other)
+    {
+        gainDb = other.gainDb;
+        effects = other.effects;
+        color = other.color;
+    }
+
     QJsonObject toJson() const;
     static Jingle fromJson(const QJsonObject &object);
     bool operator==(const Jingle &other) const;
     bool operator!=(const Jingle &other) const { return !(*this == other); }
 };
 
-// A named page of jingles.
+// A named page of jingles, laid out as a grid of rows and columns.
+// Button numbers count row by row: button `i` is at row `i / columns`,
+// column `i % columns`.
 struct Palette {
-    static constexpr int kSize = 30;
+    static constexpr int kMinRows = 1;
+    static constexpr int kMaxRows = 12;
+    static constexpr int kMinColumns = 3;
+    static constexpr int kMaxColumns = 10;
+    static constexpr int kDefaultRows = 5;
+    static constexpr int kDefaultColumns = 6;
+    static constexpr int kDefaultSize = kDefaultRows * kDefaultColumns;
+    static constexpr int kMaxSize = kMaxRows * kMaxColumns;
 
     QString id;   // stable identifier, survives renaming
     QString name;
-    std::array<Jingle, kSize> jingles;
+    int rows = kDefaultRows;
+    int columns = kDefaultColumns;
+    // Always rows * columns entries.
+    QVector<Jingle> jingles = QVector<Jingle>(kDefaultSize);
+
+    int size() const { return rows * columns; }
+    // Changes the grid; every button keeps its row and column. Buttons
+    // outside the new grid are dropped.
+    void setGrid(int newRows, int newColumns);
+    // Inserts an empty row so that it becomes row `at` (0..rows); the rows
+    // from `at` on move down. False if the grid is already at its maximum.
+    bool insertRow(int at);
+    // Removes a row, whatever it holds; the following rows move up. False if
+    // there is only one row left.
+    bool removeRow(int row);
+    // Numbers (from 0) of the buttons of a row that have a sound.
+    QVector<int> assignedInRow(int row) const;
+    // The same for columns: the columns from `at` on move to the right, and
+    // there are from kMinColumns to kMaxColumns of them.
+    // Moves the sounds of a row or column to free buttons elsewhere in the
+    // palette (the nearest ones, going down then wrapping around), so that
+    // the row or column can be deleted. Returns false, and changes nothing,
+    // if there are not enough free buttons.
+    bool freeRow(int row);
+    bool freeColumn(int column);
+    bool insertColumn(int at);
+    bool removeColumn(int column);
+    QVector<int> assignedInColumn(int column) const;
 
     static Palette create(const QString &name);
     QJsonObject toJson() const;
@@ -71,7 +114,11 @@ struct Palette {
 class Library {
 public:
     QVector<Palette> palettes;
-    // Jingles shown on every palette (only the first rows are used).
+    // The hot jingles are always 2 rows of 6 buttons; only the first rows
+    // may be shown.
+    static constexpr int kHotRows = 2;
+    static constexpr int kHotColumns = 6;
+    // Jingles shown on every palette.
     Palette hot = hotPalette();
 
     static Palette hotPalette()
@@ -79,6 +126,7 @@ public:
         Palette palette;
         palette.id = QStringLiteral("hot");
         palette.name = QStringLiteral("Hot jingles");
+        palette.setGrid(kHotRows, kHotColumns);
         return palette;
     }
 

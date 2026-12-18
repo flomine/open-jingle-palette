@@ -18,7 +18,7 @@
 namespace ojp {
 
 namespace {
-constexpr int kFormatVersion = 1;
+constexpr int kFormatVersion = 2; // 2: palettes have a variable grid
 }
 
 QString playModeName(PlayMode mode)
@@ -159,6 +159,153 @@ bool Jingle::operator==(const Jingle &other) const
            && label == other.label && color == other.color;
 }
 
+void Palette::setGrid(int newRows, int newColumns)
+{
+    newRows = std::clamp(newRows, kMinRows, kMaxRows);
+    newColumns = std::clamp(newColumns, kMinColumns, kMaxColumns);
+    QVector<Jingle> grid(newRows * newColumns);
+    for (int row = 0; row < std::min(rows, newRows); ++row) {
+        for (int column = 0; column < std::min(columns, newColumns); ++column)
+            grid[row * newColumns + column] = jingles.value(row * columns + column);
+    }
+    jingles = grid;
+    rows = newRows;
+    columns = newColumns;
+}
+
+bool Palette::insertRow(int at)
+{
+    if (rows >= kMaxRows)
+        return false;
+    at = std::clamp(at, 0, rows);
+    jingles.insert(at * columns, columns, Jingle());
+    ++rows;
+    return true;
+}
+
+bool Palette::removeRow(int row)
+{
+    if (rows <= kMinRows || row < 0 || row >= rows)
+        return false;
+    jingles.remove(row * columns, columns);
+    --rows;
+    return true;
+}
+
+QVector<int> Palette::assignedInRow(int row) const
+{
+    QVector<int> found;
+    if (row < 0 || row >= rows)
+        return found;
+    for (int column = 0; column < columns; ++column) {
+        if (!jingles[row * columns + column].isEmpty())
+            found.append(row * columns + column);
+    }
+    return found;
+}
+
+namespace {
+
+// Moves the jingles at `line` to free slots outside of it.
+bool moveOut(QVector<Jingle> &jingles, const QVector<int> &line)
+{
+    QVector<int> assigned;
+    for (int slot : line) {
+        if (!jingles[slot].isEmpty())
+            assigned.append(slot);
+    }
+    if (assigned.isEmpty())
+        return true;
+    // Free slots, starting after the last slot of the line and wrapping around.
+    QVector<int> free;
+    const int total = jingles.size();
+    for (int step = 1; step <= total; ++step) {
+        const int slot = (line.last() + step) % total;
+        if (jingles[slot].isEmpty() && !line.contains(slot))
+            free.append(slot);
+    }
+    if (free.size() < assigned.size())
+        return false;
+    for (int i = 0; i < assigned.size(); ++i) {
+        jingles[free[i]] = jingles[assigned[i]];
+        jingles[assigned[i]] = Jingle();
+    }
+    return true;
+}
+
+} // namespace
+
+bool Palette::freeRow(int row)
+{
+    if (row < 0 || row >= rows)
+        return false;
+    QVector<int> line;
+    for (int column = 0; column < columns; ++column)
+        line.append(row * columns + column);
+    return moveOut(jingles, line);
+}
+
+bool Palette::freeColumn(int column)
+{
+    if (column < 0 || column >= columns)
+        return false;
+    QVector<int> line;
+    for (int row = 0; row < rows; ++row)
+        line.append(row * columns + column);
+    return moveOut(jingles, line);
+}
+
+bool Palette::insertColumn(int at)
+{
+    if (columns >= kMaxColumns)
+        return false;
+    at = std::clamp(at, 0, columns);
+    QVector<Jingle> grid;
+    grid.reserve(rows * (columns + 1));
+    for (int row = 0; row < rows; ++row) {
+        for (int column = 0; column <= columns; ++column) {
+            if (column < at)
+                grid.append(jingles[row * columns + column]);
+            else if (column == at)
+                grid.append(Jingle());
+            else
+                grid.append(jingles[row * columns + column - 1]);
+        }
+    }
+    jingles = grid;
+    ++columns;
+    return true;
+}
+
+bool Palette::removeColumn(int column)
+{
+    if (columns <= kMinColumns || column < 0 || column >= columns)
+        return false;
+    QVector<Jingle> grid;
+    grid.reserve(rows * (columns - 1));
+    for (int row = 0; row < rows; ++row) {
+        for (int c = 0; c < columns; ++c) {
+            if (c != column)
+                grid.append(jingles[row * columns + c]);
+        }
+    }
+    jingles = grid;
+    --columns;
+    return true;
+}
+
+QVector<int> Palette::assignedInColumn(int column) const
+{
+    QVector<int> found;
+    if (column < 0 || column >= columns)
+        return found;
+    for (int row = 0; row < rows; ++row) {
+        if (!jingles[row * columns + column].isEmpty())
+            found.append(row * columns + column);
+    }
+    return found;
+}
+
 Palette Palette::create(const QString &name)
 {
     Palette palette;
@@ -172,8 +319,10 @@ QJsonObject Palette::toJson() const
     QJsonObject object;
     object.insert(QStringLiteral("id"), id);
     object.insert(QStringLiteral("name"), name);
+    object.insert(QStringLiteral("rows"), rows);
+    object.insert(QStringLiteral("columns"), columns);
     QJsonArray buttons;
-    for (int i = 0; i < kSize; ++i) {
+    for (int i = 0; i < size(); ++i) {
         if (jingles[i].isEmpty())
             continue;
         QJsonObject button = jingles[i].toJson();
@@ -191,11 +340,14 @@ Palette Palette::fromJson(const QJsonObject &object)
     if (palette.id.isEmpty())
         palette.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     palette.name = object.value(QStringLiteral("name")).toString();
+    // Files of version 1 have no grid: they are always 5 rows of 6 buttons.
+    palette.setGrid(object.value(QStringLiteral("rows")).toInt(kDefaultRows),
+                    object.value(QStringLiteral("columns")).toInt(kDefaultColumns));
     const QJsonArray buttons = object.value(QStringLiteral("jingles")).toArray();
     for (const QJsonValue &value : buttons) {
         const QJsonObject button = value.toObject();
         const int slot = button.value(QStringLiteral("slot")).toInt(-1);
-        if (slot >= 0 && slot < kSize)
+        if (slot >= 0 && slot < palette.size())
             palette.jingles[slot] = Jingle::fromJson(button);
     }
     return palette;
@@ -264,6 +416,9 @@ bool Library::fromJson(const QByteArray &data, QString *error)
     if (root.contains(QStringLiteral("hot"))) {
         const Palette loaded = Palette::fromJson(root.value(QStringLiteral("hot")).toObject());
         hot.jingles = loaded.jingles;
+        hot.rows = loaded.rows;
+        hot.columns = loaded.columns;
+        hot.setGrid(kHotRows, kHotColumns);
     }
     const QJsonArray list = root.value(QStringLiteral("palettes")).toArray();
     for (const QJsonValue &value : list) {

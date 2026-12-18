@@ -139,7 +139,7 @@ LegacyImportResult importLegacyPalettes(const QString &iniFileName)
         const auto &keys = sections[name];
         Palette palette = Palette::create(unique.uniqueName(name));
         bool any = false;
-        for (int i = 0; i < Palette::kSize; ++i) {
+        for (int i = 0; i < palette.size(); ++i) {
             const QString raw = keys.value(QStringLiteral("path_%1").arg(i));
             if (raw.isEmpty())
                 continue;

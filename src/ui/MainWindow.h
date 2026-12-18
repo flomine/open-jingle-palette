@@ -13,6 +13,7 @@
 
 class QCheckBox;
 class QComboBox;
+class QGridLayout;
 class QLabel;
 class QListWidget;
 class QPushButton;
@@ -70,6 +71,13 @@ private:
     void renamePalette();
     void duplicatePalette();
     void deletePalette();
+    // Rows of the current palette. Nothing changes while one of its sounds is on air.
+    void insertRow(int at);
+    void deleteRow(int row);
+    void insertColumn(int at);
+    void deleteColumn(int column);
+    bool gridChangeAllowed();
+    void updateGridInfo();
     void importPalettes();
     void exportPalettes();
 
@@ -82,12 +90,23 @@ private:
     void editEffects(int slot);
     void editStart(int slot);
     void editEnd(int slot);
+    // Shows a grid of `rows` x `columns` buttons for the current palette.
+    void buildGrid(int rows, int columns);
     void toggleLoop(int slot);
     void editLabel(int slot);
     void setColor(int slot, const QString &color);
     void setPlayMode(int slot, PlayMode mode);
     void toggleNoStop(int slot);
     void clearSlot(int slot);
+    // A button was dropped on another one (moved, swapping them, or copied).
+    void dropButton(int from, int to, bool copy);
+    void wireButton(JingleButton *button);
+    // Copy and paste of a button with all its settings.
+    void copySlot(int slot);
+    void pasteSlot(int slot);
+    void pasteSettings(int slot);
+    // The button under the mouse pointer, or -1.
+    int slotUnderCursor() const;
     void useForAnnounce(int slot);
     bool refuseIfOnAir(int slot);
     void setMode(Mode mode);
@@ -126,11 +145,19 @@ private:
     DisplayPanel *m_display = nullptr;
     VuMeter *m_vu = nullptr;
     QVector<JingleButton *> m_buttons;
+    QGridLayout *m_grid = nullptr;
+    int m_gridColumns = 0;
     QVector<JingleButton *> m_hotButtons;
     QWidget *m_hotPanel = nullptr;
     QVBoxLayout *m_buttonsColumn = nullptr;
     int m_hotRows = 1;
     QTabWidget *m_tabs = nullptr;
+    QLabel *m_gridInfo = nullptr;
+    Jingle m_clipboard; // the copied button; empty when nothing was copied
+    QPushButton *m_addRow = nullptr;
+    QPushButton *m_removeRow = nullptr;
+    QPushButton *m_addColumn = nullptr;
+    QPushButton *m_removeColumn = nullptr;
     QListWidget *m_paletteList = nullptr;
     QPushButton *m_autoMix = nullptr;
     QPushButton *m_autoRepeat = nullptr;

@@ -32,7 +32,36 @@ Right-click a button (or press the **Menu** key when it has the focus) to open i
 - **Loop** and **Play mode** (see [chapter 4](04-adjusting-a-sound.md))
 - **Play after the time signal** (see [chapter 6](06-time-announce-and-streams.md))
 - **Clear**: empties the button
+- **Copy**, **Paste** and **Paste settings only** (see below)
+- **Row** and **Column**: insert or delete a row or column (see [chapter 5](05-palettes-and-hot-jingles.md))
 - At the bottom, in grey: the full path of the file
+
+## Copy and paste
+
+**Copy** (**Ctrl+C** with the pointer over the button) memorises a button with all its
+settings: sound, label, colour, volume, effects, start and end positions, loop and play
+mode. **Paste** (**Ctrl+V**) puts it on another button, in the same palette, in another
+palette or among the hot jingles. If the target already has a sound, the program asks
+before replacing it.
+
+**Paste settings only** (**Ctrl+Shift+V**) applies just the volume, the effects and the
+colour to a button that already has a sound, which keeps its sound, label and play mode.
+It is a quick way to give the same volume and effects to several buttons.
+
+A button that is playing cannot be changed, so nothing is pasted onto it.
+
+## Move and copy by dragging
+
+A plain press plays the button at once, so to drag one, hold **Shift** (to move it) or
+**Ctrl** (to copy it) while you press and drag, then drop it on another button, in the
+palette or among the hot jingles.
+
+- **Shift + drag** moves the button. If the target has a sound, the two buttons swap
+  places, so nothing is lost.
+- **Ctrl + drag** copies the button with all its settings. If the target has a sound,
+  the program asks before replacing it.
+
+A button that is playing cannot be moved or replaced.
 
 ## Labels and colours
 

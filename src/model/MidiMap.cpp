@@ -95,10 +95,10 @@ QString MidiMessage::describe() const
     return describeParts(kind, channel, number);
 }
 
-QStringList MidiMap::allActions()
+QStringList MidiMap::allActions(int buttonCount)
 {
     QStringList actions;
-    for (int i = 1; i <= 30; ++i)
+    for (int i = 1; i <= buttonCount; ++i)
         actions << QStringLiteral("button:%1").arg(i);
     for (int i = 1; i <= 12; ++i)
         actions << QStringLiteral("hot:%1").arg(i);
@@ -163,7 +163,7 @@ void MidiMap::fromJson(const QString &json)
 {
     m_bindings.clear();
     const QJsonArray list = QJsonDocument::fromJson(json.toUtf8()).array();
-    const QStringList known = allActions();
+    const QStringList known = allActions(120); // the largest palette
     for (const QJsonValue &value : list) {
         const QJsonObject object = value.toObject();
         Binding binding;

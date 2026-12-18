@@ -29,10 +29,12 @@
 #include <QFileInfo>
 #include <QFrame>
 #include <QGridLayout>
+#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
+#include <QLocale>
 #include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
@@ -52,7 +54,16 @@ namespace ojp {
 
 namespace {
 
-constexpr int kColumns = 6;
+constexpr int kHotColumns = Library::kHotColumns;
+
+// "19, 22 and 25" for buttons given by slot (numbers shown start at 1).
+QString buttonNumbers(const QVector<int> &buttons)
+{
+    QStringList numbers;
+    for (int slot : buttons)
+        numbers << QString::number(slot + 1);
+    return QLocale().createSeparatedList(numbers);
+}
 
 QString audioFileFilter()
 {
@@ -176,11 +187,8 @@ void MainWindow::buildUi()
         auto *button = new JingleButton(Player::kFirstHotSlot + i, m_hotPanel);
         button->setNumberText(QStringLiteral("H%1").arg(i + 1));
         button->setMinimumHeight(40);
-        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
-        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
-        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
-        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
-        hotLayout->addWidget(button, i / kColumns, i % kColumns);
+        wireButton(button);
+        hotLayout->addWidget(button, i / kHotColumns, i % kHotColumns);
         m_hotButtons.append(button);
     }
     m_hotPanel->setToolTip(tr("Hot jingles: available whatever the palette"));
@@ -190,18 +198,10 @@ void MainWindow::buildUi()
     hotColumn->addWidget(separator);
     buttonsColumn->addWidget(m_hotPanel, 1);
     m_buttonsColumn = buttonsColumn;
-    auto *grid = new QGridLayout;
-    grid->setSpacing(4);
-    for (int slot = 0; slot < Palette::kSize; ++slot) {
-        auto *button = new JingleButton(slot, central);
-        connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
-        connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
-        connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
-        connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
-        grid->addWidget(button, slot / kColumns, slot % kColumns);
-        m_buttons.append(button);
-    }
-    buttonsColumn->addLayout(grid, 5);
+    m_grid = new QGridLayout;
+    m_grid->setSpacing(4);
+    buildGrid(Palette::kDefaultRows, Palette::kDefaultColumns);
+    buttonsColumn->addLayout(m_grid, 5);
     middle->addLayout(buttonsColumn, 1);
 
     m_tabs = new QTabWidget(central);
@@ -260,6 +260,30 @@ QWidget *MainWindow::buildPalettesTab()
         &MainWindow::importPalettes);
     add(tr("Export…"), tr("Save all palettes to a backup file"), 2, 1, &MainWindow::exportPalettes);
     layout->addLayout(actions);
+
+    auto *grid = new QGroupBox(tr("Grid"), page);
+    auto *gridLayout = new QGridLayout(grid);
+    m_gridInfo = new QLabel(grid);
+    gridLayout->addWidget(m_gridInfo, 0, 0, 1, 2);
+    m_addRow = new QPushButton(tr("+ row"), grid);
+    m_addRow->setToolTip(tr("Add a row at the bottom of the palette"));
+    m_removeRow = new QPushButton(tr("− row"), grid);
+    m_removeRow->setToolTip(tr("Delete the last row of the palette (it must be empty)"));
+    m_addColumn = new QPushButton(tr("+ column"), grid);
+    m_addColumn->setToolTip(tr("Add a column on the right of the palette"));
+    m_removeColumn = new QPushButton(tr("− column"), grid);
+    m_removeColumn->setToolTip(tr("Delete the last column of the palette (it must be empty)"));
+    int index = 0;
+    for (QPushButton *b : {m_addRow, m_removeRow, m_addColumn, m_removeColumn}) {
+        b->setFocusPolicy(Qt::NoFocus);
+        gridLayout->addWidget(b, 1 + index / 2, index % 2);
+        ++index;
+    }
+    connect(m_addRow, &QPushButton::clicked, this, [this] { insertRow(currentPalette().rows); });
+    connect(m_removeRow, &QPushButton::clicked, this, [this] { deleteRow(currentPalette().rows - 1); });
+    connect(m_addColumn, &QPushButton::clicked, this, [this] { insertColumn(currentPalette().columns); });
+    connect(m_removeColumn, &QPushButton::clicked, this, [this] { deleteColumn(currentPalette().columns - 1); });
+    layout->addWidget(grid);
     return page;
 }
 
@@ -462,11 +486,14 @@ QWidget *MainWindow::buildControlBar()
 
 void MainWindow::buildShortcuts()
 {
-    auto shortcut = [this](int key, auto &&function) {
+    auto shortcut = [this](QKeyCombination key, auto &&function) {
         auto *s = new QShortcut(QKeySequence(key), this);
         s->setContext(Qt::WindowShortcut);
         connect(s, &QShortcut::activated, this, function);
     };
+    shortcut(Qt::CTRL | Qt::Key_C, [this] { copySlot(slotUnderCursor()); });
+    shortcut(Qt::CTRL | Qt::Key_V, [this] { pasteSlot(slotUnderCursor()); });
+    shortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_V, [this] { pasteSettings(slotUnderCursor()); });
     shortcut(Qt::Key_Escape, [this] {
         m_player.stopAll();
         setMode(Mode::Normal);
@@ -559,9 +586,48 @@ JingleButton *MainWindow::buttonAt(int slot)
     return m_buttons[slot];
 }
 
+void MainWindow::wireButton(JingleButton *button)
+{
+    connect(button, &JingleButton::pressed, this, &MainWindow::onButtonPressed);
+    connect(button, &JingleButton::released, this, &MainWindow::onButtonReleased);
+    connect(button, &JingleButton::contextMenuRequested, this, &MainWindow::showButtonMenu);
+    connect(button, &JingleButton::filesDropped, this, &MainWindow::assignFiles);
+    connect(button, &JingleButton::buttonDropped, this, &MainWindow::dropButton);
+}
+
+void MainWindow::buildGrid(int rows, int columns)
+{
+    if (m_buttons.size() == rows * columns && m_gridColumns == columns)
+        return;
+    for (JingleButton *button : m_buttons) {
+        m_grid->removeWidget(button);
+        button->hide();
+        button->deleteLater();
+    }
+    m_buttons.clear();
+    const JingleButton::Appearance appearance = m_settings.buttonAppearance();
+    for (int slot = 0; slot < rows * columns; ++slot) {
+        auto *button = new JingleButton(slot, centralWidget());
+        button->setAppearance(appearance);
+        wireButton(button);
+        m_grid->addWidget(button, slot / columns, slot % columns);
+        m_buttons.append(button);
+    }
+    // Every row and column shares the space equally.
+    for (int row = 0; row < rows; ++row)
+        m_grid->setRowStretch(row, 1);
+    for (int column = 0; column < columns; ++column)
+        m_grid->setColumnStretch(column, 1);
+    for (int row = rows; row < Palette::kMaxRows; ++row)
+        m_grid->setRowStretch(row, 0);
+    for (int column = columns; column < Palette::kMaxColumns; ++column)
+        m_grid->setColumnStretch(column, 0);
+    m_gridColumns = columns;
+}
+
 void MainWindow::applyHotRows()
 {
-    m_hotRows = std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kColumns);
+    m_hotRows = std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kHotColumns);
     m_hotPanel->setVisible(m_hotRows > 0);
     // Hot rows get the same height as the palette rows.
     m_buttonsColumn->setStretch(0, std::max(1, m_hotRows));
@@ -579,8 +645,10 @@ void MainWindow::selectPalette(int index)
         m_paletteList->setCurrentRow(index);
     }
     m_settings.setCurrentPalette(currentPalette().id);
+    buildGrid(currentPalette().rows, currentPalette().columns);
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
+    updateGridInfo();
     onTick();
 }
 
@@ -596,6 +664,7 @@ void MainWindow::paletteChanged()
 {
     m_player.setHotJingles(m_library.hot);
     m_player.setPalette(currentPalette());
+    updateGridInfo();
     scheduleSave();
     onTick();
 }
@@ -650,7 +719,7 @@ void MainWindow::deletePalette()
 {
     if (m_current < 0)
         return;
-    for (int slot = 0; slot < Palette::kSize; ++slot) {
+    for (int slot = 0; slot < currentPalette().size(); ++slot) {
         if (m_player.isSlotActive(slot)) {
             QMessageBox::information(this, windowTitle(), tr("This palette has jingles on air."));
             return;
@@ -884,7 +953,151 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
             path->setEnabled(false);
         }
     }
+    menu.addSeparator();
+    QAction *copy = menu.addAction(tr("Copy\tCtrl+C"), this, [this, slot] { copySlot(slot); });
+    copy->setEnabled(!jingle.isEmpty());
+    QAction *paste = menu.addAction(tr("Paste\tCtrl+V"), this, [this, slot] { pasteSlot(slot); });
+    paste->setEnabled(!m_clipboard.isEmpty() && !active);
+    QAction *pasteSettingsAction = menu.addAction(tr("Paste settings only\tCtrl+Shift+V"), this,
+                                                  [this, slot] { pasteSettings(slot); });
+    pasteSettingsAction->setToolTip(tr("Volume, effects and colour only; the sound stays the same"));
+    pasteSettingsAction->setEnabled(!m_clipboard.isEmpty() && !jingle.isEmpty() && !active);
+    if (!Player::isHotSlot(slot)) {
+        const int row = slot / currentPalette().columns;
+        menu.addSeparator();
+        QMenu *grid = menu.addMenu(tr("Row %1").arg(row + 1));
+        grid->addAction(tr("Insert a row above"), this, [this, row] { insertRow(row); });
+        grid->addAction(tr("Insert a row below"), this, [this, row] { insertRow(row + 1); });
+        grid->addAction(tr("Delete this row"), this, [this, row] { deleteRow(row); });
+        const int column = slot % currentPalette().columns;
+        QMenu *columnMenu = menu.addMenu(tr("Column %1").arg(column + 1));
+        columnMenu->addAction(tr("Insert a column on the left"), this, [this, column] { insertColumn(column); });
+        columnMenu->addAction(tr("Insert a column on the right"), this,
+                              [this, column] { insertColumn(column + 1); });
+        columnMenu->addAction(tr("Delete this column"), this, [this, column] { deleteColumn(column); });
+    }
     menu.exec(globalPos);
+}
+
+bool MainWindow::gridChangeAllowed()
+{
+    for (int slot = 0; slot < currentPalette().size(); ++slot) {
+        if (m_player.isSlotActive(slot)) {
+            QMessageBox::information(this, windowTitle(),
+                                     tr("The grid cannot change while jingles of this palette are on air."));
+            return false;
+        }
+    }
+    return true;
+}
+
+void MainWindow::updateGridInfo()
+{
+    if (m_current < 0)
+        return;
+    const Palette &palette = currentPalette();
+    m_gridInfo->setText(tr("%1 rows × %2 columns").arg(palette.rows).arg(palette.columns));
+    m_addRow->setEnabled(palette.rows < Palette::kMaxRows);
+    m_removeRow->setEnabled(palette.rows > Palette::kMinRows);
+    m_addColumn->setEnabled(palette.columns < Palette::kMaxColumns);
+    m_removeColumn->setEnabled(palette.columns > Palette::kMinColumns);
+}
+
+void MainWindow::insertRow(int at)
+{
+    if (currentPalette().rows >= Palette::kMaxRows) {
+        showMessage(tr("A palette has at most %1 rows.").arg(Palette::kMaxRows));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    currentPalette().insertRow(at);
+    buildGrid(currentPalette().rows, currentPalette().columns);
+    paletteChanged();
+}
+
+void MainWindow::deleteRow(int row)
+{
+    Palette &palette = currentPalette();
+    if (palette.rows <= Palette::kMinRows) {
+        showMessage(tr("A palette has at least one row."));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    // A row holding sounds is never deleted before its sounds have been moved.
+    const QVector<int> assigned = palette.assignedInRow(row);
+    if (!assigned.isEmpty()) {
+        const int count = static_cast<int>(assigned.size());
+        Palette moved = palette;
+        if (!moved.freeRow(row)) {
+            QMessageBox::information(this, windowTitle(),
+                                     tr("Row %1 cannot be deleted: %n button(s) assigned (%2), and there are not "
+                                        "enough free buttons to move them.", nullptr, count)
+                                         .arg(row + 1)
+                                         .arg(buttonNumbers(assigned)));
+            return;
+        }
+        if (QMessageBox::question(this, windowTitle(),
+                                  tr("Row %1 holds %n sound(s) (button(s) %2). Move them to free buttons and "
+                                     "delete the row?", nullptr, count)
+                                      .arg(row + 1)
+                                      .arg(buttonNumbers(assigned)))
+            != QMessageBox::Yes)
+            return;
+        palette = moved;
+    }
+    palette.removeRow(row);
+    buildGrid(palette.rows, palette.columns);
+    paletteChanged();
+}
+
+void MainWindow::insertColumn(int at)
+{
+    if (currentPalette().columns >= Palette::kMaxColumns) {
+        showMessage(tr("A palette has at most %1 columns.").arg(Palette::kMaxColumns));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    currentPalette().insertColumn(at);
+    buildGrid(currentPalette().rows, currentPalette().columns);
+    paletteChanged();
+}
+
+void MainWindow::deleteColumn(int column)
+{
+    Palette &palette = currentPalette();
+    if (palette.columns <= Palette::kMinColumns) {
+        showMessage(tr("A palette has at least %1 columns.").arg(Palette::kMinColumns));
+        return;
+    }
+    if (!gridChangeAllowed())
+        return;
+    const QVector<int> assigned = palette.assignedInColumn(column);
+    if (!assigned.isEmpty()) {
+        const int count = static_cast<int>(assigned.size());
+        Palette moved = palette;
+        if (!moved.freeColumn(column)) {
+            QMessageBox::information(this, windowTitle(),
+                                     tr("Column %1 cannot be deleted: %n button(s) assigned (%2), and there are "
+                                        "not enough free buttons to move them.", nullptr, count)
+                                         .arg(column + 1)
+                                         .arg(buttonNumbers(assigned)));
+            return;
+        }
+        if (QMessageBox::question(this, windowTitle(),
+                                  tr("Column %1 holds %n sound(s) (button(s) %2). Move them to free buttons and "
+                                     "delete the column?", nullptr, count)
+                                      .arg(column + 1)
+                                      .arg(buttonNumbers(assigned)))
+            != QMessageBox::Yes)
+            return;
+        palette = moved;
+    }
+    palette.removeColumn(column);
+    buildGrid(palette.rows, palette.columns);
+    paletteChanged();
 }
 
 void MainWindow::assignFile(int slot)
@@ -907,7 +1120,7 @@ void MainWindow::assignFiles(int slot, const QStringList &files)
     if (refuseIfOnAir(slot))
         return;
     // Several files fill the following empty buttons of the same group.
-    const int end = Player::isHotSlot(slot) ? Player::kFirstHotSlot + visibleHotSlots() : Palette::kSize;
+    const int end = Player::isHotSlot(slot) ? Player::kFirstHotSlot + visibleHotSlots() : currentPalette().size();
     int target = slot;
     int assigned = 0;
     for (const QString &file : files) {
@@ -1027,6 +1240,98 @@ void MainWindow::clearSlot(int slot)
     if (refuseIfOnAir(slot))
         return;
     jingleAt(slot) = Jingle();
+    paletteChanged();
+}
+
+void MainWindow::dropButton(int from, int to, bool copy)
+{
+    if (from == to || !(Player::isHotSlot(from) || (from >= 0 && from < currentPalette().size())))
+        return;
+    if (refuseIfOnAir(to) || (!copy && refuseIfOnAir(from)))
+        return;
+    Jingle &source = jingleAt(from);
+    Jingle &target = jingleAt(to);
+    if (copy) {
+        if (source == target)
+            return;
+        if (!target.isEmpty()
+            && QMessageBox::question(this, windowTitle(),
+                                     tr("Replace “%1” on this button with “%2”?").arg(target.caption(),
+                                                                                    source.caption()))
+                   != QMessageBox::Yes)
+            return;
+        target = source;
+    } else {
+        // The target takes the place of the moved button.
+        std::swap(source, target);
+    }
+    paletteChanged();
+}
+
+int MainWindow::slotUnderCursor() const
+{
+    for (const JingleButton *button : m_buttons) {
+        if (button->underMouse())
+            return button->slot();
+    }
+    for (const JingleButton *button : m_hotButtons) {
+        if (button->isVisible() && button->underMouse())
+            return button->slot();
+    }
+    return -1;
+}
+
+void MainWindow::copySlot(int slot)
+{
+    if (slot < 0)
+        return;
+    if (jingleAt(slot).isEmpty()) {
+        showMessage(tr("Nothing to copy: button %1 is empty.").arg(slot + 1));
+        return;
+    }
+    m_clipboard = jingleAt(slot);
+    showMessage(tr("“%1” copied.").arg(m_clipboard.caption()));
+}
+
+void MainWindow::pasteSlot(int slot)
+{
+    if (slot < 0)
+        return;
+    if (m_clipboard.isEmpty()) {
+        showMessage(tr("Nothing to paste: copy a button first."));
+        return;
+    }
+    if (refuseIfOnAir(slot))
+        return;
+    const Jingle &target = jingleAt(slot);
+    if (target == m_clipboard)
+        return;
+    if (!target.isEmpty()
+        && QMessageBox::question(this, windowTitle(),
+                                 tr("Replace “%1” on this button with “%2”?").arg(target.caption(),
+                                                                                m_clipboard.caption()))
+               != QMessageBox::Yes)
+        return;
+    jingleAt(slot) = m_clipboard;
+    paletteChanged();
+}
+
+void MainWindow::pasteSettings(int slot)
+{
+    if (slot < 0)
+        return;
+    if (m_clipboard.isEmpty()) {
+        showMessage(tr("Nothing to paste: copy a button first."));
+        return;
+    }
+    if (jingleAt(slot).isEmpty()) {
+        showMessage(tr("Button %1 is empty: there is no sound to apply the settings to.").arg(slot + 1));
+        return;
+    }
+    if (refuseIfOnAir(slot))
+        return;
+    Jingle &target = jingleAt(slot);
+    target.copySettingsFrom(m_clipboard);
     paletteChanged();
 }
 
@@ -1189,7 +1494,10 @@ void MainWindow::openMidiSettings()
 #ifdef OJP_HAVE_MIDI
     const QString previousPort = m_midi->portName().isEmpty() ? m_settings.midiPort() : m_midi->portName();
     m_midiDialogOpen = true;
-    MidiDialog dialog(*m_midi, m_midiMap, m_midiProgramChange, this);
+    int buttonCount = 0;
+    for (const Palette &palette : m_library.palettes)
+        buttonCount = std::max(buttonCount, palette.size());
+    MidiDialog dialog(*m_midi, m_midiMap, m_midiProgramChange, buttonCount, this);
     const bool accepted = dialog.exec() == QDialog::Accepted;
     m_midiDialogOpen = false;
     if (!accepted) {
@@ -1276,9 +1584,8 @@ void MainWindow::onTick()
         modeColor = theme::kModeAnnounce;
 
     const Palette &palette = currentPalette();
-    for (int slot = 0; slot < Player::kTotalSlots; ++slot) {
-        if (Player::isHotSlot(slot) && slot - Player::kFirstHotSlot >= visibleHotSlots())
-            continue;
+    for (int index = 0; index < palette.size() + visibleHotSlots(); ++index) {
+        const int slot = index < palette.size() ? index : Player::kFirstHotSlot + index - palette.size();
         const Jingle &jingle = jingleAt(slot);
         const Player::SlotInfo info = m_player.slotInfo(slot);
         JingleButton::View view;
@@ -1384,7 +1691,7 @@ void MainWindow::onTick()
 void MainWindow::closeEvent(QCloseEvent *event)
 {
     bool onAir = false;
-    for (int slot = 0; slot < Palette::kSize; ++slot)
+    for (int slot = 0; slot < currentPalette().size(); ++slot)
         onAir = onAir || m_player.isSlotActive(slot);
     onAir = onAir || m_player.streamState() == Player::StreamState::Playing;
     if (onAir

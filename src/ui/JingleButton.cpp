@@ -5,6 +5,8 @@
 
 #include "Theme.h"
 
+#include <QApplication>
+#include <QDrag>
 #include <QDragEnterEvent>
 #include <QMimeData>
 #include <QMouseEvent>
@@ -56,6 +58,9 @@ void drawWrapped(QPainter &painter, const QRectF &rect, const QString &text, int
         y += lineHeight;
     }
 }
+
+// Mime type of a button being dragged: the number of its slot.
+const QString kButtonMime = QStringLiteral("application/x-openjp-button");
 
 bool hasLocalFiles(const QMimeData *mime)
 {
@@ -264,6 +269,13 @@ void JingleButton::paintEvent(QPaintEvent *)
 void JingleButton::mousePressEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton) {
+        // A plain press plays at once. With Shift or Ctrl the button is picked up
+        // instead, to be moved (Shift) or copied (Ctrl) by dragging it.
+        if (event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier)) {
+            m_dragCandidate = m_view.state != Player::SlotState::Empty;
+            m_dragStart = event->position().toPoint();
+            return;
+        }
         m_down = true;
         update();
         emit pressed(m_slot);
@@ -272,8 +284,27 @@ void JingleButton::mousePressEvent(QMouseEvent *event)
     }
 }
 
+void JingleButton::mouseMoveEvent(QMouseEvent *event)
+{
+    if (!m_dragCandidate || !(event->buttons() & Qt::LeftButton))
+        return;
+    if ((event->position().toPoint() - m_dragStart).manhattanLength() < QApplication::startDragDistance())
+        return;
+    m_dragCandidate = false;
+    const bool copy = event->modifiers() & Qt::ControlModifier;
+    auto *mime = new QMimeData;
+    mime->setData(kButtonMime, QByteArray::number(m_slot));
+    auto *drag = new QDrag(this);
+    drag->setMimeData(mime);
+    drag->setPixmap(grab().scaledToWidth(std::min(width(), 140), Qt::SmoothTransformation));
+    drag->setHotSpot(drag->pixmap().rect().center());
+    drag->exec(Qt::MoveAction | Qt::CopyAction, copy ? Qt::CopyAction : Qt::MoveAction);
+}
+
 void JingleButton::mouseReleaseEvent(QMouseEvent *event)
 {
+    if (event->button() == Qt::LeftButton)
+        m_dragCandidate = false;
     if (event->button() == Qt::LeftButton && m_down) {
         m_down = false;
         update();
@@ -311,7 +342,9 @@ void JingleButton::keyReleaseEvent(QKeyEvent *event)
 
 void JingleButton::dragEnterEvent(QDragEnterEvent *event)
 {
-    if (hasLocalFiles(event->mimeData())) {
+    const QMimeData *mime = event->mimeData();
+    const bool otherButton = mime->hasFormat(kButtonMime) && mime->data(kButtonMime).toInt() != m_slot;
+    if (hasLocalFiles(mime) || otherButton) {
         m_dropHover = true;
         update();
         event->acceptProposedAction();
@@ -328,6 +361,15 @@ void JingleButton::dropEvent(QDropEvent *event)
 {
     m_dropHover = false;
     update();
+    if (event->mimeData()->hasFormat(kButtonMime)) {
+        const int from = event->mimeData()->data(kButtonMime).toInt();
+        const bool copy = event->proposedAction() == Qt::CopyAction;
+        event->setDropAction(copy ? Qt::CopyAction : Qt::MoveAction);
+        event->accept();
+        if (from != m_slot)
+            emit buttonDropped(from, m_slot, copy);
+        return;
+    }
     QStringList files;
     const QList<QUrl> urls = event->mimeData()->urls();
     for (const QUrl &url : urls) {

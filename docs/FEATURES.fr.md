@@ -9,15 +9,23 @@ la [feuille de route](ROADMAP.fr.md).
 
 ## Palettes et boutons
 
-- Palettes de 30 boutons, autant de palettes que nécessaire, changées d'un clic ou avec
-  Page précédente / Page suivante
+- Palettes de 1 à 12 rangées de boutons (5 rangées de 6 par défaut), autant de palettes
+  que nécessaire, changées d'un clic ou avec Page précédente / Page suivante ; ajout,
+  insertion et suppression de rangées et
+  de colonnes (3 à 10 colonnes) ; une rangée ou colonne
+  avec des sons n'est supprimée qu'après les avoir déplacés vers des boutons libres
 - **Jingles permanents** : une ou deux rangées de boutons qui restent disponibles quelle
   que soit la palette affichée
 - Libellé et couleur personnalisés pour chaque bouton ; choix de la police et de la taille
   des libellés, de l'affichage des numéros de bouton et de la durée des jingles
 - Volume de chaque bouton affiché en dB ou en % (réglage global)
+- Copier-coller d'un bouton avec tous ses réglages (Ctrl+C / Ctrl+V), aussi entre palettes
+  et vers les jingles permanents ; **coller les réglages seuls** (Ctrl+Maj+V) applique le
+  volume, les effets et la couleur sans changer le son
 - Glisser-déposer de fichiers audio sur les boutons (plusieurs fichiers remplissent les
   boutons libres suivants)
+- Déplacement d'un bouton par glisser-déposer avec Maj (échange avec la cible), copie
+  avec Ctrl
 - Menu du clic droit sur chaque bouton (ou touche Menu) : lire, mettre en pause, affecter
   un fichier, libellé, couleur, volume et effets, point de départ, boucle, mode de
   lecture, jouer après le top horaire, vider

@@ -38,6 +38,202 @@ private slots:
         QCOMPARE(std::lround(gainFromDb(-40.0) * 100.0), 1L);
     }
 
+    void gridResize()
+    {
+        Palette p = Palette::create(QStringLiteral("Grid"));
+        QCOMPARE(p.rows, 5);
+        QCOMPARE(p.columns, 6);
+        QCOMPARE(p.jingles.size(), 30);
+        p.jingles[7].path = QStringLiteral("/row1-col1.wav"); // row 1, column 1
+        p.jingles[29].path = QStringLiteral("/last.wav");     // row 4, column 5
+        // Buttons keep their row and column when the grid changes.
+        p.setGrid(6, 8);
+        QCOMPARE(p.jingles.size(), 48);
+        QCOMPARE(p.jingles[1 * 8 + 1].path, QStringLiteral("/row1-col1.wav"));
+        QCOMPARE(p.jingles[4 * 8 + 5].path, QStringLiteral("/last.wav"));
+        QVERIFY(p.jingles[7].isEmpty());
+        // Shrinking drops what is outside.
+        p.setGrid(2, 3);
+        QCOMPARE(p.jingles.size(), 6);
+        QCOMPARE(p.jingles[1 * 3 + 1].path, QStringLiteral("/row1-col1.wav"));
+        // The size is limited.
+        p.setGrid(50, 50);
+        QCOMPARE(p.rows, Palette::kMaxRows);
+        QCOMPARE(p.columns, Palette::kMaxColumns);
+        p.setGrid(0, 0);
+        QCOMPARE(p.rows, Palette::kMinRows);
+        QCOMPARE(p.columns, Palette::kMinColumns);
+    }
+
+    void rowInsertAndRemove()
+    {
+        Palette p = Palette::create(QStringLiteral("Rows"));
+        p.jingles[0].path = QStringLiteral("/first.wav");   // row 0
+        p.jingles[19].path = QStringLiteral("/fourth.wav"); // row 3, column 1
+        p.jingles[21].path = QStringLiteral("/fourth2.wav"); // row 3, column 3
+        QCOMPARE(p.assignedInRow(3), (QVector<int>{19, 21}));
+        QVERIFY(p.assignedInRow(1).isEmpty());
+        QVERIFY(p.assignedInRow(9).isEmpty());
+
+        // The following rows move down.
+        QVERIFY(p.insertRow(1));
+        QCOMPARE(p.rows, 6);
+        QCOMPARE(p.jingles.size(), 36);
+        QCOMPARE(p.jingles[0].path, QStringLiteral("/first.wav"));
+        QVERIFY(p.assignedInRow(1).isEmpty());
+        QCOMPARE(p.jingles[4 * 6 + 1].path, QStringLiteral("/fourth.wav"));
+
+        // Insert at the bottom, then remove the empty row again.
+        QVERIFY(p.insertRow(p.rows));
+        QCOMPARE(p.rows, 7);
+        QVERIFY(p.removeRow(1));
+        QCOMPARE(p.rows, 6);
+        QCOMPARE(p.jingles[3 * 6 + 1].path, QStringLiteral("/fourth.wav"));
+        QCOMPARE(p.jingles[3 * 6 + 3].path, QStringLiteral("/fourth2.wav"));
+
+        // Limits.
+        while (p.rows < Palette::kMaxRows)
+            QVERIFY(p.insertRow(0));
+        QVERIFY(!p.insertRow(0));
+        while (p.rows > Palette::kMinRows)
+            QVERIFY(p.removeRow(p.rows - 1));
+        QVERIFY(!p.removeRow(0));
+        QCOMPARE(p.jingles.size(), p.columns);
+    }
+
+    void columnInsertAndRemove()
+    {
+        Palette p = Palette::create(QStringLiteral("Columns"));
+        p.jingles[0].path = QStringLiteral("/a.wav");  // row 0, column 0
+        p.jingles[8].path = QStringLiteral("/b.wav");  // row 1, column 2
+        p.jingles[29].path = QStringLiteral("/c.wav"); // row 4, column 5
+        QCOMPARE(p.assignedInColumn(2), (QVector<int>{8}));
+        QVERIFY(p.assignedInColumn(1).isEmpty());
+        QVERIFY(p.assignedInColumn(-1).isEmpty());
+
+        // The following columns move to the right.
+        QVERIFY(p.insertColumn(2));
+        QCOMPARE(p.columns, 7);
+        QCOMPARE(p.jingles.size(), 35);
+        QCOMPARE(p.jingles[0].path, QStringLiteral("/a.wav"));
+        QCOMPARE(p.jingles[1 * 7 + 3].path, QStringLiteral("/b.wav"));
+        QCOMPARE(p.jingles[4 * 7 + 6].path, QStringLiteral("/c.wav"));
+        QVERIFY(p.assignedInColumn(2).isEmpty());
+
+        // Remove the empty column again, and a column at the end.
+        QVERIFY(p.removeColumn(2));
+        QCOMPARE(p.columns, 6);
+        QCOMPARE(p.jingles[8].path, QStringLiteral("/b.wav"));
+        QVERIFY(p.insertColumn(p.columns));
+        QVERIFY(p.removeColumn(6));
+        QCOMPARE(p.jingles[29].path, QStringLiteral("/c.wav"));
+
+        // Limits.
+        while (p.columns < Palette::kMaxColumns)
+            QVERIFY(p.insertColumn(0));
+        QVERIFY(!p.insertColumn(0));
+        QCOMPARE(p.jingles.size(), p.rows * Palette::kMaxColumns);
+        while (p.columns > Palette::kMinColumns)
+            QVERIFY(p.removeColumn(0));
+        QVERIFY(!p.removeColumn(0));
+    }
+
+    void freeLineBeforeDelete()
+    {
+        Palette p = Palette::create(QStringLiteral("Free"));
+        p.jingles[18].path = QStringLiteral("/x.wav"); // row 3, column 0
+        p.jingles[21].path = QStringLiteral("/y.wav"); // row 3, column 3
+        p.jingles[24].path = QStringLiteral("/z.wav"); // row 4, column 0 (in the way)
+        QVERIFY(p.freeRow(3));
+        QVERIFY(p.assignedInRow(3).isEmpty());
+        // The nearest free buttons after the row are used, in order.
+        QCOMPARE(p.jingles[25].path, QStringLiteral("/x.wav"));
+        QCOMPARE(p.jingles[26].path, QStringLiteral("/y.wav"));
+        QCOMPARE(p.jingles[24].path, QStringLiteral("/z.wav"));
+        QVERIFY(p.removeRow(3));
+        QCOMPARE(p.rows, 4);
+        QCOMPARE(p.jingles.size(), 24);
+
+        // Columns, wrapping around at the end of the palette.
+        Palette q = Palette::create(QStringLiteral("Free2"));
+        q.jingles[5].path = QStringLiteral("/a.wav");  // row 0, column 5
+        q.jingles[29].path = QStringLiteral("/b.wav"); // row 4, column 5
+        QVERIFY(q.freeColumn(5));
+        QVERIFY(q.assignedInColumn(5).isEmpty());
+        QCOMPARE(q.jingles[0].path, QStringLiteral("/a.wav")); // wrapped around, order kept
+        QCOMPARE(q.jingles[1].path, QStringLiteral("/b.wav"));
+
+        // Not enough room: nothing changes.
+        Palette full = Palette::create(QStringLiteral("Full"));
+        full.setGrid(1, 3);
+        for (Jingle &jingle : full.jingles)
+            jingle.path = QStringLiteral("/f.wav");
+        const Palette before = full;
+        QVERIFY(!full.freeColumn(1));
+        QCOMPARE(full.jingles, before.jingles);
+        QVERIFY(!full.freeRow(5));
+    }
+
+    void pasteSettingsOnly()
+    {
+        Jingle source = Jingle::fromPath(QStringLiteral("/source.wav"));
+        source.gainDb = -4.5;
+        source.effects.reverbMix = 25.0;
+        source.effects.eq[2] = 3.0;
+        source.color = QStringLiteral("#2e7d32");
+        source.label = QStringLiteral("Source label");
+        source.loop = true;
+        Jingle target = Jingle::fromPath(QStringLiteral("/target.wav"));
+        target.label = QStringLiteral("Mine");
+        target.startSeconds = 2.0;
+        target.copySettingsFrom(source);
+        QCOMPARE(target.gainDb, -4.5);
+        QCOMPARE(target.effects, source.effects);
+        QCOMPARE(target.color, QStringLiteral("#2e7d32"));
+        // The sound and the other settings stay.
+        QCOMPARE(target.path, QStringLiteral("/target.wav"));
+        QCOMPARE(target.label, QStringLiteral("Mine"));
+        QCOMPARE(target.startSeconds, 2.0);
+        QVERIFY(!target.loop);
+    }
+
+    void gridRoundTripAndOldFiles()
+    {
+        Library library;
+        Palette wide = Palette::create(QStringLiteral("Wide"));
+        wide.setGrid(3, 10);
+        wide.jingles[29].path = QStringLiteral("/end.wav");
+        library.palettes.append(wide);
+        Library copy;
+        QVERIFY(copy.fromJson(library.toJson()));
+        QCOMPARE(copy.palettes[0].rows, 3);
+        QCOMPARE(copy.palettes[0].columns, 10);
+        QCOMPARE(copy.palettes[0].jingles[29].path, QStringLiteral("/end.wav"));
+        QCOMPARE(copy.hot.jingles.size(), 12);
+        QCOMPARE(MidiMap::allActions(120).size(), 120 + 12 + 8);
+
+        // A version 1 file has no grid: 5 rows of 6 buttons, hot jingles in the first slots.
+        const QByteArray v1 = R"({"format":"open-jingle-palette","version":1,
+            "hot":{"id":"hot","name":"Hot jingles","jingles":[{"slot":11,"path":"/h.wav"}]},
+            "palettes":[{"id":"a","name":"Old","jingles":[{"slot":29,"path":"/old.wav"}]}]})";
+        Library old;
+        QVERIFY(old.fromJson(v1));
+        QCOMPARE(old.palettes[0].rows, 5);
+        QCOMPARE(old.palettes[0].columns, 6);
+        QCOMPARE(old.palettes[0].jingles[29].path, QStringLiteral("/old.wav"));
+        QCOMPARE(old.hot.jingles.size(), 12);
+        QCOMPARE(old.hot.jingles[11].path, QStringLiteral("/h.wav"));
+
+        // A grid outside the limits is brought back inside, buttons outside are ignored.
+        const QByteArray odd = R"({"format":"open-jingle-palette","version":2,
+            "palettes":[{"id":"b","name":"Odd","rows":99,"columns":1,
+            "jingles":[{"slot":5000,"path":"/x.wav"}]}]})";
+        Library clamped;
+        QVERIFY(clamped.fromJson(odd));
+        QCOMPARE(clamped.palettes[0].rows, Palette::kMaxRows);
+        QCOMPARE(clamped.palettes[0].columns, Palette::kMinColumns);
+    }
+
     void jsonRoundTrip()
     {
         Library library;

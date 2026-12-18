@@ -35,15 +35,6 @@ real hardware. Pre-releases are published as `1.0.0-beta.N`.
 - Update check, English and French interface
 - Builds for Linux (AppImage) and Windows, published on every `v*` tag
 
-### Before 1.0.0 ⬜
-
-- [ ] Test on real sound cards: PipeWire, PulseAudio, ALSA, WASAPI, USB interfaces
-- [ ] Test MIDI with real controllers on Linux and Windows
-- [ ] 🚧 Windows installer (Inno Setup) next to the portable zip: built by CI, to be tested
-- [x] User guide (README and an illustrated manual)
-- [ ] Project website on GitHub Pages
-- [ ] Fix what the beta testers report
-
 ---
 
 ## 1.1 — Flexible grid and button editing
@@ -52,25 +43,26 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 
 ### Variable grid
 
-- [ ] Number of rows per palette, from 1 to 12, with **+ row** and **− row** buttons
+- [x] Number of rows per palette, from 1 to 12, with **+ row** and **− row** buttons
       and the same commands in the grid's right-click menu
-- [ ] Insert or delete a row at any position; the following rows move with it
-- [ ] Number of columns per palette (for example 4, 6 or 8), for touch screens and
+- [x] Insert or delete a row at any position; the following rows move with it
+- [x] Number of columns per palette (for example 4, 6 or 8), for touch screens and
       small laptops
-- [ ] **Safety:** a row or column holding at least one assigned sound cannot be
+- [x] **Safety:** a row or column holding at least one assigned sound cannot be
       deleted. The program names the buttons in the way ("Row 4: buttons 19 and 22
       are assigned") and offers to move them to free buttons first
-- [ ] Old palettes open as 5 rows of 6 buttons; the palette file keeps a format
+- [x] Old palettes open as 5 rows of 6 buttons; the palette file keeps a format
       version so that older files are always readable
-- [ ] MIDI learning and keyboard shortcuts cover the extra buttons
+- [x] MIDI learning and keyboard shortcuts cover the extra buttons
 
 ### Copy, paste and move
 
-- [ ] Copy and paste a button with all its settings (sound, label, colour, volume,
+- [x] Copy and paste a button with all its settings (sound, label, colour, volume,
       effects, start, play mode): right-click menu and Ctrl+C / Ctrl+V
-- [ ] Paste into another palette or into the hot jingles
-- [ ] Drag and drop to move a button (swaps with the target), Ctrl+drag to copy
-- [ ] **Paste settings only:** apply volume, effects and colour of one button to
+- [x] Paste into another palette or into the hot jingles
+- [x] Drag and drop to move a button (swaps with the target), Ctrl+drag to copy. A plain
+      press plays at once, so the drag starts with **Shift** (move) or **Ctrl** (copy) held
+- [x] **Paste settings only:** apply volume, effects and colour of one button to
       others without changing their sounds
 - [ ] **Safety:** pasting over an assigned button asks for confirmation; nothing can
       be changed while the button is on air or while show mode is on (see 1.6)

@@ -29,7 +29,7 @@ struct MidiMessage {
 
 // Links MIDI notes and controllers to actions of the application.
 //
-// Actions are strings: "button:1".."button:30", "hot:1".."hot:12",
+// Actions are strings: "button:1".."button:120", "hot:1".."hot:12",
 // "stop-all", "next-palette", "previous-palette", "auto-mix",
 // "auto-repeat", "touch-play", "assign", "time-announce".
 class MidiMap {
@@ -41,7 +41,8 @@ public:
         QString action;
     };
 
-    static QStringList allActions();
+    // `buttonCount` is the number of "button:N" actions to list.
+    static QStringList allActions(int buttonCount = 30);
 
     const QVector<Binding> &bindings() const { return m_bindings; }
     // Links a message to an action, replacing earlier links of either.
