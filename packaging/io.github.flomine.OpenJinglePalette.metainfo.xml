@@ -8,11 +8,16 @@
   <description>
     <p>
       Open Jingle Palette plays jingles, beds and sound effects at a single touch.
-      Jingles are organised in palettes of 30 buttons, with automatic mixing,
+      Jingles are organised in palettes of large buttons, with automatic mixing,
       loops, a time announce function, network stream playback and a level meter.
     </p>
   </description>
   <releases>
+    <release version="1.1.0~beta1" date="2026-12-19" type="development">
+      <description>
+        <p>Beta of version 1.1: flexible grid and button editing.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-18">
       <description>
         <p>First stable release.</p>
