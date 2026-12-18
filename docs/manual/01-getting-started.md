@@ -23,7 +23,8 @@ On first start, the window shows an empty palette called *My palette*.
 2. **Peak meter**: the level of the left and right channels.
 3. **Hot jingles**: buttons that stay on screen whatever the palette
    (see [chapter 5](05-palettes-and-hot-jingles.md)).
-4. **Palette buttons**: 30 buttons, one sound each. The number is in the top-left
+4. **Palette buttons**: one sound each, 5 rows of 6 by default (the grid can be changed, see
+   [chapter 5](05-palettes-and-hot-jingles.md)). The number is in the top-left
    corner, the length or the time left in the bottom-right corner.
 5. **Side panel**: the list of palettes, the time announce and the network stream.
 6. **Modes**: *Auto mix*, *Auto repeat*, *Touch play* and *Assign*

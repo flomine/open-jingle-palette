@@ -31,6 +31,8 @@ Pour travailler au milieu de la palette, faites un clic droit sur un bouton et u
 son sous-menu **Rangée** ou **Colonne** : insérer avant ou après, ou supprimer. Les
 rangées ou colonnes suivantes suivent le mouvement, et les boutons gardent leurs réglages.
 
+![Les sous-menus Rangée et Colonne d'un bouton](images/fr/row-menu.png)
+
 Une rangée ou une colonne qui contient des sons n'est jamais supprimée avec eux. Le
 programme nomme les boutons en cause (par exemple « La rangée 4 contient 2 sons (boutons
 19, 22) ») et propose de les déplacer vers des boutons libres, les plus proches après la

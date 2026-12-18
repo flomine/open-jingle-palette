@@ -26,7 +26,7 @@ Palettes made with Jingle Palette can be imported as they are.
 
 ## Highlights
 
-- Palettes of 30 large buttons, plus **hot jingles** always on screen
+- Palettes of 1 to 12 rows of large buttons (5 rows of 6 by default; copy, paste and move buttons), plus **hot jingles** always on screen
 - Instant start, almost any audio format, sounds keep playing across palettes
 - **Auto mix**, **auto repeat** and **touch play**, globally or per button
 - Per-button effects heard live: volume, 7-band equalizer, reverb, tempo and pitch

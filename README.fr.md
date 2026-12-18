@@ -28,7 +28,7 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 
 ## Points forts
 
-- Palettes de 30 grands boutons, plus des **jingles permanents** toujours à l'écran
+- Palettes de 1 à 12 rangées de grands boutons (5 rangées de 6 par défaut ; copier, coller et déplacer les boutons), plus des **jingles permanents** toujours à l'écran
 - Démarrage instantané, presque tous les formats audio, les sons continuent quand on change de palette
 - **Mixage auto**, **relance auto** et **lecture maintenue**, pour tous les boutons ou bouton par bouton
 - Effets par bouton, entendus en direct : volume, égaliseur 7 bandes, réverbération, tempo et hauteur

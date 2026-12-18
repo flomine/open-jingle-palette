@@ -27,7 +27,8 @@ Au premier démarrage, la fenêtre affiche une palette vide appelée *Ma palette
 2. **VU-mètre** : le niveau des canaux gauche et droit.
 3. **Jingles permanents** : des boutons qui restent à l'écran quelle que soit la palette
    (voir le [chapitre 5](05-palettes-and-hot-jingles.fr.md)).
-4. **Boutons de la palette** : 30 boutons, un son chacun. Le numéro est en haut à gauche,
+4. **Boutons de la palette** : un son chacun, 5 rangées de 6 par défaut (la grille se règle,
+   voir le [chapitre 5](05-palettes-and-hot-jingles.fr.md)). Le numéro est en haut à gauche,
    la durée ou le temps restant en bas à droite.
 5. **Panneau latéral** : la liste des palettes, le top horaire et le flux réseau.
 6. **Modes** : *Mixage auto*, *Relance auto*, *Lecture maintenue* et *Affecter*

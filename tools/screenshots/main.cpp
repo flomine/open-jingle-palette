@@ -434,6 +434,37 @@ int main(int argc, char *argv[])
         wait(2000);
     }
 
+    // --- Row submenu ------------------------------------------------------------
+    {
+        QTimer::singleShot(700, [&] {
+            QMenu *menu = activeMenu();
+            QAction *rowMenu = menu ? findAction(menu, tr("ojp::MainWindow", "Row %1").arg(3 / 6 + 1)) : nullptr;
+            if (!rowMenu || !rowMenu->menu()) {
+                if (menu)
+                    menu->close();
+                return;
+            }
+            QMenu *sub = rowMenu->menu();
+            const QRect actionRect = menu->actionGeometry(rowMenu);
+            sub->popup(menu->mapToGlobal(QPoint(menu->width() - 4, actionRect.top())));
+            QTimer::singleShot(500, [&, menu, sub] {
+                QImage image = withPopup(&window, menu);
+                QPainter painter(&image);
+                const QPoint offset = sub->mapToGlobal(QPoint(0, 0)) - window.mapToGlobal(QPoint(0, 0));
+                painter.drawPixmap(offset, sub->grab());
+                painter.end();
+                const QRect menuRect(menu->mapToGlobal(QPoint(0, 0)) - window.mapToGlobal(QPoint(0, 0)), menu->size());
+                const QRect subRect(offset, sub->size());
+                save(image.copy(menuRect.united(subRect).adjusted(-8, -8, 8, 8).intersected(window.rect())),
+                     QStringLiteral("row-menu"));
+                sub->close();
+                menu->close();
+            });
+        });
+        emit button(3)->contextMenuRequested(3, button(3)->mapToGlobal(button(3)->rect().center()));
+        wait(2000);
+    }
+
     // --- Assign mode -------------------------------------------------------------------
     pushButton("assign")->click();
     wait(400);
