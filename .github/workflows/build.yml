@@ -115,6 +115,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -125,9 +126,16 @@ jobs:
           cp artifacts/OpenJinglePalette-windows-installer/*.exe release/
           mv artifacts/OpenJinglePalette-windows artifacts/OpenJinglePalette
           (cd artifacts && zip -qr "../release/OpenJinglePalette-${GITHUB_REF_NAME#v}-windows-x64.zip" OpenJinglePalette)
+          # The notes of the release, if the repository has some for this tag.
+          if [ -f "docs/release-notes/${GITHUB_REF_NAME}.md" ]; then
+            cp "docs/release-notes/${GITHUB_REF_NAME}.md" release-notes.md
+          else
+            echo "Open Jingle Palette ${GITHUB_REF_NAME#v}" > release-notes.md
+          fi
           ls -l release
       - uses: softprops/action-gh-release@v2
         with:
           files: release/*
+          body_path: release-notes.md
           # Tags such as v1.0.0-beta.1 are published as pre-releases.
           prerelease: ${{ contains(github.ref_name, '-') }}

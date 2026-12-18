@@ -12,6 +12,13 @@
       loops, a time announce function, network stream playback and a level meter.
     </p>
   </description>
+  <releases>
+    <release version="1.0.0" date="2026-12-18">
+      <description>
+        <p>First stable release.</p>
+      </description>
+    </release>
+  </releases>
   <launchable type="desktop-id">io.github.flomine.OpenJinglePalette.desktop</launchable>
   <url type="homepage">https://github.com/flomine/open-jingle-palette</url>
   <content_rating type="oars-1.1"/>
