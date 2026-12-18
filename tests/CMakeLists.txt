@@ -11,3 +11,9 @@ endfunction()
 ojp_add_test(tst_model)
 ojp_add_test(tst_audio)
 ojp_add_test(tst_player)
+
+# The main window, driven like a person would, with its own data folders.
+add_executable(tst_window tst_window.cpp TestUtils.h)
+target_link_libraries(tst_window PRIVATE ojp_ui Qt6::Test)
+add_test(NAME tst_window COMMAND tst_window)
+set_tests_properties(tst_window PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")

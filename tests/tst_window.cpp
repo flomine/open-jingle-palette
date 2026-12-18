@@ -1,0 +1,429 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+// The main window driven from the outside, as a person would: buttons clicked, menus used,
+// dialogs answered, files read back. It runs on the offscreen platform with a silent audio
+// output and its own data and settings folders, so it never touches the real ones.
+
+#include "TestUtils.h"
+#include "model/Palette.h"
+#include "ui/JingleButton.h"
+#include "ui/MainWindow.h"
+#include "ui/Settings.h"
+
+#include <QAction>
+#include <QApplication>
+#include <QDir>
+#include <QFile>
+#include <QLabel>
+#include <QMenu>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QTemporaryDir>
+#include <QTest>
+#include <QTimer>
+
+#include <algorithm>
+#include <functional>
+#include <memory>
+
+using namespace ojp;
+
+namespace {
+
+QTemporaryDir *g_home = nullptr;
+
+QString soundPath(const QString &name = QStringLiteral("long.wav"))
+{
+    const QString path = g_home->filePath(name);
+    if (!QFile::exists(path))
+        test::writeSineWav(path, 4.0);
+    return path;
+}
+
+// Answers the next message box that opens (Yes / No / Ok...), whatever its text, and
+// remembers that text so that a test can check it.
+struct Answer {
+    QString text;
+    bool seen = false;
+};
+
+using AnswerPtr = std::shared_ptr<Answer>;
+
+AnswerPtr newAnswer()
+{
+    return std::make_shared<Answer>();
+}
+
+void answerDialog(const AnswerPtr &answer, QMessageBox::StandardButton button, int triesLeft = 60)
+{
+    QTimer::singleShot(50, [answer, button, triesLeft] {
+        if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+            answer->text = box->text();
+            answer->seen = true;
+            if (QAbstractButton *b = box->button(button))
+                b->click();
+            else
+                box->close();
+        } else if (triesLeft > 0) {
+            answerDialog(answer, button, triesLeft - 1);
+        }
+    });
+}
+
+// Chooses an entry of the context menu that is about to open: a path of titles, for example
+// {"Row 1", "Insert a row above"}. Titles match from their start (shortcuts follow a tab).
+void chooseInMenu(const QStringList &path, int triesLeft = 60)
+{
+    QTimer::singleShot(50, [path, triesLeft] {
+        auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+        if (!menu) {
+            if (triesLeft > 0)
+                chooseInMenu(path, triesLeft - 1);
+            return;
+        }
+        QMenu *current = menu;
+        QAction *chosen = nullptr;
+        for (const QString &title : path) {
+            chosen = nullptr;
+            for (QAction *action : current->actions()) {
+                if (action->text().startsWith(title)) {
+                    chosen = action;
+                    break;
+                }
+            }
+            if (!chosen)
+                break;
+            if (chosen->menu())
+                current = chosen->menu();
+        }
+        const bool usable = chosen && chosen->isEnabled();
+        if (usable && !chosen->menu())
+            chosen->trigger();
+        menu->close();
+    });
+}
+
+} // namespace
+
+class TestWindow : public QObject {
+    Q_OBJECT
+
+    // A test library: one palette, as many buttons as the grid has, the listed slots filled.
+    static void writeLibrary(int rows, int columns, const QVector<int> &filled)
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Test"));
+        palette.setGrid(rows, columns);
+        for (int slot : filled) {
+            palette.jingles[slot].path = soundPath();
+            palette.jingles[slot].label = QStringLiteral("S%1").arg(slot + 1);
+        }
+        library.palettes.append(palette);
+        QVERIFY(QDir().mkpath(QFileInfo(Settings::libraryFile()).absolutePath()));
+        QVERIFY(library.save(Settings::libraryFile()));
+    }
+
+    static Library readLibrary()
+    {
+        Library library;
+        QString error;
+        if (!library.load(Settings::libraryFile(), &error))
+            qWarning("%s", qPrintable(error));
+        return library;
+    }
+
+    // Settings and palettes are written 0.4 s after a change.
+    static void waitForSave() { QTest::qWait(900); }
+
+    static QPushButton *pushButton(QWidget *window, const QString &text)
+    {
+        for (QPushButton *b : window->findChildren<QPushButton *>()) {
+            if (b->text() == text)
+                return b;
+        }
+        return nullptr;
+    }
+
+    static QString gridText(QWidget *window)
+    {
+        for (QLabel *label : window->findChildren<QLabel *>()) {
+            if (label->text().contains(QStringLiteral(" rows × ")))
+                return label->text();
+        }
+        return QString();
+    }
+
+    static JingleButton *gridButton(QWidget *window, int slot)
+    {
+        // Buttons removed from the grid are deleted at the next turn of the event loop.
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        for (JingleButton *b : window->findChildren<JingleButton *>()) {
+            if (b->slot() == slot)
+                return b;
+        }
+        return nullptr;
+    }
+
+    static void click(QPushButton *button)
+    {
+        QVERIFY(button);
+        QTest::mouseClick(button, Qt::LeftButton);
+    }
+
+    static void show(QWidget *window)
+    {
+        window->show();
+        if (!QTest::qWaitForWindowExposed(window))
+            qWarning("The window was not exposed");
+    }
+
+    struct Open {
+        Settings settings;
+        std::unique_ptr<MainWindow> window;
+    };
+    static std::unique_ptr<Open> open()
+    {
+        auto opened = std::make_unique<Open>();
+        opened->window = std::make_unique<MainWindow>(opened->settings);
+        show(opened->window.get());
+        return opened;
+    }
+
+private slots:
+    void init()
+    {
+        QFile::remove(Settings::libraryFile());
+    }
+
+    void startsOnTheDefaultGridAndOpensOldFiles()
+    {
+        {
+            auto app = open();
+            QCOMPARE(gridText(app->window.get()), QStringLiteral("5 rows × 6 columns"));
+        }
+        // A file of the first version has no grid: 5 rows of 6, sounds where they were.
+        QDir().mkpath(QFileInfo(Settings::libraryFile()).absolutePath());
+        QFile file(Settings::libraryFile());
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        const QByteArray head = "{\"format\":\"open-jingle-palette\",\"version\":1,\"palettes\":[{\"id\":\"a\","
+                                "\"name\":\"Old\",\"jingles\":[{\"slot\":29,\"path\":\"";
+        file.write(head + soundPath().toUtf8() + "\"}]}]}");
+        file.close();
+        auto app = open();
+        QCOMPARE(gridText(app->window.get()), QStringLiteral("5 rows × 6 columns"));
+        QVERIFY(gridButton(app->window.get(), 29));
+        QVERIFY(!gridButton(app->window.get(), 30));
+        waitForSave();
+    }
+
+    void gridButtonsFollowTheLimitsAndTheSizeIsKept()
+    {
+        writeLibrary(5, 6, {});
+        {
+            auto app = open();
+            QWidget *w = app->window.get();
+            QPushButton *addRow = pushButton(w, QStringLiteral("+ row"));
+            QPushButton *removeRow = pushButton(w, QStringLiteral("− row"));
+            QPushButton *addColumn = pushButton(w, QStringLiteral("+ column"));
+            QPushButton *removeColumn = pushButton(w, QStringLiteral("− column"));
+            QVERIFY(addRow && removeRow && addColumn && removeColumn);
+            for (int i = 0; i < 7; ++i)
+                click(addRow);
+            QCOMPARE(gridText(w), QStringLiteral("12 rows × 6 columns"));
+            QVERIFY(!addRow->isEnabled());
+            QVERIFY(removeRow->isEnabled());
+            QVERIFY(gridButton(w, 71));
+            QVERIFY(!gridButton(w, 72));
+            for (int i = 0; i < 11; ++i)
+                click(removeRow);
+            QCOMPARE(gridText(w), QStringLiteral("1 rows × 6 columns"));
+            QVERIFY(!removeRow->isEnabled());
+            for (int i = 0; i < 4; ++i)
+                click(addColumn);
+            QCOMPARE(gridText(w), QStringLiteral("1 rows × 10 columns"));
+            QVERIFY(!addColumn->isEnabled());
+            for (int i = 0; i < 7; ++i)
+                click(removeColumn);
+            QCOMPARE(gridText(w), QStringLiteral("1 rows × 3 columns"));
+            QVERIFY(!removeColumn->isEnabled());
+            click(addRow);
+            click(addRow);
+            click(addColumn);
+            QCOMPARE(gridText(w), QStringLiteral("3 rows × 4 columns"));
+            // The 12 buttons of a 3 × 4 grid, no phantom button.
+            QVERIFY(gridButton(w, 11));
+            QVERIFY(!gridButton(w, 12));
+            waitForSave();
+        }
+        // After a restart, the size is the one that was left.
+        auto app = open();
+        QCOMPARE(gridText(app->window.get()), QStringLiteral("3 rows × 4 columns"));
+        QCOMPARE(readLibrary().palettes[0].size(), 12);
+    }
+
+    void insertingARowFromTheMenuMovesTheFollowingSounds()
+    {
+        writeLibrary(3, 4, {4, 11}); // the first button of row 2, the last of row 3
+        auto app = open();
+        QWidget *w = app->window.get();
+        chooseInMenu({QStringLiteral("Row 2"), QStringLiteral("Insert a row above")});
+        emit gridButton(w, 5)->contextMenuRequested(5, gridButton(w, 5)->mapToGlobal(QPoint(10, 10)));
+        QCOMPARE(gridText(w), QStringLiteral("4 rows × 4 columns"));
+        waitForSave();
+        const Palette palette = readLibrary().palettes[0];
+        QVERIFY(palette.jingles[4].isEmpty()); // an empty row now sits above
+        QCOMPARE(palette.jingles[8].label, QStringLiteral("S5"));
+        QCOMPARE(palette.jingles[15].label, QStringLiteral("S12"));
+    }
+
+    void deletingARowWithSoundsAsksAndMovesThem()
+    {
+        writeLibrary(3, 4, {9}); // in the last row
+        auto app = open();
+        QWidget *w = app->window.get();
+        QPushButton *removeRow = pushButton(w, QStringLiteral("− row"));
+
+        // No: nothing changes.
+        auto no = newAnswer();
+        answerDialog(no, QMessageBox::No);
+        click(removeRow);
+        QVERIFY(no->seen);
+        QVERIFY(no->text.contains(QStringLiteral("Row 3")));
+        QVERIFY(no->text.contains(QStringLiteral("1 sound")));
+        QCOMPARE(gridText(w), QStringLiteral("3 rows × 4 columns"));
+
+        // Yes: the sound goes to a free button and the row disappears.
+        auto yes = newAnswer();
+        answerDialog(yes, QMessageBox::Yes);
+        click(removeRow);
+        QVERIFY(yes->seen);
+        QCOMPARE(gridText(w), QStringLiteral("2 rows × 4 columns"));
+        waitForSave();
+        const Palette palette = readLibrary().palettes[0];
+        QCOMPARE(palette.size(), 8);
+        int found = 0;
+        for (const Jingle &jingle : palette.jingles)
+            found += jingle.label == QStringLiteral("S10") ? 1 : 0;
+        QCOMPARE(found, 1);
+    }
+
+    void deletingIsRefusedWhenThereIsNoRoomToMoveTheSounds()
+    {
+        writeLibrary(1, 4, {0, 1, 2, 3}); // every button has a sound
+        auto app = open();
+        QWidget *w = app->window.get();
+        auto info = newAnswer();
+        answerDialog(info, QMessageBox::Ok);
+        click(pushButton(w, QStringLiteral("− column")));
+        QVERIFY(info->seen);
+        QVERIFY(info->text.contains(QStringLiteral("cannot be deleted")));
+        QCOMPARE(gridText(w), QStringLiteral("1 rows × 4 columns"));
+        // A palette keeps at least one row.
+        click(pushButton(w, QStringLiteral("− row")));
+        QCOMPARE(gridText(w), QStringLiteral("1 rows × 4 columns"));
+    }
+
+    void theGridDoesNotChangeWhileASoundIsOnAir()
+    {
+        writeLibrary(3, 4, {0});
+        auto app = open();
+        QWidget *w = app->window.get();
+        QTest::mousePress(gridButton(w, 0), Qt::LeftButton);
+        QTest::mouseRelease(gridButton(w, 0), Qt::LeftButton);
+        QTRY_VERIFY_WITH_TIMEOUT(app->window->player().isSlotActive(0), 3000);
+        auto info = newAnswer();
+        answerDialog(info, QMessageBox::Ok);
+        click(pushButton(w, QStringLiteral("+ row")));
+        QVERIFY(info->seen);
+        QVERIFY(info->text.contains(QStringLiteral("on air")));
+        QCOMPARE(gridText(w), QStringLiteral("3 rows × 4 columns"));
+        app->window->player().stopAll();
+    }
+
+    void copyAndPasteFromTheMenu()
+    {
+        writeLibrary(2, 3, {0});
+        {
+            Settings settings;
+            auto window = std::make_unique<MainWindow>(settings);
+            show(window.get());
+            chooseInMenu({QStringLiteral("Copy")});
+            emit gridButton(window.get(), 0)->contextMenuRequested(0, gridButton(window.get(), 0)->mapToGlobal(QPoint(10, 10)));
+            chooseInMenu({QStringLiteral("Paste")});
+            emit gridButton(window.get(), 4)->contextMenuRequested(4, gridButton(window.get(), 4)->mapToGlobal(QPoint(10, 10)));
+            waitForSave();
+        }
+        const Palette palette = readLibrary().palettes[0];
+        QCOMPARE(palette.jingles[4].label, QStringLiteral("S1"));
+        QCOMPARE(palette.jingles[4].path, palette.jingles[0].path);
+        QCOMPARE(palette.jingles[0].label, QStringLiteral("S1")); // the source is still there
+    }
+
+    void draggingMovesSwapsAndCopies()
+    {
+        writeLibrary(2, 3, {0, 1});
+        {
+            Settings settings;
+            auto window = std::make_unique<MainWindow>(settings);
+            show(window.get());
+            // Move onto an empty button: it takes the place of the moved one.
+            emit gridButton(window.get(), 0)->buttonDropped(0, 5, false);
+            // Swap with a button that has a sound.
+            emit gridButton(window.get(), 1)->buttonDropped(1, 5, false);
+            // Copy onto a button that has a sound: asked first. No keeps it, Yes replaces it.
+            auto no = newAnswer();
+            answerDialog(no, QMessageBox::No);
+            emit gridButton(window.get(), 1)->buttonDropped(5, 1, true);
+            QVERIFY(no->seen);
+            waitForSave();
+            const Palette kept = readLibrary().palettes[0];
+            QCOMPARE(kept.jingles[5].label, QStringLiteral("S2"));
+            QCOMPARE(kept.jingles[1].label, QStringLiteral("S1"));
+            auto yes = newAnswer();
+            answerDialog(yes, QMessageBox::Yes);
+            emit gridButton(window.get(), 1)->buttonDropped(5, 1, true);
+            QVERIFY(yes->seen);
+            waitForSave();
+        }
+        const Palette palette = readLibrary().palettes[0];
+        QVERIFY(palette.jingles[0].isEmpty());
+        QCOMPARE(palette.jingles[1].label, QStringLiteral("S2"));
+        QCOMPARE(palette.jingles[5].label, QStringLiteral("S2"));
+    }
+
+    void aSoundOnAirCannotBeMovedByDragging()
+    {
+        writeLibrary(2, 3, {0});
+        auto app = open();
+        QWidget *w = app->window.get();
+        QTest::mouseClick(gridButton(w, 0), Qt::LeftButton);
+        QTRY_VERIFY_WITH_TIMEOUT(app->window->player().isSlotActive(0), 3000);
+        auto info = newAnswer();
+        answerDialog(info, QMessageBox::Ok, 10);
+        emit gridButton(w, 0)->buttonDropped(0, 3, false);
+        app->window->player().stopAll();
+        waitForSave();
+        const Palette palette = readLibrary().palettes[0];
+        QVERIFY(!palette.jingles[0].isEmpty());
+        QVERIFY(palette.jingles[3].isEmpty());
+    }
+};
+
+int main(int argc, char **argv)
+{
+    // The program's own folders are replaced by empty ones before anything reads them.
+    QTemporaryDir home;
+    g_home = &home;
+    qputenv("XDG_DATA_HOME", QDir(home.path()).filePath(QStringLiteral("data")).toUtf8());
+    qputenv("XDG_CONFIG_HOME", QDir(home.path()).filePath(QStringLiteral("config")).toUtf8());
+    qputenv("OJP_NULL_AUDIO", "1");
+    qputenv("QT_QPA_PLATFORM", "offscreen");
+    QApplication app(argc, argv);
+    QApplication::setOrganizationName(QStringLiteral("OpenJinglePalette"));
+    QApplication::setApplicationName(QStringLiteral("OpenJinglePalette"));
+    TestWindow test;
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "tst_window.moc"
