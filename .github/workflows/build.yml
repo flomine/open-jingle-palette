@@ -79,7 +79,7 @@ jobs:
             ./build/tst_model.exe -functions && echo "list exit code: 0" || echo "list exit code: $?"
             ldd ./build/tst_model.exe | grep -i "not found" || true
             for f in $(./build/tst_model.exe -functions | tr -d '\r' | sed 's/()$//'); do
-              ./build/tst_model.exe "$f" > model.log 2>&1; code=$?
+              code=0; ./build/tst_model.exe "$f" > model.log 2>&1 || code=$?
               echo "$f: exit code $code"
               if [ "$code" != 0 ]; then cat model.log; fi
             done

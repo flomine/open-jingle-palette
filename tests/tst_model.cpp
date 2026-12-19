@@ -222,39 +222,42 @@ private slots:
 
     void projectMovesWithItsFolder()
     {
+        // Rooted at the drive root so the paths are absolute on Windows too.
+        const QString root = QDir::rootPath();
+        auto at = [&](const char *rest) { return root + QLatin1String(rest); };
         Project project;
         project.library.palettes.append(Palette::create(QStringLiteral("Act 1")));
-        project.library.palettes[0].jingles[0].path = QStringLiteral("/old/Show/Sounds/door.wav");
-        project.library.palettes[0].jingles[1].path = QStringLiteral("/elsewhere/other.wav");
-        project.library.hot.jingles[0].path = QStringLiteral("/old/Show/Sounds/id.wav");
-        project.soundRoot = QStringLiteral("/old/Show/Sounds");
+        project.library.palettes[0].jingles[0].path = at("old/Show/Sounds/door.wav");
+        project.library.palettes[0].jingles[1].path = at("elsewhere/other.wav");
+        project.library.hot.jingles[0].path = at("old/Show/Sounds/id.wav");
+        project.soundRoot = at("old/Show/Sounds");
         project.currentPalette = project.library.palettes[0].id;
         project.settings.insert(QStringLiteral("autoMix"), true);
 
-        const QByteArray data = project.toJson(QStringLiteral("/old/Show/spring.ojp"));
+        const QByteArray data = project.toJson(at("old/Show/spring.ojp"));
         QVERIFY(data.contains("\"soundRoot\": \"Sounds\""));
         QVERIFY(data.contains("\"path\": \"door.wav\""));
-        QVERIFY(!data.contains("/old/Show/Sounds"));
+        QVERIFY(!data.contains("old/Show/Sounds"));
 
         // Opened from another place, the sounds follow the project folder.
         Project moved;
         QString error;
-        QVERIFY2(moved.fromJson(data, QStringLiteral("/usb/Show/spring.ojp"), &error), qPrintable(error));
-        QCOMPARE(moved.soundRoot, QStringLiteral("/usb/Show/Sounds"));
-        QCOMPARE(moved.library.palettes[0].jingles[0].path, QStringLiteral("/usb/Show/Sounds/door.wav"));
-        QCOMPARE(moved.library.palettes[0].jingles[1].path, QStringLiteral("/elsewhere/other.wav"));
-        QCOMPARE(moved.library.hot.jingles[0].path, QStringLiteral("/usb/Show/Sounds/id.wav"));
-        QCOMPARE(moved.fileName, QStringLiteral("/usb/Show/spring.ojp"));
+        QVERIFY2(moved.fromJson(data, at("usb/Show/spring.ojp"), &error), qPrintable(error));
+        QCOMPARE(moved.soundRoot, at("usb/Show/Sounds"));
+        QCOMPARE(moved.library.palettes[0].jingles[0].path, at("usb/Show/Sounds/door.wav"));
+        QCOMPARE(moved.library.palettes[0].jingles[1].path, at("elsewhere/other.wav"));
+        QCOMPARE(moved.library.hot.jingles[0].path, at("usb/Show/Sounds/id.wav"));
+        QCOMPARE(moved.fileName, at("usb/Show/spring.ojp"));
         QCOMPARE(moved.currentPalette, project.currentPalette);
         QVERIFY(moved.settings.value(QStringLiteral("autoMix")).toBool());
 
         // A plain library file is not a project, and a newer project is refused.
-        QVERIFY(!moved.fromJson(Library().toJson(), QStringLiteral("/x/a.ojp")));
+        QVERIFY(!moved.fromJson(Library().toJson(), at("x/a.ojp")));
         QJsonObject newerRoot = QJsonDocument::fromJson(data).object();
         QJsonObject newerProject = newerRoot.value(QStringLiteral("project")).toObject();
         newerProject.insert(QStringLiteral("version"), 99);
         newerRoot.insert(QStringLiteral("project"), newerProject);
-        QVERIFY(!moved.fromJson(QJsonDocument(newerRoot).toJson(), QStringLiteral("/x/a.ojp"), &error));
+        QVERIFY(!moved.fromJson(QJsonDocument(newerRoot).toJson(), at("x/a.ojp"), &error));
         QVERIFY(error.contains(QLatin1String("newer")));
     }
 
