@@ -43,3 +43,19 @@ With *Auto mix* on, starting a group fades out the sounds that are not part of i
 
 Copying a button, duplicating a palette or importing palettes does not copy group
 membership: a copy is a new button, not another member.
+
+## Ducking: a voice over a music bed
+
+Ducking lowers the other sounds while a sound plays, then lets them come back. It does not
+need a group: right-click the button of the **voice** and choose **Ducking…**.
+
+- **Lower by**: how far the other sounds go down, in dB (−12 dB by default).
+- **Going down** and **Coming back**: how long the other sounds take to go down when the
+  voice starts and to return when it ends.
+- **Lowers**: all the other sounds (the stream included), or only those of the same
+  palette.
+
+Pause or fade out the voice and the others come back. A sound that is started while the
+voice plays starts already lowered. The sounds that duck are never lowered themselves, so
+two voices do not lower each other. Ducking is kept with the button, in its palette or
+project.

@@ -120,6 +120,7 @@ private:
     void setGroup(int slot, const QString &groupId);
     void newGroupFor(int slot);
     void editGroupRole(int slot);
+    void editDucking(int slot);
     QWidget *buildGroupsTab();
     void refreshGroupList();
     QString selectedGroup() const;

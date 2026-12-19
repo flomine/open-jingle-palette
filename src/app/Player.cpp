@@ -202,6 +202,11 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     if (!entry.voice)
         return;
     entry.baseDb = jingle.effectiveGainDb(m_normalizeTarget);
+    entry.duck = jingle.duck;
+    entry.duckAmountDb = std::min(0.0, jingle.duckDb);
+    entry.duckDownMs = static_cast<int>(jingle.duckDown * 1000.0);
+    entry.duckUpMs = static_cast<int>(jingle.duckUp * 1000.0);
+    entry.duckPaletteOnly = jingle.duckPaletteOnly;
     applyLevel(entry);
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
@@ -213,7 +218,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
 void Player::applyLevel(Entry &entry)
 {
     if (entry.voice)
-        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.levelDb)));
+        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.levelDb + entry.duckLevelDb)));
 }
 
 void Player::removeRamps(const QString &key)
@@ -838,9 +843,84 @@ void Player::runStep(const Member &member)
     }
 }
 
+double Player::duckLevelDb(int slot) const
+{
+    const Entry *entry = entryFor(keyFor(slot));
+    return entry ? entry->duckLevelDb : 0.0;
+}
+
+void Player::pollDucking(qint64 now)
+{
+    const double seconds = std::max<qint64>(0, now - m_lastDuckMs) / 1000.0;
+    m_lastDuckMs = now;
+    auto paletteOf = [](const QString &key) { return key.left(key.lastIndexOf(QLatin1Char(':'))); };
+
+    bool anyDucker = false;
+    for (const Entry &entry : std::as_const(m_entries)) {
+        if (entry.duck && entry.voice && entry.voice->isActive())
+            anyDucker = true;
+    }
+    for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
+        Entry &entry = it.value();
+        if (!entry.voice || entry.duck || it.key() == kSignalKey)
+            continue;
+        if (!entry.voice->isActive()) {
+            if (entry.duckLevelDb != 0.0) {
+                entry.duckLevelDb = 0.0;
+                applyLevel(entry);
+            }
+            entry.duckPeakDb = 0.0;
+            entry.duckSeen = false;
+            continue;
+        }
+        // The strongest sound that is speaking over this one.
+        double target = 0.0;
+        int downMs = 0;
+        int upMs = 0;
+        if (anyDucker) {
+            for (auto other = m_entries.constBegin(); other != m_entries.constEnd(); ++other) {
+                const Entry &ducker = other.value();
+                if (!ducker.duck || !ducker.voice || other.key() == it.key() || !ducker.voice->isActive()
+                    || ducker.voice->isPaused() || ducker.voice->isFadingOut())
+                    continue;
+                if (ducker.duckPaletteOnly && paletteOf(other.key()) != paletteOf(it.key()))
+                    continue;
+                if (ducker.duckAmountDb < target) {
+                    target = ducker.duckAmountDb;
+                    downMs = ducker.duckDownMs;
+                    upMs = ducker.duckUpMs;
+                }
+            }
+        }
+        double level = entry.duckLevelDb;
+        if (!entry.duckSeen) {
+            // A sound that starts under a voice starts lowered.
+            entry.duckSeen = true;
+            level = target;
+            entry.duckPeakDb = target;
+            entry.duckBackMs = upMs;
+        } else if (target < level) {
+            const double rate = downMs > 0 ? -target / (downMs / 1000.0) : 1e9; // dB per second
+            level = std::max(target, level - rate * seconds);
+            entry.duckPeakDb = std::min(entry.duckPeakDb, target);
+            entry.duckBackMs = upMs;
+        } else if (target > level) {
+            const double rate = entry.duckBackMs > 0 ? -entry.duckPeakDb / (entry.duckBackMs / 1000.0) : 1e9;
+            level = std::min(target, level + rate * seconds);
+            if (level >= 0.0)
+                entry.duckPeakDb = 0.0;
+        }
+        if (level != entry.duckLevelDb) {
+            entry.duckLevelDb = level;
+            applyLevel(entry);
+        }
+    }
+}
+
 void Player::pollGroups()
 {
     const qint64 now = m_clock.elapsed();
+    pollDucking(now);
     // Steps whose time has come. Running one may not touch the table being walked.
     QVector<Member> due;
     for (auto it = m_pendingSteps.begin(); it != m_pendingSteps.end();) {

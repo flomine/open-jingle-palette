@@ -478,6 +478,53 @@ private slots:
         player.stopAll();
     }
 
+    void aSoundThatDucksLowersTheOthersAndLetsThemComeBack()
+    {
+        Palette palette = m_palette;
+        palette.jingles[0].duck = true; // the voice (4 s)
+        palette.jingles[0].duckDb = -12.0;
+        palette.jingles[0].duckDown = 0.1;
+        palette.jingles[0].duckUp = 0.2;
+        palette.jingles[1].loop = true; // the music bed
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.press(1);
+        QTest::qWait(150);
+        QCOMPARE(player.duckLevelDb(1), 0.0);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.duckLevelDb(1) <= -11.99; }, 1500));
+        QCOMPARE(player.duckLevelDb(0), 0.0); // a sound that ducks is never lowered itself
+        player.press(0); // stops the voice
+        QVERIFY(waitFor([&] { return player.duckLevelDb(1) >= -0.01; }, 1500));
+        QVERIFY(player.isSlotActive(1));
+        player.stopAll();
+    }
+
+    void duckingCanBeLimitedToItsOwnPalette()
+    {
+        Palette hot = Palette::create(QStringLiteral("Hot"));
+        hot.jingles[0].path = m_long;
+        hot.jingles[0].loop = true;
+        Palette palette = m_palette;
+        palette.jingles[0].duck = true;
+        palette.jingles[0].duckPaletteOnly = true;
+        palette.jingles[0].duckDown = 0.0;
+        palette.jingles[1].loop = true;
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        player.setHotJingles(hot);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.press(Player::kFirstHotSlot);
+        player.press(1);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.duckLevelDb(1) <= -11.99; }, 1500));
+        QCOMPARE(player.duckLevelDb(Player::kFirstHotSlot), 0.0); // another palette: untouched
+        player.stopAll();
+    }
+
     void aGroupWithoutItsDefinitionIsJustAButton()
     {
         Palette palette = m_palette;

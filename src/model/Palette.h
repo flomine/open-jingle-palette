@@ -71,6 +71,13 @@ struct Jingle {
         groupAction = GroupAction::Play;
         groupDelay = groupGainDb = groupFade = 0.0;
     }
+    // Ducking: while this sound plays, the other sounds are lowered by duckDb and come
+    // back afterwards (a voice over a music bed). Sounds that duck are never lowered.
+    bool duck = false;
+    double duckDb = -12.0;      // how far the other sounds go down (negative)
+    double duckDown = 0.3;      // seconds to go down
+    double duckUp = 1.0;        // seconds to come back
+    bool duckPaletteOnly = false; // only lower the sounds of the same palette
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default
     // Size and content fingerprint of the file (see Project::fingerprint), kept

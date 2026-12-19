@@ -115,6 +115,9 @@ public:
     void stopSlot(int slot);
     void stopAll();
 
+    // How much ducking lowers the sound of a button right now, in dB (0 or negative).
+    double duckLevelDb(int slot) const;
+
     DisplayInfo displayInfo() const;
 
     // --- Time announce ---
@@ -157,6 +160,16 @@ private:
         double speed = 1.0;
         double baseDb = 0.0;  // the volume of the button, normalisation included
         double levelDb = 0.0; // set by a group on top of baseDb (see GroupAction)
+        // Ducking: this sound lowers the others (duck) or is lowered by them (duckLevelDb).
+        bool duck = false;
+        double duckAmountDb = 0.0;
+        int duckDownMs = 0;
+        int duckUpMs = 0;
+        bool duckPaletteOnly = false;
+        double duckLevelDb = 0.0; // current reduction, 0 or negative
+        double duckPeakDb = 0.0;  // the deepest reduction since the sound was last at full level
+        int duckBackMs = 1000;    // time to come back, from the sound that lowered it most
+        bool duckSeen = false;    // the reduction has been decided since the sound started
     };
     // A member of a group, found in the library or in the current palettes.
     struct Member {
@@ -184,6 +197,7 @@ private:
     void applyLevel(Entry &entry);
     void removeRamps(const QString &key);
     void pollGroups();
+    void pollDucking(qint64 now);
     Entry *entryFor(const QString &key);
     const Entry *entryFor(const QString &key) const;
     Entry *ensureEntry(const QString &key, const Jingle &jingle);
@@ -209,6 +223,7 @@ private:
     QElapsedTimer m_clock; // time base of the group steps and ramps
     QHash<QString, QVector<PendingStep>> m_pendingSteps; // by group id
     QVector<Ramp> m_ramps;
+    qint64 m_lastDuckMs = 0;
     QStringList m_startOrder; // most recent last
     QString m_streamUrl;
     QString m_streamError;

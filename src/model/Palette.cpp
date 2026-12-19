@@ -144,6 +144,15 @@ QJsonObject Jingle::toJson() const
             group.insert(QStringLiteral("fade"), groupFade);
         object.insert(QStringLiteral("group"), group);
     }
+    if (duck) {
+        QJsonObject ducking;
+        ducking.insert(QStringLiteral("db"), duckDb);
+        ducking.insert(QStringLiteral("down"), duckDown);
+        ducking.insert(QStringLiteral("up"), duckUp);
+        if (duckPaletteOnly)
+            ducking.insert(QStringLiteral("paletteOnly"), true);
+        object.insert(QStringLiteral("duck"), ducking);
+    }
     if (!label.isEmpty())
         object.insert(QStringLiteral("label"), label);
     if (!color.isEmpty())
@@ -204,6 +213,14 @@ Jingle Jingle::fromJson(const QJsonObject &object)
             jingle.groupFade = std::clamp(group.value(QStringLiteral("fade")).toDouble(0.0), 0.0, 60.0);
         }
     }
+    if (object.contains(QStringLiteral("duck"))) {
+        const QJsonObject ducking = object.value(QStringLiteral("duck")).toObject();
+        jingle.duck = true;
+        jingle.duckDb = std::clamp(ducking.value(QStringLiteral("db")).toDouble(-12.0), -60.0, 0.0);
+        jingle.duckDown = std::clamp(ducking.value(QStringLiteral("down")).toDouble(0.3), 0.0, 30.0);
+        jingle.duckUp = std::clamp(ducking.value(QStringLiteral("up")).toDouble(1.0), 0.0, 30.0);
+        jingle.duckPaletteOnly = ducking.value(QStringLiteral("paletteOnly")).toBool(false);
+    }
     if (object.contains(QStringLiteral("loudness")))
         jingle.setLoudness(std::clamp(object.value(QStringLiteral("loudness")).toDouble(), -100.0, 20.0));
     jingle.label = object.value(QStringLiteral("label")).toString();
@@ -247,6 +264,8 @@ bool Jingle::operator==(const Jingle &other) const
            && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
            && groupId == other.groupId && groupAction == other.groupAction && groupDelay == other.groupDelay
            && groupGainDb == other.groupGainDb && groupFade == other.groupFade
+           && duck == other.duck && duckDb == other.duckDb && duckDown == other.duckDown
+           && duckUp == other.duckUp && duckPaletteOnly == other.duckPaletteOnly
            && normalize == other.normalize && loudness == other.loudness && loudnessPath == other.loudnessPath
            && label == other.label && color == other.color;
 }

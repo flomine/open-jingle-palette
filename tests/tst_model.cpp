@@ -265,6 +265,14 @@ private slots:
         library.palettes[1].jingles[7].groupFade = 1.5;
         library.hot.jingles[3] = Jingle::fromPath(QStringLiteral("/door.wav"));
         library.hot.jingles[3].groupId = storm.id;
+        // Ducking is kept with the button, and absent from buttons that do not duck.
+        library.palettes[0].jingles[1] = Jingle::fromPath(QStringLiteral("/voice.wav"));
+        library.palettes[0].jingles[1].duck = true;
+        library.palettes[0].jingles[1].duckDb = -9.5;
+        library.palettes[0].jingles[1].duckDown = 0.2;
+        library.palettes[0].jingles[1].duckUp = 2.5;
+        library.palettes[0].jingles[1].duckPaletteOnly = true;
+        QVERIFY(!library.palettes[0].jingles[0].toJson().contains(QStringLiteral("duck")));
         QCOMPARE(library.memberCount(storm.id), 3);
         QVERIFY(library.palettes[0].jingles[0].startsGroup());
         QVERIFY(!library.palettes[1].jingles[7].startsGroup());
@@ -276,6 +284,12 @@ private slots:
         QVERIFY(back.palettes[1].jingles[7].groupAction == GroupAction::FadeTo);
         QCOMPARE(back.palettes[1].jingles[7].groupGainDb, -12.0);
         QCOMPARE(back.memberCount(storm.id), 3);
+        QCOMPARE(back.palettes[0].jingles[1], library.palettes[0].jingles[1]);
+        QVERIFY(back.palettes[0].jingles[1].duck);
+        QCOMPARE(back.palettes[0].jingles[1].duckDb, -9.5);
+        QCOMPARE(back.palettes[0].jingles[1].duckUp, 2.5);
+        QVERIFY(back.palettes[0].jingles[1].duckPaletteOnly);
+        QVERIFY(!back.palettes[0].jingles[0].duck);
 
         // A button of an unknown group leaves it when loaded.
         Library odd = library;

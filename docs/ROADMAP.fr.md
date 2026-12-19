@@ -145,8 +145,10 @@ Un seul appui lance toute une séquence de sons.
 - [x] Les boutons liés affichent un badge avec le nom du groupe
 - [x] Un groupe peut contenir des jingles permanents et des sons d'autres palettes du
       projet
-- [ ] **Atténuation automatique (ducking) :** pendant que ce son joue, d'autres sons choisis
-      sont baissés d'une valeur donnée puis remontent ensuite (une voix sur un fond musical)
+- [x] **Atténuation automatique (ducking) :** pendant que ce son joue, les autres sons (tous,
+      ou ceux de sa palette) sont baissés d'une valeur donnée puis remontent ensuite (une voix
+      sur un fond musical)
+- [ ] Atténuation limitée à des boutons ou des groupes choisis
 
 ### Diagnostic
 

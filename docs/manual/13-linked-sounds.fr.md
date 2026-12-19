@@ -49,3 +49,20 @@ pas partie.
 
 Copier un bouton, dupliquer une palette ou importer des palettes ne copie pas
 l'appartenance aux groupes : une copie est un nouveau bouton, pas un membre de plus.
+
+## Atténuation automatique : une voix sur un fond musical
+
+L'atténuation (*ducking*) baisse les autres sons pendant qu'un son joue, puis les laisse
+revenir. Elle n'a pas besoin de groupe : clic droit sur le bouton de la **voix**, puis
+**Atténuation automatique…**.
+
+- **Baisser de** : de combien les autres sons descendent, en dB (−12 dB par défaut).
+- **Descente** et **Retour** : le temps que mettent les autres sons à descendre quand la
+  voix démarre et à revenir quand elle se termine.
+- **Baisse** : tous les autres sons (le flux compris), ou seulement ceux de la même
+  palette.
+
+Mettez la voix en pause ou en fondu de sortie et les autres reviennent. Un son lancé
+pendant que la voix joue démarre déjà baissé. Les sons qui atténuent ne sont jamais baissés
+eux-mêmes : deux voix ne se baissent donc pas l'une l'autre. L'atténuation est gardée avec
+le bouton, dans sa palette ou son projet.

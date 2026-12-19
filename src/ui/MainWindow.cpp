@@ -5,6 +5,7 @@
 
 #include "AboutDialog.h"
 #include "DisplayPanel.h"
+#include "DuckingDialog.h"
 #include "EffectsDialog.h"
 #include "JingleButton.h"
 #include "Settings.h"
@@ -1371,6 +1372,10 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
             ->setEnabled(!jingle.groupId.isEmpty());
         groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
             ->setEnabled(!jingle.groupId.isEmpty());
+        QAction *ducking = menu.addAction(tr("Ducking…"), this, [this, slot] { editDucking(slot); });
+        ducking->setCheckable(true);
+        ducking->setChecked(jingle.duck);
+        ducking->setToolTip(tr("Lower the other sounds while this one plays"));
         QMenu *modes = menu.addMenu(tr("Play mode"));
         const std::pair<PlayMode, QString> choices[] = {
             {PlayMode::Global, tr("Follow the main buttons")},
@@ -1670,6 +1675,21 @@ void MainWindow::editGroupRole(int slot)
     target.groupDelay = edited.groupDelay;
     target.groupGainDb = edited.groupGainDb;
     target.groupFade = edited.groupFade;
+    paletteChanged();
+}
+
+void MainWindow::editDucking(int slot)
+{
+    DuckingDialog dialog(jingleAt(slot), this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const Jingle edited = dialog.result();
+    Jingle &target = jingleAt(slot);
+    target.duck = edited.duck;
+    target.duckDb = edited.duckDb;
+    target.duckDown = edited.duckDown;
+    target.duckUp = edited.duckUp;
+    target.duckPaletteOnly = edited.duckPaletteOnly;
     paletteChanged();
 }
 
