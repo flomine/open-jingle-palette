@@ -43,8 +43,11 @@ On first start, the window shows an empty palette called *My palette*.
 - **Coloured**: a colour chosen for the button. While it plays, a stripe of its colour
   stays visible on the left.
 - **Red with "file not found"**: the sound file has moved or been deleted.
-- **Dark**: empty button.
+- **Dark**: empty button, a little darker than the others.
 - **Red outline**: the sound ends in a few seconds.
+
+These descriptions use the dark colour scheme. In the light scheme the greys become
+light and the empty buttons are the palest ones (see [Settings](08-settings.md)).
 
 Small badges in the top-right corner show the settings of the button:
 

@@ -47,8 +47,11 @@ Au premier démarrage, la fenêtre affiche une palette vide appelée *Ma palette
 - **Coloré** : une couleur choisie pour le bouton. Pendant la lecture, une bande de sa
   couleur reste visible à gauche.
 - **Rouge avec « fichier introuvable »** : le fichier son a été déplacé ou supprimé.
-- **Sombre** : bouton vide.
+- **Sombre** : bouton vide, un peu plus foncé que les autres.
 - **Contour rouge** : le son se termine dans quelques secondes.
+
+Ces descriptions correspondent au thème sombre. Dans le thème clair, les gris deviennent
+clairs et les boutons vides sont les plus pâles (voir [Réglages](08-settings.fr.md)).
 
 De petits badges en haut à droite indiquent les réglages du bouton :
 
