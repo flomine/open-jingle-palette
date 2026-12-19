@@ -10,36 +10,36 @@
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="37"/>
-        <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux and Windows.&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Un cartoucheur instantané pour les studios de radio, sous Linux et Windows.&lt;/p&gt;&lt;p&gt;Une réécriture libre de &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, dont le code source a été publié sous licence publique générale GNU.&lt;/p&gt;&lt;p&gt;Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la licence publique générale GNU publiée par la Free Software Foundation, soit la version 2 de la licence, soit (à votre choix) toute version ultérieure. Il est fourni SANS AUCUNE GARANTIE.&lt;/p&gt;&lt;p&gt;Construit avec Qt %2, FFmpeg (%3), SoundTouch et miniaudio %4.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux and Windows.&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.&lt;/p&gt;&lt;p&gt;Website and manual: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Source code: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Un cartoucheur instantané pour les studios de radio, sous Linux et Windows.&lt;/p&gt;&lt;p&gt;Une réécriture libre de &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, dont le code source a été publié sous licence publique générale GNU.&lt;/p&gt;&lt;p&gt;Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la licence publique générale GNU publiée par la Free Software Foundation, soit la version 2 de la licence, soit (à votre choix) toute version ultérieure. Il est fourni SANS AUCUNE GARANTIE.&lt;/p&gt;&lt;p&gt;Construit avec Qt %2, FFmpeg (%3), SoundTouch et miniaudio %4.&lt;/p&gt;&lt;p&gt;Site web et mode d’emploi : &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/fr/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Code source : &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="59"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="61"/>
         <source>Check for updates</source>
         <translation>Rechercher une mise à jour</translation>
     </message>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="63"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="65"/>
         <source>Checking…</source>
         <translation>Recherche…</translation>
     </message>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="72"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="74"/>
         <source>You have the latest version.</source>
         <translation>Vous avez la dernière version.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="75"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="77"/>
         <source>Version %1 is available: &lt;a href=&quot;%2&quot;&gt;download it&lt;/a&gt;.</source>
         <translation>La version %1 est disponible : &lt;a href=&quot;%2&quot;&gt;la télécharger&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="79"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="81"/>
         <source>No version has been published yet. &lt;a href=&quot;%1&quot;&gt;Releases&lt;/a&gt;</source>
         <translation>Aucune version n’a encore été publiée. &lt;a href=&quot;%1&quot;&gt;Publications&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="83"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="85"/>
         <source>The check failed: %1</source>
         <translation>La recherche a échoué : %1</translation>
     </message>
@@ -163,22 +163,22 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="208"/>
+        <location filename="../src/ui/JingleButton.cpp" line="210"/>
         <source>KEEP</source>
         <translation>PROT.</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="210"/>
+        <location filename="../src/ui/JingleButton.cpp" line="212"/>
         <source>CUE</source>
         <translation>DÉB</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="265"/>
+        <location filename="../src/ui/JingleButton.cpp" line="267"/>
         <source>file not found</source>
         <translation>fichier introuvable</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="265"/>
+        <location filename="../src/ui/JingleButton.cpp" line="267"/>
         <source>cannot be played</source>
         <translation>lecture impossible</translation>
     </message>

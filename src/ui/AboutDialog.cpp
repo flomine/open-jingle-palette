@@ -42,7 +42,9 @@ AboutDialog::AboutDialog(QWidget *parent)
            "GNU General Public License as published by the Free Software Foundation, either version 2 of the "
            "License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.</p>"
            "<p>Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.</p>"
-           "<p><a href=\"https://github.com/flomine/open-jingle-palette\">"
+           "<p>Website and manual: <a href=\"https://flomine.github.io/open-jingle-palette/\">"
+           "flomine.github.io/open-jingle-palette</a><br>"
+           "Source code: <a href=\"https://github.com/flomine/open-jingle-palette\">"
            "github.com/flomine/open-jingle-palette</a></p>")
             .arg(QStringLiteral(OJP_VERSION), QString::fromLatin1(qVersion()),
                  QString::fromLatin1(LIBAVFORMAT_IDENT), QString::fromLatin1(MA_VERSION_STRING)));
