@@ -51,6 +51,12 @@ To make a portable AppImage instead, run `packaging/build-appimage.sh` (it downl
 every push. Pushing a `v*` tag (for example `v1.0.0-beta.1`) publishes a release with the
 AppImage and a zip of the Windows version attached.
 
+To make a Flatpak (the format of Flathub), run `packaging/flatpak/build-flatpak.sh`: it
+builds the working tree with the KDE runtime, installs it for the current user and runs the
+checks of Flathub on the manifest and on the appstream file. It needs `flatpak` and the
+packages listed at the top of the script. `packaging/flatpak/prepare-flathub.sh <tag>`
+writes the manifest to submit for a release.
+
 ## Windows
 
 The simplest way is [MSYS2](https://www.msys2.org) with the UCRT64 environment:

@@ -1,0 +1,69 @@
+# Flatpak manifest of Open Jingle Palette, as submitted to Flathub.
+#
+# For a local test build use packaging/flatpak/build-flatpak.sh. To prepare the
+# file for Flathub use packaging/flatpak/prepare-flathub.sh <tag>, which fills in
+# the tag and the commit of the release.
+app-id: io.github.flomine.OpenJinglePalette
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: openjp
+
+finish-args:
+  # Window system and graphics.
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  # Sound output.
+  - --socket=pulseaudio
+  # Network streams (web radios) played from a URL.
+  - --share=network
+  # The jingles are files that the user keeps wherever they like, and the palettes
+  # remember their path, so the files must be reachable at the same place.
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+  # MIDI control surfaces and keyboards (ALSA sequencer, through RtMidi). This also
+  # gives the access to the graphics device.
+  - --device=all
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+
+modules:
+  - name: soundtouch
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - -DSOUNDSTRETCH=OFF
+    sources:
+      - type: archive
+        url: https://www.surina.net/soundtouch/soundtouch-2.3.3.tar.gz
+        sha256: 43b23dfac2f64a3aff55d64be096ffc7b73842c3f5665caff44975633a975a99
+
+  - name: rtmidi
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - -DRTMIDI_BUILD_TESTING=OFF
+    sources:
+      - type: archive
+        url: https://github.com/thestk/rtmidi/archive/refs/tags/6.0.0.tar.gz
+        sha256: ef7bcda27fee6936b651c29ebe9544c74959d0b1583b716ce80a1c6fea7617f0
+
+  - name: open-jingle-palette
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DOJP_BUILD_TESTS=OFF
+    sources:
+      - type: git
+        url: https://github.com/flomine/open-jingle-palette.git
+        tag: TAG_OF_THE_RELEASE
+        commit: COMMIT_OF_THE_RELEASE

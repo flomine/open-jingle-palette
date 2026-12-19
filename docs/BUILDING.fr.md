@@ -54,6 +54,12 @@ télécharge [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy)). GitHub 
 produit une à chaque envoi. Pousser un tag `v*` (par exemple `v1.0.0-beta.1`) publie une
 release avec l'AppImage et la version Windows en pièces jointes.
 
+Pour fabriquer un Flatpak (le format de Flathub), lancez `packaging/flatpak/build-flatpak.sh` :
+il compile l'arbre de travail avec l'environnement KDE, l'installe pour l'utilisateur
+courant et lance les vérifications de Flathub sur le manifeste et sur le fichier appstream.
+Il faut `flatpak` et les paquets listés en haut du script.
+`packaging/flatpak/prepare-flathub.sh <tag>` écrit le manifeste à soumettre pour une version.
+
 ## Windows
 
 Le plus simple est [MSYS2](https://www.msys2.org) avec

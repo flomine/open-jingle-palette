@@ -4,12 +4,25 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
   <name>Open Jingle Palette</name>
-  <summary>Instant jingle player for radio studios</summary>
+  <developer id="io.github.flomine">
+    <name>flomine</name>
+  </developer>
+  <summary>Jingle player for radio and theatre</summary>
   <description>
     <p>
       Open Jingle Palette plays jingles, beds and sound effects at a single touch.
       Jingles are organised in palettes of large buttons, with automatic mixing,
       loops, a time announce function, network stream playback and a level meter.
+    </p>
+    <p>
+      Sounds can be edited without touching the files: start and end points, fades,
+      pan, volume, loudness normalisation, an equalizer, reverb and speed. Buttons can
+      be linked in groups started by a single press, a voice can lower the music under
+      it, and a whole show can be kept in one project file. MIDI controllers and
+      keyboard shortcuts can trigger the buttons.
+    </p>
+    <p>
+      The interface is available in English, French, Italian, Spanish, German and Greek.
     </p>
   </description>
   <releases>
@@ -40,6 +53,43 @@
     </release>
   </releases>
   <launchable type="desktop-id">io.github.flomine.OpenJinglePalette.desktop</launchable>
-  <url type="homepage">https://github.com/flomine/open-jingle-palette</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flomine/open-jingle-palette/main/docs/images/screenshot-dark.png</image>
+      <caption>The palette of jingles, with the side panel on the right</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flomine/open-jingle-palette/main/docs/images/screenshot-light.png</image>
+      <caption>The light colour scheme</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword>jingle</keyword>
+    <keyword>radio</keyword>
+    <keyword>soundboard</keyword>
+    <keyword>cart machine</keyword>
+    <keyword>theatre</keyword>
+  </keywords>
+  <provides>
+    <binary>openjp</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <url type="homepage">https://flomine.github.io/open-jingle-palette/</url>
+  <url type="bugtracker">https://github.com/flomine/open-jingle-palette/issues</url>
+  <url type="vcs-browser">https://github.com/flomine/open-jingle-palette</url>
+  <url type="help">https://flomine.github.io/open-jingle-palette/manual/</url>
+  <url type="translate">https://github.com/flomine/open-jingle-palette/blob/main/docs/BUILDING.md</url>
   <content_rating type="oars-1.1"/>
 </component>
