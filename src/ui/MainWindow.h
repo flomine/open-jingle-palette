@@ -17,6 +17,7 @@
 class QCheckBox;
 class QComboBox;
 class QGridLayout;
+class QHBoxLayout;
 class QLabel;
 class QListWidget;
 class QPushButton;
@@ -162,6 +163,7 @@ private:
     // Settings
     void applySettings();
     void openSettings();
+    void applySidePanelPosition();
     void showAbout();
 
     // MIDI control
@@ -173,6 +175,7 @@ private:
     void showMessage(const QString &text, int timeoutMs = 6000);
 
     Settings &m_settings;
+    QHBoxLayout *m_middle = nullptr; // the buttons and the side panel
     QString m_appliedScheme; // colour scheme currently in use
     Player m_player;
     Project m_project;

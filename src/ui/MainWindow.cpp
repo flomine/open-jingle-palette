@@ -189,6 +189,7 @@ void MainWindow::buildUi()
 
     // Middle: the hot jingles, the 30 buttons and the side panel.
     auto *middle = new QHBoxLayout;
+    m_middle = middle;
     auto *buttonsColumn = new QVBoxLayout;
     buttonsColumn->setSpacing(6);
     m_hotPanel = new QWidget(central);
@@ -231,6 +232,7 @@ void MainWindow::buildUi()
     m_tabs->setCurrentIndex(std::clamp(m_settings.sideTab(), 0, m_tabs->count() - 1));
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) { m_settings.setSideTab(index); });
     middle->addWidget(m_tabs);
+    applySidePanelPosition();
     root->addLayout(middle, 1);
 
     root->addWidget(buildControlBar());
@@ -2142,6 +2144,13 @@ void MainWindow::applySettings()
     }
 }
 
+// The side panel sits on the right of the buttons, or on their left if the user prefers.
+void MainWindow::applySidePanelPosition()
+{
+    m_middle->removeWidget(m_tabs);
+    m_middle->insertWidget(m_settings.sidePanelLeft() ? 0 : m_middle->count(), m_tabs);
+}
+
 void MainWindow::openSettings()
 {
     SettingsDialog dialog(m_settings, this);
@@ -2162,6 +2171,7 @@ void MainWindow::openSettings()
             QMessageBox::warning(this, windowTitle(), message);
     }
     applySettings();
+    applySidePanelPosition();
     if (theme::schemeName(theme::schemeFromName(m_settings.colourScheme())) != m_appliedScheme) {
         m_appliedScheme = m_settings.colourScheme();
         theme::apply(*qApp, theme::schemeFromName(m_appliedScheme));

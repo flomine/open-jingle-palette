@@ -80,6 +80,7 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 
 - [x] **Thème clair** en plus du thème sombre, choisi dans les réglages et appliqué
       immédiatement
+- [x] **Panneau latéral à gauche ou à droite**, au choix dans les réglages
 - [x] Interface plus soignée : titres de section, champs, curseurs, menus, infobulles et
       barres de défilement
 
@@ -282,4 +283,6 @@ Pas encore planifiées ; vos retours sont les bienvenus.
 - Timecode (LTC / MIDI timecode) pour suivre une vidéo ou un spectacle lumière
 - Événements de lecture vidéo
 - Plusieurs régisseurs sur un même spectacle (projet partagé sur le réseau)
+- Panneau latéral en haut ou en bas de la fenêtre (une disposition large et basse de ses onglets)
+- Panneau latéral détachable dans sa propre fenêtre, par exemple sur un second écran
 - Enregistrement de la sortie programme

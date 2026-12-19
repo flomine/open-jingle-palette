@@ -143,6 +143,12 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_scheme->addItem(tr("Light"), QStringLiteral("light"));
     m_scheme->setCurrentIndex(std::max(0, m_scheme->findData(settings.colourScheme())));
     displayForm->addRow(tr("Colour scheme:"), m_scheme);
+    m_sidePanel = new QComboBox(display);
+    m_sidePanel->addItem(tr("Right"), false);
+    m_sidePanel->addItem(tr("Left"), true);
+    m_sidePanel->setCurrentIndex(settings.sidePanelLeft() ? 1 : 0);
+    m_sidePanel->setToolTip(tr("Side of the window where the tabs (palettes, time, stream, project, groups) are"));
+    displayForm->addRow(tr("Side panel:"), m_sidePanel);
     m_checkUpdates = new QCheckBox(tr("Check for a new version at startup"), display);
     m_checkUpdates->setChecked(settings.checkUpdatesAtStartup());
     m_checkUpdates->setToolTip(tr("Asks GitHub for the latest release. Nothing else is sent."));
@@ -236,6 +242,7 @@ void SettingsDialog::apply()
     m_languageChanged = language != m_settings.language();
     m_settings.setLanguage(language);
     m_settings.setColourScheme(m_scheme->currentData().toString());
+    m_settings.setSidePanelLeft(m_sidePanel->currentData().toBool());
 }
 
 } // namespace ojp

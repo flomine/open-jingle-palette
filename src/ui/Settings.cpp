@@ -107,6 +107,8 @@ void Settings::setCheckUpdatesAtStartup(bool on) { m_settings.setValue("updates/
 
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
+bool Settings::sidePanelLeft() const { return m_settings.value("ui/sidePanelLeft", false).toBool(); }
+void Settings::setSidePanelLeft(bool left) { m_settings.setValue("ui/sidePanelLeft", left); }
 QString Settings::colourScheme() const { return m_settings.value("ui/scheme", QStringLiteral("dark")).toString(); }
 void Settings::setColourScheme(const QString &name) { m_settings.setValue("ui/scheme", name); }
 

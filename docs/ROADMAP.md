@@ -72,6 +72,7 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 
 - [x] **Light colour scheme** next to the dark one, chosen in the settings and applied
       at once
+- [x] **Side panel on the left or on the right**, chosen in the settings
 - [x] A more polished interface: section titles, fields, sliders, menus, tooltips and
       scroll bars
 
@@ -266,3 +267,5 @@ Not scheduled yet; feedback welcome.
 - Video playback cues
 - Several operators on one show (shared project over the network)
 - Recording of the program output
+- Side panel at the top or at the bottom of the window (a wide, low layout of its tabs)
+- Side panel that can be detached into its own window, for example on a second screen

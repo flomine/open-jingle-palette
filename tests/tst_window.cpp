@@ -20,6 +20,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QTemporaryDir>
+#include <QTabWidget>
 #include <QTest>
 #include <QTimer>
 
@@ -339,6 +340,31 @@ private slots:
         QVERIFY(info->text.contains(QStringLiteral("on air")));
         QCOMPARE(gridText(w), QStringLiteral("3 rows × 4 columns"));
         app->window->player().stopAll();
+    }
+
+    void theSidePanelCanBeOnEitherSide()
+    {
+        writeLibrary(2, 3, {0});
+        auto sidePanelIsLeft = [](MainWindow *window) {
+            auto *panel = window->findChild<QTabWidget *>(QStringLiteral("sidePanel"));
+            auto *button = gridButton(window, 0);
+            return panel && button && panel->mapToGlobal(QPoint(0, 0)).x() < button->mapToGlobal(QPoint(0, 0)).x();
+        };
+        {
+            Settings settings;
+            settings.setSidePanelLeft(false);
+            auto window = std::make_unique<MainWindow>(settings);
+            show(window.get());
+            QVERIFY(!sidePanelIsLeft(window.get()));
+        }
+        Settings settings;
+        settings.setSidePanelLeft(true);
+        {
+            auto window = std::make_unique<MainWindow>(settings);
+            show(window.get());
+            QVERIFY(sidePanelIsLeft(window.get()));
+        }
+        settings.setSidePanelLeft(false);
     }
 
     void copyAndPasteFromTheMenu()

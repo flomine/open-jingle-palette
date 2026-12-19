@@ -44,6 +44,7 @@ private:
     QCheckBox *m_onTop = nullptr;
     QComboBox *m_language = nullptr;
     QComboBox *m_scheme = nullptr;
+    QComboBox *m_sidePanel = nullptr;
     QCheckBox *m_checkUpdates = nullptr;
     QFontComboBox *m_buttonFont = nullptr;
     QCheckBox *m_buttonDefaultFont = nullptr;
