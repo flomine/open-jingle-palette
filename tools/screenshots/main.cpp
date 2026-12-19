@@ -135,7 +135,9 @@ void writeDemoLibrary()
     b[13].effects.reverbMix = 35.0;
     b[14] = jingle("Gunshot", "Coup de feu", 2, 90);
     b[14].mode = PlayMode::Touch;
-    b[15].path = g_sounds.filePath(t("Lost_file.wav", "Fichier_perdu.wav"));
+    // The "file not found" button is for the manual; presentation pages do not show it.
+    if (!qEnvironmentVariableIsSet("OJP_SCREENSHOT_CLEAN"))
+        b[15].path = g_sounds.filePath(t("Lost_file.wav", "Fichier_perdu.wav"));
     b[16] = jingle("Night ambience", "Ambiance nuit", 50, 160);
     b[16].noStop = true;
     library.palettes.append(act1);
@@ -331,6 +333,9 @@ int main(int argc, char *argv[])
     wait(1800);
     {
         QImage image = grabWindow(&window);
+        // OJP_SCREENSHOT_CLEAN=1 also keeps a copy without the numbered markers, for presentation pages.
+        if (qEnvironmentVariableIsSet("OJP_SCREENSHOT_CLEAN"))
+            save(image, QStringLiteral("overview-clean"));
         const QRect grid = rectIn(button(0), &window).united(rectIn(button(29), &window));
         annotate(image, {
                             {centerIn(display, &window) + QPoint(-200, 0), 1},

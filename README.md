@@ -10,7 +10,7 @@ sound effects and music, each started at a single touch.
 Sounds are organised in palettes of large buttons that work equally well with a mouse,
 a keyboard, a touch screen or a MIDI controller.
 
-![Open Jingle Palette](docs/manual/images/en/overview.png)
+![Open Jingle Palette](docs/images/screenshot-dark.png)
 
 ## Who is it for?
 
@@ -35,6 +35,10 @@ Palettes made with Jingle Palette can be imported as they are.
 - **Time announce**, network streams, countdown with end warning, peak meter
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
 - Imports Jingle Palette palettes as they are; English and French
+
+A light colour scheme is available too:
+
+![Open Jingle Palette, light colour scheme](docs/images/screenshot-light.png)
 
 Learn how to use it in the [illustrated user manual](docs/manual/README.md), see the
 [full list of features and keyboard shortcuts](docs/FEATURES.md) and what comes next in

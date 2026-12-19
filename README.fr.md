@@ -12,7 +12,7 @@ fonds sonores, bruitages et musiques, chacun lancé d'une simple touche.
 Les sons sont rangés dans des palettes de grands boutons, aussi pratiques à la souris
 qu'au clavier, sur un écran tactile ou avec un contrôleur MIDI.
 
-![Open Jingle Palette](docs/manual/images/fr/overview.png)
+![Open Jingle Palette](docs/images/screenshot-dark.fr.png)
 
 ## Pour qui ?
 
@@ -37,6 +37,10 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 - **Top horaire**, flux réseau, compte à rebours avec alerte de fin, VU-mètre
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
 - Importe les palettes de Jingle Palette telles quelles ; interface en français et en anglais
+
+Un thème clair est aussi disponible :
+
+![Open Jingle Palette, thème clair](docs/images/screenshot-light.fr.png)
 
 Découvrez son utilisation dans le [manuel illustré](docs/manual/README.fr.md), la
 [liste complète des fonctions et des raccourcis clavier](docs/FEATURES.fr.md) et la suite
