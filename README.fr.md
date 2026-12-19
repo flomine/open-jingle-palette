@@ -36,7 +36,7 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 - Effets par bouton, entendus en direct : volume, égaliseur 7 bandes, réverbération, tempo et hauteur
 - **Top horaire**, flux réseau, compte à rebours avec alerte de fin, VU-mètre
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
-- Importe les palettes de Jingle Palette telles quelles ; interface en français et en anglais
+- Importe les palettes de Jingle Palette telles quelles ; interface en français, anglais, italien, espagnol et allemand
 
 Un thème clair est aussi disponible :
 

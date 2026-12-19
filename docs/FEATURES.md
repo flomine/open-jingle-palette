@@ -122,4 +122,4 @@ Set for each button and heard live while adjusting them:
 - Export and import of all palettes as a JSON backup
 - Palettes saved automatically and atomically after every change
 - Check for a new version from the About dialog, or at startup if enabled
-- English and French interface
+- Interface in English, French, Italian, Spanish and German
