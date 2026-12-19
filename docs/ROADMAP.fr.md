@@ -121,6 +121,7 @@ Un contrôle précis du début et de la fin de chaque son.
 - [x] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour
       que tous les sons partent au même niveau
 - [x] Panoramique (gauche / droite)
+- [x] Interface en **italien, espagnol, allemand et grec**, en plus du français et de l'anglais
 - [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.7 ; d'ici là, l'éditeur
       joue sur la sortie principale)
 

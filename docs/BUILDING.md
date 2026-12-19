@@ -68,9 +68,13 @@ and releases include it as a zip and as an installer made with
 
 ## Translating
 
-Translations of the interface live in `translations/`. To add a language, add a `.ts`
+The interface exists in English (the source texts), French, Italian, Spanish, German and
+Greek. Translations live in `translations/`, one `.ts` file per language
+(`openjp_fr.ts`, `openjp_it.ts`, `openjp_es.ts`, `openjp_de.ts`, `openjp_el.ts`). Every
+new text of the interface has to be translated in all of them. To add a language, add a `.ts`
 file to the `qt_add_translations` call in `CMakeLists.txt`, run
-`cmake --build build --target openjp_lupdate` and translate the file with Qt Linguist.
+`cmake --build build --target openjp_lupdate` and translate the file with Qt Linguist. Then add the language to the list in
+`src/ui/SettingsDialog.cpp` and to the documentation of the settings.
 
 The documentation exists in English and French. English is the reference: a file
 `NAME.md` has its French translation in `NAME.fr.md`, and both are updated in the same
