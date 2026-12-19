@@ -115,7 +115,7 @@ void apply(QApplication &app, Scheme scheme)
         "QPushButton#stopall { background: #8e2b2b; border-color: #c25555; font-weight: bold; }"
         "QPushButton#stopall:hover { background: #a83434; }"
         "QTabWidget::pane { border: 1px solid @line@; border-radius: 4px; }"
-        "QTabBar::tab { padding: 6px 10px; background: @subtle@; border: 1px solid @line@;"
+        "QTabBar::tab { padding: 6px 5px; background: @subtle@; border: 1px solid @line@;"
         "  border-bottom: none; border-top-left-radius: 4px; border-top-right-radius: 4px; }"
         "QTabBar::tab:selected { background: @tabSel@; border-bottom: 2px solid @accent@; }"
         "QTabBar::tab:hover:!selected { background: @tabHover@; }"
