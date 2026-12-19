@@ -36,6 +36,16 @@
 
 using namespace ojp;
 
+// Qt's own file dialog crashes in the headless Windows runner of the continuous integration, while it reads the
+// system locale to describe the files. A person on Windows gets the native dialog, which is not scripted here.
+#ifdef Q_OS_WIN
+#define NEEDS_FILE_DIALOG() QSKIP("The scripted file dialog is not used on Windows")
+#else
+#define NEEDS_FILE_DIALOG() \
+    do {                    \
+    } while (false)
+#endif
+
 namespace {
 
 QTemporaryDir *g_home = nullptr;
@@ -238,6 +248,7 @@ private slots:
 
     void newProjectCreatesAFolderTitleAndRecentEntry()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("new"));
         const QString file = QDir(folder).filePath(QStringLiteral("Spring show.ojp"));
         auto app = open();
@@ -261,6 +272,7 @@ private slots:
 
     void cancellingTheFileDialogChangesNothing()
     {
+        NEEDS_FILE_DIALOG();
         auto app = open();
         QWidget *w = app->window.get();
         auto seen = std::make_shared<Seen>();
@@ -274,6 +286,7 @@ private slots:
 
     void saveTheDefaultPalettesThenCloseGoesBack()
     {
+        NEEDS_FILE_DIALOG();
         const QString sounds = freshFolder(QStringLiteral("loose"));
         const QString door = makeSound(sounds, QStringLiteral("door.wav"));
         Library library;
@@ -311,6 +324,7 @@ private slots:
 
     void changesAreSavedAndTheProjectReopensAtStartup()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("persist"));
         const QString file = QDir(folder).filePath(QStringLiteral("Persist.ojp"));
         {
@@ -464,6 +478,7 @@ private slots:
 
     void soundFolderChoiceDecidesHowPathsAreStored()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("root"));
         const QString sound = makeSound(QDir(folder).filePath(QStringLiteral("Sounds")), QStringLiteral("door.wav"));
         const QString file = writeProject(folder, QStringLiteral("Roots"), {sound}, QString());
@@ -524,6 +539,7 @@ private slots:
 
     void missingSoundsAreRelinkedFromAFolder()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("relink"));
         const QString newPlace = makeSound(QDir(folder).filePath(QStringLiteral("moved/inner")), QStringLiteral("door.wav"));
         const QString file = writeProject(folder, QStringLiteral("Relink"),
@@ -721,6 +737,7 @@ private slots:
 
     void saveAsAnExistingProjectMakesACopyAndFollowsIt()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("copy"));
         const QString original = writeProject(folder, QStringLiteral("Original"), {}, QString());
         Settings preset;
@@ -829,6 +846,7 @@ private slots:
 
     void aReadOnlyFolderGivesAMessageNotACrash()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("readonly"));
         QVERIFY(QFile::setPermissions(folder, QFileDevice::ReadOwner | QFileDevice::ExeOwner));
         const QString file = QDir(folder).filePath(QStringLiteral("Nope.ojp"));
@@ -912,6 +930,7 @@ private slots:
 
     void locatingOneFileMakesTheOthersOfItsFolderFollow()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("locate"));
         const QString newDir = QDir(folder).filePath(QStringLiteral("brought-back"));
         const QString a = makeSound(newDir, QStringLiteral("a.wav"));
@@ -941,6 +960,7 @@ private slots:
 
     void aProjectFromWindowsFindsItsSoundsByName()
     {
+        NEEDS_FILE_DIALOG();
         const QString folder = freshFolder(QStringLiteral("fromwindows"));
         const QString here = makeSound(QDir(folder).filePath(QStringLiteral("sounds")), QStringLiteral("Door.wav"));
         const QString file = writeProject(folder, QStringLiteral("Windows"),
