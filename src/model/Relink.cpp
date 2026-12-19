@@ -55,7 +55,7 @@ QVector<MissingSound> findMissingSounds(const Project &project)
         auto it = index.find(jingle.path);
         if (it == index.end()) {
             index.insert(jingle.path, static_cast<int>(missing.size()));
-            missing.append({jingle.path, jingle.fingerprint, {}});
+            missing.append(MissingSound{jingle.path, jingle.fingerprint, {}});
             it = index.find(jingle.path);
         }
         MissingSound &entry = missing[it.value()];
@@ -81,7 +81,7 @@ QHash<QString, RelinkCandidate> searchFolder(const QVector<MissingSound> &missin
     while (it.hasNext()) {
         const QString path = it.next();
         byName[it.fileName().toLower()].append(path);
-        files.append({path, it.fileInfo().size()});
+        files.append(FileEntry{path, it.fileInfo().size()});
     }
 
     QHash<QString, RelinkCandidate> result;
