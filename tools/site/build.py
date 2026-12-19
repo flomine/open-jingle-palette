@@ -85,8 +85,8 @@ def navigation(lang: str, dest: str, mapping: dict) -> str:
         (t["roadmap"], base + "roadmap.html"),
         (t["build"], base + "building.html"),
     ]
+    items.append((t["download"], base + "download.html"))
     links = "".join(f'<a href="{prefix}{href}">{html.escape(label)}</a>' for label, href in items)
-    links += f'<a href="{REPO_URL}/releases">{html.escape(t["download"])}</a>'
     # The same page in the other language, if there is one.
     other_lang = "en" if lang == "fr" else "fr"
     twin = next((d for s, (l, d) in mapping.items() if l == other_lang and counterpart(d) == counterpart(dest)), None)

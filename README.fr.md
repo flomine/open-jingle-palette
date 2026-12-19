@@ -49,7 +49,8 @@ dans la [feuille de route](docs/ROADMAP.fr.md).
 ## Installation
 
 Téléchargez la dernière version sur la
-**[page des versions](https://github.com/flomine/open-jingle-palette/releases)**.
+**[page des versions](https://github.com/flomine/open-jingle-palette/releases)** (voir aussi la
+[page de téléchargement](docs/DOWNLOAD.fr.md)).
 
 ### Windows
 
