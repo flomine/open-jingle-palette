@@ -74,9 +74,9 @@ jobs:
         run: |
           ctest --test-dir build --output-on-failure || {
             echo "---- failed tests again, with all their output ----"
-            ctest --test-dir build --rerun-failed -VV
+            ctest --test-dir build --rerun-failed -VV || true
             echo "---- tst_model on its own ----"
-            ./build/tst_model.exe -functions; echo "list exit code: $?"
+            ./build/tst_model.exe -functions && echo "list exit code: 0" || echo "list exit code: $?"
             ldd ./build/tst_model.exe | grep -i "not found" || true
             for f in $(./build/tst_model.exe -functions | tr -d '\r' | sed 's/()$//'); do
               ./build/tst_model.exe "$f" > model.log 2>&1; code=$?
