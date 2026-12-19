@@ -4,6 +4,8 @@
 
 [English](README.md) | Français
 
+**Site web et mode d'emploi : <https://flomine.github.io/open-jingle-palette/fr/>**
+
 Un lecteur de sons instantané (« cartoucheur ») pour **Linux et Windows** : jingles,
 fonds sonores, bruitages et musiques, chacun lancé d'une simple touche.
 

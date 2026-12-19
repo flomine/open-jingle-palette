@@ -2,6 +2,8 @@
 
 English | [Français](README.fr.md)
 
+**Website and user manual: <https://flomine.github.io/open-jingle-palette/>**
+
 An instant sound player ("cart machine") for **Linux and Windows**: jingles, beds,
 sound effects and music, each started at a single touch.
 
