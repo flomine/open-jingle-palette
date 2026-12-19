@@ -12,15 +12,13 @@ Open Jingle Palette is free software (GNU GPL). Download the latest version from
 - **Portable version**: `OpenJinglePalette-<version>-windows-x64.zip`. Unzip it anywhere
   (even on a USB stick) and run `openjp.exe`.
 
-### Code signing
+### Windows warning
 
-Free code signing for the Windows version is being set up with the
-[SignPath Foundation](https://signpath.org), which provides certificates to open source
-projects, using [SignPath.io](https://signpath.io). The application to the SignPath
-Foundation is in progress. Until the Windows files are signed, SmartScreen may show a
-warning: click *More info*, then *Run anyway*.
+The Windows files are not signed yet, so Windows SmartScreen may show a warning the first
+time: click *More info*, then *Run anyway*. This is usual for a young open source
+program that has not been downloaded much yet.
 
-The Windows files are built from the public source code by
+The files are built from the public source code by
 [GitHub Actions](https://github.com/flomine/open-jingle-palette/actions), so the build can
 be checked.
 

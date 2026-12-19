@@ -12,15 +12,13 @@ Open Jingle Palette est un logiciel libre (GNU GPL). Téléchargez la dernière 
 - **Version portable** : `OpenJinglePalette-<version>-windows-x64.zip`. Décompressez-le où
   vous voulez (même sur une clé USB) et lancez `openjp.exe`.
 
-### Signature du code
+### Avertissement de Windows
 
-La signature gratuite de la version Windows est en cours de mise en place avec la
-[SignPath Foundation](https://signpath.org), qui fournit des certificats aux projets libres,
-grâce à [SignPath.io](https://signpath.io). La demande auprès de la SignPath Foundation est
-en cours. Tant que les fichiers Windows ne sont pas signés, SmartScreen peut afficher un
-avertissement : cliquez sur *Informations complémentaires*, puis *Exécuter quand même*.
+Les fichiers Windows ne sont pas encore signés : Windows SmartScreen peut donc afficher un
+avertissement la première fois. Cliquez sur *Informations complémentaires*, puis *Exécuter
+quand même*. C'est courant pour un jeune programme libre encore peu téléchargé.
 
-Les fichiers Windows sont compilés à partir du code source public par
+Les fichiers sont compilés à partir du code source public par
 [GitHub Actions](https://github.com/flomine/open-jingle-palette/actions), la compilation peut
 donc être vérifiée.
 
