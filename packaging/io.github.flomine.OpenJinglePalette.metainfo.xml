@@ -13,6 +13,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.3.0" date="2026-12-19">
+      <description>
+        <p>Sound editing: waveform editor, fades, pan, offset, loudness normalisation and a volume slider on each button. The interface is now also available in Italian, Spanish and German.</p>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-19">
       <description>
         <p>Projects: a whole show in one file, with a sound folder, missing sound relinking and sound collection.</p>
