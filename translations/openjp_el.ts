@@ -322,22 +322,22 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="283"/>
+        <location filename="../src/ui/JingleButton.cpp" line="411"/>
         <source>KEEP</source>
         <translation>ΠΡΟΣΤ</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="285"/>
+        <location filename="../src/ui/JingleButton.cpp" line="413"/>
         <source>CUE</source>
         <translation>CUE</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="353"/>
+        <location filename="../src/ui/JingleButton.cpp" line="482"/>
         <source>file not found</source>
         <translation>το αρχείο λείπει</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="353"/>
+        <location filename="../src/ui/JingleButton.cpp" line="482"/>
         <source>cannot be played</source>
         <translation>δεν παίζεται</translation>
     </message>
@@ -711,7 +711,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="491"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2374"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2375"/>
         <source>Not connected</source>
         <translation>Χωρίς σύνδεση</translation>
     </message>
@@ -1587,7 +1587,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="2095"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2366"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2367"/>
         <source>Time signal on air</source>
         <translation>Σήμα ώρας στον αέρα</translation>
     </message>
@@ -1602,62 +1602,62 @@
         <translation>Η νέα γλώσσα θα χρησιμοποιηθεί μετά από επανεκκίνηση.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2322"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2323"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2325"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2326"/>
         <source>REP</source>
         <translation>ΕΠΑΝ</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2328"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2329"/>
         <source>HOLD</source>
         <translation>ΚΡΑΤ</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2357"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2358"/>
         <source>Week %1</source>
         <translation>Εβδομάδα %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2363"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2364"/>
         <source>Time signal at %1</source>
         <translation>Σήμα ώρας στις %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2381"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2382"/>
         <source>Connecting…</source>
         <translation>Σύνδεση…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2382"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2383"/>
         <source>Stream: connecting…</source>
         <translation>Ροή: σύνδεση…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2385"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2386"/>
         <source>Playing</source>
         <translation>Αναπαραγωγή</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2386"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2387"/>
         <source>Stream on air</source>
         <translation>Ροή στον αέρα</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2389"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2390"/>
         <source>Connection failed: %1</source>
         <translation>Η σύνδεση απέτυχε: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2390"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2391"/>
         <source>Stream error</source>
         <translation>Σφάλμα ροής</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2410"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2411"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Ένας ήχος είναι στον αέρα. Έξοδος ούτως ή άλλως;</translation>
     </message>
@@ -1972,7 +1972,7 @@
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
         <source>None</source>
         <translation>Κανένα</translation>
     </message>
@@ -2178,41 +2178,51 @@
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="188"/>
+        <source>Show the indicators of the buttons as icons</source>
+        <translation>Εμφάνιση των ενδείξεων των κουμπιών ως εικονίδια</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="190"/>
+        <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
+        <translation>Ο βρόχος, ο τρόπος αναπαραγωγής, η θέση έναρξης, η ένταση, η ομογενοποίηση, τα εφέ και η «συνεχής αναπαραγωγή» εμφανίζονται ως μικρά εικονίδια αντί για γράμματα.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Εμφάνιση της έντασης κάθε κουμπιού σε % αντί για dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="190"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>Το 100 % είναι η αρχική στάθμη του αρχείου (0 dB).</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="196"/>
         <source>Show a volume slider on each button</source>
         <translation>Εμφάνιση ρυθμιστικού έντασης σε κάθε κουμπί</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>Το ρυθμιστικό είναι αρχικά κλειδωμένο: δεξί κλικ για να ξεκλειδώσει και ξανά για να κλειδώσει.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
         <source>One row (6 buttons)</source>
         <translation>Μία γραμμή (6 κουμπιά)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="199"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="203"/>
         <source>Two rows (12 buttons)</source>
         <translation>Δύο γραμμές (12 κουμπιά)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="205"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Τα μόνιμα jingle παραμένουν διαθέσιμα όποια παλέτα κι αν εμφανίζεται.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
         <source>Hot jingles:</source>
         <translation>Μόνιμα jingle:</translation>
     </message>

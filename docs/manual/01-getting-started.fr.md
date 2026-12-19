@@ -63,6 +63,14 @@ De petits badges en haut à droite indiquent les réglages du bouton :
 | DÉB | Point de départ |
 | STOP / REL / MAINT | Mode de lecture propre : nouvel appui pour arrêter, pour relancer, ou lecture tant que maintenu |
 | PROT. | Protégé : ni un nouvel appui ni le mixage auto ne l'arrêtent |
+| LU | Niveau normalisé (voir le [chapitre 4](04-adjusting-a-sound.fr.md)) |
+
+Si vous préférez les images aux lettres, cochez **Afficher les indicateurs des boutons sous
+forme d'icônes** dans les [réglages](08-settings.fr.md). Chaque badge devient alors une
+petite icône sur un disque sombre, lisible sur toutes les couleurs de bouton : une flèche
+circulaire (boucle), un haut-parleur (volume propre), une étincelle (effets), un drapeau
+(point de départ), un carré (STOP), une barre avec une flèche qui revient vers elle (REL),
+une flèche sur une barre (MAINT), un cadenas (PROT.) et trois barres égales (normalisé).
 
 ## Enregistrer
 

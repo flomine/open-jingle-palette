@@ -309,6 +309,12 @@ int main(int argc, char *argv[])
     settings.setLanguage(g_language);
     settings.setHotRows(1);
     settings.setSideTab(0);
+    // OJP_SCREENSHOT_ICONS=1 shows the indicators of the buttons as icons.
+    if (qEnvironmentVariableIsSet("OJP_SCREENSHOT_ICONS")) {
+        JingleButton::Appearance appearance = settings.buttonAppearance();
+        appearance.iconBadges = true;
+        settings.setButtonAppearance(appearance);
+    }
     settings.setRemainingWarning(3);
     writeDemoLibrary();
 

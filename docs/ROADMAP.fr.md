@@ -80,6 +80,8 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 
 - [x] **Thème clair** en plus du thème sombre, choisi dans les réglages et appliqué
       immédiatement
+- [x] **Indicateurs de coin en icônes** à la place des lettres, sur des disques sombres, et
+      encre choisie pour son contraste avec la couleur de chaque bouton
 - [x] **Panneau latéral à gauche ou à droite**, au choix dans les réglages
 - [x] Interface plus soignée : titres de section, champs, curseurs, menus, infobulles et
       barres de défilement

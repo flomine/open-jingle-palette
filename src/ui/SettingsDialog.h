@@ -52,6 +52,7 @@ private:
     QDoubleSpinBox *m_buttonMaxSize = nullptr;
     QCheckBox *m_showNumbers = nullptr;
     QCheckBox *m_showLengths = nullptr;
+    QCheckBox *m_iconBadges = nullptr;
     QCheckBox *m_volumePercent = nullptr;
     QCheckBox *m_volumeSlider = nullptr;
     QComboBox *m_hotRows = nullptr;

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/Player.h"
+#include "model/Palette.h"
 
 #include <QColor>
 #include <QWidget>
@@ -37,6 +38,7 @@ public:
         QString groupName;       // name of the linked group, if any
         bool normalized = false; // loudness normalisation is on
         QString modeBadge;      // short text for a per-button play mode
+        PlayMode mode = PlayMode::Global; // the same mode, for the icon
         bool noStop = false;
         bool warning = false;   // close to the end
         bool blinkOn = false;   // blinking phase for paused buttons
@@ -55,11 +57,13 @@ public:
         bool showLengths = true;
         bool volumeInPercent = false; // per-button volume shown in % instead of dB
         bool volumeSlider = true;     // a (lockable) volume slider along the right edge
+        bool iconBadges = false;      // corner indicators as icons instead of letters
         bool operator==(const Appearance &o) const
         {
             return fontFamily == o.fontFamily && bold == o.bold && maxPointSize == o.maxPointSize
                    && showNumbers == o.showNumbers && showLengths == o.showLengths
-                   && volumeInPercent == o.volumeInPercent && volumeSlider == o.volumeSlider;
+                   && volumeInPercent == o.volumeInPercent && volumeSlider == o.volumeSlider
+                   && iconBadges == o.iconBadges;
         }
     };
     void setAppearance(const Appearance &appearance);

@@ -3,6 +3,7 @@
 
 #include "TestUtils.h"
 #include "ui/JingleButton.h"
+#include "ui/Theme.h"
 #include "ui/WaveformDialog.h"
 
 #include <QSignalSpy>
@@ -203,6 +204,53 @@ private slots:
         const int before = gain.count();
         wheel(button, onTrack(button, 0.5), 120);
         QCOMPARE(gain.count(), before);
+    }
+
+    void inkIsReadableOnEveryButtonColour()
+    {
+        // The ten colours of the menu, the states of a button and the two schemes.
+        QList<QColor> fills;
+        for (const char *name : {"#c62828", "#ef6c00", "#f9a825", "#2e7d32", "#00838f", "#1565c0", "#6a1b9a", "#ad1457",
+                                 "#6d4c41", "#cfd8dc"})
+            fills << QColor(QString::fromLatin1(name));
+        fills << theme::kButtonReady << theme::kButtonPlaying << theme::kButtonPaused << theme::kButtonFading
+              << QColor(Qt::black) << QColor(Qt::white) << QColor(0x77, 0x77, 0x77);
+        for (const QColor &fill : fills) {
+            const QColor ink = theme::prefersDarkInk(fill) ? theme::kInkDark : QColor(0xe8, 0xea, 0xed);
+            QVERIFY2(theme::contrastRatio(ink, fill) >= 3.5, qPrintable(fill.name()));
+        }
+    }
+
+    void iconIndicatorsReplaceTheLetters()
+    {
+        JingleButton button(0);
+        button.resize(200, 100);
+        JingleButton::View view = readyView();
+        view.loop = true;
+        view.noStop = true;
+        view.effects = true;
+        view.mode = PlayMode::AutoRepeat;
+        view.modeBadge = QStringLiteral("REP");
+        button.setView(view);
+        const QImage letters = button.grab().toImage();
+        JingleButton::Appearance appearance;
+        appearance.iconBadges = true;
+        button.setAppearance(appearance);
+        const QImage icons = button.grab().toImage();
+        QVERIFY(letters != icons);
+        // The icons sit on dark discs: some pixels of the corner are close to black.
+        bool disc = false;
+        for (int y = 0; y < 24 && !disc; ++y)
+            for (int x = 120; x < 196; ++x)
+                if (qGray(icons.pixel(x, y)) < 35) {
+                    disc = true;
+                    break;
+                }
+        QVERIFY(disc);
+        // Switching back restores the letters.
+        appearance.iconBadges = false;
+        button.setAppearance(appearance);
+        QCOMPARE(button.grab().toImage(), letters);
     }
 
     void emptyButtonsAndTheSettingHaveNoSlider()

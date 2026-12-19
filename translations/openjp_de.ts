@@ -322,22 +322,22 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="283"/>
+        <location filename="../src/ui/JingleButton.cpp" line="411"/>
         <source>KEEP</source>
         <translation>FIX</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="285"/>
+        <location filename="../src/ui/JingleButton.cpp" line="413"/>
         <source>CUE</source>
         <translation>CUE</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="353"/>
+        <location filename="../src/ui/JingleButton.cpp" line="482"/>
         <source>file not found</source>
         <translation>Datei fehlt</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="353"/>
+        <location filename="../src/ui/JingleButton.cpp" line="482"/>
         <source>cannot be played</source>
         <translation>nicht abspielbar</translation>
     </message>
@@ -711,7 +711,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="491"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2374"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2375"/>
         <source>Not connected</source>
         <translation>Nicht verbunden</translation>
     </message>
@@ -1587,7 +1587,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="2095"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2366"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2367"/>
         <source>Time signal on air</source>
         <translation>Zeitsignal auf Sendung</translation>
     </message>
@@ -1602,62 +1602,62 @@
         <translation>Die neue Sprache wird nach einem Neustart verwendet.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2322"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2323"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2325"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2326"/>
         <source>REP</source>
         <translation>WDH</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2328"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2329"/>
         <source>HOLD</source>
         <translation>HALT</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2357"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2358"/>
         <source>Week %1</source>
         <translation>Woche %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2363"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2364"/>
         <source>Time signal at %1</source>
         <translation>Zeitsignal um %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2381"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2382"/>
         <source>Connecting…</source>
         <translation>Verbinde…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2382"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2383"/>
         <source>Stream: connecting…</source>
         <translation>Stream: Verbinde…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2385"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2386"/>
         <source>Playing</source>
         <translation>Wiedergabe</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2386"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2387"/>
         <source>Stream on air</source>
         <translation>Stream auf Sendung</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2389"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2390"/>
         <source>Connection failed: %1</source>
         <translation>Verbindung fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2390"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2391"/>
         <source>Stream error</source>
         <translation>Stream-Fehler</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2410"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2411"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Ein Klang ist auf Sendung. Trotzdem beenden?</translation>
     </message>
@@ -1972,7 +1972,7 @@
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
         <source>None</source>
         <translation>Keiner</translation>
     </message>
@@ -2178,41 +2178,51 @@
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="188"/>
+        <source>Show the indicators of the buttons as icons</source>
+        <translation>Die Anzeigen der Tasten als Symbole darstellen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="190"/>
+        <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
+        <translation>Schleife, Abspielmodus, Startposition, Lautstärke, Normalisierung, Effekte und „Weiterspielen“ werden als kleine Symbole statt als Buchstaben angezeigt.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Die Lautstärke jeder Taste in % statt in dB anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="190"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>100 % ist der ursprüngliche Pegel der Datei (0 dB).</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="196"/>
         <source>Show a volume slider on each button</source>
         <translation>Auf jeder Taste einen Lautstärkeregler anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>Der Regler ist zunächst gesperrt: Mit Rechtsklick entsperren und mit erneutem Rechtsklick sperren.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
         <source>One row (6 buttons)</source>
         <translation>Eine Zeile (6 Tasten)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="199"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="203"/>
         <source>Two rows (12 buttons)</source>
         <translation>Zwei Zeilen (12 Tasten)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="205"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Feste Jingles bleiben verfügbar, egal welche Palette angezeigt wird.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
         <source>Hot jingles:</source>
         <translation>Feste Jingles:</translation>
     </message>

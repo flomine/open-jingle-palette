@@ -72,6 +72,8 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 
 - [x] **Light colour scheme** next to the dark one, chosen in the settings and applied
       at once
+- [x] **Corner indicators as icons** instead of letters, on dark discs, and ink chosen for
+      its contrast with the colour of each button
 - [x] **Side panel on the left or on the right**, chosen in the settings
 - [x] A more polished interface: section titles, fields, sliders, menus, tooltips and
       scroll bars

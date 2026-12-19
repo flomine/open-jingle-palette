@@ -22,6 +22,94 @@ namespace ojp {
 
 namespace {
 
+enum class Badge { Loop, Stop, Repeat, Hold, Keep, Cue, Volume, Level, Effects };
+
+// Draws one indicator icon in the unit square, in the pen and brush already set.
+void drawBadgeIcon(QPainter &painter, Badge badge, const QRectF &rect)
+{
+    painter.save();
+    painter.translate(rect.topLeft());
+    painter.scale(rect.width(), rect.height());
+    const QColor ink(255, 255, 255, 240);
+    QPen pen(ink, 0.13, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+    painter.setPen(pen);
+    painter.setBrush(Qt::NoBrush);
+    auto filled = [&] {
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(ink);
+    };
+    switch (badge) {
+    case Badge::Loop: {
+        // A circular arrow: an arc of 280 degrees with a head at its end.
+        const QRectF circle(0.14, 0.14, 0.72, 0.72);
+        painter.drawArc(circle, 40 * 16, 280 * 16);
+        const double angle = 320.0 * 3.14159265358979323846 / 180.0;
+        const QPointF end(0.5 + 0.36 * std::cos(angle), 0.5 - 0.36 * std::sin(angle));
+        const QPointF tangent(-std::sin(angle), -std::cos(angle));
+        const QPointF normal(-tangent.y(), tangent.x());
+        filled();
+        painter.drawPolygon(QPolygonF{end + tangent * 0.2, end + normal * 0.17, end - normal * 0.17});
+        break;
+    }
+    case Badge::Stop:
+        filled();
+        painter.drawRect(QRectF(0.25, 0.25, 0.5, 0.5));
+        break;
+    case Badge::Repeat:
+        // Back to the start: a bar and a triangle pointing at it.
+        painter.drawLine(QPointF(0.22, 0.2), QPointF(0.22, 0.8));
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.82, 0.2), QPointF(0.82, 0.8), QPointF(0.34, 0.5)});
+        break;
+    case Badge::Hold:
+        // Press and keep down: an arrow onto a bar.
+        painter.drawLine(QPointF(0.5, 0.12), QPointF(0.5, 0.45));
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.26, 0.42), QPointF(0.74, 0.42), QPointF(0.5, 0.72)});
+        painter.setPen(pen);
+        painter.drawLine(QPointF(0.22, 0.86), QPointF(0.78, 0.86));
+        break;
+    case Badge::Keep:
+        // A padlock: the sound cannot be stopped by the usual ways.
+        painter.drawArc(QRectF(0.3, 0.1, 0.4, 0.56), 0, 180 * 16);
+        filled();
+        painter.drawRoundedRect(QRectF(0.2, 0.44, 0.6, 0.42), 0.08, 0.08);
+        break;
+    case Badge::Cue:
+        // A flag on a pole: the sound starts further in.
+        painter.drawLine(QPointF(0.26, 0.1), QPointF(0.26, 0.9));
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.26, 0.12), QPointF(0.84, 0.34), QPointF(0.26, 0.56)});
+        break;
+    case Badge::Volume:
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.12, 0.38), QPointF(0.3, 0.38), QPointF(0.5, 0.2), QPointF(0.5, 0.8),
+                                      QPointF(0.3, 0.62), QPointF(0.12, 0.62)});
+        painter.setPen(QPen(ink, 0.1, Qt::SolidLine, Qt::RoundCap));
+        painter.setBrush(Qt::NoBrush);
+        painter.drawArc(QRectF(0.36, 0.3, 0.4, 0.4), -55 * 16, 110 * 16);
+        painter.drawArc(QRectF(0.3, 0.16, 0.6, 0.68), -55 * 16, 110 * 16);
+        break;
+    case Badge::Level:
+        // Equal bars: every sound brought to the same level.
+        filled();
+        for (double x : {0.17, 0.43, 0.69})
+            painter.drawRoundedRect(QRectF(x, 0.22, 0.14, 0.56), 0.04, 0.04);
+        break;
+    case Badge::Effects:
+        // A sparkle.
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.5, 0.06), QPointF(0.6, 0.4), QPointF(0.94, 0.5), QPointF(0.6, 0.6),
+                                      QPointF(0.5, 0.94), QPointF(0.4, 0.6), QPointF(0.06, 0.5), QPointF(0.4, 0.4)});
+        break;
+    }
+    painter.restore();
+}
+
+} // namespace
+
+namespace {
+
 QString formatRemaining(double seconds)
 {
     const int total = static_cast<int>(std::ceil(std::max(0.0, seconds)));
@@ -225,8 +313,8 @@ void JingleButton::paintEvent(QPaintEvent *)
         painter.fillRect(QRectF(box.left(), box.top(), std::max(6.0, box.width() * 0.06), box.height()), m_view.color);
         painter.restore();
     }
-    // Dark text on light colours.
-    const bool lightFill = 0.299 * fill.red() + 0.587 * fill.green() + 0.114 * fill.blue() > 150.0;
+    // Dark text on light colours: the ink with the better contrast on this background.
+    const bool lightFill = theme::prefersDarkInk(fill);
 
     // Progress: the played part is darker.
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.end > m_view.start) {
@@ -266,33 +354,74 @@ void JingleButton::paintEvent(QPaintEvent *)
     QFont smallFont = font();
     smallFont.setPointSizeF(small);
     painter.setFont(smallFont);
-    painter.setPen(m_view.state == S::Empty ? theme::kTextDim.darker(130) : theme::kTextDim.lighter(115));
+    // The ink of the corner texts follows the background, so that it stays readable on any colour.
+    if (m_view.state == S::Empty)
+        painter.setPen(theme::kTextDim.darker(130));
+    else
+        painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23, 220) : QColor(0xe8, 0xea, 0xed, 230));
     const double stripWidth = hasSlider() ? sliderStrip().width() : 0.0;
     const QRectF corner = box.adjusted(6, 3, -6 - stripWidth, -3);
-    if (lightFill)
-        painter.setPen(QColor(0, 0, 0, 150));
-    else if (theme::kIsLight)
-        painter.setPen(QColor(255, 255, 255, 190));
     if (m_appearance.showNumbers)
         painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop,
                          m_numberText.isEmpty() ? QString::number(m_slot + 1) : m_numberText);
-    QStringList badges;
-    if (!m_view.modeBadge.isEmpty())
-        badges << m_view.modeBadge;
-    if (m_view.noStop)
-        badges << tr("KEEP");
-    if (m_view.start > 0.0)
-        badges << tr("CUE");
-    if (m_view.customGain)
-        badges << (m_appearance.volumeInPercent ? QStringLiteral("%") : QStringLiteral("dB"));
-    if (m_view.normalized)
-        badges << QStringLiteral("LU");
-    if (m_view.effects)
-        badges << QStringLiteral("FX");
-    if (m_view.loop)
-        badges << QStringLiteral("⟳");
-    if (!badges.isEmpty())
-        painter.drawText(corner, Qt::AlignRight | Qt::AlignTop, badges.join(QLatin1Char(' ')));
+    if (m_appearance.iconBadges) {
+        QList<Badge> icons;
+        if (m_view.mode == PlayMode::Normal)
+            icons << Badge::Stop;
+        else if (m_view.mode == PlayMode::AutoRepeat)
+            icons << Badge::Repeat;
+        else if (m_view.mode == PlayMode::Touch)
+            icons << Badge::Hold;
+        if (m_view.noStop)
+            icons << Badge::Keep;
+        if (m_view.start > 0.0)
+            icons << Badge::Cue;
+        if (m_view.customGain)
+            icons << Badge::Volume;
+        if (m_view.normalized)
+            icons << Badge::Level;
+        if (m_view.effects)
+            icons << Badge::Effects;
+        if (m_view.loop)
+            icons << Badge::Loop;
+        if (!icons.isEmpty()) {
+            // A dark disc behind each icon keeps it readable on any colour. They shrink
+            // when there are many on a small button, and leave room for the number.
+            const double room = corner.width() - (m_appearance.showNumbers ? 24.0 : 0.0);
+            const double gap = 2.0;
+            const double diameter = std::clamp((room - gap * (icons.size() - 1)) / icons.size(), 9.0, small * 1.7);
+            double x = corner.right();
+            for (int i = static_cast<int>(icons.size()) - 1; i >= 0; --i) {
+                x -= diameter;
+                const QRectF disc(x, corner.top(), diameter, diameter);
+                painter.setPen(Qt::NoPen);
+                painter.setBrush(QColor(0, 0, 0, 150));
+                painter.drawEllipse(disc);
+                drawBadgeIcon(painter, icons[i], disc.adjusted(diameter * 0.2, diameter * 0.2, -diameter * 0.2, -diameter * 0.2));
+                x -= gap;
+            }
+            painter.setBrush(Qt::NoBrush);
+            painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23, 220) : QColor(0xe8, 0xea, 0xed, 230));
+        }
+    } else {
+        QStringList badges;
+        if (!m_view.modeBadge.isEmpty())
+            badges << m_view.modeBadge;
+        if (m_view.noStop)
+            badges << tr("KEEP");
+        if (m_view.start > 0.0)
+            badges << tr("CUE");
+        if (m_view.customGain)
+            badges << (m_appearance.volumeInPercent ? QStringLiteral("%") : QStringLiteral("dB"));
+        if (m_view.normalized)
+            badges << QStringLiteral("LU");
+        if (m_view.effects)
+            badges << QStringLiteral("FX");
+        if (m_view.loop)
+            badges << QStringLiteral("⟳");
+        if (!badges.isEmpty())
+            painter.drawText(corner, Qt::AlignRight | Qt::AlignTop, badges.join(QLatin1Char(' ')));
+    }
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > 0.0 && !m_view.loop) {
         painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kTextOnColour);
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.remaining));

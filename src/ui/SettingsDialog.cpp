@@ -185,6 +185,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_showLengths->setChecked(appearance.showLengths);
     buttonForm->addRow(QString(), m_showNumbers);
     buttonForm->addRow(QString(), m_showLengths);
+    m_iconBadges = new QCheckBox(tr("Show the indicators of the buttons as icons"), buttonGroup);
+    m_iconBadges->setChecked(appearance.iconBadges);
+    m_iconBadges->setToolTip(tr("Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters."));
+    buttonForm->addRow(QString(), m_iconBadges);
     m_volumePercent = new QCheckBox(tr("Show the volume of each button in % instead of dB"), buttonGroup);
     m_volumePercent->setChecked(appearance.volumeInPercent);
     m_volumePercent->setToolTip(tr("100 % is the original level of the file (0 dB)."));
@@ -234,6 +238,7 @@ void SettingsDialog::apply()
     appearance.maxPointSize = m_buttonMaxSize->value();
     appearance.showNumbers = m_showNumbers->isChecked();
     appearance.showLengths = m_showLengths->isChecked();
+    appearance.iconBadges = m_iconBadges->isChecked();
     appearance.volumeInPercent = m_volumePercent->isChecked();
     appearance.volumeSlider = m_volumeSlider->isChecked();
     m_settings.setButtonAppearance(appearance);

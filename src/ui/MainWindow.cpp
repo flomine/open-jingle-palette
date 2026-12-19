@@ -2315,6 +2315,7 @@ void MainWindow::onTick()
                 view.groupName = group->name;
         }
         view.noStop = jingle.noStop;
+        view.mode = jingle.mode;
         switch (jingle.mode) {
         case PlayMode::Global:
             break;

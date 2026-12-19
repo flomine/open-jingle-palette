@@ -59,6 +59,14 @@ Small badges in the top-right corner show the settings of the button:
 | CUE | Start position |
 | STOP / REP / HOLD | Own play mode: press again to stop, to restart, or play while held down |
 | KEEP | Protected: not stopped by a second press nor by auto mix |
+| LU | Loudness normalised (see [chapter 4](04-adjusting-a-sound.md)) |
+
+If you prefer pictures to letters, tick **Show the indicators of the buttons as icons** in
+the [settings](08-settings.md). Each badge then becomes a small icon on a dark disc, which
+stays readable on any button colour: a circular arrow (loop), a speaker (individual
+volume), a sparkle (effects), a flag (start position), a square (STOP), a bar with an arrow
+pointing back to it (REP), an arrow onto a bar (HOLD), a padlock (KEEP) and three equal
+bars (normalised).
 
 ## Saving
 

@@ -6,7 +6,39 @@
 #include <QColor>
 #include <QString>
 
+#include <algorithm>
+#include <cmath>
+
 class QApplication;
+
+namespace ojp::theme {
+
+// Relative luminance of a colour, as defined by WCAG 2 (0 = black, 1 = white).
+inline double relativeLuminance(const QColor &colour)
+{
+    auto channel = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * channel(colour.redF()) + 0.7152 * channel(colour.greenF()) + 0.0722 * channel(colour.blueF());
+}
+
+// Contrast ratio between two colours, from 1 (identical) to 21 (black on white).
+inline double contrastRatio(const QColor &a, const QColor &b)
+{
+    const double la = relativeLuminance(a);
+    const double lb = relativeLuminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
+}
+
+// The dark ink used on light backgrounds.
+inline const QColor kInkDark(0x1b, 0x1e, 0x23);
+
+// Whether dark ink is more readable than light ink on this background. Whichever is
+// picked reaches a contrast of at least 3.5:1 on any colour (3:1 is the WCAG level for large text).
+inline bool prefersDarkInk(const QColor &background)
+{
+    return contrastRatio(kInkDark, background) >= contrastRatio(QColor(0xe8, 0xea, 0xed), background);
+}
+
+} // namespace ojp::theme
 
 namespace ojp::theme {
 

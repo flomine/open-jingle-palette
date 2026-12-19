@@ -52,4 +52,8 @@ Cliquez sur **Réglages** en bas à droite.
 - **Afficher le volume des boutons en % plutôt qu'en dB** : le curseur de volume et le badge
   utilisent le pourcentage du niveau d'origine (100 % vaut 0 dB). Les fichiers ne changent pas.
 - **Afficher un curseur de volume sur chaque bouton** : le curseur verrouillable du bord droit.
+- **Afficher les indicateurs des boutons sous forme d'icônes** : boucle, mode de lecture,
+  point de départ, volume, normalisation, effets et « ne pas interrompre » apparaissent en
+  petites icônes sur des disques sombres au lieu de lettres (voir
+  [Premiers pas](01-getting-started.fr.md)).
 - **Jingles permanents** : aucun, une rangée (6 boutons) ou deux rangées (12 boutons).

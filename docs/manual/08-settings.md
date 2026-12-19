@@ -49,4 +49,7 @@ Click **Settings** at the bottom right.
 - **Show the volume of each button in % instead of dB**: the volume slider and the badge
   use percent of the original level (100 % is 0 dB). Files are not affected.
 - **Show a volume slider on each button**: the lockable slider along the right edge.
+- **Show the indicators of the buttons as icons**: loop, play mode, start position,
+  volume, normalisation, effects and keep-playing appear as small icons on dark discs
+  instead of letters (see [Getting started](01-getting-started.md)).
 - **Hot jingles**: none, one row (6 buttons) or two rows (12 buttons).

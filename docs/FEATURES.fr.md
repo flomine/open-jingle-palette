@@ -86,6 +86,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Heure, date et numéro de semaine, aux formats réglables
 - VU-mètre stéréo
 - Thème sombre pensé pour les studios et les régies dans la pénombre, et thème clair pour les pièces lumineuses
+- Indicateurs des boutons en lettres ou en icônes, lisibles sur toutes les couleurs de bouton
 - Panneau latéral à droite ou à gauche de la fenêtre, au choix
 
 ## Top horaire et flux
