@@ -132,6 +132,7 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_language->addItem(tr("System language"), QString());
     m_language->addItem(QStringLiteral("English"), QStringLiteral("en"));
     m_language->addItem(QStringLiteral("Français"), QStringLiteral("fr"));
+    m_language->addItem(QStringLiteral("Italiano"), QStringLiteral("it"));
     m_language->setCurrentIndex(std::max(0, m_language->findData(settings.language())));
     displayForm->addRow(tr("Language:"), m_language);
     m_scheme = new QComboBox(display);

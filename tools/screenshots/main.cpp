@@ -262,8 +262,12 @@ QString tr(const char *context, const char *text)
 
 int main(int argc, char *argv[])
 {
-    if (argc != 3 || (qstrcmp(argv[1], "en") != 0 && qstrcmp(argv[1], "fr") != 0)) {
-        std::fprintf(stderr, "usage: openjp_screenshots <en|fr> <output folder>\n");
+    // The manual only has English and French pictures; the other languages are for checking
+    // that the translated texts fit (the demo sounds keep their English names).
+    const QStringList languages{QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it"),
+                                QStringLiteral("es"), QStringLiteral("de")};
+    if (argc != 3 || !languages.contains(QString::fromLatin1(argv[1]))) {
+        std::fprintf(stderr, "usage: openjp_screenshots <en|fr|it|es|de> <output folder>\n");
         return 2;
     }
     g_language = QString::fromLatin1(argv[1]);
@@ -285,16 +289,16 @@ int main(int argc, char *argv[])
     g_sounds.removeRecursively();
     g_sounds.mkpath(QStringLiteral("."));
 
-    const QLocale locale(g_language == QLatin1String("fr") ? QLocale::French : QLocale::English,
-                         g_language == QLatin1String("fr") ? QLocale::France : QLocale::UnitedKingdom);
+    const QLocale locale = g_language == QLatin1String("en") ? QLocale(QLocale::English, QLocale::UnitedKingdom)
+                                                             : QLocale(g_language);
     QLocale::setDefault(locale);
     QTranslator qtTranslator;
     if (qtTranslator.load(locale, QStringLiteral("qtbase"), QStringLiteral("_"),
                           QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
         QApplication::installTranslator(&qtTranslator);
     QTranslator appTranslator;
-    if (g_language == QLatin1String("fr")
-        && appTranslator.load(QStringLiteral(":/i18n/openjp_fr.qm")))
+    if (g_language != QLatin1String("en")
+        && appTranslator.load(QStringLiteral(":/i18n/openjp_%1.qm").arg(g_language)))
         QApplication::installTranslator(&appTranslator);
     // OJP_SCREENSHOT_SCHEME=light renders the light colour scheme.
     const QString scheme = qEnvironmentVariable("OJP_SCREENSHOT_SCHEME");
