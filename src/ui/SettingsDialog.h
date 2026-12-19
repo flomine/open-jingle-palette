@@ -35,6 +35,7 @@ private:
     QComboBox *m_auxDevice = nullptr;
     QDoubleSpinBox *m_auxLevel = nullptr;
     QSpinBox *m_fade = nullptr;
+    QDoubleSpinBox *m_normalizeTarget = nullptr;
     QSpinBox *m_warning = nullptr;
     QPushButton *m_warningColor = nullptr;
     QColor m_color;
@@ -51,6 +52,7 @@ private:
     QCheckBox *m_showNumbers = nullptr;
     QCheckBox *m_showLengths = nullptr;
     QCheckBox *m_volumePercent = nullptr;
+    QCheckBox *m_volumeSlider = nullptr;
     QComboBox *m_hotRows = nullptr;
     bool m_languageChanged = false;
 };

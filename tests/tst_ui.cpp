@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+#include "TestUtils.h"
+#include "ui/JingleButton.h"
+#include "ui/WaveformDialog.h"
+
+#include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QTest>
+#include <QWheelEvent>
+
+using namespace ojp;
+
+class TestUi : public QObject {
+    Q_OBJECT
+private:
+    static JingleButton::View readyView()
+    {
+        JingleButton::View view;
+        view.caption = QStringLiteral("Test");
+        view.state = Player::SlotState::Ready;
+        return view;
+    }
+    // A point inside the volume slider's track, at a fraction of its height (0 = top).
+    static QPoint onTrack(const JingleButton &button, double fraction)
+    {
+        const double width = std::clamp((button.width() - 5.0) * 0.09, 12.0, 20.0);
+        const double x = button.width() - 2.5 - width - 2.0 + width / 2.0;
+        const double top = 2.5 + 3.0 + width + 3.0 + 4.0;
+        const double bottom = button.height() - 2.5 - 3.0 - 4.0;
+        return QPoint(static_cast<int>(x), static_cast<int>(top + fraction * (bottom - top)));
+    }
+    static void wheel(JingleButton &button, const QPoint &at, int delta)
+    {
+        QWheelEvent event(QPointF(at), QPointF(button.mapToGlobal(at)), QPoint(), QPoint(0, delta), Qt::NoButton,
+                          Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(&button, &event);
+    }
+
+    // A 10 s "sound" whose waveform is a steady block.
+    static AnalysisQueue::Result tenSeconds()
+    {
+        auto analysis = std::make_shared<Analysis>();
+        analysis->ok = true;
+        analysis->duration = 10.0;
+        const size_t buckets = static_cast<size_t>(10.0 * analysis->sampleRate / analysis->bucketFrames);
+        analysis->minimum.assign(buckets, -0.5f);
+        analysis->maximum.assign(buckets, 0.5f);
+        return analysis;
+    }
+
+private slots:
+    void waveformMarkersMoveAndStayConsistent()
+    {
+        WaveformView view;
+        view.resize(1000, 200);
+        view.setAnalysis(tenSeconds());
+        view.setJingle(Jingle::fromPath(QStringLiteral("/a.wav")));
+        QSignalSpy edited(&view, &WaveformView::jingleEdited);
+        using H = WaveformView::Handle;
+
+        QCOMPARE(view.duration(), 10.0);
+        QCOMPARE(view.timeAt(500.0), 5.0);
+        QCOMPARE(view.xAt(2.0), 200.0);
+
+        view.moveHandle(H::Start, 2.0);
+        QCOMPARE(view.jingle().startSeconds, 2.0);
+        view.moveHandle(H::End, 8.0);
+        QCOMPARE(view.jingle().endSeconds, 8.0);
+        // The end cannot go before the start, and at the end of the file it means "to the end".
+        view.moveHandle(H::End, 1.0);
+        QVERIFY(view.jingle().endSeconds > 2.0);
+        view.moveHandle(H::End, 12.0);
+        QCOMPARE(view.jingle().endSeconds, 0.0);
+        view.moveHandle(H::Start, 9.99);
+        QVERIFY(view.jingle().startSeconds < 10.0 - 0.04);
+
+        view.moveHandle(H::Start, 2.0);
+        view.moveHandle(H::Offset, 3.0); // measured from the start position
+        QCOMPARE(view.jingle().offsetSeconds, 1.0);
+        view.moveHandle(H::FadeIn, 2.5);
+        QCOMPARE(view.jingle().effects.fadeIn, 0.5);
+        view.moveHandle(H::FadeOut, 9.0);
+        QCOMPARE(view.jingle().effects.fadeOut, 1.0);
+        view.moveHandle(H::FadeIn, 0.0); // before the start: no fade
+        QCOMPARE(view.jingle().effects.fadeIn, 0.0);
+        QVERIFY(edited.count() > 0);
+    }
+
+    void waveformMouseAndZoom()
+    {
+        WaveformView view;
+        view.resize(1000, 200);
+        view.setAnalysis(tenSeconds());
+        Jingle jingle = Jingle::fromPath(QStringLiteral("/a.wav"));
+        jingle.startSeconds = 2.0;
+        jingle.endSeconds = 8.0;
+        view.setJingle(jingle);
+        using H = WaveformView::Handle;
+
+        QCOMPARE(view.handleAt(QPoint(203, 150)), H::Start);
+        QCOMPARE(view.handleAt(QPoint(798, 150)), H::End);
+        QCOMPARE(view.handleAt(QPoint(500, 150)), H::None);
+        // Dragging a marker with the mouse.
+        QTest::mousePress(&view, Qt::LeftButton, Qt::NoModifier, QPoint(200, 150));
+        QTest::mouseMove(&view, QPoint(300, 150));
+        QTest::mouseRelease(&view, Qt::LeftButton, Qt::NoModifier, QPoint(300, 150));
+        QCOMPARE(view.jingle().startSeconds, 3.0);
+
+        // Zoom keeps the point under the mouse, and the view stays inside the sound.
+        view.zoom(0.5, 5.0);
+        QCOMPARE(view.viewLength(), 5.0);
+        QCOMPARE(view.viewStart(), 2.5);
+        view.setView(-3.0, 5.0);
+        QCOMPARE(view.viewStart(), 0.0);
+        view.setView(9.0, 5.0);
+        QCOMPARE(view.viewStart(), 5.0);
+        view.zoomToFit();
+        QCOMPARE(view.viewLength(), 10.0);
+        view.zoomToRegion();
+        QVERIFY(view.viewLength() < 10.0 && view.viewStart() < 3.0);
+    }
+
+    void waveformDialogLoadsASoundPaintsAndCancelsCleanly()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString file = dir.filePath(QStringLiteral("a.wav"));
+        QVERIFY(test::writeSineWav(file, 3.0));
+        Jingle jingle = Jingle::fromPath(file);
+        jingle.startSeconds = 0.5;
+        jingle.effects.fadeIn = 0.4;
+        jingle.offsetSeconds = 0.2;
+
+        AnalysisQueue analysis;
+        QList<Jingle> previews;
+        WaveformDialog dialog(jingle, analysis, [&](const Jingle &j) { previews.append(j); }, {}, [] { return 1.0; });
+        dialog.show();
+        QVERIFY(QTest::qWaitFor([&] { return analysis.cached(file) != nullptr; }, 10000));
+        QTest::qWait(100); // lets the dialog take the result
+        QVERIFY(!dialog.grab().isNull());
+
+        auto *view = dialog.findChild<WaveformView *>();
+        QVERIFY(view);
+        QVERIFY(std::abs(view->duration() - 3.0) < 0.05);
+        view->moveHandle(WaveformView::Handle::End, 2.0);
+        QCOMPARE(previews.size(), 1); // heard at once
+        QCOMPARE(dialog.jingle().endSeconds, 2.0);
+
+        dialog.reject();
+        QCOMPARE(previews.size(), 2);
+        QCOMPARE(previews.last().endSeconds, 0.0); // the original values are back
+        QCOMPARE(dialog.result(), static_cast<int>(QDialog::Rejected));
+    }
+
+    void sliderIsLockedAtFirstAndIgnoresMouseAndWheel()
+    {
+        JingleButton button(0);
+        button.resize(200, 100);
+        button.setView(readyView());
+        QSignalSpy gain(&button, &JingleButton::gainEdited);
+        QSignalSpy pressed(&button, &JingleButton::pressed);
+        QVERIFY(button.sliderLocked());
+
+        // A press on a locked slider plays the button, like anywhere else.
+        QTest::mouseClick(&button, Qt::LeftButton, Qt::NoModifier, onTrack(button, 0.5));
+        QCOMPARE(pressed.count(), 1);
+        wheel(button, onTrack(button, 0.5), 120);
+        QCOMPARE(gain.count(), 0);
+    }
+
+    void rightClickUnlocksThenTheSliderWorks()
+    {
+        JingleButton button(0);
+        button.resize(200, 100);
+        button.setView(readyView());
+        QSignalSpy gain(&button, &JingleButton::gainEdited);
+        QSignalSpy pressed(&button, &JingleButton::pressed);
+        QSignalSpy menu(&button, &JingleButton::contextMenuRequested);
+
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QVERIFY(!button.sliderLocked());
+        QCOMPARE(menu.count(), 0); // it only locks/unlocks
+
+        QTest::mouseClick(&button, Qt::LeftButton, Qt::NoModifier, onTrack(button, 0.0));
+        QCOMPARE(pressed.count(), 0); // the slider took the click
+        QCOMPARE(gain.count(), 1);
+        QVERIFY(gain.last().at(1).toDouble() > 8.0); // top of the track: near the maximum
+        QTest::mouseClick(&button, Qt::LeftButton, Qt::NoModifier, onTrack(button, 1.0));
+        QVERIFY(gain.last().at(1).toDouble() < JingleButton::kSliderMinDb + 1.0);
+
+        // The wheel moves it by half a decibel per notch.
+        JingleButton::View view = readyView();
+        view.gainDb = -3.0;
+        button.setView(view);
+        wheel(button, onTrack(button, 0.5), 120);
+        QCOMPARE(gain.last().at(1).toDouble(), -2.5);
+
+        // Right-click again locks it.
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QVERIFY(button.sliderLocked());
+        const int before = gain.count();
+        wheel(button, onTrack(button, 0.5), 120);
+        QCOMPARE(gain.count(), before);
+    }
+
+    void emptyButtonsAndTheSettingHaveNoSlider()
+    {
+        JingleButton button(0);
+        button.resize(200, 100);
+        QSignalSpy menu(&button, &JingleButton::contextMenuRequested);
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QCOMPARE(menu.count(), 1); // no slider on an empty button: the usual menu
+        QVERIFY(button.sliderLocked());
+
+        button.setView(readyView());
+        JingleButton::Appearance appearance;
+        appearance.volumeSlider = false;
+        button.setAppearance(appearance);
+        QTest::mouseClick(&button, Qt::RightButton, Qt::NoModifier, onTrack(button, 0.5));
+        QCOMPARE(menu.count(), 2);
+        QVERIFY(button.sliderLocked());
+    }
+};
+
+QTEST_MAIN(TestUi)
+#include "tst_ui.moc"

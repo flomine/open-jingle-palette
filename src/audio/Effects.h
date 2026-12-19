@@ -3,9 +3,34 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
+#include <cmath>
 
 namespace ojp {
+
+// How a fade in or fade out follows the position in the fade.
+enum class FadeCurve {
+    Linear,
+    Logarithmic, // quick at first, then slow: follows the way the ear hears
+    SCurve,      // slow at both ends, quick in the middle
+};
+
+// Gain, from 0 (silence) to 1, `x` of the way through a fade in (x from 0 to 1).
+// A fade out uses the same function with the position counted backwards.
+inline float fadeGain(FadeCurve curve, float x)
+{
+    x = std::clamp(x, 0.0f, 1.0f);
+    switch (curve) {
+    case FadeCurve::Logarithmic:
+        return std::log10(1.0f + 9.0f * x);
+    case FadeCurve::SCurve:
+        return x * x * (3.0f - 2.0f * x);
+    case FadeCurve::Linear:
+        break;
+    }
+    return x;
+}
 
 // Sound processing settings of one jingle.
 struct Effects {
@@ -30,6 +55,16 @@ struct Effects {
     double pitch = 0.0; // semitones
     double rate = 0.0;
 
+    // Pan, from -100 (left) to 100 (right); 0 is the centre and leaves the sound as it is.
+    double pan = 0.0;
+
+    // Fades, in seconds: the sound rises from silence at its start and falls to
+    // silence before its end. Looped sounds only fade in the first time.
+    static constexpr double kMaxFadeSeconds = 30.0;
+    double fadeIn = 0.0;
+    double fadeOut = 0.0;
+    FadeCurve fadeCurve = FadeCurve::Linear;
+
     // Playback speed relative to the original (1 = unchanged).
     double speed() const { return (1.0 + tempo / 100.0) * (1.0 + rate / 100.0); }
 
@@ -43,12 +78,15 @@ struct Effects {
     }
     bool hasReverb() const { return reverbMix > 0.0; }
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
-    bool isNeutral() const { return !hasEq() && !hasReverb() && !hasSpeedChange(); }
+    bool hasPan() const { return pan != 0.0; }
+    bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
+    bool isNeutral() const { return !hasEq() && !hasReverb() && !hasSpeedChange() && !hasPan() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
         return eq == other.eq && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
                && reverbDamping == other.reverbDamping && tempo == other.tempo && pitch == other.pitch
-               && rate == other.rate;
+               && rate == other.rate && pan == other.pan && fadeIn == other.fadeIn && fadeOut == other.fadeOut
+               && fadeCurve == other.fadeCurve;
     }
     bool operator!=(const Effects &other) const { return !(*this == other); }
 };

@@ -12,6 +12,14 @@ Right-click a button and choose **Volume and effects…**:
 
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
 - **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
+- **Pan and fades**:
+  - *Pan* moves the sound to the left or to the right (0 is the centre and leaves the
+    sound as it is);
+  - *Fade in* makes the sound rise from silence when it starts, and *Fade out* makes it
+    fall to silence before its end, from 0 to 30 seconds. A looped sound only fades in
+    the first time and never fades out;
+  - *Curve* is the shape of the fades: *Linear*, *Logarithmic* (quick at first, then
+    slow, close to the way the ear hears) or *S-curve* (slow at both ends).
 - **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
 - **Speed**:
   - *Tempo* makes the sound faster or slower without changing its pitch;
@@ -29,6 +37,25 @@ percent of the original level instead: 100 % is 0 dB, 50 % is about −6 dB, up 
 
 Buttons with a volume show **dB** (or **%**), buttons with effects show **FX**.
 
+## The waveform editor
+
+![The waveform editor](images/en/waveform.png)
+
+**Waveform…** in the button menu shows the shape of the sound and lets you set
+everything by eye instead of typing seconds:
+
+- the **start** (green) and **end** (red) markers cut the beginning and the end: what is
+  outside is dimmed. Dragging the end to the very end of the file means "play to the end";
+- the **offset** marker (yellow, lower half) sets the delay of the first playback;
+- the **fade in** and **fade out** markers (blue, upper half) set the fades, and the
+  curve chosen in *Volume and effects…* is drawn over the waveform;
+- the mouse **wheel** zooms around the pointer, **Shift + wheel** scrolls, and the buttons
+  under the waveform zoom in or out, show the whole sound or only the part that is played.
+
+*Play / Stop* plays the button on the main output; every change is heard at once, and a
+white cursor follows the playback. *Cancel* puts back the previous values. The waveform
+is only available for local files.
+
 ## Start position
 
 **Start position…** skips the beginning of the sound: silence, a count-in, a long intro.
@@ -45,6 +72,38 @@ Enter the number of seconds, counted from the beginning of the file (0 plays to 
 end). While the sound plays, the menu also offers **Stop here**, which takes the
 current position. It takes effect the next time the sound starts. Loops also come
 back to the start when they reach the end position.
+
+## Offset
+
+**Offset…** starts the sound a little later than its start position, only the first
+time. It is separate from the start position so that loops keep using the whole trimmed
+region: the first playback begins after the offset, then every loop goes back to the
+start position. For example, with a start position of 2 s and an offset of 1 s, the
+sound begins at 3 s, and loops return to 2 s.
+
+## The volume slider
+
+Each button carries a thin volume slider along its right edge, with a padlock above it.
+It is **locked** at first, so that a stray touch or wheel movement never changes a
+level during a show: a click on a locked slider simply plays the button. **Right-click
+the slider** to unlock it (the padlock opens and the handle lights up), then drag it or
+use the mouse wheel over it (half a decibel per notch); the line marks 0 dB, the
+original level. Right-click again to lock it. The slider changes the same volume as
+*Volume and effects…*. It can be hidden in the settings.
+
+## Normalising the level
+
+Sounds come from everywhere and rarely have the same loudness. **Normalise level** (in
+the button menu) brings the sound to a common target, measured the way broadcasters do
+(EBU R128, in LUFS), on top of the button's own volume. The first time, the program
+measures the file in the background (the status bar shows the progress) and keeps the
+result in the library, so the next starts are instant. The button shows **LU** while it
+is normalised.
+
+To do it for a whole palette at once, use **Normalise the palette** in the *Palettes*
+tab; click it again to switch normalisation off. The target is set in the settings
+(−23 LUFS by default, the European broadcast standard). A silent file, or one that
+cannot be read, is left unchanged.
 
 ## Loop
 

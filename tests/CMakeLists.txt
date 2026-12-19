@@ -23,3 +23,9 @@ add_executable(tst_project tst_project.cpp TestUtils.h)
 target_link_libraries(tst_project PRIVATE ojp_ui Qt6::Test)
 add_test(NAME tst_project COMMAND tst_project)
 set_tests_properties(tst_project PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")
+
+# Widgets, driven by synthetic events on the offscreen platform.
+add_executable(tst_ui tst_ui.cpp)
+target_link_libraries(tst_ui PRIVATE ojp_ui Qt6::Test)
+add_test(NAME tst_ui COMMAND tst_ui)
+set_tests_properties(tst_ui PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")

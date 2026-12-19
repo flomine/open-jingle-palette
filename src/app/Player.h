@@ -87,6 +87,8 @@ public:
     bool autoRepeat() const { return m_autoRepeat; }
     void setTouchPlay(bool on);
     bool touchPlay() const { return m_touchPlay; }
+    // Loudness that normalised buttons are brought to, in LUFS.
+    void setNormalizeTarget(double lufs);
     void setFadeMilliseconds(int ms) { m_fadeMs = ms; }
     int fadeMilliseconds() const { return m_fadeMs; }
 
@@ -171,6 +173,7 @@ private:
     bool m_autoRepeat = false;
     bool m_touchPlay = false;
     int m_fadeMs = 1500;
+    double m_normalizeTarget = -23.0;
     int m_masterVolume = 100;
     QString m_auxDevice;
 

@@ -31,6 +31,8 @@ public:
     int masterVolume() const;
     void setMasterVolume(int percent);
     int fadeMilliseconds() const;
+    double normalizeTarget() const; // LUFS
+    void setNormalizeTarget(double lufs);
     void setFadeMilliseconds(int ms);
 
     int remainingWarning() const;

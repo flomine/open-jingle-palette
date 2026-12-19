@@ -13,6 +13,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QTextLayout>
+#include <QWheelEvent>
 
 #include <algorithm>
 #include <cmath>
@@ -91,7 +92,8 @@ void JingleButton::setView(const View &view)
                          || view.blinkOn != m_view.blinkOn || view.modeColor != m_view.modeColor
                          || view.color != m_view.color
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
-                         || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects
+                         || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects || view.normalized != m_view.normalized
+                         || view.gainDb != m_view.gainDb
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -108,13 +110,83 @@ void JingleButton::setAppearance(const Appearance &appearance)
     update();
 }
 
+QRectF JingleButton::sliderStrip() const
+{
+    const QRectF box = buttonBox();
+    const double width = std::clamp(box.width() * 0.09, 12.0, 20.0);
+    return QRectF(box.right() - width - 2.0, box.top() + 3.0, width, box.height() - 6.0);
+}
+
+QRectF JingleButton::sliderTrack() const
+{
+    const QRectF strip = sliderStrip();
+    const double lock = strip.width();
+    return QRectF(strip.left(), strip.top() + lock + 3.0, strip.width(), std::max(8.0, strip.height() - lock - 3.0));
+}
+
+void JingleButton::setGainFromPosition(double y)
+{
+    const QRectF track = sliderTrack();
+    const double usable = std::max(1.0, track.height() - 8.0);
+    const double ratio = std::clamp(1.0 - (y - track.top() - 4.0) / usable, 0.0, 1.0);
+    double db = kSliderMinDb + ratio * (kSliderMaxDb - kSliderMinDb);
+    db = std::round(db * 2.0) / 2.0; // half-decibel steps, which also makes 0 dB easy to hit
+    if (db <= kSliderMinDb)
+        db = kSliderMinDb;
+    emit gainEdited(m_slot, db);
+}
+
+void JingleButton::paintSlider(QPainter &painter, bool lightFill)
+{
+    const QRectF strip = sliderStrip();
+    const QRectF track = sliderTrack();
+    const QColor ink = lightFill ? QColor(0, 0, 0, m_sliderLocked ? 90 : 190)
+                                 : QColor(255, 255, 255, m_sliderLocked ? 90 : 210);
+    painter.save();
+    painter.setRenderHint(QPainter::Antialiasing);
+    // Padlock: a body with a shackle, closed when locked.
+    const double side = strip.width();
+    const QRectF body(strip.left() + side * 0.2, strip.top() + side * 0.45, side * 0.6, side * 0.45);
+    painter.setPen(QPen(ink, 1.4));
+    painter.setBrush(Qt::NoBrush);
+    const QRectF shackle(body.left() + body.width() * 0.15, strip.top() + side * 0.1, body.width() * 0.7, side * 0.55);
+    if (m_sliderLocked) {
+        painter.drawArc(shackle, 0, 180 * 16);
+        painter.drawLine(QPointF(shackle.left(), shackle.center().y()), QPointF(shackle.left(), body.top()));
+        painter.drawLine(QPointF(shackle.right(), shackle.center().y()), QPointF(shackle.right(), body.top()));
+    } else {
+        painter.drawArc(shackle.translated(0, -side * 0.08), 0, 180 * 16);
+        painter.drawLine(QPointF(shackle.left(), shackle.center().y() - side * 0.08),
+                         QPointF(shackle.left(), body.top() - side * 0.02));
+    }
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(ink);
+    painter.drawRoundedRect(body, 1.5, 1.5);
+    // Track, the 0 dB mark and the handle.
+    const double x = track.center().x();
+    const double top = track.top() + 4.0;
+    const double bottom = track.bottom() - 4.0;
+    painter.setPen(QPen(ink, 2.0, Qt::SolidLine, Qt::RoundCap));
+    painter.drawLine(QPointF(x, top), QPointF(x, bottom));
+    auto yFor = [&](double db) {
+        const double ratio = std::clamp((db - kSliderMinDb) / (kSliderMaxDb - kSliderMinDb), 0.0, 1.0);
+        return bottom - ratio * (bottom - top);
+    };
+    painter.setPen(QPen(ink, 1.0));
+    painter.drawLine(QPointF(track.left() + 1.5, yFor(0.0)), QPointF(track.right() - 1.5, yFor(0.0)));
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(m_sliderLocked ? ink : QColor(theme::kAccent));
+    painter.drawRoundedRect(QRectF(track.left() + 1.0, yFor(m_view.gainDb) - 3.0, track.width() - 2.0, 6.0), 2.0, 2.0);
+    painter.restore();
+}
+
 void JingleButton::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.fillRect(rect(), palette().window());
 
-    const QRectF box = QRectF(rect()).adjusted(2.5, 2.5, -2.5, -2.5);
+    const QRectF box = buttonBox();
     const double radius = std::min(8.0, box.height() / 6.0);
     using S = Player::SlotState;
 
@@ -195,7 +267,8 @@ void JingleButton::paintEvent(QPaintEvent *)
     smallFont.setPointSizeF(small);
     painter.setFont(smallFont);
     painter.setPen(m_view.state == S::Empty ? theme::kTextDim.darker(130) : theme::kTextDim.lighter(115));
-    const QRectF corner = box.adjusted(6, 3, -6, -3);
+    const double stripWidth = hasSlider() ? sliderStrip().width() : 0.0;
+    const QRectF corner = box.adjusted(6, 3, -6 - stripWidth, -3);
     if (lightFill)
         painter.setPen(QColor(0, 0, 0, 150));
     else if (theme::kIsLight)
@@ -212,6 +285,8 @@ void JingleButton::paintEvent(QPaintEvent *)
         badges << tr("CUE");
     if (m_view.customGain)
         badges << (m_appearance.volumeInPercent ? QStringLiteral("%") : QStringLiteral("dB"));
+    if (m_view.normalized)
+        badges << QStringLiteral("LU");
     if (m_view.effects)
         badges << QStringLiteral("FX");
     if (m_view.loop)
@@ -225,6 +300,9 @@ void JingleButton::paintEvent(QPaintEvent *)
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
     }
 
+    if (hasSlider())
+        paintSlider(painter, lightFill);
+
     if (m_view.caption.isEmpty())
         return;
 
@@ -235,7 +313,7 @@ void JingleButton::paintEvent(QPaintEvent *)
     captionFont.setBold(m_appearance.bold);
     // Keep the caption clear of the corner labels, with room for two lines.
     const double cornerLine = QFontMetricsF(smallFont).height();
-    const QRectF textBox = box.adjusted(8, cornerLine + 2, -8, -(cornerLine + 2));
+    const QRectF textBox = box.adjusted(8, cornerLine + 2, -8 - stripWidth, -(cornerLine + 2));
     const double maxPixels = std::max(9.0, m_appearance.maxPointSize * logicalDpiY() / 72.0);
     captionFont.setPixelSize(static_cast<int>(
         std::clamp(std::min(textBox.height() / 2.5, box.width() / 8.5), 9.0, maxPixels)));
@@ -270,6 +348,23 @@ void JingleButton::paintEvent(QPaintEvent *)
 
 void JingleButton::mousePressEvent(QMouseEvent *event)
 {
+    if (hasSlider() && sliderStrip().contains(event->position())) {
+        // Right-click locks or unlocks the slider; a locked one lets the press through
+        // to the button, so that it still plays.
+        if (event->button() == Qt::RightButton) {
+            m_sliderLocked = !m_sliderLocked;
+            update();
+            return;
+        }
+        if (event->button() == Qt::LeftButton && !m_sliderLocked && sliderTrack().contains(event->position())
+            && !(event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier))) {
+            m_sliding = true;
+            setGainFromPosition(event->position().y());
+            return;
+        }
+        if (event->button() == Qt::LeftButton && !m_sliderLocked)
+            return; // the padlock itself does nothing on a left click
+    }
     if (event->button() == Qt::LeftButton) {
         // A plain press plays at once. With Shift or Ctrl the button is picked up
         // instead, to be moved (Shift) or copied (Ctrl) by dragging it.
@@ -288,6 +383,10 @@ void JingleButton::mousePressEvent(QMouseEvent *event)
 
 void JingleButton::mouseMoveEvent(QMouseEvent *event)
 {
+    if (m_sliding) {
+        setGainFromPosition(event->position().y());
+        return;
+    }
     if (!m_dragCandidate || !(event->buttons() & Qt::LeftButton))
         return;
     if ((event->position().toPoint() - m_dragStart).manhattanLength() < QApplication::startDragDistance())
@@ -305,6 +404,10 @@ void JingleButton::mouseMoveEvent(QMouseEvent *event)
 
 void JingleButton::mouseReleaseEvent(QMouseEvent *event)
 {
+    if (event->button() == Qt::LeftButton && m_sliding) {
+        m_sliding = false;
+        return;
+    }
     if (event->button() == Qt::LeftButton)
         m_dragCandidate = false;
     if (event->button() == Qt::LeftButton && m_down) {
@@ -312,6 +415,19 @@ void JingleButton::mouseReleaseEvent(QMouseEvent *event)
         update();
         emit released(m_slot);
     }
+}
+
+void JingleButton::wheelEvent(QWheelEvent *event)
+{
+    if (!hasSlider() || m_sliderLocked || !sliderStrip().contains(event->position())) {
+        event->ignore(); // a locked slider ignores the wheel
+        return;
+    }
+    const int notches = event->angleDelta().y() / 120;
+    if (notches == 0)
+        return;
+    emit gainEdited(m_slot, std::clamp(m_view.gainDb + notches * 0.5, kSliderMinDb, kSliderMaxDb));
+    event->accept();
 }
 
 void JingleButton::keyPressEvent(QKeyEvent *event)

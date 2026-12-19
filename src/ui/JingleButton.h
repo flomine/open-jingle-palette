@@ -33,6 +33,8 @@ public:
         bool loop = false;
         bool customGain = false;
         bool effects = false;
+        double gainDb = 0.0;     // volume of the button, shown by its slider
+        bool normalized = false; // loudness normalisation is on
         QString modeBadge;      // short text for a per-button play mode
         bool noStop = false;
         bool warning = false;   // close to the end
@@ -51,11 +53,12 @@ public:
         bool showNumbers = true;
         bool showLengths = true;
         bool volumeInPercent = false; // per-button volume shown in % instead of dB
+        bool volumeSlider = true;     // a (lockable) volume slider along the right edge
         bool operator==(const Appearance &o) const
         {
             return fontFamily == o.fontFamily && bold == o.bold && maxPointSize == o.maxPointSize
                    && showNumbers == o.showNumbers && showLengths == o.showLengths
-                   && volumeInPercent == o.volumeInPercent;
+                   && volumeInPercent == o.volumeInPercent && volumeSlider == o.volumeSlider;
         }
     };
     void setAppearance(const Appearance &appearance);
@@ -70,20 +73,40 @@ signals:
     void filesDropped(int slot, const QStringList &files);
     // Another button was dropped here: move it (swapping with this one) or copy it.
     void buttonDropped(int fromSlot, int toSlot, bool copy);
+    // The volume slider was moved to this value, in dB.
+    void gainEdited(int slot, double db);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
+    void wheelEvent(QWheelEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
     void dragEnterEvent(QDragEnterEvent *event) override;
     void dragLeaveEvent(QDragLeaveEvent *event) override;
     void dropEvent(QDropEvent *event) override;
 
+public:
+    // Range of the volume slider, in dB.
+    static constexpr double kSliderMinDb = -30.0;
+    static constexpr double kSliderMaxDb = 10.0;
+    bool sliderLocked() const { return m_sliderLocked; }
+
 private:
+    bool hasSlider() const { return m_appearance.volumeSlider && m_view.state != Player::SlotState::Empty; }
+    QRectF buttonBox() const { return QRectF(rect()).adjusted(2.5, 2.5, -2.5, -2.5); }
+    // The strip on the right edge: a padlock on top, the slider track under it.
+    QRectF sliderStrip() const;
+    QRectF sliderTrack() const;
+    void setGainFromPosition(double y);
+    void paintSlider(QPainter &painter, bool lightFill);
+
     const int m_slot;
+    // The slider ignores the mouse and the wheel until unlocked (right-click on it).
+    bool m_sliderLocked = true;
+    bool m_sliding = false;
     QString m_numberText;
     View m_view;
     Appearance m_appearance;

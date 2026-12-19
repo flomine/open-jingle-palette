@@ -3,6 +3,7 @@
 
 #include "EffectsDialog.h"
 
+#include <QComboBox>
 #include <QDialogButtonBox>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -60,6 +61,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(buildVolume());
     layout->addWidget(buildEqualizer());
+    layout->addWidget(buildPanAndFades());
     layout->addWidget(buildReverb());
     layout->addWidget(buildSpeed());
 
@@ -160,6 +162,9 @@ QSlider *EffectsDialog::addValueRow(QGridLayout *grid, int row, const QString &l
     grid->addWidget(slider, row, 1);
     grid->addWidget(text, row, 2);
     connect(slider, &QSlider::valueChanged, this, [this, value, steps](int v) {
+        // Loading values must not round what is stored.
+        if (m_loading)
+            return;
         *value = static_cast<double>(v) / steps;
         changed();
     });
@@ -194,6 +199,38 @@ QWidget *EffectsDialog::buildSpeed()
     return group;
 }
 
+QWidget *EffectsDialog::buildPanAndFades()
+{
+    auto *group = new QGroupBox(tr("Pan and fades"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    addValueRow(grid, 0, tr("Pan:"), &m_jingle.effects.pan, -100.0, 100.0, 1,
+                [](double v) {
+                    if (std::lround(v) == 0)
+                        return tr("Centre");
+                    return v < 0 ? tr("Left %1 %").arg(std::lround(-v)) : tr("Right %1 %").arg(std::lround(v));
+                })
+        ->setToolTip(tr("Moves the sound to the left or to the right"));
+    auto seconds = [](double v) { return tr("%1 s").arg(v, 0, 'f', 1); };
+    addValueRow(grid, 1, tr("Fade in:"), &m_jingle.effects.fadeIn, 0.0, Effects::kMaxFadeSeconds, 10, seconds)
+        ->setToolTip(tr("The sound rises from silence when it starts"));
+    addValueRow(grid, 2, tr("Fade out:"), &m_jingle.effects.fadeOut, 0.0, Effects::kMaxFadeSeconds, 10, seconds)
+        ->setToolTip(tr("The sound falls to silence before its end"));
+    m_curve = new QComboBox(group);
+    m_curve->addItem(tr("Linear"), static_cast<int>(FadeCurve::Linear));
+    m_curve->addItem(tr("Logarithmic"), static_cast<int>(FadeCurve::Logarithmic));
+    m_curve->addItem(tr("S-curve"), static_cast<int>(FadeCurve::SCurve));
+    connect(m_curve, &QComboBox::currentIndexChanged, this, [this](int) {
+        if (m_loading)
+            return;
+        m_jingle.effects.fadeCurve = static_cast<FadeCurve>(m_curve->currentData().toInt());
+        changed();
+    });
+    grid->addWidget(new QLabel(tr("Curve:")), 3, 0);
+    grid->addWidget(m_curve, 3, 1, 1, 2);
+    return group;
+}
+
 QWidget *EffectsDialog::buildReverb()
 {
     auto *group = new QGroupBox(tr("Reverb"), this);
@@ -217,6 +254,7 @@ void EffectsDialog::loadValues()
         m_bands[band]->setValue(static_cast<int>(std::lround(m_jingle.effects.eq[band] * kSteps)));
     for (const ValueRow &row : m_rows)
         row.slider->setValue(static_cast<int>(std::lround(*row.value * row.steps)));
+    m_curve->setCurrentIndex(std::max(0, m_curve->findData(static_cast<int>(m_jingle.effects.fadeCurve))));
     m_loading = false;
     changed();
 }

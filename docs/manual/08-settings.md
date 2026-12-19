@@ -16,6 +16,8 @@ Click **Settings** at the bottom right.
   slider does not affect it, so turning down the studio speakers never changes what is
   sent. **Auxiliary level** sets its own level.
 - **Auto mix fade**: how long auto mix takes to fade out the other sounds.
+- **Normalisation target**: the loudness, in LUFS, that normalised buttons are brought to
+  (−23 by default).
 
 ## Display
 
@@ -43,4 +45,5 @@ Click **Settings** at the bottom right.
   corners.
 - **Show the volume of each button in % instead of dB**: the volume slider and the badge
   use percent of the original level (100 % is 0 dB). Files are not affected.
+- **Show a volume slider on each button**: the lockable slider along the right edge.
 - **Hot jingles**: none, one row (6 buttons) or two rows (12 buttons).

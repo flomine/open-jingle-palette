@@ -109,19 +109,20 @@ Un spectacle devient un projet autonome, qu'on peut déplacer sur un autre ordin
 
 Un contrôle précis du début et de la fin de chaque son.
 
-- [ ] **Éditeur de forme d'onde** pour chaque bouton, avec zoom et curseur de lecture
-- [ ] **Découpe :** points d'entrée et de sortie (couper le début et/ou la fin)
-- [ ] **Décalage (offset) :** démarrer un peu après le point d'entrée, réglé séparément de
+- [x] **Éditeur de forme d'onde** pour chaque bouton, avec zoom et curseur de lecture
+- [x] **Découpe :** points d'entrée et de sortie (couper le début et/ou la fin)
+- [x] **Décalage (offset) :** démarrer un peu après le point d'entrée, réglé séparément de
       la découpe pour que les boucles utilisent toujours la zone découpée
-- [ ] **Fondu d'entrée et de sortie** par bouton, avec choix de la courbe (linéaire,
+- [x] **Fondu d'entrée et de sortie** par bouton, avec choix de la courbe (linéaire,
       logarithmique, en S)
-- [ ] **Curseur de volume sur chaque bouton**, verrouillé par défaut ; le clic droit le
+- [x] **Curseur de volume sur chaque bouton**, verrouillé par défaut ; le clic droit le
       verrouille ou le déverrouille, et un cadenas indique son état ; verrouillé, il
       ignore la souris et la molette
-- [ ] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour
+- [x] **Normalisation du volume** (EBU R128) par bouton ou pour toute une palette, pour
       que tous les sons partent au même niveau
-- [ ] Panoramique (gauche / droite)
-- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.7)
+- [x] Panoramique (gauche / droite)
+- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.7 ; d'ici là, l'éditeur
+      joue sur la sortie principale)
 
 ---
 

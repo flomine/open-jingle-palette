@@ -123,6 +123,10 @@ void writeDemoLibrary()
     b[7] = jingle("Opening music", "Musique d'ouverture", 95, 440);
     b[7].color = QStringLiteral("#2e7d32");
     b[7].startSeconds = 2.5;
+    b[7].endSeconds = 82.0;
+    b[7].offsetSeconds = 1.5;
+    b[7].effects.fadeIn = 4.0;
+    b[7].effects.fadeOut = 6.0;
     b[8] = jingle("Clock chime", "Carillon", 8, 523);
     b[9] = jingle("Car passing", "Voiture qui passe", 7, 180);
     b[10] = jingle("Birds", "Oiseaux", 45, 1200);
@@ -409,6 +413,32 @@ int main(int argc, char *argv[])
         });
         emit button(13)->contextMenuRequested(13, button(13)->mapToGlobal(button(13)->rect().center()));
         wait(2000);
+    }
+
+    // --- Waveform editor -------------------------------------------------------------
+    {
+        QTimer::singleShot(700, [&] {
+            QMenu *menu = activeMenu();
+            QAction *waveform = menu ? findAction(menu, tr("ojp::MainWindow", "Waveform…")) : nullptr;
+            if (!waveform) {
+                std::fprintf(stderr, "waveform action not found\n");
+                if (menu)
+                    menu->close();
+                return;
+            }
+            // The sound is analysed in the background: give it time to be drawn.
+            QTimer::singleShot(2500, [] {
+                if (QWidget *dialog = QApplication::activeModalWidget()) {
+                    save(dialog->grab().toImage(), QStringLiteral("waveform"));
+                    if (auto *d = qobject_cast<QDialog *>(dialog))
+                        d->reject();
+                }
+            });
+            waveform->trigger();
+            menu->close();
+        });
+        emit button(7)->contextMenuRequested(7, button(7)->mapToGlobal(button(7)->rect().center()));
+        wait(4000);
     }
 
     // --- Play mode submenu ------------------------------------------------------------

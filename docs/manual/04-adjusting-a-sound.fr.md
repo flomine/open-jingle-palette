@@ -15,6 +15,14 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
 - **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
   à zéro.
+- **Panoramique et fondus** :
+  - *Panoramique* déplace le son vers la gauche ou vers la droite (0 est le centre et
+    laisse le son tel quel) ;
+  - *Fondu d'entrée* fait monter le son depuis le silence quand il démarre, et *Fondu de
+    sortie* le fait descendre jusqu'au silence avant sa fin, de 0 à 30 secondes. Un son en
+    boucle ne fait son fondu d'entrée que la première fois et jamais de fondu de sortie ;
+  - *Courbe* est la forme des fondus : *Linéaire*, *Logarithmique* (rapide au début puis
+    lente, proche de l'oreille) ou *Courbe en S* (lente aux deux bouts).
 - **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
 - **Vitesse** :
@@ -35,6 +43,27 @@ travaille en pourcentage du niveau d'origine : 100 % vaut 0 dB, 50 % environ −
 
 Les boutons avec un volume propre affichent **dB** (ou **%**), ceux avec des effets **FX**.
 
+## L'éditeur de forme d'onde
+
+![La fenêtre de forme d'onde](images/fr/waveform.png)
+
+**Forme d'onde…** dans le menu du bouton montre la forme du son et permet de tout régler à
+l'œil plutôt qu'en saisissant des secondes :
+
+- les repères de **début** (vert) et de **fin** (rouge) coupent le début et la fin : ce qui
+  est en dehors est assombri. Mettre la fin tout au bout du fichier signifie « jouer
+  jusqu'à la fin » ;
+- le repère de **décalage** (jaune, moitié basse) règle le retard de la première lecture ;
+- les repères de **fondu d'entrée** et de **fondu de sortie** (bleu, moitié haute) règlent
+  les fondus, et la courbe choisie dans *Volume et effets…* est dessinée sur la forme
+  d'onde ;
+- la **molette** zoome autour du pointeur, **Maj + molette** fait défiler, et les boutons
+  sous la forme d'onde zooment, affichent tout le son ou seulement la partie jouée.
+
+*Lecture / Arrêt* joue le bouton sur la sortie principale ; chaque changement s'entend
+tout de suite, et un curseur blanc suit la lecture. *Annuler* remet les valeurs
+précédentes. La forme d'onde n'est disponible que pour les fichiers locaux.
+
 ## Point de départ
 
 **Point de départ…** saute le début du son : un silence, un décompte, une longue
@@ -51,6 +80,39 @@ indésirable. Indiquez le nombre de secondes, comptées depuis le début du fich
 jusqu'au bout). Pendant la lecture, le menu propose aussi **Arrêter ici**, qui reprend la
 position actuelle. Le changement s'applique au prochain démarrage du son. Les boucles
 reviennent aussi au départ quand elles atteignent le point de fin.
+
+## Décalage
+
+**Décalage…** fait démarrer le son un peu plus tard que son point de départ, la première
+fois seulement. Il est séparé du point de départ pour que les boucles gardent toute la
+région découpée : la première lecture commence après le décalage, puis chaque boucle
+revient au point de départ. Par exemple, avec un point de départ de 2 s et un décalage de
+1 s, le son commence à 3 s et les boucles reviennent à 2 s.
+
+## Le curseur de volume
+
+Chaque bouton porte un fin curseur de volume sur son bord droit, avec un cadenas au-dessus.
+Il est d'abord **verrouillé**, pour qu'un contact ou un coup de molette malheureux ne
+change jamais un niveau pendant une émission : un clic sur un curseur verrouillé joue
+simplement le bouton. **Clic droit sur le curseur** pour le déverrouiller (le cadenas
+s'ouvre et la poignée s'allume), puis faites-le glisser ou utilisez la molette dessus
+(un demi-décibel par cran) ; le trait marque 0 dB, le niveau d'origine. Un nouveau clic
+droit le reverrouille. Il règle le même volume que *Volume et effets…*. On peut le
+masquer dans les réglages.
+
+## Normaliser le niveau
+
+Les sons viennent de partout et ont rarement le même niveau sonore. **Normaliser le
+niveau** (dans le menu du bouton) amène le son à une cible commune, mesurée comme le font
+les diffuseurs (EBU R128, en LUFS), en plus du volume propre au bouton. La première fois,
+le programme mesure le fichier en arrière-plan (la barre d'état indique l'avancement) et
+garde le résultat dans la bibliothèque : les lectures suivantes sont immédiates. Le bouton
+affiche **LU** tant qu'il est normalisé.
+
+Pour le faire sur toute une palette d'un coup, utilisez **Normaliser la palette** dans
+l'onglet *Palettes* ; un nouveau clic désactive la normalisation. La cible se règle dans
+les réglages (−23 LUFS par défaut, la norme européenne de diffusion). Un fichier muet, ou
+illisible, reste inchangé.
 
 ## Boucle
 

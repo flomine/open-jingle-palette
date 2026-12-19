@@ -54,6 +54,10 @@ public:
     // next start.
     void setStart(double seconds);
     double start() const { return m_start.load(); }
+    // Seconds after the start position where the first playback begins; loops
+    // still go back to the start position. Applied like setStart().
+    void setOffset(double seconds);
+    double offset() const { return m_offset.load(); }
     // Position, in seconds, where playback stops (or loops). 0, or a value
     // not after the start, means the end of the file. Ignored for streams.
     // Applied like setStart().
@@ -118,6 +122,8 @@ private:
     std::atomic<bool> m_needsRewind{false};
     std::atomic<double> m_duration{0.0};
     std::atomic<double> m_start{0.0};
+    std::atomic<double> m_offset{0.0};
+    std::atomic<double> m_appliedOffset{0.0}; // offset of the first playback in the ring buffer
     std::atomic<double> m_appliedStart{0.0}; // start of the audio in the ring buffer
     std::atomic<double> m_end{0.0};
     std::atomic<double> m_appliedEnd{0.0}; // end position of the audio in the ring buffer
@@ -152,6 +158,12 @@ private:
     bool m_gainInitialised = false;
     float m_fadeLevel = 1.0f;
     float m_fadeStep = 0.0f;
+    // Pan and fades of the effects being applied.
+    float m_panLeft = 1.0f;
+    float m_panRight = 1.0f;
+    double m_fadeInSeconds = 0.0;
+    double m_fadeOutSeconds = 0.0;
+    FadeCurve m_fadeCurve = FadeCurve::Linear;
 
     mutable std::mutex m_errorMutex;
     std::string m_error;

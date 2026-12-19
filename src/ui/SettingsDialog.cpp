@@ -75,6 +75,16 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_fade->setValue(settings.fadeMilliseconds());
     m_fade->setToolTip(tr("Fade-out time used by automatic mixing."));
     audioForm->addRow(tr("Auto mix fade:"), m_fade);
+
+    m_normalizeTarget = new QDoubleSpinBox(audio);
+    m_normalizeTarget->setRange(-40.0, -5.0);
+    m_normalizeTarget->setSingleStep(1.0);
+    m_normalizeTarget->setDecimals(1);
+    m_normalizeTarget->setSuffix(tr(" LUFS"));
+    m_normalizeTarget->setValue(settings.normalizeTarget());
+    m_normalizeTarget->setToolTip(tr("Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 "
+                                     "broadcast standard."));
+    audioForm->addRow(tr("Normalisation target:"), m_normalizeTarget);
     layout->addWidget(audio);
 
     // Display
@@ -169,6 +179,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_volumePercent->setChecked(appearance.volumeInPercent);
     m_volumePercent->setToolTip(tr("100 % is the original level of the file (0 dB)."));
     buttonForm->addRow(QString(), m_volumePercent);
+    m_volumeSlider = new QCheckBox(tr("Show a volume slider on each button"), buttonGroup);
+    m_volumeSlider->setChecked(appearance.volumeSlider);
+    m_volumeSlider->setToolTip(tr("The slider is locked at first: right-click it to unlock it, and again to lock it."));
+    buttonForm->addRow(QString(), m_volumeSlider);
     m_hotRows = new QComboBox(buttonGroup);
     m_hotRows->addItem(tr("None"), 0);
     m_hotRows->addItem(tr("One row (6 buttons)"), 1);
@@ -197,6 +211,7 @@ void SettingsDialog::apply()
     m_settings.setAuxDevice(m_auxDevice->currentData().toString());
     m_settings.setAuxLevel(m_auxLevel->value());
     m_settings.setFadeMilliseconds(m_fade->value());
+    m_settings.setNormalizeTarget(m_normalizeTarget->value());
     m_settings.setRemainingWarning(m_warning->value());
     m_settings.setWarningColor(m_color);
     m_settings.setTimeFormat(m_timeFormat->text());
@@ -210,6 +225,7 @@ void SettingsDialog::apply()
     appearance.showNumbers = m_showNumbers->isChecked();
     appearance.showLengths = m_showLengths->isChecked();
     appearance.volumeInPercent = m_volumePercent->isChecked();
+    appearance.volumeSlider = m_volumeSlider->isChecked();
     m_settings.setButtonAppearance(appearance);
     m_settings.setHotRows(m_hotRows->currentData().toInt());
     const QString language = m_language->currentData().toString();

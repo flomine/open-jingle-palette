@@ -155,6 +155,14 @@ void Voice::setStart(double seconds)
     refillIfStopped();
 }
 
+void Voice::setOffset(double seconds)
+{
+    seconds = std::max(0.0, seconds);
+    if (m_offset.exchange(seconds) == seconds)
+        return;
+    refillIfStopped();
+}
+
 void Voice::setEnd(double seconds)
 {
     seconds = std::max(0.0, seconds);
@@ -188,12 +196,14 @@ double Voice::end() const
 double Voice::position() const
 {
     const double start = m_appliedStart.load();
+    // The first playback starts after the offset; loops come back to the start.
+    const double first = start + m_appliedOffset.load();
     // Played time converted back to a position in the file.
-    double seconds = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
+    const double played = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
     const double total = effectiveEnd(start, m_appliedEnd.load());
-    if (total > start && m_loop.load())
-        seconds = std::fmod(seconds, total - start);
-    seconds += start;
+    double seconds = first + played;
+    if (total > start && m_loop.load() && played >= total - first)
+        seconds = start + std::fmod(played - (total - first), total - start);
     if (total > 0.0)
         seconds = std::min(seconds, total);
     return seconds;
@@ -235,6 +245,13 @@ void Voice::render(float *mix, unsigned frames)
         m_effectsMutex.unlock();
         m_equalizer.configure(effects.eq, m_sampleRate);
         m_reverb.configure(effects.reverbMix / 100.0, effects.reverbRoom / 100.0, effects.reverbDamping / 100.0);
+        // Pan works like a balance control: the side away from the pan is lowered.
+        const float pan = static_cast<float>(std::clamp(effects.pan / 100.0, -1.0, 1.0));
+        m_panLeft = pan > 0.0f ? 1.0f - pan : 1.0f;
+        m_panRight = pan < 0.0f ? 1.0f + pan : 1.0f;
+        m_fadeInSeconds = effects.fadeIn;
+        m_fadeOutSeconds = effects.fadeOut;
+        m_fadeCurve = effects.fadeCurve;
         m_appliedEffectsVersion = effectsVersion;
     }
     if (m_consumed.load() == 0) {
@@ -249,6 +266,23 @@ void Voice::render(float *mix, unsigned frames)
         m_gainInitialised = true;
     }
     const float rampStep = 1.0f / static_cast<float>(kGainRampSeconds * m_sampleRate);
+
+    // Fades follow the frames played since the sound (re)started.
+    uint64_t played = m_consumed.load();
+    const double fadeInFrames = m_fadeInSeconds * m_sampleRate;
+    double fadeOutFrames = 0.0;
+    double fadeOutFrom = -1.0;
+    double playableFrames = 0.0;
+    if (m_fadeOutSeconds > 0.0 && !m_isStream && !m_loop.load()) {
+        const double start = m_appliedStart.load();
+        const double total = effectiveEnd(start, m_appliedEnd.load());
+        const double first = start + m_appliedOffset.load();
+        if (total > first) {
+            playableFrames = (total - first) / m_speed.load() * m_sampleRate;
+            fadeOutFrames = std::min(m_fadeOutSeconds * m_sampleRate, playableFrames);
+            fadeOutFrom = playableFrames - fadeOutFrames;
+        }
+    }
 
     float buffer[kChunkFrames * Decoder::kChannels];
     unsigned done = 0;
@@ -269,15 +303,21 @@ void Voice::render(float *mix, unsigned frames)
                 m_currentGain = std::max(target, m_currentGain - rampStep);
             if (m_fadeStep > 0.0f)
                 m_fadeLevel = std::max(0.0f, m_fadeLevel - m_fadeStep);
-            const float g = m_currentGain * m_fadeLevel;
-            const float l = buffer[i * 2] * g;
-            const float r = buffer[i * 2 + 1] * g;
+            float g = m_currentGain * m_fadeLevel;
+            const double index = static_cast<double>(played + i);
+            if (index < fadeInFrames)
+                g *= fadeGain(m_fadeCurve, static_cast<float>(index / fadeInFrames));
+            if (fadeOutFrom >= 0.0 && index >= fadeOutFrom)
+                g *= fadeGain(m_fadeCurve, static_cast<float>((playableFrames - index) / fadeOutFrames));
+            const float l = buffer[i * 2] * g * m_panLeft;
+            const float r = buffer[i * 2 + 1] * g * m_panRight;
             mix[(done + i) * 2] += l;
             mix[(done + i) * 2 + 1] += r;
             peakL = std::max(peakL, std::fabs(l));
             peakR = std::max(peakR, std::fabs(r));
         }
         done += static_cast<unsigned>(got);
+        played += got;
         m_consumed.fetch_add(got);
         if (m_fadeStep > 0.0f && m_fadeLevel <= 0.0f) {
             faded = true;
@@ -431,10 +471,15 @@ void Voice::decodeLoop()
             m_appliedEnd.store(end);
             const double stopAt = effectiveEnd(start, end);
             const bool cut = !m_isStream && end > start && stopAt == end;
+            // The offset only delays the first playback; it must leave some sound to play.
+            const double offset = m_isStream ? 0.0
+                                             : std::clamp(m_offset.load(), 0.0, std::max(0.0, stopAt - start - 0.05));
+            m_appliedOffset.store(offset);
+            const double first = start + offset;
             segmentFrames = cut ? std::lround((end - start) * m_sampleRate) : -1;
-            framesLeft = segmentFrames;
-            if (!atStart || start > 0.0) {
-                bool ok = !m_isStream && m_decoder->seek(start);
+            framesLeft = cut ? std::lround((end - first) * m_sampleRate) : -1;
+            if (!atStart || first > 0.0) {
+                bool ok = !m_isStream && m_decoder->seek(first);
                 if (!ok) {
                     // Live streams are reconnected to get the current audio.
                     ok = m_decoder->open(m_source, m_sampleRate, &error);

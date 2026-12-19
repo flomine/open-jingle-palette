@@ -43,7 +43,12 @@ la [feuille de route](ROADMAP.fr.md).
   arrêter, nouvel appui pour relancer, ou lecture tant que maintenu
 - **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
   nouveau dessus ou quand le mixage auto lance un autre jingle
-- Boucle, point de départ et point de fin pour chaque bouton ; pause et reprise
+- Boucle, point de départ, point de fin et décalage pour chaque bouton ; pause et reprise
+- Éditeur de forme d'onde : zoom, curseur de lecture, et repères de début, fin, décalage et fondus à faire glisser
+- Curseur de volume sur chaque bouton, verrouillé par défaut (clic droit pour le
+  déverrouiller) pour ne pas être déplacé par accident
+- Normalisation du niveau sonore (EBU R128) par bouton ou pour toute une palette, mesurée
+  en arrière-plan
 - Les sons continuent de jouer quand on affiche une autre palette
 
 ## Effets
@@ -53,6 +58,8 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Volume
 - Égaliseur graphique 7 bandes (63 Hz à 16 kHz, ±12 dB)
 - Réverbération (dosage, taille de la pièce, amortissement)
+- Panoramique (gauche / droite)
+- Fondu d'entrée et de sortie pour chaque bouton (jusqu'à 30 s), de forme linéaire, logarithmique ou en S
 - Changements de tempo, de hauteur et de vitesse de lecture ; les comptes à rebours
   indiquent le temps réel restant
 

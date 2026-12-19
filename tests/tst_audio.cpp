@@ -2,6 +2,7 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "audio/Analyzer.h"
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
 #include "audio/Equalizer.h"
@@ -42,6 +43,19 @@ struct Driver {
         return peak;
     }
 
+    // Processes `seconds` of audio and returns what was played, as interleaved left/right samples.
+    std::vector<float> collect(double seconds)
+    {
+        std::vector<float> out;
+        const int blocks = static_cast<int>(seconds * kRate / 480);
+        for (int i = 0; i < blocks; ++i) {
+            engine.process(buffer.data(), 480);
+            out.insert(out.end(), buffer.begin(), buffer.end());
+            std::this_thread::sleep_for(std::chrono::microseconds(300));
+        }
+        return out;
+    }
+
     // Waits until a condition is met, processing audio meanwhile.
     template<typename F>
     bool runUntil(F condition, double timeoutSeconds = 5.0)
@@ -56,6 +70,17 @@ struct Driver {
         return condition();
     }
 };
+
+// Highest level of one channel (0 left, 1 right) between two times, in seconds.
+float peakBetween(const std::vector<float> &samples, int channel, double from, double to)
+{
+    float peak = 0.0f;
+    const size_t first = static_cast<size_t>(from * kRate);
+    const size_t last = std::min(samples.size() / 2, static_cast<size_t>(to * kRate));
+    for (size_t i = first; i < last; ++i)
+        peak = std::max(peak, std::fabs(samples[i * 2 + static_cast<size_t>(channel)]));
+    return peak;
+}
 
 } // namespace
 
@@ -266,6 +291,141 @@ private slots:
         QVERIFY(voice->isPlaying());
         QVERIFY2(voice->position() >= 0.2 && voice->position() <= 0.5,
                  qPrintable(QString::number(voice->position())));
+    }
+
+    // Starts a voice and returns what it plays during `seconds`, once it is running.
+    std::vector<float> playAndCollect(Driver &d, const std::shared_ptr<Voice> &voice, double seconds)
+    {
+        d.engine.addVoice(voice);
+        if (!d.runUntil([&] { return voice->isLoaded(); }))
+            return {};
+        d.run(0.05);
+        voice->play();
+        if (!d.runUntil([&] { return voice->isPlaying(); }))
+            return {};
+        return d.collect(seconds);
+    }
+
+    void panMovesTheSound()
+    {
+        for (const double pan : {100.0, -100.0, 0.0}) {
+            Driver d;
+            auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+            Effects fx;
+            fx.pan = pan;
+            voice->setEffects(fx);
+            const auto samples = playAndCollect(d, voice, 0.4);
+            QVERIFY(!samples.empty());
+            const float left = peakBetween(samples, 0, 0.1, 0.4);
+            const float right = peakBetween(samples, 1, 0.1, 0.4);
+            if (pan > 0) {
+                QVERIFY(left < 0.01f);
+                QVERIFY(right > 0.3f);
+            } else if (pan < 0) {
+                QVERIFY(right < 0.01f);
+                QVERIFY(left > 0.3f);
+            } else {
+                QVERIFY(left > 0.3f && right > 0.3f);
+            }
+        }
+    }
+
+    void fadeInAndOut()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        Effects fx;
+        fx.fadeIn = 0.4;
+        fx.fadeOut = 0.4;
+        voice->setEffects(fx);
+        const auto samples = playAndCollect(d, voice, 1.1);
+        QVERIFY(samples.size() >= static_cast<size_t>(kRate * 2));
+        // Rises from silence, plays at full level in the middle, falls to silence.
+        QVERIFY(peakBetween(samples, 0, 0.0, 0.05) < 0.1f);
+        QVERIFY(peakBetween(samples, 0, 0.45, 0.55) > 0.4f);
+        QVERIFY(peakBetween(samples, 0, 0.95, 1.0) < 0.1f);
+        // The middle of a linear fade is about half the level.
+        const float half = peakBetween(samples, 0, 0.19, 0.21);
+        QVERIFY2(half > 0.15f && half < 0.35f, qPrintable(QString::number(half)));
+    }
+
+    void fadeCurves()
+    {
+        QCOMPARE(fadeGain(FadeCurve::Linear, 0.0f), 0.0f);
+        QCOMPARE(fadeGain(FadeCurve::Linear, 1.0f), 1.0f);
+        QVERIFY(qAbs(fadeGain(FadeCurve::Linear, 0.5f) - 0.5f) < 1e-6f);
+        // The logarithmic curve rises faster at first, the S-curve is slow at both ends.
+        QVERIFY(fadeGain(FadeCurve::Logarithmic, 0.2f) > 0.2f);
+        QVERIFY(qAbs(fadeGain(FadeCurve::Logarithmic, 1.0f) - 1.0f) < 1e-6f);
+        QVERIFY(fadeGain(FadeCurve::SCurve, 0.2f) < 0.2f);
+        QVERIFY(qAbs(fadeGain(FadeCurve::SCurve, 0.5f) - 0.5f) < 1e-6f);
+        QCOMPARE(fadeGain(FadeCurve::SCurve, 2.0f), 1.0f);
+    }
+
+    void offsetDelaysTheFirstPlayback()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setOffset(0.6);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        d.run(0.05);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.05);
+        QVERIFY2(voice->position() >= 0.6, qPrintable(QString::number(voice->position())));
+        // Only 0.4 s are left to play.
+        QVERIFY(d.runUntil([&] { return !voice->isActive(); }, 0.8));
+        QVERIFY(voice->takeEnded());
+
+        // A loop goes back to the start position, not to the offset.
+        voice->setStart(0.1);
+        voice->setEnd(0.8);
+        voice->setOffset(0.3);
+        voice->setLoop(true);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.05);
+        QVERIFY(voice->position() >= 0.4);
+        d.run(0.7);
+        QVERIFY(voice->isPlaying());
+        QVERIFY2(voice->position() >= 0.1 && voice->position() <= 0.8, qPrintable(QString::number(voice->position())));
+    }
+
+    void analyzerMeasuresLoudnessAndWaveform()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString quiet = dir.filePath(QStringLiteral("quiet.wav"));
+        const QString loud = dir.filePath(QStringLiteral("loud.wav"));
+        QVERIFY(ojp::test::writeSineWav(quiet, 5.0, 997.0, 48000, 0.0708)); // about -23 dBFS
+        QVERIFY(ojp::test::writeSineWav(loud, 5.0, 997.0, 48000, 0.1416));
+
+        const Analysis a = analyzeFile(quiet.toStdString());
+        QVERIFY2(a.ok, a.error.c_str());
+        QVERIFY(std::fabs(a.loudness - (-23.0)) < 0.3);
+        QVERIFY(std::fabs(a.duration - 5.0) < 0.05);
+        QVERIFY(std::fabs(a.samplePeak - 0.0708f) < 0.002f);
+        const double expectedBuckets = 5.0 * 48000 / a.bucketFrames;
+        QVERIFY(std::fabs(static_cast<double>(a.maximum.size()) - expectedBuckets) < 3.0);
+        QCOMPARE(a.minimum.size(), a.maximum.size());
+        QVERIFY(a.maximum[100] > 0.06f && a.minimum[100] < -0.06f);
+
+        // Twice the amplitude is 6.02 LU louder.
+        const Analysis b = analyzeFile(loud.toStdString());
+        QVERIFY(b.ok);
+        QVERIFY(std::fabs((b.loudness - a.loudness) - 6.02) < 0.05);
+
+        // Silence is below the absolute gate; a missing file fails cleanly.
+        QVERIFY(measureLoudness(std::vector<float>(48000 * 2, 0.0f), 48000) <= Analysis::kSilence);
+        QVERIFY(!analyzeFile(dir.filePath(QStringLiteral("none.wav")).toStdString()).ok);
+
+        // A sound shorter than one gating block still has a loudness.
+        const QString tiny = dir.filePath(QStringLiteral("tiny.wav"));
+        QVERIFY(ojp::test::writeSineWav(tiny, 0.2, 997.0, 48000, 0.0708));
+        const Analysis c = analyzeFile(tiny.toStdString());
+        QVERIFY(c.ok);
+        QVERIFY(std::fabs(c.loudness - (-23.0)) < 1.0);
     }
 
     void gainAndMaster()

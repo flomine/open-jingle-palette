@@ -44,6 +44,8 @@ double Settings::auxLevel() const { return m_settings.value("audio/auxLevel", 0.
 void Settings::setAuxLevel(double db) { m_settings.setValue("audio/auxLevel", db); }
 int Settings::masterVolume() const { return m_settings.value("audio/masterVolume", 100).toInt(); }
 void Settings::setMasterVolume(int percent) { m_settings.setValue("audio/masterVolume", percent); }
+double Settings::normalizeTarget() const { return m_settings.value("audio/normalizeTarget", -23.0).toDouble(); }
+void Settings::setNormalizeTarget(double lufs) { m_settings.setValue("audio/normalizeTarget", lufs); }
 int Settings::fadeMilliseconds() const { return m_settings.value("audio/fadeMs", 1500).toInt(); }
 void Settings::setFadeMilliseconds(int ms) { m_settings.setValue("audio/fadeMs", ms); }
 
@@ -75,6 +77,7 @@ JingleButton::Appearance Settings::buttonAppearance() const
     a.showNumbers = m_settings.value("buttons/showNumbers", true).toBool();
     a.showLengths = m_settings.value("buttons/showLengths", true).toBool();
     a.volumeInPercent = m_settings.value("buttons/volumeInPercent", false).toBool();
+    a.volumeSlider = m_settings.value("buttons/volumeSlider", true).toBool();
     return a;
 }
 
@@ -86,6 +89,7 @@ void Settings::setButtonAppearance(const JingleButton::Appearance &a)
     m_settings.setValue("buttons/showNumbers", a.showNumbers);
     m_settings.setValue("buttons/showLengths", a.showLengths);
     m_settings.setValue("buttons/volumeInPercent", a.volumeInPercent);
+    m_settings.setValue("buttons/volumeSlider", a.volumeSlider);
 }
 
 int Settings::hotRows() const { return m_settings.value("buttons/hotRows", 1).toInt(); }

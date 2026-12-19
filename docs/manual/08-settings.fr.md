@@ -19,6 +19,8 @@ Cliquez sur **Réglages** en bas à droite.
   Le curseur **Volume** principal ne l'affecte pas : baisser les enceintes du studio ne
   change jamais ce qui est envoyé. **Niveau auxiliaire** règle son propre niveau.
 - **Fondu du mixage auto** : le temps que met le mixage auto pour baisser les autres sons.
+- **Cible de normalisation** : le niveau sonore, en LUFS, auquel sont amenés les boutons
+  normalisés (−23 par défaut).
 
 ## Affichage
 
@@ -46,4 +48,5 @@ Cliquez sur **Réglages** en bas à droite.
   petits textes dans les coins.
 - **Afficher le volume des boutons en % plutôt qu'en dB** : le curseur de volume et le badge
   utilisent le pourcentage du niveau d'origine (100 % vaut 0 dB). Les fichiers ne changent pas.
+- **Afficher un curseur de volume sur chaque bouton** : le curseur verrouillable du bord droit.
 - **Jingles permanents** : aucun, une rangée (6 boutons) ou deux rangées (12 boutons).
