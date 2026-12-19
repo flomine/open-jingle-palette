@@ -73,8 +73,8 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       d'un bouton à d'autres sans changer leurs sons
 - [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
       peut être modifié pendant que le bouton est à l'antenne ou que le mode spectacle
-      est actif (voir 1.6)
-- [ ] Annulation de ces opérations (voir 1.6)
+      est actif (voir 1.7)
+- [ ] Annulation de ces opérations (voir 1.7)
 
 ### Interface
 
@@ -125,7 +125,7 @@ Un contrôle précis du début et de la fin de chaque son.
       que tous les sons partent au même niveau
 - [x] Panoramique (gauche / droite)
 - [x] Interface en **italien, espagnol, allemand et grec**, en plus du français et de l'anglais
-- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.7 ; d'ici là, l'éditeur
+- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.8 ; d'ici là, l'éditeur
       joue sur la sortie principale)
 
 ---
@@ -145,6 +145,8 @@ Un seul appui lance toute une séquence de sons.
 - [x] Les boutons liés affichent un badge avec le nom du groupe
 - [x] Un groupe peut contenir des jingles permanents et des sons d'autres palettes du
       projet
+- [ ] **Atténuation automatique (ducking) :** pendant que ce son joue, d'autres sons choisis
+      sont baissés d'une valeur donnée puis remontent ensuite (une voix sur un fond musical)
 
 ### Diagnostic
 
@@ -167,7 +169,30 @@ Pour signaler et corriger plus facilement les problèmes.
 
 ---
 
-## 1.5 — Conduite son
+## 1.5 — Davantage d'effets
+
+Plus de façons de façonner le son de chaque bouton, pour la radio et le théâtre. Tous les
+effets sont propres à chaque bouton et utilisent la chaîne d'effets et la fenêtre d'effets
+existantes.
+
+- [ ] **Préréglages d'effets :** un clic pour « téléphone », « derrière une porte »,
+      « mégaphone », « cathédrale », « petite pièce » ; construits à partir de l'égaliseur
+      et de la réverbération existants, puis réglables
+- [ ] **Filtres passe-haut et passe-bas** avec une fréquence réglable (son étouffé de la
+      pièce voisine, voix de téléphone ou de talkie-walkie)
+- [ ] **Écho / retard :** durée, répétitions et mixage
+- [ ] **Compresseur / limiteur** pour égaliser le niveau des jingles parlés et des
+      ambiances
+- [ ] **Variation aléatoire :** une hauteur ou un volume légèrement différent à chaque
+      lecture, pour les sons répétés comme des pas, des applaudissements ou des portes
+- [ ] **Lecture à l'envers**
+- [ ] **Distorsion / bit crusher** (vieille radio, haut-parleur abîmé, voix de robot)
+- [ ] **Mono et largeur stéréo**, pour vérifier un mixage sur un système mono
+- [ ] **Boucle sans coupure :** fondu enchaîné entre la fin et le début d'un son en boucle
+
+---
+
+## 1.6 — Conduite son
 
 Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul bouton
 **GO**. C'est ainsi que se pilote habituellement le son au théâtre.
@@ -188,7 +213,7 @@ Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul 
 
 ---
 
-## 1.6 — Sécurité en représentation
+## 1.7 — Sécurité en représentation
 
 Rien ne doit mal tourner pendant une représentation.
 
@@ -210,7 +235,7 @@ Rien ne doit mal tourner pendant une représentation.
 
 ---
 
-## 1.7 — Écoute et sorties
+## 1.8 — Écoute et sorties
 
 - [ ] **Pré-écoute** au casque sur une seconde sortie, sans rien envoyer en salle
 - [ ] **Sorties multiples :** envoyer chaque bouton, groupe ou événement vers des sorties
@@ -223,7 +248,7 @@ Rien ne doit mal tourner pendant une représentation.
 
 ---
 
-## 1.8 — Pilotage à distance
+## 1.9 — Pilotage à distance
 
 Les sons peuvent être déclenchés loin de l'ordinateur : par le régisseur depuis les
 coulisses, ou par un comédien sur scène (une sonnerie de téléphone, une sonnette, un coup
@@ -290,3 +315,5 @@ Pas encore planifiées ; vos retours sont les bienvenus.
   fenêtre, par exemple sur un second écran. Il faudrait un moyen de le retrouver et de le
   remettre en place, et la position serait gardée d'un lancement à l'autre
 - Enregistrement de la sortie programme
+- **Panoramique et hauteur animés dans le temps** (une voiture qui passe, un avion, l'effet
+  Doppler). Il faudrait un éditeur de courbes dans le temps, qui n'existe pas encore

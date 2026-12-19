@@ -65,8 +65,8 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 - [x] **Paste settings only:** apply volume, effects and colour of one button to
       others without changing their sounds
 - [ ] **Safety:** pasting over an assigned button asks for confirmation; nothing can
-      be changed while the button is on air or while show mode is on (see 1.6)
-- [ ] Undo for these operations (see 1.6)
+      be changed while the button is on air or while show mode is on (see 1.7)
+- [ ] Undo for these operations (see 1.7)
 
 ### Interface
 
@@ -117,7 +117,7 @@ Precise control over how each sound starts and ends.
       that all sounds start at the same level
 - [x] Pan (left / right)
 - [x] Interface in **Italian, Spanish, German and Greek**, besides English and French
-- [ ] Preview inside the editor on the pre-listen output (see 1.7; until then the editor
+- [ ] Preview inside the editor on the pre-listen output (see 1.8; until then the editor
       plays on the main output)
 
 ---
@@ -135,6 +135,8 @@ One press starts a whole sequence of sounds.
 - [x] Stopping a group stops all its pending and playing members
 - [x] Linked buttons show a badge with the group name
 - [x] Groups can include hot jingles and sounds of other palettes of the project
+- [ ] **Ducking:** while this sound plays, chosen other sounds are lowered by a set amount
+      and come back afterwards (a voice over a music bed)
 
 ### Diagnostics
 
@@ -155,7 +157,28 @@ To make problems easier to report and to fix.
 
 ---
 
-## 1.5 — Cue list
+## 1.5 — More effects
+
+More ways to shape the sound of each button, for radio and theatre. All effects are per
+button and use the existing effects chain and effects dialog.
+
+- [ ] **Effect presets:** one click for "telephone", "behind a door", "megaphone",
+      "cathedral", "small room"; built from the equalizer and reverb that already exist,
+      then adjustable
+- [ ] **High-pass and low-pass filters** with an adjustable frequency (muffled sound from
+      the next room, telephone or walkie-talkie voice)
+- [ ] **Echo / delay:** time, repeats and mix
+- [ ] **Compressor / limiter** to even out the level of spoken jingles and ambiences
+- [ ] **Random variation:** a slightly different pitch or volume at each play, for
+      repeated sounds such as footsteps, applause or doors
+- [ ] **Reverse playback**
+- [ ] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)
+- [ ] **Mono and stereo width**, to check a mix on a mono system
+- [ ] **Seamless loop:** crossfade between the end and the start of a looped sound
+
+---
+
+## 1.6 — Cue list
 
 Run a show from a numbered list that follows the script, with one **GO** button.
 This is how theatre sound is usually operated.
@@ -176,7 +199,7 @@ This is how theatre sound is usually operated.
 
 ---
 
-## 1.6 — Show safety
+## 1.7 — Show safety
 
 Nothing should go wrong during a performance.
 
@@ -195,7 +218,7 @@ Nothing should go wrong during a performance.
 
 ---
 
-## 1.7 — Listening and outputs
+## 1.8 — Listening and outputs
 
 - [ ] **Pre-listen** on headphones through a second output, without sending anything
       to the house
@@ -209,7 +232,7 @@ Nothing should go wrong during a performance.
 
 ---
 
-## 1.8 — Remote control
+## 1.9 — Remote control
 
 Sounds can be triggered away from the computer: by the operator from the wings,
 or by an actor on stage (a phone ring, a doorbell, a gunshot that must match the
@@ -269,6 +292,8 @@ Not scheduled yet; feedback welcome.
 - Video playback cues
 - Several operators on one show (shared project over the network)
 - Recording of the program output
+- **Animated pan and pitch over time** (a passing car, an aeroplane, the Doppler effect). It
+  needs an editor for curves over time, which does not exist yet
 - **Movable side panel**: a dock that can also sit at the top or at the bottom of the window
   (with a wide, low layout of its tabs) or float as a window of its own, for example on a
   second screen. It would need a way to find it again and put it back, and the position
