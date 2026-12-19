@@ -17,3 +17,9 @@ add_executable(tst_window tst_window.cpp TestUtils.h)
 target_link_libraries(tst_window PRIVATE ojp_ui Qt6::Test)
 add_test(NAME tst_window COMMAND tst_window)
 set_tests_properties(tst_window PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")
+
+# Projects, driven through the Project tab of the main window.
+add_executable(tst_project tst_project.cpp TestUtils.h)
+target_link_libraries(tst_project PRIVATE ojp_ui Qt6::Test)
+add_test(NAME tst_project COMMAND tst_project)
+set_tests_properties(tst_project PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")
