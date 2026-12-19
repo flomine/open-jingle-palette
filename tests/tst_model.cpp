@@ -291,6 +291,17 @@ private slots:
         QVERIFY(back.palettes[0].jingles[1].duckPaletteOnly);
         QVERIFY(!back.palettes[0].jingles[0].duck);
 
+        // Ducking can target a group; deleting the group clears it.
+        library.palettes[0].jingles[1].duckPaletteOnly = false; // the dialog keeps one scope only
+        library.palettes[0].jingles[1].duckGroupId = storm.id;
+        Library grouped;
+        QVERIFY(grouped.fromJson(library.toJson()));
+        QCOMPARE(grouped.palettes[0].jingles[1].duckGroupId, storm.id);
+        QCOMPARE(grouped.palettes[0].jingles[1], library.palettes[0].jingles[1]);
+        grouped.removeGroup(storm.id);
+        QVERIFY(grouped.palettes[0].jingles[1].duckGroupId.isEmpty());
+        QVERIFY(grouped.palettes[0].jingles[1].duck);
+
         // A button of an unknown group leaves it when loaded.
         Library odd = library;
         odd.groups.clear();

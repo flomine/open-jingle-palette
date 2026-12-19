@@ -80,73 +80,78 @@
 <context>
     <name>ojp::DuckingDialog</name>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="20"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="22"/>
         <source>Ducking of “%1”</source>
         <translation>Ducking di «%1»</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="22"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="24"/>
         <source>While this sound plays, the other sounds are lowered, then come back. Use it for a voice over a music bed. Sounds that duck are never lowered themselves.</source>
         <translation>Mentre questo suono è in riproduzione, gli altri suoni vengono abbassati e poi tornano al livello normale. Utile per una voce sopra un sottofondo musicale. I suoni che abbassano gli altri non vengono mai abbassati a loro volta.</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="28"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="30"/>
         <source>Lower the other sounds while this one plays</source>
         <translation>Abbassa gli altri suoni mentre questo è in riproduzione</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="42"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="44"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="43"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="45"/>
         <source>How far the other sounds go down.</source>
         <translation>Di quanto scendono gli altri suoni.</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="44"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="46"/>
         <source>Lower by:</source>
         <translation>Abbassa di:</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="45"/>
-        <location filename="../src/ui/DuckingDialog.cpp" line="48"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="47"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="50"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="46"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="48"/>
         <source>Time the other sounds take to go down when this one starts.</source>
         <translation>Tempo che gli altri suoni impiegano a scendere quando questo parte.</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="47"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="49"/>
         <source>Going down:</source>
         <translation>Discesa:</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="49"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="51"/>
         <source>Time the other sounds take to come back when this one ends.</source>
         <translation>Tempo che gli altri suoni impiegano a tornare quando questo finisce.</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="50"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="52"/>
         <source>Coming back:</source>
         <translation>Ritorno:</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="52"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="54"/>
         <source>All the other sounds</source>
         <translation>Tutti gli altri suoni</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="53"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="55"/>
         <source>The other sounds of this palette</source>
         <translation>Gli altri suoni di questa tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui/DuckingDialog.cpp" line="55"/>
+        <location filename="../src/ui/DuckingDialog.cpp" line="57"/>
+        <source>The sounds of the group “%1”</source>
+        <translation>I suoni del gruppo «%1»</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/DuckingDialog.cpp" line="62"/>
         <source>Lowers:</source>
         <translation>Abbassa:</translation>
     </message>
@@ -421,22 +426,27 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="411"/>
+        <location filename="../src/ui/JingleButton.cpp" line="421"/>
         <source>KEEP</source>
         <translation>PROT.</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="413"/>
+        <location filename="../src/ui/JingleButton.cpp" line="423"/>
         <source>CUE</source>
         <translation>CUE</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="482"/>
+        <location filename="../src/ui/JingleButton.cpp" line="431"/>
+        <source>DUCK</source>
+        <translation>DUCK</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/JingleButton.cpp" line="494"/>
         <source>file not found</source>
         <translation>file non trovato</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="482"/>
+        <location filename="../src/ui/JingleButton.cpp" line="494"/>
         <source>cannot be played</source>
         <translation>impossibile da riprodurre</translation>
     </message>
@@ -518,7 +528,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="277"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1725"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1726"/>
         <source>New</source>
         <translation>Nuova</translation>
     </message>
@@ -529,7 +539,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="278"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1726"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1727"/>
         <source>Rename</source>
         <translation>Rinomina</translation>
     </message>
@@ -550,7 +560,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="280"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1727"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1728"/>
         <source>Delete</source>
         <translation>Elimina</translation>
     </message>
@@ -693,7 +703,7 @@
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="364"/>
         <location filename="../src/ui/MainWindow.cpp" line="448"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2109"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2110"/>
         <source>None</source>
         <translation>Nessuno</translation>
     </message>
@@ -729,7 +739,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="399"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2120"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2121"/>
         <source>Time announce</source>
         <translation>Segnale orario</translation>
     </message>
@@ -810,7 +820,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="493"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2412"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2414"/>
         <source>Not connected</source>
         <translation>Non connesso</translation>
     </message>
@@ -1091,7 +1101,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1110"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1774"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1775"/>
         <source>New name:</source>
         <translation>Nuovo nome:</translation>
     </message>
@@ -1179,7 +1189,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1299"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1721"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1722"/>
         <source>Stop</source>
         <translation>Ferma</translation>
     </message>
@@ -1331,7 +1341,7 @@
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1362"/>
         <location filename="../src/ui/MainWindow.cpp" line="1657"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1759"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1760"/>
         <source>Group</source>
         <translation>Gruppo</translation>
     </message>
@@ -1534,53 +1544,53 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1656"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1758"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1759"/>
         <source>New group</source>
         <translation>Nuovo gruppo</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1656"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1758"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1759"/>
         <source>Name of the new group:</source>
         <translation>Nome del nuovo gruppo:</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1700"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1701"/>
         <source>A group links buttons, even from other palettes or the hot jingles: pressing one that plays starts them all, each after its own delay. Add a button to a group from its menu.</source>
         <translation>Un gruppo collega pulsanti, anche di altre palette o dei jingle fissi: premendone uno che suona li fa partire tutti, ciascuno dopo il proprio ritardo. Aggiungi un pulsante a un gruppo dal suo menu.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1717"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1718"/>
         <source>Start</source>
         <translation>Avvia</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1717"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1718"/>
         <source>Start the selected group</source>
         <translation>Avvia il gruppo selezionato</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1721"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1722"/>
         <source>Stop the selected group, with the sounds still waiting</source>
         <translation>Ferma il gruppo selezionato, compresi i suoni ancora in attesa</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1725"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1726"/>
         <source>Create an empty group</source>
         <translation>Crea un gruppo vuoto</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1726"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1727"/>
         <source>Rename the selected group</source>
         <translation>Rinomina il gruppo selezionato</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1727"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1728"/>
         <source>Delete the selected group; its buttons stay where they are</source>
         <translation>Elimina il gruppo selezionato; i suoi pulsanti restano dove sono</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="1747"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1748"/>
         <source>%1 (%n button(s))</source>
         <translation>
             <numerusform>%1 (%n pulsante)</numerusform>
@@ -1588,185 +1598,185 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1774"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1775"/>
         <source>Rename the group</source>
         <translation>Rinomina il gruppo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1789"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1790"/>
         <source>Delete the group “%1”? Its buttons are kept.</source>
         <translation>Eliminare il gruppo «%1»? I suoi pulsanti vengono conservati.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1803"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1804"/>
         <source>Start position</source>
         <translation>Posizione di inizio</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1804"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1805"/>
         <source>Start “%1” after this many seconds (loops also come back here):</source>
         <translation>Fai partire «%1» dopo questo numero di secondi (anche i cicli tornano qui):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1819"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1820"/>
         <source>End position</source>
         <translation>Posizione di fine</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1820"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1821"/>
         <source>Stop “%1” at this many seconds from the beginning of the file (0: play to the end):</source>
         <translation>Ferma «%1» a questo numero di secondi dall&apos;inizio del file (0: riproduci fino alla fine):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1826"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1827"/>
         <source>The end position must come after the start position.</source>
         <translation>La posizione di fine deve essere dopo la posizione di inizio.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1839"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1840"/>
         <source>Offset</source>
         <translation>Ritardo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1840"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1841"/>
         <source>Start “%1” this many seconds after its start position the first time (0: no offset). Loops still go back to the start position:</source>
         <translation>Fai partire «%1» questo numero di secondi dopo la sua posizione di inizio la prima volta (0: nessun ritardo). I cicli tornano comunque alla posizione di inizio:</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1903"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1904"/>
         <source>Could not measure the loudness of %1</source>
         <translation>Impossibile misurare il volume di %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1905"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1906"/>
         <source>%1 is silent: its level is left unchanged</source>
         <translation>%1 è silenzioso: il suo livello resta invariato</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1924"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1925"/>
         <source>Label</source>
         <translation>Etichetta</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1925"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1926"/>
         <source>Text shown on the button (leave empty to show the file name):</source>
         <translation>Testo mostrato sul pulsante (lascia vuoto per mostrare il nome del file):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1980"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2034"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1981"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2035"/>
         <source>Replace “%1” on this button with “%2”?</source>
         <translation>Sostituire «%1» su questo pulsante con «%2»?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2011"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2012"/>
         <source>Nothing to copy: button %1 is empty.</source>
         <translation>Niente da copiare: il pulsante %1 è vuoto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2016"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2017"/>
         <source>“%1” copied.</source>
         <translation>«%1» copiato.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2024"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2047"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2025"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2048"/>
         <source>Nothing to paste: copy a button first.</source>
         <translation>Niente da incollare: copia prima un pulsante.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2051"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2052"/>
         <source>Button %1 is empty: there is no sound to apply the settings to.</source>
         <translation>Il pulsante %1 è vuoto: non c&apos;è nessun suono a cui applicare le impostazioni.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2069"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2070"/>
         <source>“%1” will play after the time signal.</source>
         <translation>«%1» verrà riprodotto dopo il segnale orario.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2107"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2108"/>
         <source>Built-in pips</source>
         <translation>Toni integrati</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2123"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2124"/>
         <source>Ready for %1</source>
         <translation>Pronto per %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2127"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2404"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2128"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2406"/>
         <source>Time signal on air</source>
         <translation>Segnale orario in onda</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2140"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2141"/>
         <source>Enter the address of the stream, for example http://example.org:8000/live</source>
         <translation>Inserisci l&apos;indirizzo dello stream, ad esempio http://example.org:8000/live</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2215"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2216"/>
         <source>The new language will be used after a restart.</source>
         <translation>La nuova lingua verrà usata dopo un riavvio.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2360"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2362"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2363"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2365"/>
         <source>REP</source>
         <translation>RIP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2366"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2368"/>
         <source>HOLD</source>
         <translation>TIENI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2395"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2397"/>
         <source>Week %1</source>
         <translation>Settimana %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2401"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2403"/>
         <source>Time signal at %1</source>
         <translation>Segnale orario alle %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2419"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2421"/>
         <source>Connecting…</source>
         <translation>Connessione…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2420"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2422"/>
         <source>Stream: connecting…</source>
         <translation>Stream: connessione…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2423"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2425"/>
         <source>Playing</source>
         <translation>In riproduzione</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2424"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2426"/>
         <source>Stream on air</source>
         <translation>Stream in onda</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2427"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2429"/>
         <source>Connection failed: %1</source>
         <translation>Connessione non riuscita: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2428"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2430"/>
         <source>Stream error</source>
         <translation>Errore dello stream</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2448"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2450"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Un suono è in onda. Uscire comunque?</translation>
     </message>
@@ -1937,7 +1947,7 @@
         <translation>Il dispositivo di uscita ausiliaria non è disponibile.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="971"/>
+        <location filename="../src/app/Player.cpp" line="976"/>
         <source>The stream has ended.</source>
         <translation>Lo stream è terminato.</translation>
     </message>

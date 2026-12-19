@@ -135,9 +135,9 @@ One press starts a whole sequence of sounds.
 - [x] Stopping a group stops all its pending and playing members
 - [x] Linked buttons show a badge with the group name
 - [x] Groups can include hot jingles and sounds of other palettes of the project
-- [x] **Ducking:** while this sound plays, the other sounds (all, or those of its palette)
-      are lowered by a set amount and come back afterwards (a voice over a music bed)
-- [ ] Ducking limited to chosen buttons or groups
+- [x] **Ducking:** while this sound plays, the other sounds (all, those of its palette, or
+      the members of a chosen group) are lowered by a set amount and come back afterwards
+      (a voice over a music bed)
 
 ### Diagnostics
 

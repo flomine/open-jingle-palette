@@ -253,6 +253,25 @@ private slots:
         QCOMPARE(button.grab().toImage(), letters);
     }
 
+    void aSoundThatDucksIsMarkedWhateverTheStyleOfIndicators()
+    {
+        JingleButton button(0);
+        button.resize(200, 100);
+        JingleButton::View view = readyView();
+        button.setView(view);
+        const QImage plainLetters = button.grab().toImage();
+        JingleButton::Appearance appearance;
+        appearance.iconBadges = true;
+        button.setAppearance(appearance);
+        const QImage plainIcons = button.grab().toImage();
+        view.duck = true;
+        button.setView(view);
+        QVERIFY(button.grab().toImage() != plainIcons);
+        appearance.iconBadges = false;
+        button.setAppearance(appearance);
+        QVERIFY(button.grab().toImage() != plainLetters);
+    }
+
     void emptyButtonsAndTheSettingHaveNoSlider()
     {
         JingleButton button(0);

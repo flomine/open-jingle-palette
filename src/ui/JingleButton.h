@@ -34,6 +34,7 @@ public:
         bool loop = false;
         bool customGain = false;
         bool effects = false;
+        bool duck = false;       // lowers the other sounds while it plays
         double gainDb = 0.0;     // volume of the button, shown by its slider
         QString groupName;       // name of the linked group, if any
         bool normalized = false; // loudness normalisation is on

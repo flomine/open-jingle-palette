@@ -1680,7 +1680,7 @@ void MainWindow::editGroupRole(int slot)
 
 void MainWindow::editDucking(int slot)
 {
-    DuckingDialog dialog(jingleAt(slot), this);
+    DuckingDialog dialog(jingleAt(slot), m_library.groups, this);
     if (dialog.exec() != QDialog::Accepted)
         return;
     const Jingle edited = dialog.result();
@@ -1690,6 +1690,7 @@ void MainWindow::editDucking(int slot)
     target.duckDown = edited.duckDown;
     target.duckUp = edited.duckUp;
     target.duckPaletteOnly = edited.duckPaletteOnly;
+    target.duckGroupId = edited.duckGroupId;
     paletteChanged();
 }
 
@@ -2346,6 +2347,7 @@ void MainWindow::onTick()
         view.customGain = jingle.gainDb != 0.0;
         view.gainDb = jingle.gainDb;
         view.effects = !jingle.effects.isNeutral();
+        view.duck = jingle.duck;
         view.normalized = jingle.normalize;
         if (!jingle.groupId.isEmpty()) {
             if (const Group *group = m_library.findGroup(jingle.groupId))

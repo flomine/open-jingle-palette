@@ -207,6 +207,8 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.duckDownMs = static_cast<int>(jingle.duckDown * 1000.0);
     entry.duckUpMs = static_cast<int>(jingle.duckUp * 1000.0);
     entry.duckPaletteOnly = jingle.duckPaletteOnly;
+    entry.duckGroupId = jingle.duckGroupId;
+    entry.groupId = jingle.groupId;
     applyLevel(entry);
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
@@ -883,7 +885,10 @@ void Player::pollDucking(qint64 now)
                 if (!ducker.duck || !ducker.voice || other.key() == it.key() || !ducker.voice->isActive()
                     || ducker.voice->isPaused() || ducker.voice->isFadingOut())
                     continue;
-                if (ducker.duckPaletteOnly && paletteOf(other.key()) != paletteOf(it.key()))
+                if (!ducker.duckGroupId.isEmpty()) {
+                    if (entry.groupId != ducker.duckGroupId)
+                        continue;
+                } else if (ducker.duckPaletteOnly && paletteOf(other.key()) != paletteOf(it.key()))
                     continue;
                 if (ducker.duckAmountDb < target) {
                     target = ducker.duckAmountDb;

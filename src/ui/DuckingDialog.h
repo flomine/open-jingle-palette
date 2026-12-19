@@ -18,7 +18,7 @@ namespace ojp {
 class DuckingDialog : public QDialog {
     Q_OBJECT
 public:
-    DuckingDialog(const Jingle &jingle, QWidget *parent = nullptr);
+    DuckingDialog(const Jingle &jingle, const QVector<Group> &groups, QWidget *parent = nullptr);
 
     // The jingle with the ducking the user chose.
     Jingle result() const;

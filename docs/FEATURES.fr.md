@@ -47,7 +47,7 @@ la [feuille de route](ROADMAP.fr.md).
 - Sons liés : des groupes de boutons (même d'autres palettes et des jingles permanents) lancés
   par un seul appui, chacun avec son délai, son volume et son action (arrêt, baisse à un
   niveau, fondu de sortie, relance)
-- Atténuation automatique : une voix baisse les autres sons (tous, ou ceux de sa palette)
+- Atténuation automatique : une voix baisse les autres sons (tous, ceux de sa palette, ou les membres d'un groupe)
   pendant qu'elle joue, avec sa valeur et ses temps de descente et de retour
 - Éditeur de forme d'onde : zoom, curseur de lecture, et repères de début, fin, décalage et fondus à faire glisser
 - Curseur de volume sur chaque bouton, verrouillé par défaut (clic droit pour le

@@ -11,9 +11,11 @@
 #include <QLabel>
 #include <QVBoxLayout>
 
+#include <algorithm>
+
 namespace ojp {
 
-DuckingDialog::DuckingDialog(const Jingle &jingle, QWidget *parent)
+DuckingDialog::DuckingDialog(const Jingle &jingle, const QVector<Group> &groups, QWidget *parent)
     : QDialog(parent)
     , m_jingle(jingle)
 {
@@ -49,9 +51,14 @@ DuckingDialog::DuckingDialog(const Jingle &jingle, QWidget *parent)
     m_up->setToolTip(tr("Time the other sounds take to come back when this one ends."));
     form->addRow(tr("Coming back:"), m_up);
     m_scope = new QComboBox(this);
-    m_scope->addItem(tr("All the other sounds"), false);
-    m_scope->addItem(tr("The other sounds of this palette"), true);
-    m_scope->setCurrentIndex(jingle.duckPaletteOnly ? 1 : 0);
+    m_scope->addItem(tr("All the other sounds"), QStringLiteral("all"));
+    m_scope->addItem(tr("The other sounds of this palette"), QStringLiteral("palette"));
+    for (const Group &group : groups)
+        m_scope->addItem(tr("The sounds of the group “%1”").arg(group.name), QStringLiteral("group:") + group.id);
+    int current = jingle.duckPaletteOnly ? 1 : 0;
+    if (!jingle.duckGroupId.isEmpty())
+        current = std::max(0, m_scope->findData(QStringLiteral("group:") + jingle.duckGroupId));
+    m_scope->setCurrentIndex(current);
     form->addRow(tr("Lowers:"), m_scope);
     layout->addLayout(form);
 
@@ -80,7 +87,9 @@ Jingle DuckingDialog::result() const
     jingle.duckDb = m_amount->value();
     jingle.duckDown = m_down->value();
     jingle.duckUp = m_up->value();
-    jingle.duckPaletteOnly = m_scope->currentData().toBool();
+    const QString scope = m_scope->currentData().toString();
+    jingle.duckPaletteOnly = scope == QLatin1String("palette");
+    jingle.duckGroupId = scope.startsWith(QLatin1String("group:")) ? scope.mid(6) : QString();
     return jingle;
 }
 

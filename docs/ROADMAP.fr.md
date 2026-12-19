@@ -146,9 +146,8 @@ Un seul appui lance toute une séquence de sons.
 - [x] Un groupe peut contenir des jingles permanents et des sons d'autres palettes du
       projet
 - [x] **Atténuation automatique (ducking) :** pendant que ce son joue, les autres sons (tous,
-      ou ceux de sa palette) sont baissés d'une valeur donnée puis remontent ensuite (une voix
-      sur un fond musical)
-- [ ] Atténuation limitée à des boutons ou des groupes choisis
+      ceux de sa palette, ou les membres d'un groupe choisi) sont baissés d'une valeur donnée
+      puis remontent ensuite (une voix sur un fond musical)
 
 ### Diagnostic
 

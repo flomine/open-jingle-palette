@@ -78,6 +78,7 @@ struct Jingle {
     double duckDown = 0.3;      // seconds to go down
     double duckUp = 1.0;        // seconds to come back
     bool duckPaletteOnly = false; // only lower the sounds of the same palette
+    QString duckGroupId;        // only lower the members of this group (wins over duckPaletteOnly)
     QString label;  // custom caption; empty: derived from the file name
     QString color;  // custom button colour as "#rrggbb"; empty: default
     // Size and content fingerprint of the file (see Project::fingerprint), kept

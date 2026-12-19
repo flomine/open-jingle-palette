@@ -525,6 +525,33 @@ private slots:
         player.stopAll();
     }
 
+    void duckingCanTargetTheMembersOfAGroup()
+    {
+        Palette palette = m_palette;
+        Library library;
+        const QString id = library.addGroup(QStringLiteral("Beds")).id;
+        palette.jingles[0].duck = true; // the voice
+        palette.jingles[0].duckDown = 0.0;
+        palette.jingles[0].duckGroupId = id;
+        palette.jingles[1].loop = true; // in the group
+        palette.jingles[1].groupId = id;
+        palette.jingles[1].groupAction = GroupAction::Stop; // a member that no press starts
+        palette.jingles[2].path = m_long;
+        palette.jingles[2].loop = true; // not in the group
+        library.palettes.append(palette);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(2).state == Player::SlotState::Ready; }));
+        player.press(1);
+        player.press(2);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.duckLevelDb(1) <= -11.99; }, 1500));
+        QCOMPARE(player.duckLevelDb(2), 0.0);
+        player.stopAll();
+    }
+
     void aGroupWithoutItsDefinitionIsJustAButton()
     {
         Palette palette = m_palette;

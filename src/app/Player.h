@@ -166,6 +166,8 @@ private:
         int duckDownMs = 0;
         int duckUpMs = 0;
         bool duckPaletteOnly = false;
+        QString duckGroupId; // lowers only the members of this group (empty: see duckPaletteOnly)
+        QString groupId;     // the group this sound belongs to, for the ducking of a group
         double duckLevelDb = 0.0; // current reduction, 0 or negative
         double duckPeakDb = 0.0;  // the deepest reduction since the sound was last at full level
         int duckBackMs = 1000;    // time to come back, from the sound that lowered it most

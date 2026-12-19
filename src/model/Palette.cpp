@@ -149,7 +149,9 @@ QJsonObject Jingle::toJson() const
         ducking.insert(QStringLiteral("db"), duckDb);
         ducking.insert(QStringLiteral("down"), duckDown);
         ducking.insert(QStringLiteral("up"), duckUp);
-        if (duckPaletteOnly)
+        if (!duckGroupId.isEmpty())
+            ducking.insert(QStringLiteral("group"), duckGroupId);
+        else if (duckPaletteOnly)
             ducking.insert(QStringLiteral("paletteOnly"), true);
         object.insert(QStringLiteral("duck"), ducking);
     }
@@ -220,6 +222,7 @@ Jingle Jingle::fromJson(const QJsonObject &object)
         jingle.duckDown = std::clamp(ducking.value(QStringLiteral("down")).toDouble(0.3), 0.0, 30.0);
         jingle.duckUp = std::clamp(ducking.value(QStringLiteral("up")).toDouble(1.0), 0.0, 30.0);
         jingle.duckPaletteOnly = ducking.value(QStringLiteral("paletteOnly")).toBool(false);
+        jingle.duckGroupId = ducking.value(QStringLiteral("group")).toString();
     }
     if (object.contains(QStringLiteral("loudness")))
         jingle.setLoudness(std::clamp(object.value(QStringLiteral("loudness")).toDouble(), -100.0, 20.0));
@@ -266,6 +269,7 @@ bool Jingle::operator==(const Jingle &other) const
            && groupGainDb == other.groupGainDb && groupFade == other.groupFade
            && duck == other.duck && duckDb == other.duckDb && duckDown == other.duckDown
            && duckUp == other.duckUp && duckPaletteOnly == other.duckPaletteOnly
+           && duckGroupId == other.duckGroupId
            && normalize == other.normalize && loudness == other.loudness && loudnessPath == other.loudnessPath
            && label == other.label && color == other.color;
 }
@@ -528,6 +532,8 @@ void Library::removeGroup(const QString &id)
     forEachJingle(*this, [&](Jingle &jingle) {
         if (jingle.groupId == id)
             jingle.leaveGroup();
+        if (jingle.duckGroupId == id)
+            jingle.duckGroupId.clear();
     });
 }
 
@@ -536,6 +542,8 @@ void Library::pruneGroups()
     forEachJingle(*this, [&](Jingle &jingle) {
         if (!jingle.groupId.isEmpty() && indexOfGroup(jingle.groupId) < 0)
             jingle.leaveGroup();
+        if (!jingle.duckGroupId.isEmpty() && indexOfGroup(jingle.duckGroupId) < 0)
+            jingle.duckGroupId.clear();
     });
 }
 

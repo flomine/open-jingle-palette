@@ -59,10 +59,11 @@ revenir. Elle n'a pas besoin de groupe : clic droit sur le bouton de la **voix**
 - **Baisser de** : de combien les autres sons descendent, en dB (−12 dB par défaut).
 - **Descente** et **Retour** : le temps que mettent les autres sons à descendre quand la
   voix démarre et à revenir quand elle se termine.
-- **Baisse** : tous les autres sons (le flux compris), ou seulement ceux de la même
-  palette.
+- **Baisse** : tous les autres sons (le flux compris), seulement ceux de la même
+  palette, ou seulement les membres d'un groupe que vous choisissez. Le groupe permet de
+  dire exactement quels sons sont des fonds musicaux. Supprimer le groupe retire ce choix.
 
 Mettez la voix en pause ou en fondu de sortie et les autres reviennent. Un son lancé
 pendant que la voix joue démarre déjà baissé. Les sons qui atténuent ne sont jamais baissés
 eux-mêmes : deux voix ne se baissent donc pas l'une l'autre. L'atténuation est gardée avec
-le bouton, dans sa palette ou son projet.
+le bouton, dans sa palette ou son projet, et un petit badge indique les boutons qui atténuent.

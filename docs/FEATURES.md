@@ -41,7 +41,7 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
 - Loop, start position (cue point), end position and offset for each button; pause and resume
 - Linked sounds: groups of buttons (also from other palettes and the hot jingles) started by one
   press, each with its own delay, volume and action (stop, fade to a level, fade out, restart)
-- Ducking: a voice lowers the other sounds (all, or those of its palette) while it plays,
+- Ducking: a voice lowers the other sounds (all, those of its palette, or the members of a group) while it plays,
   with its own amount, going-down and coming-back times
 - Waveform editor: zoom, playback cursor, and draggable start, end, offset and fade markers
 - Volume slider on each button, locked by default (right-click to unlock) so that it
