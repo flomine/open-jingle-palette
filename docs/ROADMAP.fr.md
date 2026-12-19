@@ -76,6 +76,13 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       est actif (voir 1.6)
 - [ ] Annulation de ces opérations (voir 1.6)
 
+### Interface
+
+- [x] **Thème clair** en plus du thème sombre, choisi dans les réglages et appliqué
+      immédiatement
+- [x] Interface plus soignée : titres de section, champs, curseurs, menus, infobulles et
+      barres de défilement
+
 ---
 
 ## 1.2 — Projets

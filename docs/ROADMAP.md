@@ -68,6 +68,13 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
       be changed while the button is on air or while show mode is on (see 1.6)
 - [ ] Undo for these operations (see 1.6)
 
+### Interface
+
+- [x] **Light colour scheme** next to the dark one, chosen in the settings and applied
+      at once
+- [x] A more polished interface: section titles, fields, sliders, menus, tooltips and
+      scroll bars
+
 ---
 
 ## 1.2 — Projects
