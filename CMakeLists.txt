@@ -55,12 +55,18 @@ add_library(ojp_core STATIC
     src/audio/RingBuffer.h
     src/audio/Voice.cpp
     src/audio/Voice.h
+    src/model/Collect.cpp
+    src/model/Collect.h
     src/model/LegacyImport.cpp
     src/model/LegacyImport.h
     src/model/MidiMap.cpp
     src/model/MidiMap.h
     src/model/Palette.cpp
     src/model/Palette.h
+    src/model/Project.cpp
+    src/model/Project.h
+    src/model/Relink.cpp
+    src/model/Relink.h
     src/app/Player.cpp
     src/app/Player.h
     src/app/UpdateChecker.cpp
@@ -90,6 +96,8 @@ add_library(ojp_ui STATIC
     src/ui/JingleButton.h
     src/ui/MainWindow.cpp
     src/ui/MainWindow.h
+    src/ui/RelinkDialog.cpp
+    src/ui/RelinkDialog.h
     src/ui/Settings.cpp
     src/ui/Settings.h
     src/ui/SettingsDialog.cpp

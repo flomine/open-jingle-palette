@@ -50,6 +50,20 @@ Set for each button and heard live while adjusting them:
 - Reverb (amount, room size, damping)
 - Tempo, pitch and rate changes; countdowns show the real remaining time
 
+## Projects
+
+- A **project file** (`.ojp`) keeps a whole show: palettes, hot jingles, play modes and
+  the folder of its sounds
+- The **sound folder** of a project makes the paths of its sounds relative, so the project
+  can be moved to another computer or operating system together with its sounds
+- Recent projects list; the last project opens again at start-up
+- **Collect sounds**: copies every sound of the project into a `Sounds` folder next to the
+  project file, to carry a complete show in one folder
+- **Missing sounds** window: lists the sounds that cannot be found and relinks them by
+  searching a folder (by name, then by size and content fingerprint) or by pointing to one
+  file, which also relinks the other sounds of the same moved folder
+- The current palettes can be saved as a first project at any time
+
 ## Display
 
 - Large countdown of the jingle on air, with a configurable end-of-jingle warning

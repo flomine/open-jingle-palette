@@ -82,19 +82,19 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
 
 Un spectacle devient un projet autonome, qu'on peut déplacer sur un autre ordinateur.
 
-- [ ] **Fichier projet** par spectacle, avec ses palettes, ses jingles permanents, ses
+- [x] **Fichier projet** par spectacle, avec ses palettes, ses jingles permanents, ses
       conduites et ses réglages
-- [ ] **Dossier racine des sons** par projet : les sons qu'il contient sont enregistrés
+- [x] **Dossier racine des sons** par projet : les sons qu'il contient sont enregistrés
       avec des chemins relatifs à ce dossier, donc tout le projet peut être déplacé (clé
       USB, autre PC, autre système d'exploitation)
-- [ ] Liste des projets récents ; ouverture du dernier projet au démarrage
-- [ ] **Relocalisation des fichiers manquants :** une fenêtre liste les sons introuvables
+- [x] Liste des projets récents ; ouverture du dernier projet au démarrage
+- [x] **Relocalisation des fichiers manquants :** une fenêtre liste les sons introuvables
       et les cherche dans un dossier choisi, par nom, puis par taille et empreinte du
       contenu pour distinguer les fichiers homonymes ; un seul choix peut relocaliser
       tous les fichiers d'un dossier déplacé
-- [ ] **Rassembler le projet :** copier tous les sons utilisés dans le dossier du projet,
+- [x] **Rassembler le projet :** copier tous les sons utilisés dans le dossier du projet,
       pour emporter un spectacle complet dans un seul dossier
-- [ ] Importer les palettes actuelles dans un premier projet (migration depuis la 1.1)
+- [x] Importer les palettes actuelles dans un premier projet (migration depuis la 1.1)
 
 ---
 

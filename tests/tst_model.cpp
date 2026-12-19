@@ -3,12 +3,17 @@
 
 #include "TestUtils.h"
 #include "app/UpdateChecker.h"
+#include "model/Collect.h"
 #include "model/LegacyImport.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
+#include "model/Project.h"
+#include "model/Relink.h"
 
 #include <cmath>
 #include <QDir>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -195,6 +200,254 @@ private slots:
         QCOMPARE(target.label, QStringLiteral("Mine"));
         QCOMPARE(target.startSeconds, 2.0);
         QVERIFY(!target.loop);
+    }
+
+    void projectPaths()
+    {
+        const QString root = QDir::cleanPath(QStringLiteral("/shows/spring/Sounds"));
+        QCOMPARE(Project::storedPath(QStringLiteral("/shows/spring/Sounds/a/b.wav"), root), QStringLiteral("a/b.wav"));
+        // Outside the root, URLs and empty paths are left alone.
+        QCOMPARE(Project::storedPath(QStringLiteral("/music/c.wav"), root), QStringLiteral("/music/c.wav"));
+        QCOMPARE(Project::storedPath(QStringLiteral("/shows/spring/Other/d.wav"), root),
+                 QStringLiteral("/shows/spring/Other/d.wav"));
+        QCOMPARE(Project::storedPath(QStringLiteral("http://x.org/live"), root), QStringLiteral("http://x.org/live"));
+        QCOMPARE(Project::storedPath(QString(), root), QString());
+        // Without a root, everything stays absolute.
+        QCOMPARE(Project::storedPath(QStringLiteral("/shows/spring/Sounds/a.wav"), QString()),
+                 QStringLiteral("/shows/spring/Sounds/a.wav"));
+        QCOMPARE(Project::resolvedPath(QStringLiteral("a/b.wav"), root), QStringLiteral("/shows/spring/Sounds/a/b.wav"));
+        QCOMPARE(Project::resolvedPath(QStringLiteral("/music/c.wav"), root), QStringLiteral("/music/c.wav"));
+        QCOMPARE(Project::resolvedPath(QStringLiteral("http://x.org/live"), root), QStringLiteral("http://x.org/live"));
+    }
+
+    void projectMovesWithItsFolder()
+    {
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("Act 1")));
+        project.library.palettes[0].jingles[0].path = QStringLiteral("/old/Show/Sounds/door.wav");
+        project.library.palettes[0].jingles[1].path = QStringLiteral("/elsewhere/other.wav");
+        project.library.hot.jingles[0].path = QStringLiteral("/old/Show/Sounds/id.wav");
+        project.soundRoot = QStringLiteral("/old/Show/Sounds");
+        project.currentPalette = project.library.palettes[0].id;
+        project.settings.insert(QStringLiteral("autoMix"), true);
+
+        const QByteArray data = project.toJson(QStringLiteral("/old/Show/spring.ojp"));
+        QVERIFY(data.contains("\"soundRoot\": \"Sounds\""));
+        QVERIFY(data.contains("\"path\": \"door.wav\""));
+        QVERIFY(!data.contains("/old/Show/Sounds"));
+
+        // Opened from another place, the sounds follow the project folder.
+        Project moved;
+        QString error;
+        QVERIFY2(moved.fromJson(data, QStringLiteral("/usb/Show/spring.ojp"), &error), qPrintable(error));
+        QCOMPARE(moved.soundRoot, QStringLiteral("/usb/Show/Sounds"));
+        QCOMPARE(moved.library.palettes[0].jingles[0].path, QStringLiteral("/usb/Show/Sounds/door.wav"));
+        QCOMPARE(moved.library.palettes[0].jingles[1].path, QStringLiteral("/elsewhere/other.wav"));
+        QCOMPARE(moved.library.hot.jingles[0].path, QStringLiteral("/usb/Show/Sounds/id.wav"));
+        QCOMPARE(moved.fileName, QStringLiteral("/usb/Show/spring.ojp"));
+        QCOMPARE(moved.currentPalette, project.currentPalette);
+        QVERIFY(moved.settings.value(QStringLiteral("autoMix")).toBool());
+
+        // A plain library file is not a project, and a newer project is refused.
+        QVERIFY(!moved.fromJson(Library().toJson(), QStringLiteral("/x/a.ojp")));
+        QJsonObject newerRoot = QJsonDocument::fromJson(data).object();
+        QJsonObject newerProject = newerRoot.value(QStringLiteral("project")).toObject();
+        newerProject.insert(QStringLiteral("version"), 99);
+        newerRoot.insert(QStringLiteral("project"), newerProject);
+        QVERIFY(!moved.fromJson(QJsonDocument(newerRoot).toJson(), QStringLiteral("/x/a.ojp"), &error));
+        QVERIFY(error.contains(QLatin1String("newer")));
+    }
+
+    void projectSaveAndFingerprint()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto write = [&](const QString &name, const QByteArray &content) {
+            QFile file(dir.filePath(name));
+            const bool opened = file.open(QIODevice::WriteOnly);
+            file.write(content);
+            return opened ? file.fileName() : QString();
+        };
+        const QString a = write(QStringLiteral("a.wav"), QByteArray(200000, 'x'));
+        const QString copy = write(QStringLiteral("copy.wav"), QByteArray(200000, 'x'));
+        QByteArray changedEnd(200000, 'x');
+        changedEnd[199999] = 'y';
+        const QString b = write(QStringLiteral("b.wav"), changedEnd);
+        QVERIFY(!Project::fingerprint(a).isEmpty());
+        QCOMPARE(Project::fingerprint(a), Project::fingerprint(copy));
+        QVERIFY(Project::fingerprint(a) != Project::fingerprint(b));
+        QVERIFY(Project::fingerprint(a).startsWith(QStringLiteral("200000-")));
+        QVERIFY(Project::fingerprint(dir.filePath(QStringLiteral("missing.wav"))).isEmpty());
+        QVERIFY(Project::fingerprint(QStringLiteral("http://x.org/live")).isEmpty());
+
+        // Saving computes the missing fingerprints and keeps the file name.
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("P")));
+        project.library.palettes[0].jingles[0].path = a;
+        project.library.palettes[0].jingles[1].path = dir.filePath(QStringLiteral("missing.wav"));
+        project.soundRoot = dir.path();
+        const QString file = dir.filePath(QStringLiteral("show/test.ojp"));
+        QString error;
+        QVERIFY2(project.save(file, &error), qPrintable(error));
+        QCOMPARE(project.fileName, file);
+        QCOMPARE(project.library.palettes[0].jingles[0].fingerprint, Project::fingerprint(a));
+        QVERIFY(project.library.palettes[0].jingles[1].fingerprint.isEmpty());
+
+        Project reopened;
+        QVERIFY2(reopened.load(file, &error), qPrintable(error));
+        QCOMPARE(reopened.soundRoot, dir.path());
+        QCOMPARE(reopened.library.palettes[0].jingles[0].path, a);
+        QCOMPARE(reopened.library.palettes[0].jingles[0].fingerprint, Project::fingerprint(a));
+        QVERIFY(!reopened.load(dir.filePath(QStringLiteral("none.ojp")), &error));
+    }
+
+    void relinkMissingSounds()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto write = [&](const QString &relative, const QByteArray &content) {
+            const QString path = dir.filePath(relative);
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            QFile file(path);
+            const bool opened = file.open(QIODevice::WriteOnly);
+            file.write(content);
+            return opened ? path : QString();
+        };
+        const QByteArray one(5000, '1');
+        const QByteArray two(7000, '2');
+        const QString door1 = write(QStringLiteral("new/take1/door.wav"), one);
+        const QString door2 = write(QStringLiteral("new/take2/door.wav"), two);
+        const QString renamed = write(QStringLiteral("new/other/storm-final.wav"), QByteArray(3000, '3'));
+        const QString unique = write(QStringLiteral("new/music/theme.mp3"), QByteArray(1000, '4'));
+        QVERIFY(!door1.isEmpty() && !door2.isEmpty() && !renamed.isEmpty() && !unique.isEmpty());
+
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("Act 1")));
+        auto &jingles = project.library.palettes[0].jingles;
+        // Written on another computer, one file per case.
+        jingles[0].path = QStringLiteral("/old/door.wav"); // two files share the name
+        jingles[0].fingerprint = Project::fingerprint(door2);
+        jingles[1].path = QStringLiteral("C:\\Sounds\\storm.wav"); // renamed, Windows path
+        jingles[1].fingerprint = Project::fingerprint(renamed);
+        jingles[2].path = QStringLiteral("/old/THEME.mp3"); // unique name, other case
+        jingles[3].path = QStringLiteral("/old/gone.wav");  // nowhere
+        jingles[4].path = renamed;                          // present: not missing
+        jingles[5].path = QStringLiteral("http://x.org/live"); // not a file
+        project.library.hot.jingles[0].path = QStringLiteral("/old/door.wav"); // used twice
+
+        const QVector<MissingSound> missing = findMissingSounds(project);
+        QCOMPARE(missing.size(), 4);
+        QCOMPARE(missing[0].path, QStringLiteral("/old/door.wav"));
+        QCOMPARE(missing[0].usedBy, (QStringList{QStringLiteral("Act 1, 1"), QStringLiteral("H1")}));
+
+        const auto found = searchFolder(missing, dir.filePath(QStringLiteral("new")));
+        QCOMPARE(found[QStringLiteral("/old/door.wav")].found, door2); // told apart by content
+        QCOMPARE(found[QStringLiteral("C:\\Sounds\\storm.wav")].found, renamed);
+        QVERIFY(found[QStringLiteral("C:\\Sounds\\storm.wav")].byContent);
+        QCOMPARE(found[QStringLiteral("/old/THEME.mp3")].found, unique);
+        QVERIFY(found[QStringLiteral("/old/gone.wav")].found.isEmpty());
+
+        // Without a fingerprint, two files with the same name are not guessed.
+        MissingSound plain{QStringLiteral("/old/door.wav"), QString(), {}};
+        const auto ambiguous = searchFolder({plain}, dir.filePath(QStringLiteral("new")));
+        QVERIFY(ambiguous[plain.path].found.isEmpty());
+        QCOMPARE(ambiguous[plain.path].alternatives.size(), 2);
+
+        // The changes apply to every button that used the old path.
+        QHash<QString, QString> changes;
+        for (auto it = found.cbegin(); it != found.cend(); ++it)
+            changes.insert(it.key(), it.value().found);
+        QCOMPARE(applyRelinks(project, changes), 4); // 3 relinked buttons + the hot one
+        QCOMPARE(jingles[0].path, door2);
+        QCOMPARE(project.library.hot.jingles[0].path, door2);
+        QCOMPARE(jingles[3].path, QStringLiteral("/old/gone.wav"));
+        QCOMPARE(findMissingSounds(project).size(), 1);
+    }
+
+    void collectProject()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto write = [&](const QString &relative, const QByteArray &content) {
+            const QString path = dir.filePath(relative);
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            QFile file(path);
+            const bool opened = file.open(QIODevice::WriteOnly);
+            file.write(content);
+            return opened ? path : QString();
+        };
+        const QString a = write(QStringLiteral("disk1/door.wav"), QByteArray(1000, 'a'));
+        const QString b = write(QStringLiteral("disk2/door.wav"), QByteArray(2000, 'b')); // same name, other sound
+        const QString c = write(QStringLiteral("disk2/music.mp3"), QByteArray(3000, 'c'));
+        const QString inside = write(QStringLiteral("show/Sounds/here.wav"), QByteArray(500, 'd'));
+        const QString twin = write(QStringLiteral("show/Sounds/music.mp3"), QByteArray(3000, 'c')); // same content as c
+        QVERIFY(!a.isEmpty() && !b.isEmpty() && !c.isEmpty() && !inside.isEmpty() && !twin.isEmpty());
+
+        Project project;
+        project.library.palettes.append(Palette::create(QStringLiteral("P")));
+        auto &jingles = project.library.palettes[0].jingles;
+        jingles[0].path = a;
+        jingles[1].path = b;
+        jingles[2].path = c;
+        jingles[3].path = a; // used twice
+        jingles[4].path = inside;
+        jingles[5].path = QStringLiteral("http://x.org/live");
+        jingles[6].path = dir.filePath(QStringLiteral("gone.wav"));
+        project.library.hot.jingles[0].path = b;
+
+        const QString folder = dir.filePath(QStringLiteral("show/Sounds"));
+        const CollectPlan plan = planCollect(project, folder);
+        QCOMPARE(plan.items.size(), 4); // a, b, c, inside: each once
+        QCOMPARE(plan.missing, QStringList{dir.filePath(QStringLiteral("gone.wav"))});
+        QCOMPARE(plan.copyCount(), 2); // c is already there with the same content, inside stays
+        QCOMPARE(plan.bytesToCopy, qint64(3000));
+        QCOMPARE(plan.items[0].target, folder + QStringLiteral("/door.wav"));
+        QCOMPARE(plan.items[1].target, folder + QStringLiteral("/door (2).wav")); // name clash
+        QCOMPARE(plan.items[2].target, twin);
+        QVERIFY(!plan.items[2].needsCopy);
+        QCOMPARE(plan.items[3].target, inside);
+
+        int calls = 0;
+        const CollectResult result = runCollect(plan, [&](int, int) { ++calls; return true; });
+        QCOMPARE(result.copied, 2);
+        QVERIFY(result.errors.isEmpty());
+        QVERIFY(!result.cancelled);
+        QVERIFY(calls >= 2);
+        QVERIFY(QFileInfo(folder + QStringLiteral("/door.wav")).size() == 1000);
+        QVERIFY(QFileInfo(folder + QStringLiteral("/door (2).wav")).size() == 2000);
+
+        // a (2 buttons), b (a button and a hot jingle) and c (it uses the identical copy) change.
+        QCOMPARE(applyCollect(project, plan), 5);
+        QCOMPARE(jingles[0].path, folder + QStringLiteral("/door.wav"));
+        QCOMPARE(jingles[3].path, folder + QStringLiteral("/door.wav"));
+        QCOMPARE(jingles[1].path, folder + QStringLiteral("/door (2).wav"));
+        QCOMPARE(project.library.hot.jingles[0].path, folder + QStringLiteral("/door (2).wav"));
+        QCOMPARE(jingles[2].path, twin);
+        QCOMPARE(jingles[4].path, inside);
+        QCOMPARE(jingles[5].path, QStringLiteral("http://x.org/live"));
+        QCOMPARE(project.soundRoot, folder);
+
+        // Cancelling stops before the next copy and nothing is overwritten.
+        QTemporaryDir other;
+        const CollectPlan second = planCollect(project, other.filePath(QStringLiteral("Sounds")));
+        QVERIFY(second.copyCount() > 0);
+        const CollectResult cancelled = runCollect(second, [](int, int) { return false; });
+        QVERIFY(cancelled.cancelled);
+        QCOMPARE(cancelled.copied, 0);
+    }
+
+    void relinkMovedFolder()
+    {
+        QCOMPARE(remapPath(QStringLiteral("/old/Show/Sounds/a/b.wav"), QStringLiteral("/old/Show/Sounds"),
+                           QStringLiteral("/usb/Sounds")),
+                 QStringLiteral("/usb/Sounds/a/b.wav"));
+        QCOMPARE(remapPath(QStringLiteral("D:\\Show\\a.wav"), QStringLiteral("D:\\Show"), QStringLiteral("/mnt/show")),
+                 QStringLiteral("/mnt/show/a.wav"));
+        QVERIFY(remapPath(QStringLiteral("/other/a.wav"), QStringLiteral("/old"), QStringLiteral("/new")).isEmpty());
+        QVERIFY(remapPath(QStringLiteral("/older/a.wav"), QStringLiteral("/old"), QStringLiteral("/new")).isEmpty());
+        QCOMPARE(folderOf(QStringLiteral("C:\\Sounds\\a.wav")), QStringLiteral("C:\\Sounds"));
+        QCOMPARE(nameOf(QStringLiteral("/x/y/z.wav")), QStringLiteral("z.wav"));
+        QCOMPARE(nameOf(QStringLiteral("z.wav")), QStringLiteral("z.wav"));
     }
 
     void gridRoundTripAndOldFiles()

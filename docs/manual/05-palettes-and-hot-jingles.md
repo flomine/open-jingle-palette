@@ -50,6 +50,11 @@ They work like the other buttons: drag a file onto them, right-click for their m
 The settings choose one row (6 buttons), two rows (12 buttons) or none
 (see [chapter 8](08-settings.md)).
 
+## Projects
+
+To keep a whole show in one file and move it to another computer with its sounds, see
+[chapter 12](12-projects.md).
+
 ## Backups and transfers
 
 - **Export…** saves all palettes and hot jingles in one JSON file: a backup, or a way

@@ -1,6 +1,6 @@
 # 11. Troubleshooting
 
-English | [Français](11-troubleshooting.fr.md) · [Contents](README.md) · Previous: [Using it in the theatre](10-theatre.md)
+English | [Français](11-troubleshooting.fr.md) · [Contents](README.md) · Previous: [Using it in the theatre](10-theatre.md) · Next: [Projects](12-projects.md)
 
 ## No sound
 

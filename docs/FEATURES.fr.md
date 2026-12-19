@@ -56,6 +56,20 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Changements de tempo, de hauteur et de vitesse de lecture ; les comptes à rebours
   indiquent le temps réel restant
 
+## Projets
+
+- Un **fichier de projet** (`.ojp`) garde tout un spectacle : palettes, jingles permanents,
+  modes de lecture et dossier des sons
+- Le **dossier des sons** d'un projet rend les chemins de ses sons relatifs : le projet se
+  déplace sur un autre ordinateur ou un autre système avec ses sons
+- Liste des projets récents ; le dernier projet se rouvre au démarrage
+- **Rassembler les sons** : copie tous les sons du projet dans un dossier `Sounds` à côté du
+  fichier de projet, pour emporter un spectacle complet dans un seul dossier
+- Fenêtre **Sons manquants** : liste les sons introuvables et les relocalise en cherchant
+  dans un dossier (par nom, puis par taille et empreinte du contenu) ou en désignant un
+  fichier, ce qui relocalise aussi les autres sons du même dossier déplacé
+- Les palettes actuelles peuvent être enregistrées comme premier projet à tout moment
+
 ## Affichage
 
 - Grand compte à rebours du jingle à l'antenne, avec alerte de fin réglable

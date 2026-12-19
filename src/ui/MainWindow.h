@@ -6,6 +6,7 @@
 #include "app/Player.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
+#include "model/Project.h"
 
 #include <QMainWindow>
 #include <QTimer>
@@ -48,6 +49,7 @@ private:
     // Construction
     void buildUi();
     QWidget *buildPalettesTab();
+    QWidget *buildProjectTab();
     QWidget *buildAnnounceTab();
     QWidget *buildStreamTab();
     QWidget *buildControlBar();
@@ -55,6 +57,25 @@ private:
 
     // Library and palettes
     void loadLibrary();
+    // Projects: a show in one file. Without one, the default palettes are used.
+    void loadDefaultWorkspace();
+    // Shows the palettes of m_project: list, current palette, settings, title.
+    void showProject();
+    bool openProject(const QString &file);
+    void openProjectDialog();
+    void newProject();
+    void saveProjectAs();
+    void closeProject();
+    void chooseSoundRoot(bool none);
+    // Lists the sounds that cannot be found and helps to find them again.
+    void relinkMissing();
+    // Copies every sound of the project into a Sounds folder next to the project file.
+    void collectSounds();
+    void updateProjectWidgets();
+    // Stops here, with a message, if a sound is playing.
+    bool refuseIfAnyOnAir();
+    QJsonObject projectSettings() const;
+    void applyProjectSettings(const QJsonObject &settings);
     void scheduleSave();
     void saveLibrary();
     void refreshPaletteList();
@@ -133,7 +154,8 @@ private:
     Settings &m_settings;
     QString m_appliedScheme; // colour scheme currently in use
     Player m_player;
-    Library m_library;
+    Project m_project;
+    Library &m_library = m_project.library; // the palettes of the open project
     int m_current = -1;
     Mode m_mode = Mode::Normal;
     QTimer m_saveTimer;
@@ -153,6 +175,12 @@ private:
     QVBoxLayout *m_buttonsColumn = nullptr;
     int m_hotRows = 1;
     QTabWidget *m_tabs = nullptr;
+    QLabel *m_projectName = nullptr;
+    QLabel *m_projectFile = nullptr;
+    QLabel *m_soundRootLabel = nullptr;
+    QPushButton *m_closeProject = nullptr;
+    QPushButton *m_noSoundRoot = nullptr;
+    QListWidget *m_recentProjects = nullptr;
     QLabel *m_gridInfo = nullptr;
     Jingle m_clipboard; // the copied button; empty when nothing was copied
     QPushButton *m_addRow = nullptr;

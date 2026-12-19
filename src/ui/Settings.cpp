@@ -11,6 +11,7 @@ namespace ojp {
 
 namespace {
 constexpr int kMaxStreamHistory = 20;
+constexpr int kMaxRecentProjects = 10;
 }
 
 Settings::Settings() = default;
@@ -146,6 +147,27 @@ void Settings::addStreamUrl(const QString &url)
     while (history.size() > kMaxStreamHistory)
         history.removeLast();
     m_settings.setValue("stream/history", history);
+}
+
+QString Settings::lastProject() const { return m_settings.value("project/last").toString(); }
+void Settings::setLastProject(const QString &file) { m_settings.setValue("project/last", file); }
+QStringList Settings::recentProjects() const { return m_settings.value("project/recent").toStringList(); }
+
+void Settings::addRecentProject(const QString &file)
+{
+    QStringList recent = recentProjects();
+    recent.removeAll(file);
+    recent.prepend(file);
+    while (recent.size() > kMaxRecentProjects)
+        recent.removeLast();
+    m_settings.setValue("project/recent", recent);
+}
+
+void Settings::removeRecentProject(const QString &file)
+{
+    QStringList recent = recentProjects();
+    recent.removeAll(file);
+    m_settings.setValue("project/recent", recent);
 }
 
 QByteArray Settings::windowGeometry() const { return m_settings.value("window/geometry").toByteArray(); }
