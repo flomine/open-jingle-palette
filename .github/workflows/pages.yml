@@ -1,9 +1,16 @@
 name: Website
 
-# The website is built and published only when this workflow is started by hand
-# (Actions tab, "Run workflow"). Nothing happens on push, so the site stays unpublished
-# until GitHub Pages is switched on (Settings, Pages, Source: GitHub Actions).
+# The website is rebuilt and published whenever the documentation changes on main, and
+# can also be started by hand (Actions tab, "Run workflow"). GitHub Pages must be
+# switched on first (Settings, Pages, Source: GitHub Actions).
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'README*.md'
+      - 'tools/site/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

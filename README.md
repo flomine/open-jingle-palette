@@ -8,7 +8,7 @@ sound effects and music, each started at a single touch.
 Sounds are organised in palettes of large buttons that work equally well with a mouse,
 a keyboard, a touch screen or a MIDI controller.
 
-![Open Jingle Palette](docs/screenshot.png)
+![Open Jingle Palette](docs/manual/images/en/overview.png)
 
 ## Who is it for?
 

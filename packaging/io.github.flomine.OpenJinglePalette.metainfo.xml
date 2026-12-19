@@ -13,6 +13,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.1.0" date="2026-12-19">
+      <description>
+        <p>Flexible grid and button editing, a light colour scheme and a more polished interface.</p>
+      </description>
+    </release>
     <release version="1.1.0~beta1" date="2026-12-19" type="development">
       <description>
         <p>Beta of version 1.1: flexible grid and button editing.</p>

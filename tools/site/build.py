@@ -160,7 +160,7 @@ def main() -> int:
 
     mapping = pages()
     # Images and other files the pages point to.
-    assets = {"docs/screenshot.png": "screenshot.png"}
+    assets = {}
     for image in (ROOT / "docs" / "manual" / "images").rglob("*"):
         if image.is_file():
             relative = image.relative_to(ROOT).as_posix()

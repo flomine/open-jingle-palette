@@ -10,7 +10,7 @@ fonds sonores, bruitages et musiques, chacun lancé d'une simple touche.
 Les sons sont rangés dans des palettes de grands boutons, aussi pratiques à la souris
 qu'au clavier, sur un écran tactile ou avec un contrôleur MIDI.
 
-![Open Jingle Palette](docs/screenshot.png)
+![Open Jingle Palette](docs/manual/images/fr/overview.png)
 
 ## Pour qui ?
 
