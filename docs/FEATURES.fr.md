@@ -133,4 +133,4 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Palettes enregistrées automatiquement et de façon sûre après chaque modification
 - Recherche d'une nouvelle version depuis la fenêtre « À propos », ou au démarrage si
   l'option est activée
-- Interface en français, anglais, italien, espagnol et allemand
+- Interface en français, anglais, italien, espagnol, allemand et grec

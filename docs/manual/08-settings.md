@@ -27,7 +27,7 @@ Click **Settings** at the bottom right.
   **Preview** shows the result.
 - **Keep the window above the others**: useful when another program runs on the same
   screen.
-- **Language**: English, French, Italian, Spanish, German or the language of the system. It changes at the next
+- **Language**: English, French, Italian, Spanish, German, Greek or the language of the system. It changes at the next
   start.
 - **Colour scheme**: dark (the default, easy on the eyes in a dimmed studio) or light
   (for a bright room). It changes at once, with no restart. The clock and the level
