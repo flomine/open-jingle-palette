@@ -283,6 +283,8 @@ Pas encore planifiées ; vos retours sont les bienvenus.
 - Timecode (LTC / MIDI timecode) pour suivre une vidéo ou un spectacle lumière
 - Événements de lecture vidéo
 - Plusieurs régisseurs sur un même spectacle (projet partagé sur le réseau)
-- Panneau latéral en haut ou en bas de la fenêtre (une disposition large et basse de ses onglets)
-- Panneau latéral détachable dans sa propre fenêtre, par exemple sur un second écran
+- **Panneau latéral déplaçable** : un panneau ancré qui peut aussi se placer en haut ou en bas
+  de la fenêtre (avec une disposition large et basse de ses onglets) ou flotter dans sa propre
+  fenêtre, par exemple sur un second écran. Il faudrait un moyen de le retrouver et de le
+  remettre en place, et la position serait gardée d'un lancement à l'autre
 - Enregistrement de la sortie programme

@@ -267,5 +267,7 @@ Not scheduled yet; feedback welcome.
 - Video playback cues
 - Several operators on one show (shared project over the network)
 - Recording of the program output
-- Side panel at the top or at the bottom of the window (a wide, low layout of its tabs)
-- Side panel that can be detached into its own window, for example on a second screen
+- **Movable side panel**: a dock that can also sit at the top or at the bottom of the window
+  (with a wide, low layout of its tabs) or float as a window of its own, for example on a
+  second screen. It would need a way to find it again and put it back, and the position
+  would be remembered between runs
