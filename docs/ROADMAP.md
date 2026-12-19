@@ -140,18 +140,18 @@ One press starts a whole sequence of sounds.
 
 To make problems easier to report and to fix.
 
-- [ ] **Log file** (`openjp.log`) in the data folder of the program, renewed at each start
+- [x] **Log file** (`openjp.log`) in the data folder of the program, renewed at each start
       with the last few runs kept: version, system, Qt and FFmpeg versions, audio and MIDI
-      devices, then the useful events (missing or unreadable files, audio device opened or
-      lost, projects opened and saved, failed measurements, stream disconnections) and the
+      devices, then the useful events (missing or unreadable files, audio device opened
+      or refused, projects opened and saved, failed measurements, stream disconnections) and the
       error messages of Qt and FFmpeg
-- [ ] **Detailed log** option in the settings, off by default: every button press and every
+- [x] **Detailed log** option in the settings, off by default: every button press and every
       start and stop of a sound, to reproduce a problem that happened during a show
-- [ ] In the About window: **Open the log folder** and **Copy the diagnostic information**
+- [x] In the About window: **Open the log folder** and **Copy the diagnostic information**
       to paste into a bug report
-- [ ] Nothing personal in the log (the home folder is replaced by `~`) and nothing is ever
+- [x] Nothing personal in the log (the home folder is replaced by `~`) and nothing is ever
       sent automatically: the user chooses to share it
-- [ ] A "Reporting a problem" section in the troubleshooting chapter of the manual
+- [x] A "Reporting a problem" section in the troubleshooting chapter of the manual
 
 ---
 

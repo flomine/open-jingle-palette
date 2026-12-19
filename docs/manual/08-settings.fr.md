@@ -35,6 +35,9 @@ Cliquez sur **Réglages** en bas à droite.
 - **Thème de couleurs** : sombre (par défaut, reposant dans un studio en pénombre) ou
   clair (pour une pièce lumineuse). Le changement est immédiat, sans redémarrage.
   L'horloge et le vu-mètre restent sur un écran sombre dans les deux cas.
+- **Journal détaillé (chaque appui de bouton)** : le fichier journal note toujours les
+  problèmes et les événements utiles ; ceci note aussi chaque bouton appuyé, pour retrouver
+  un problème survenu pendant un spectacle (voir [Dépannage](11-troubleshooting.fr.md)).
 - **Panneau latéral** : à droite (par défaut) ou à gauche. Le panneau des onglets
   (palettes, heure, flux, projet, groupes) change de côté immédiatement, par exemple pour un
   régisseur gaucher ou selon la disposition du pupitre.

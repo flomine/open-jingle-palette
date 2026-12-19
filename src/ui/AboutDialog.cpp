@@ -3,13 +3,18 @@
 
 #include "AboutDialog.h"
 
+#include "app/Log.h"
 #include "app/UpdateChecker.h"
 
+#include <QClipboard>
+#include <QDesktopServices>
 #include <QDialogButtonBox>
+#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
 #include <QPushButton>
+#include <QUrl>
 #include <QVBoxLayout>
 
 extern "C" {
@@ -86,8 +91,29 @@ AboutDialog::AboutDialog(QWidget *parent)
                     break;
                 }
             });
+    // For a bug report: where the log file is, and the information to paste in the report.
+    auto *tools = new QHBoxLayout;
+    auto *openLog = new QPushButton(tr("Open the log folder"), this);
+    openLog->setToolTip(tr("The log file records problems and useful events, to help find the cause of a "
+                           "bug. Nothing is sent anywhere."));
+    connect(openLog, &QPushButton::clicked, this, [] {
+        const QString folder = log::folder();
+        if (!folder.isEmpty())
+            QDesktopServices::openUrl(QUrl::fromLocalFile(folder));
+    });
+    auto *copyInfo = new QPushButton(tr("Copy the diagnostic information"), this);
+    copyInfo->setToolTip(tr("Copies the version, the system and the last lines of the log, to paste in a bug "
+                            "report. The folder of the user is replaced by ~."));
+    connect(copyInfo, &QPushButton::clicked, this, [updateStatus] {
+        QGuiApplication::clipboard()->setText(log::diagnostic());
+        updateStatus->setText(tr("The diagnostic information was copied."));
+    });
+    tools->addWidget(openLog);
+    tools->addWidget(copyInfo);
+    tools->addStretch(1);
+    layout->addLayout(tools);
     layout->addWidget(buttons);
-    resize(520, 340);
+    resize(520, 360);
 }
 
 } // namespace ojp

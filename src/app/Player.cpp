@@ -3,6 +3,8 @@
 
 #include "Player.h"
 
+#include "Log.h"
+
 #include "audio/Voice.h"
 
 #include <QFileInfo>
@@ -62,6 +64,12 @@ bool Player::startAudio(const QString &deviceName, QString *message)
     }
     if (message)
         *message = problems.join(QLatin1Char(' '));
+    log::info(QStringLiteral("Audio output: \"%1\"%2%3")
+                  .arg(QString::fromStdString(m_engine.deviceName()),
+                       m_engine.isSilentOutput() ? QStringLiteral(" (no sound: no device could be opened)") : QString(),
+                       ok ? QString() : QStringLiteral(" - a problem was reported: ") + problems.join(QLatin1Char(' '))));
+    if (!m_auxDevice.isEmpty())
+        log::info(QStringLiteral("Auxiliary output: \"%1\"").arg(QString::fromStdString(m_engine.auxDeviceName())));
     return ok;
 }
 
@@ -233,6 +241,7 @@ Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
     entry.source = jingle.path;
     if (isLocalPath(jingle.path) && !QFileInfo(jingle.path).isFile()) {
         entry.missing = true;
+        log::warning(QStringLiteral("Sound file not found: %1").arg(jingle.path));
     } else {
         entry.voice = std::make_shared<Voice>(jingle.path.toUtf8().toStdString(), Engine::kSampleRate);
         m_engine.addVoice(entry.voice);
@@ -438,6 +447,7 @@ void Player::press(int slot)
     if (!isValidSlot(slot))
         return;
     const Jingle &jingle = jingleAt(slot);
+    log::detail(QStringLiteral("Button %1 pressed: %2").arg(slot + 1).arg(jingle.path));
     const QString key = keyFor(slot);
     Entry *entry = ensureEntry(key, jingle);
     if (!entry || !entry->voice)
@@ -507,6 +517,7 @@ void Player::stopSlot(int slot)
 
 void Player::stopAll()
 {
+    log::detail(QStringLiteral("Stop all"));
     m_pendingSteps.clear();
     m_ramps.clear();
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
@@ -675,6 +686,7 @@ void Player::playStream(const QString &url)
     m_streamError.clear();
     if (m_streamUrl.isEmpty())
         return;
+    log::info(QStringLiteral("Playing the stream %1").arg(m_streamUrl));
     Entry *entry = ensureEntry(kStreamKey, Jingle::fromPath(m_streamUrl));
     if (entry && entry->voice) {
         entry->voice->play();
@@ -738,6 +750,7 @@ void Player::toggleGroup(const QString &id)
 
 void Player::startGroup(const QString &id)
 {
+    log::detail(QStringLiteral("Group started: %1").arg(id));
     QVector<Member> members = membersOf(id);
     if (members.isEmpty())
         return;
@@ -876,6 +889,7 @@ void Player::poll()
     // A stream that stopped by itself (server gone) is released.
     if (Entry *stream = entryFor(kStreamKey); stream && stream->voice && stream->voice->takeEnded()) {
         m_streamError = tr("The stream has ended.");
+        log::warning(QStringLiteral("The stream ended: %1").arg(m_streamUrl));
         releaseEntry(kStreamKey);
     }
 

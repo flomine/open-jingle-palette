@@ -109,6 +109,12 @@ void Settings::setCheckUpdatesAtStartup(bool on) { m_settings.setValue("updates/
 
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
+bool Settings::detailedLog() const { return m_settings.value("log/detailed", false).toBool(); }
+void Settings::setDetailedLog(bool on) { m_settings.setValue("log/detailed", on); }
+QString Settings::logFolder()
+{
+    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("logs"));
+}
 bool Settings::sidePanelLeft() const { return m_settings.value("ui/sidePanelLeft", false).toBool(); }
 void Settings::setSidePanelLeft(bool left) { m_settings.setValue("ui/sidePanelLeft", left); }
 QString Settings::colourScheme() const { return m_settings.value("ui/scheme", QStringLiteral("dark")).toString(); }

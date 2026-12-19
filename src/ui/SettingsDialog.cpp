@@ -149,6 +149,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_sidePanel->setCurrentIndex(settings.sidePanelLeft() ? 1 : 0);
     m_sidePanel->setToolTip(tr("Side of the window where the tabs (palettes, time, stream, project, groups) are"));
     displayForm->addRow(tr("Side panel:"), m_sidePanel);
+    m_detailedLog = new QCheckBox(tr("Detailed log (every press of a button)"), display);
+    m_detailedLog->setChecked(settings.detailedLog());
+    m_detailedLog->setToolTip(tr("The log file records problems and useful events in any case. This also records every button pressed, to find a problem that happened during a show. Nothing is sent anywhere."));
+    displayForm->addRow(QString(), m_detailedLog);
     m_checkUpdates = new QCheckBox(tr("Check for a new version at startup"), display);
     m_checkUpdates->setChecked(settings.checkUpdatesAtStartup());
     m_checkUpdates->setToolTip(tr("Asks GitHub for the latest release. Nothing else is sent."));
@@ -248,6 +252,7 @@ void SettingsDialog::apply()
     m_settings.setLanguage(language);
     m_settings.setColourScheme(m_scheme->currentData().toString());
     m_settings.setSidePanelLeft(m_sidePanel->currentData().toBool());
+    m_settings.setDetailedLog(m_detailedLog->isChecked());
 }
 
 } // namespace ojp

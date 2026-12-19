@@ -150,20 +150,20 @@ Un seul appui lance toute une séquence de sons.
 
 Pour signaler et corriger plus facilement les problèmes.
 
-- [ ] **Fichier journal** (`openjp.log`) dans le dossier de données du programme, renouvelé
+- [x] **Fichier journal** (`openjp.log`) dans le dossier de données du programme, renouvelé
       à chaque lancement, avec les dernières exécutions conservées : version, système,
       versions de Qt et de FFmpeg, périphériques audio et MIDI, puis les événements utiles
-      (fichiers introuvables ou illisibles, périphérique audio ouvert ou perdu, projets
+      (fichiers introuvables ou illisibles, périphérique audio ouvert ou refusé, projets
       ouverts et enregistrés, mesures en échec, flux déconnectés) et les messages d'erreur
       de Qt et de FFmpeg
-- [ ] Option **Journal détaillé** dans les réglages, éteinte par défaut : chaque appui de
+- [x] Option **Journal détaillé** dans les réglages, éteinte par défaut : chaque appui de
       bouton et chaque démarrage et arrêt de son, pour reproduire un problème survenu
       pendant un spectacle
-- [ ] Dans la fenêtre À propos : **Ouvrir le dossier du journal** et **Copier les
+- [x] Dans la fenêtre À propos : **Ouvrir le dossier du journal** et **Copier les
       informations de diagnostic** à coller dans un rapport de bogue
-- [ ] Rien de personnel dans le journal (le dossier personnel est remplacé par `~`) et rien
+- [x] Rien de personnel dans le journal (le dossier personnel est remplacé par `~`) et rien
       n'est jamais envoyé automatiquement : c'est l'utilisateur qui choisit de le partager
-- [ ] Une section « Signaler un problème » dans le chapitre de dépannage du manuel
+- [x] Une section « Signaler un problème » dans le chapitre de dépannage du manuel
 
 ---
 

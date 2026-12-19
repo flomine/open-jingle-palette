@@ -67,8 +67,28 @@ Les palettes et les réglages sont gardés ici :
 Fermez le programme et renommez ces fichiers (ne les supprimez pas, ils peuvent servir
 pour signaler un problème) : il redémarre comme au premier jour.
 
+## Signaler un problème
+
+Le programme tient un **fichier journal** qui aide à trouver la cause d'un problème. Il
+note la version, le système, les périphériques audio et MIDI, et les événements utiles :
+sons introuvables ou illisibles, projets ouverts et enregistrés, mesures en échec, flux qui
+s'arrête, et les messages d'erreur de Qt et de FFmpeg. Rien n'est jamais envoyé nulle part :
+c'est vous qui décidez de le partager. Votre dossier personnel y est écrit `~`.
+
+- Le journal est `openjp.log`, dans le dossier `logs` à côté des palettes (voir le tableau
+  ci-dessus). Les trois exécutions précédentes sont gardées sous `openjp.1.log`,
+  `openjp.2.log` et `openjp.3.log`.
+- Dans **À propos**, **Ouvrir le dossier du journal** le montre, et **Copier les
+  informations de diagnostic** copie la version, le système et les dernières lignes du
+  journal, prêtes à coller dans un rapport.
+- Un journal qui ne se termine pas par *Closed normally* appartient à une exécution
+  interrompue (plantage, ou ordinateur éteint).
+- Pour trouver un problème qui survient pendant un spectacle, cochez d'avance **Journal
+  détaillé (chaque appui de bouton)** dans les [réglages](08-settings.fr.md) : chaque bouton
+  appuyé est alors noté aussi. Décochez-le ensuite, le fichier grossit plus vite.
+
 ## Toujours bloqué ?
 
 Ouvrez un [ticket](https://github.com/flomine/open-jingle-palette/issues/new?template=bug_report.yml),
 en français ou en anglais, avec votre version (indiquée dans **À propos**) et votre
-système.
+système, et collez les informations de diagnostic copiées depuis **À propos**.

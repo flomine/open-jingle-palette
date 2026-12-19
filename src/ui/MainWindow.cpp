@@ -14,6 +14,7 @@
 #include "audio/Decoder.h"
 #include "Theme.h"
 #include "VuMeter.h"
+#include "app/Log.h"
 #include "app/UpdateChecker.h"
 #include "model/LegacyImport.h"
 
@@ -656,6 +657,7 @@ void MainWindow::loadDefaultWorkspace()
     if (QFileInfo::exists(file) && !m_library.load(file, &error)) {
         // Never overwrite a file we could not read: keep a copy aside.
         QFile::copy(file, file + QStringLiteral(".unreadable"));
+        log::warning(QStringLiteral("The palettes could not be read: %1 (%2)").arg(error, file));
         QMessageBox::warning(this, windowTitle(),
                              tr("The palettes could not be read (%1). A copy of the file was kept as %2.")
                                  .arg(error, file + QStringLiteral(".unreadable")));
@@ -746,6 +748,7 @@ bool MainWindow::openProject(const QString &file)
     Project project;
     QString error;
     if (!project.load(file, &error)) {
+        log::warning(QStringLiteral("The project %1 could not be opened: %2").arg(file, error));
         QMessageBox::warning(this, windowTitle(),
                              tr("The project %1 could not be opened: %2").arg(QDir::toNativeSeparators(file), error));
         m_settings.removeRecentProject(file);
@@ -754,6 +757,7 @@ bool MainWindow::openProject(const QString &file)
     }
     saveLibrary(); // what is shown now goes back to its own file
     m_project = project;
+    log::info(QStringLiteral("Project opened: %1 (%2 palettes)").arg(file).arg(m_project.library.palettes.size()));
     m_settings.setLastProject(m_project.fileName);
     m_settings.addRecentProject(m_project.fileName);
     m_settings.setLastFolder(QFileInfo(file).absolutePath());
@@ -804,6 +808,7 @@ void MainWindow::newProject()
     project.soundRoot = QFileInfo(file).absolutePath();
     QString error;
     if (!project.save(file, &error)) {
+        log::warning(QStringLiteral("The project could not be saved: %1 (%2)").arg(error, file));
         QMessageBox::warning(this, windowTitle(), tr("The project could not be saved: %1").arg(error));
         return;
     }
@@ -830,6 +835,7 @@ void MainWindow::saveProjectAs()
     m_settings.addRecentProject(m_project.fileName);
     m_settings.setLastFolder(QFileInfo(file).absolutePath());
     updateProjectWidgets();
+    log::info(QStringLiteral("Project saved as %1").arg(file));
     showMessage(tr("Project saved as %1").arg(QDir::toNativeSeparators(file)));
 }
 
@@ -838,6 +844,7 @@ void MainWindow::closeProject()
     if (m_project.fileName.isEmpty() || refuseIfAnyOnAir())
         return;
     saveLibrary();
+    log::info(QStringLiteral("Project closed: %1").arg(m_project.fileName));
     m_settings.setLastProject(QString());
     loadDefaultWorkspace();
     showProject();
@@ -952,8 +959,10 @@ void MainWindow::saveLibrary()
         m_project.settings = projectSettings();
         saved = m_project.save(m_project.fileName, &error);
     }
-    if (!saved)
+    if (!saved) {
+        log::warning(QStringLiteral("The palettes could not be saved: %1").arg(error));
         showMessage(tr("The palettes could not be saved: %1").arg(error), 15000);
+    }
 }
 
 void MainWindow::refreshPaletteList()
@@ -1260,10 +1269,12 @@ void MainWindow::onButtonPressed(int slot)
         return;
     const Player::SlotInfo info = m_player.slotInfo(slot);
     if (info.state == Player::SlotState::Missing) {
+        log::warning(QStringLiteral("Button %1 cannot play: file not found (%2)").arg(slot + 1).arg(jingle.path));
         showMessage(tr("Button %1: file not found: %2").arg(slot + 1).arg(QDir::toNativeSeparators(jingle.path)));
         return;
     }
     if (info.state == Player::SlotState::Error) {
+        log::warning(QStringLiteral("Button %1 cannot be played: %2 (%3)").arg(slot + 1).arg(info.error, jingle.path));
         showMessage(tr("Button %1 cannot be played: %2").arg(slot + 1).arg(info.error));
         return;
     }
@@ -1867,9 +1878,10 @@ void MainWindow::analysisFinished(const QString &path, bool ok)
     const AnalysisQueue::Result result = ok ? m_analysis.cached(path) : AnalysisQueue::Result();
     if (!result || result->loudness <= -70.0) {
         m_analysisSkipped.insert(path);
-        if (!result)
+        if (!result) {
+            log::warning(QStringLiteral("Could not measure the loudness of %1").arg(path));
             showMessage(tr("Could not measure the loudness of %1").arg(QFileInfo(path).fileName()));
-        else
+        } else
             showMessage(tr("%1 is silent: its level is left unchanged").arg(QFileInfo(path).fileName()));
         return;
     }
@@ -2171,6 +2183,7 @@ void MainWindow::openSettings()
             QMessageBox::warning(this, windowTitle(), message);
     }
     applySettings();
+    log::setDetailed(m_settings.detailedLog());
     applySidePanelPosition();
     if (theme::schemeName(theme::schemeFromName(m_settings.colourScheme())) != m_appliedScheme) {
         m_appliedScheme = m_settings.colourScheme();
@@ -2190,8 +2203,12 @@ void MainWindow::setupMidi()
     m_midiProgramChange = m_settings.midiProgramChange();
     connect(m_midi, &MidiInput::messageReceived, this, &MainWindow::onMidiMessage);
     QString error;
-    if (!m_midi->open(m_settings.midiPort(), &error))
+    if (!m_midi->open(m_settings.midiPort(), &error)) {
+        log::warning(QStringLiteral("MIDI: %1").arg(error));
         showMessage(error, 15000);
+    } else if (!m_midi->portName().isEmpty()) {
+        log::info(QStringLiteral("MIDI input: \"%1\"").arg(m_midi->portName()));
+    }
 #endif
 }
 

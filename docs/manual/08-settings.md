@@ -32,6 +32,9 @@ Click **Settings** at the bottom right.
 - **Colour scheme**: dark (the default, easy on the eyes in a dimmed studio) or light
   (for a bright room). It changes at once, with no restart. The clock and the level
   meter stay on a dark screen in both.
+- **Detailed log (every press of a button)**: the log file always records problems and
+  useful events; this also writes every button pressed, to find a problem that happened
+  during a show (see [Troubleshooting](11-troubleshooting.md)).
 - **Side panel**: right (the default) or left. The panel of tabs (palettes, time, stream,
   project, groups) changes side at once, for example to suit a left-handed operator or
   the layout of the desk.

@@ -2,6 +2,7 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "app/Log.h"
 #include "app/UpdateChecker.h"
 #include "model/Collect.h"
 #include "model/LegacyImport.h"
@@ -682,6 +683,53 @@ private slots:
         QCOMPARE(copy.bindings().size(), 2);
         QCOMPARE(copy.actionFor(*MidiMessage::parse({0xB0, 20, 0})), QStringLiteral("hot:3"));
         QCOMPARE(MidiMap::allActions().size(), 50);
+    }
+
+    void logFileKeepsTheRunsAndHidesTheHomeFolder()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto read = [&](const QString &name) {
+            QFile file(QDir(dir.path()).filePath(name));
+            return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+        };
+
+        // Six runs: only the last four are kept.
+        for (int run = 1; run <= 6; ++run) {
+            log::setDetailed(false);
+            log::start(dir.path());
+            log::info(QStringLiteral("run %1").arg(run));
+            log::stop();
+        }
+        QVERIFY(read(QStringLiteral("openjp.log")).contains(QLatin1String("run 6")));
+        QVERIFY(read(QStringLiteral("openjp.1.log")).contains(QLatin1String("run 5")));
+        QVERIFY(read(QStringLiteral("openjp.3.log")).contains(QLatin1String("run 3")));
+        QVERIFY(!QFile::exists(QDir(dir.path()).filePath(QStringLiteral("openjp.4.log"))));
+
+        // The header describes the program and the system, and the end says it closed normally.
+        const QString last = read(QStringLiteral("openjp.log"));
+        QVERIFY(last.contains(QStringLiteral("Open Jingle Palette %1").arg(QStringLiteral(OJP_VERSION))));
+        QVERIFY(last.contains(QLatin1String("FFmpeg")));
+        QVERIFY(last.trimmed().endsWith(QLatin1String("Closed normally")));
+
+        // The home folder is hidden, and details only appear when asked for.
+        log::start(dir.path());
+        log::warning(QStringLiteral("File %1/sounds/a.wav is missing").arg(QDir::homePath()));
+        log::detail(QStringLiteral("a button was pressed"));
+        QVERIFY(!read(QStringLiteral("openjp.log")).contains(QLatin1String("a button was pressed")));
+        log::setDetailed(true);
+        log::detail(QStringLiteral("a button was pressed"));
+        for (int i = 0; i < 5; ++i)
+            log::warning(QStringLiteral("same message"));
+        log::setDetailed(false);
+        const QString text = read(QStringLiteral("openjp.log"));
+        QVERIFY(text.contains(QLatin1String("File ~/sounds/a.wav is missing")));
+        QVERIFY(!text.contains(QDir::homePath() + QLatin1String("/sounds")));
+        QVERIFY(text.contains(QLatin1String("a button was pressed")));
+        QCOMPARE(text.count(QLatin1String("same message")), 1); // repeats are collapsed
+        QVERIFY(log::diagnostic().contains(QLatin1String("same message")));
+        log::stop();
+        QVERIFY(log::anonymised(QDir::homePath() + QLatin1String("/x")).startsWith(QLatin1String("~/")));
     }
 
     void versionComparison()

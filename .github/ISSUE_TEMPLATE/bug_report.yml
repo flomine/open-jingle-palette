@@ -50,4 +50,4 @@ body:
     id: logs
     attributes:
       label: Messages or screenshots / Messages ou captures d'écran
-      description: Error messages, terminal output, screenshots. / Messages d'erreur, sortie du terminal, captures.
+      description: Paste the diagnostic information (About > Copy the diagnostic information), error messages, screenshots. / Collez les informations de diagnostic (À propos > Copier les informations de diagnostic), messages d'erreur, captures.

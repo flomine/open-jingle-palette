@@ -62,7 +62,26 @@ The palettes and the settings are kept here:
 Close the program and rename these files (do not delete them, they can be useful to
 report a problem): it starts again as on the first day.
 
+## Reporting a problem
+
+The program keeps a **log file** that helps to find the cause of a problem. It records the
+version, the system, the audio and MIDI devices, and the useful events: sounds that cannot
+be found or played, projects opened and saved, failed measurements, a stream that
+stops, and the error messages of Qt and FFmpeg. Nothing is ever sent anywhere: you decide
+whether to share it. Your home folder is written as `~` in it.
+
+- The log is `openjp.log`, in the `logs` folder next to the palettes (see the table
+  above). The last three runs are kept as `openjp.1.log`, `openjp.2.log` and `openjp.3.log`.
+- In **About**, **Open the log folder** shows it, and **Copy the diagnostic information**
+  copies the version, the system and the last lines of the log, ready to paste in a report.
+- A log that does not end with *Closed normally* belongs to a run that was cut short
+  (a crash, or the computer was switched off).
+- To find a problem that happens during a show, tick **Detailed log (every press of a
+  button)** in the [settings](08-settings.md) beforehand: every button pressed is then
+  written too. Untick it afterwards, the file grows faster.
+
 ## Still stuck?
 
 Open an [issue](https://github.com/flomine/open-jingle-palette/issues/new?template=bug_report.yml),
-in English or in French, with your version (shown in **About**) and your system.
+in English or in French, with your version (shown in **About**) and your system, and paste the diagnostic
+information copied from **About**.

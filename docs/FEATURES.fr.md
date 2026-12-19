@@ -87,6 +87,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - VU-mètre stéréo
 - Thème sombre pensé pour les studios et les régies dans la pénombre, et thème clair pour les pièces lumineuses
 - Indicateurs des boutons en lettres ou en icônes, lisibles sur toutes les couleurs de bouton
+- Un fichier journal pour les rapports de bogue (version, système, périphériques, problèmes), avec un mode détaillé facultatif et un bouton pour copier les informations de diagnostic
 - Panneau latéral à droite ou à gauche de la fenêtre, au choix
 
 ## Top horaire et flux

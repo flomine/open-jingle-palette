@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
+#include "app/Log.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
 #include "ui/Theme.h"
@@ -37,7 +38,15 @@ int main(int argc, char *argv[])
 
     ojp::theme::apply(app, ojp::theme::schemeFromName(settings.colourScheme()));
 
+    ojp::log::setDetailed(settings.detailedLog());
+    ojp::log::start(ojp::Settings::logFolder());
+    ojp::log::info(QStringLiteral("Interface language: %1, colour scheme: %2")
+                       .arg(language.isEmpty() ? QStringLiteral("system (%1)").arg(locale.name()) : language,
+                            settings.colourScheme()));
+
     ojp::MainWindow window(settings);
     window.show();
-    return app.exec();
+    const int result = app.exec();
+    ojp::log::stop();
+    return result;
 }

@@ -65,6 +65,9 @@ public:
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
     QString colourScheme() const; // "dark" (default) or "light"
+    bool detailedLog() const;     // write every press of a button in the log
+    void setDetailedLog(bool on);
+    static QString logFolder();
     bool sidePanelLeft() const;   // the panel of tabs is on the left instead of the right
     void setSidePanelLeft(bool left);
     void setColourScheme(const QString &name);
