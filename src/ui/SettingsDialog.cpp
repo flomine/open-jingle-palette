@@ -124,6 +124,11 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_language->addItem(QStringLiteral("Français"), QStringLiteral("fr"));
     m_language->setCurrentIndex(std::max(0, m_language->findData(settings.language())));
     displayForm->addRow(tr("Language:"), m_language);
+    m_scheme = new QComboBox(display);
+    m_scheme->addItem(tr("Dark"), QStringLiteral("dark"));
+    m_scheme->addItem(tr("Light"), QStringLiteral("light"));
+    m_scheme->setCurrentIndex(std::max(0, m_scheme->findData(settings.colourScheme())));
+    displayForm->addRow(tr("Colour scheme:"), m_scheme);
     m_checkUpdates = new QCheckBox(tr("Check for a new version at startup"), display);
     m_checkUpdates->setChecked(settings.checkUpdatesAtStartup());
     m_checkUpdates->setToolTip(tr("Asks GitHub for the latest release. Nothing else is sent."));
@@ -210,6 +215,7 @@ void SettingsDialog::apply()
     const QString language = m_language->currentData().toString();
     m_languageChanged = language != m_settings.language();
     m_settings.setLanguage(language);
+    m_settings.setColourScheme(m_scheme->currentData().toString());
 }
 
 } // namespace ojp

@@ -131,6 +131,7 @@ private:
     void showMessage(const QString &text, int timeoutMs = 6000);
 
     Settings &m_settings;
+    QString m_appliedScheme; // colour scheme currently in use
     Player m_player;
     Library m_library;
     int m_current = -1;

@@ -61,7 +61,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Grand compte à rebours du jingle à l'antenne, avec alerte de fin réglable
 - Heure, date et numéro de semaine, aux formats réglables
 - VU-mètre stéréo
-- Thème sombre pensé pour les studios et les régies dans la pénombre
+- Thème sombre pensé pour les studios et les régies dans la pénombre, et thème clair pour les pièces lumineuses
 
 ## Top horaire et flux
 

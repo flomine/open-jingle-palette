@@ -198,6 +198,8 @@ void JingleButton::paintEvent(QPaintEvent *)
     const QRectF corner = box.adjusted(6, 3, -6, -3);
     if (lightFill)
         painter.setPen(QColor(0, 0, 0, 150));
+    else if (theme::kIsLight)
+        painter.setPen(QColor(255, 255, 255, 190));
     if (m_appearance.showNumbers)
         painter.drawText(corner, Qt::AlignLeft | Qt::AlignTop,
                          m_numberText.isEmpty() ? QString::number(m_slot + 1) : m_numberText);
@@ -217,7 +219,7 @@ void JingleButton::paintEvent(QPaintEvent *)
     if (!badges.isEmpty())
         painter.drawText(corner, Qt::AlignRight | Qt::AlignTop, badges.join(QLatin1Char(' ')));
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > 0.0 && !m_view.loop) {
-        painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kText);
+        painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kTextOnColour);
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.remaining));
     } else if (m_view.state == S::Ready && m_view.duration > 0.0 && m_appearance.showLengths) {
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
@@ -249,9 +251,9 @@ void JingleButton::paintEvent(QPaintEvent *)
         captionFont.setPixelSize(captionFont.pixelSize() - 1);
     }
     painter.setFont(captionFont);
-    QColor textColor = lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kText;
+    QColor textColor = lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kTextOnColour;
     if (m_view.state == S::Missing || m_view.state == S::Error)
-        textColor = QColor(0xff, 0x9a, 0x9a);
+        textColor = theme::kMissingText;
     else if (m_view.state == S::Loading)
         textColor = theme::kTextDim;
     else if (m_view.state == S::Paused && m_view.blinkOn)

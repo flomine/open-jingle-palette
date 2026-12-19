@@ -55,7 +55,7 @@ Set for each button and heard live while adjusting them:
 - Large countdown of the jingle on air, with a configurable end-of-jingle warning
 - Time, date and week number, in configurable formats
 - Stereo peak meter
-- Dark theme designed for dimmed studios and stages
+- Dark theme designed for dimmed studios and stages, and a light theme for bright rooms
 
 ## Time announce and streams
 

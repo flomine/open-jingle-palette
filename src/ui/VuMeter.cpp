@@ -67,7 +67,7 @@ void VuMeter::paintEvent(QPaintEvent *)
     const QRectF box = QRectF(rect()).adjusted(2, 2, -2, -2);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setBrush(theme::kDisplay);
-    painter.setPen(QPen(QColor(255, 255, 255, 25), 1));
+    painter.setPen(QPen(theme::kDisplayEdge, 1));
     painter.drawRoundedRect(box, 6, 6);
 
     QFont small = font();
@@ -87,7 +87,7 @@ void VuMeter::paintEvent(QPaintEvent *)
     painter.setRenderHint(QPainter::Antialiasing, false);
     for (int c = 0; c < 2; ++c) {
         const QRectF bar(meter.left() + c * (barWidth + 4), meter.top(), barWidth, meter.height());
-        painter.fillRect(bar, QColor(255, 255, 255, 14));
+        painter.fillRect(bar, theme::kDisplayTrack);
         const double ratio = ratioOf(m_channels[c].level);
         const QRectF lit(bar.left(), bar.bottom() - bar.height() * ratio, bar.width(), bar.height() * ratio);
         painter.fillRect(lit, gradient);
@@ -99,14 +99,14 @@ void VuMeter::paintEvent(QPaintEvent *)
             const double hy = bar.bottom() - bar.height() * ratioOf(m_channels[c].hold);
             painter.fillRect(QRectF(bar.left(), hy - 1, bar.width(), 2), m_channels[c].hold > 0.0
                                                                              ? QColor(0xff, 0x40, 0x30)
-                                                                             : QColor(0xe8, 0xea, 0xed));
+                                                                             : theme::kDisplayMark);
         }
-        painter.setPen(theme::kTextDim);
+        painter.setPen(theme::kDisplayDim);
         painter.drawText(QRectF(bar.left(), meter.bottom() + 2, bar.width(), labelHeight), Qt::AlignCenter,
                          c == 0 ? QStringLiteral("L") : QStringLiteral("R"));
     }
     // 0 dB mark.
-    painter.setPen(QPen(QColor(255, 255, 255, 90), 1, Qt::DashLine));
+    painter.setPen(QPen(theme::kDisplayGuide, 1, Qt::DashLine));
     const double zeroY = meter.bottom() - meter.height() * ratioOf(0.0);
     painter.drawLine(QPointF(meter.left() - 3, zeroY), QPointF(meter.right() + 3, zeroY));
 }

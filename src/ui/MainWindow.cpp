@@ -90,6 +90,7 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     : QMainWindow(parent)
     , m_settings(settings)
 {
+    m_appliedScheme = theme::schemeName(theme::schemeFromName(m_settings.colourScheme()));
     setWindowTitle(tr("Open Jingle Palette"));
     setWindowIcon(QIcon(QStringLiteral(":/resources/openjp.svg")));
 
@@ -194,7 +195,7 @@ void MainWindow::buildUi()
     m_hotPanel->setToolTip(tr("Hot jingles: available whatever the palette"));
     auto *separator = new QFrame(m_hotPanel);
     separator->setFrameShape(QFrame::HLine);
-    separator->setStyleSheet(QStringLiteral("color: #4a5260;"));
+    separator->setObjectName(QStringLiteral("hotseparator"));
     hotColumn->addWidget(separator);
     buttonsColumn->addWidget(m_hotPanel, 1);
     m_buttonsColumn = buttonsColumn;
@@ -1472,6 +1473,12 @@ void MainWindow::openSettings()
             QMessageBox::warning(this, windowTitle(), message);
     }
     applySettings();
+    if (theme::schemeName(theme::schemeFromName(m_settings.colourScheme())) != m_appliedScheme) {
+        m_appliedScheme = m_settings.colourScheme();
+        theme::apply(*qApp, theme::schemeFromName(m_appliedScheme));
+        for (QWidget *widget : QApplication::allWidgets())
+            widget->update();
+    }
     if (dialog.languageChanged())
         QMessageBox::information(this, windowTitle(), tr("The new language will be used after a restart."));
 }

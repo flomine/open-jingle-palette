@@ -290,9 +290,12 @@ int main(int argc, char *argv[])
     if (g_language == QLatin1String("fr")
         && appTranslator.load(QStringLiteral(":/i18n/openjp_fr.qm")))
         QApplication::installTranslator(&appTranslator);
-    theme::apply(app);
+    // OJP_SCREENSHOT_SCHEME=light renders the light colour scheme.
+    const QString scheme = qEnvironmentVariable("OJP_SCREENSHOT_SCHEME");
+    theme::apply(app, theme::schemeFromName(scheme));
 
     Settings settings;
+    settings.setColourScheme(scheme);
     settings.setLanguage(g_language);
     settings.setHotRows(1);
     settings.setSideTab(0);

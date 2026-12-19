@@ -57,6 +57,8 @@ public:
     void setCheckUpdatesAtStartup(bool on);
     QString language() const; // empty: follow the system
     void setLanguage(const QString &code);
+    QString colourScheme() const; // "dark" (default) or "light"
+    void setColourScheme(const QString &name);
 
     QString currentPalette() const;
     void setCurrentPalette(const QString &id);

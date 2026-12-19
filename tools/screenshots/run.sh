@@ -21,4 +21,12 @@ for lang in en fr; do
     rm -rf "$out"
     QT_QPA_PLATFORM=xcb xvfb-run -a -s "-screen 0 1920x1080x24" \
         "$BUILD_DIR/openjp_screenshots" "$lang" "$out"
+
+    # The light colour scheme: only the overview is kept.
+    tmp=$(mktemp -d)
+    OJP_SCREENSHOT_SCHEME=light QT_QPA_PLATFORM=xcb xvfb-run -a -s "-screen 0 1920x1080x24" \
+        "$BUILD_DIR/openjp_screenshots" "$lang" "$tmp"
+    cp "$tmp/overview.png" "$out/overview-light.png"
+    cp "$tmp/settings.png" "$out/settings-light.png"
+    rm -rf "$tmp"
 done

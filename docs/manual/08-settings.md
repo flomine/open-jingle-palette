@@ -27,6 +27,10 @@ Click **Settings** at the bottom right.
   screen.
 - **Language**: English, French or the language of the system. It changes at the next
   start.
+- **Colour scheme**: dark (the default, easy on the eyes in a dimmed studio) or light
+  (for a bright room). It changes at once, with no restart. The clock and the level
+  meter stay on a dark screen in both.
+![Settings, light scheme](images/en/settings-light.png)
 - **Check for a new version at startup**: asks GitHub for the latest release and shows a
   link when there is a newer one. Nothing else is sent. The same check is available at
   any time in **About**.

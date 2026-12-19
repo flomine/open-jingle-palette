@@ -64,7 +64,7 @@ void DisplayPanel::paintEvent(QPaintEvent *)
     if (m_view.warning && m_view.warningColor.isValid())
         background = m_view.warningColor.darker(220);
     painter.fillPath(path, background);
-    painter.setPen(QPen(QColor(255, 255, 255, 25), 1));
+    painter.setPen(QPen(theme::kDisplayEdge, 1));
     painter.drawPath(path);
 
     const double h = box.height();
@@ -75,7 +75,7 @@ void DisplayPanel::paintEvent(QPaintEvent *)
     const QRectF right(inner.right() - rightWidth, inner.top(), rightWidth, inner.height());
     const QRectF center(left.right() + 8, inner.top(), right.left() - left.right() - 16, inner.height());
 
-    const QColor text = theme::kDisplayText;
+    const QColor text = m_view.warning ? theme::kWarningText : theme::kDisplayText;
     const QColor dim = QColor(text.red(), text.green(), text.blue(), 120);
 
     // Left: palette, title and status lines.

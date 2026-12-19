@@ -30,6 +30,10 @@ Cliquez sur **Réglages** en bas à droite.
   même écran.
 - **Langue** : français, anglais ou la langue du système. Le changement s'applique au
   prochain démarrage.
+- **Thème de couleurs** : sombre (par défaut, reposant dans un studio en pénombre) ou
+  clair (pour une pièce lumineuse). Le changement est immédiat, sans redémarrage.
+  L'horloge et le vu-mètre restent sur un écran sombre dans les deux cas.
+![Réglages, thème clair](images/fr/settings-light.png)
 - **Rechercher une nouvelle version au démarrage** : demande à GitHub la dernière
   version publiée et affiche un lien s'il en existe une plus récente. Rien d'autre n'est
   envoyé. La même recherche est disponible à tout moment dans **À propos**.

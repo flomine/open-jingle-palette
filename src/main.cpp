@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
     if (appTranslator.load(locale, QStringLiteral("openjp"), QStringLiteral("_"), QStringLiteral(":/i18n")))
         QApplication::installTranslator(&appTranslator);
 
-    ojp::theme::apply(app);
+    ojp::theme::apply(app, ojp::theme::schemeFromName(settings.colourScheme()));
 
     ojp::MainWindow window(settings);
     window.show();

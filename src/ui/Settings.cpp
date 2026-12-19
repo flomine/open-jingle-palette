@@ -102,6 +102,8 @@ void Settings::setCheckUpdatesAtStartup(bool on) { m_settings.setValue("updates/
 
 QString Settings::language() const { return m_settings.value("ui/language").toString(); }
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
+QString Settings::colourScheme() const { return m_settings.value("ui/scheme", QStringLiteral("dark")).toString(); }
+void Settings::setColourScheme(const QString &name) { m_settings.setValue("ui/scheme", name); }
 
 QString Settings::currentPalette() const { return m_settings.value("state/palette").toString(); }
 void Settings::setCurrentPalette(const QString &id) { m_settings.setValue("state/palette", id); }
