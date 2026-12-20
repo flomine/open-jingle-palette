@@ -45,6 +45,17 @@ script reference and its note.
 
 *Stop all* (Escape) also cancels the cues that were about to start.
 
+## From and to a spreadsheet
+
+Many stage managers prepare the list in a spreadsheet. **Import CSV…** reads a CSV file
+(from Excel, LibreOffice or Google Sheets; the separator is found by itself) with the
+columns *Number; Title; Script; Note; Starts; Wait*. *Starts* is empty, `start` or `end`
+(after the previous cue starts or ends) and *Wait* is in seconds; the header line is
+optional. A cue whose number is already in the list gets the new text but keeps what it
+does; the others are added at the end. The buttons of a cue are chosen afterwards with
+**Edit**. **Export CSV…** writes the same table, so the list can be corrected in the
+spreadsheet and imported again.
+
 ## On paper and by remote
 
 **PDF…** exports the list as a table (number, cue, script, what it does, how it starts,

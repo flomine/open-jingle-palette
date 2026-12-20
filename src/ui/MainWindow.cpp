@@ -19,6 +19,7 @@
 #include "VuMeter.h"
 #include "app/Log.h"
 #include "app/UpdateChecker.h"
+#include "model/CueCsv.h"
 #include "model/LegacyImport.h"
 
 #ifdef OJP_HAVE_MIDI
@@ -1776,6 +1777,9 @@ QWidget *MainWindow::buildCuesTab()
     add(tr("Up"), tr("Move the selected cue up"), 1, 0, [this] { moveCue(-1); });
     add(tr("Down"), tr("Move the selected cue down"), 1, 1, [this] { moveCue(1); });
     add(tr("PDF…"), tr("Export the cue list as a PDF for the stage manager"), 1, 2, [this] { exportCues(); });
+    add(tr("Import CSV…"), tr("Add the cues of a spreadsheet (CSV): number, title, script, note"), 2, 0,
+        [this] { importCuesCsv(); });
+    add(tr("Export CSV…"), tr("Save the cue list as a spreadsheet (CSV) file"), 2, 1, [this] { exportCuesCsv(); });
     layout->addLayout(edit);
     refreshCues();
     return page;
@@ -1930,6 +1934,49 @@ void MainWindow::exportCues()
         showMessage(tr("Cue list exported to %1").arg(QDir::toNativeSeparators(file)));
     else
         QMessageBox::warning(this, windowTitle(), tr("The cue list could not be exported."));
+}
+
+void MainWindow::exportCuesCsv()
+{
+    if (m_library.cues.isEmpty()) {
+        showMessage(tr("There is no cue to export."));
+        return;
+    }
+    const QString title = m_project.fileName.isEmpty() ? tr("Cue list") : QFileInfo(m_project.fileName).completeBaseName();
+    QString file = QFileDialog::getSaveFileName(this, tr("Export the cue list"),
+                                                QDir(m_settings.lastFolder()).filePath(title + QStringLiteral(".csv")),
+                                                tr("Spreadsheet") + QStringLiteral(" (*.csv)"));
+    if (file.isEmpty())
+        return;
+    if (!file.endsWith(QLatin1String(".csv"), Qt::CaseInsensitive))
+        file += QStringLiteral(".csv");
+    QFile out(file);
+    if (!out.open(QIODevice::WriteOnly)) {
+        QMessageBox::warning(this, windowTitle(), tr("The cue list could not be exported."));
+        return;
+    }
+    // UTF-8 with the mark that makes Excel read the accents correctly.
+    out.write("\xEF\xBB\xBF" + cuesToCsv(m_library.cues).toUtf8());
+    showMessage(tr("Cue list exported to %1").arg(QDir::toNativeSeparators(file)));
+}
+
+void MainWindow::importCuesCsv()
+{
+    const QString file = QFileDialog::getOpenFileName(this, tr("Import cues"), m_settings.lastFolder(),
+                                                      tr("Spreadsheet") + QStringLiteral(" (*.csv *.txt);;")
+                                                          + tr("All files") + QStringLiteral(" (*)"));
+    if (file.isEmpty())
+        return;
+    QFile in(file);
+    QVector<Cue> cues;
+    if (!in.open(QIODevice::ReadOnly) || !cuesFromCsv(QString::fromUtf8(in.readAll()), cues)) {
+        QMessageBox::warning(this, windowTitle(), tr("No cue could be read from this file."));
+        return;
+    }
+    const CueMergeResult result = mergeCues(m_library.cues, cues);
+    refreshCues();
+    paletteChanged();
+    showMessage(tr("%1 cue(s) added, %2 updated").arg(result.added).arg(result.updated));
 }
 
 QWidget *MainWindow::buildGroupsTab()

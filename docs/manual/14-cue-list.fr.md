@@ -50,6 +50,17 @@ Le panneau montre le repère joué en dernier (*En cours*) et celui que GO va la
 
 *Tout arrêter* (Échap) annule aussi les repères sur le point de partir.
 
+## Depuis et vers un tableur
+
+Beaucoup de régisseurs préparent la liste dans un tableur. **Importer CSV…** lit un fichier
+CSV (d'Excel, LibreOffice ou Google Sheets ; le séparateur est trouvé tout seul) avec les
+colonnes *Number ; Title ; Script ; Note ; Starts ; Wait* (le fichier exporté a cet en-tête en anglais ; *Numéro* est aussi reconnu). *Starts* est vide, `start` ou
+`end` (après le départ ou la fin du repère précédent) et *Wait* est en secondes ; la ligne
+d'en-tête est facultative. Un repère dont le numéro est déjà dans la liste reçoit le nouveau
+texte mais garde ce qu'il fait ; les autres sont ajoutés à la fin. Les boutons d'un repère se
+choisissent ensuite avec **Modifier**. **Exporter CSV…** écrit le même tableau : on peut donc
+corriger la liste dans le tableur et la réimporter.
+
 ## Sur papier et à distance
 
 **PDF…** exporte la liste sous forme de tableau (numéro, repère, texte, ce qu'il fait, départ,

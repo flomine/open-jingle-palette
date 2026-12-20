@@ -74,6 +74,8 @@ add_library(ojp_core STATIC
     src/audio/Voice.h
     src/model/Collect.cpp
     src/model/Collect.h
+    src/model/CueCsv.cpp
+    src/model/CueCsv.h
     src/model/LegacyImport.cpp
     src/model/LegacyImport.h
     src/model/MidiMap.cpp

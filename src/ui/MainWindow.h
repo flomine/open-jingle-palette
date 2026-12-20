@@ -128,6 +128,8 @@ private:
     void deleteCue();
     void moveCue(int step);
     void exportCues();
+    void exportCuesCsv();
+    void importCuesCsv();
     // Linked sounds
     void setGroup(int slot, const QString &groupId);
     void newGroupFor(int slot);

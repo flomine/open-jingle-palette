@@ -210,6 +210,7 @@ Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul 
       pour les répétitions
 - [x] **Fondu général :** tout baisser sur une durée choisie, pour un noir ou un entracte
 - [x] Imprimer ou exporter la conduite (PDF) pour le régisseur général
+- [x] **Tableur :** importer et exporter la conduite en CSV
 - [x] **Annuler GO :** reprendre un GO tiré par erreur
 - [x] GO, retour et fondu général pilotables en MIDI et à distance
 

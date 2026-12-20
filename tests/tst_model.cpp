@@ -5,6 +5,7 @@
 #include "app/Log.h"
 #include "app/UpdateChecker.h"
 #include "model/Collect.h"
+#include "model/CueCsv.h"
 #include "model/LegacyImport.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
@@ -786,6 +787,78 @@ private slots:
         library.palettes.append(Palette::create(QStringLiteral("Show")));
         QCOMPARE(library.uniqueName(QStringLiteral("show")), QStringLiteral("show (2)"));
         QCOMPARE(library.uniqueName(QStringLiteral("Other")), QStringLiteral("Other"));
+    }
+
+    void cueListRoundTripsThroughCsv()
+    {
+        Cue a;
+        a.number = QStringLiteral("Q1");
+        a.title = QStringLiteral("The \"postman\"; enters");
+        a.script = QStringLiteral("p. 14");
+        a.note = QStringLiteral("Wait\nfor the line, é à");
+        Cue b;
+        b.number = QStringLiteral("3A");
+        b.title = QStringLiteral("Follows");
+        b.follow = CueFollow::AfterEnd;
+        b.followDelay = 1.5;
+        const QString csv = cuesToCsv({a, b});
+        QVERIFY(csv.startsWith(QStringLiteral("Number;Title")));
+        QVector<Cue> back;
+        QVERIFY(cuesFromCsv(csv, back));
+        QCOMPARE(back.size(), 2);
+        QCOMPARE(back[0].title, a.title);
+        QCOMPARE(back[0].note, a.note);
+        QCOMPARE(back[0].script, a.script);
+        QCOMPARE(back[1].number, QStringLiteral("3A"));
+        QVERIFY(back[1].follow == CueFollow::AfterEnd);
+        QCOMPARE(back[1].followDelay, 1.5);
+        QVERIFY(back[0].follow == CueFollow::None);
+    }
+
+    void csvFromASpreadsheetIsUnderstood()
+    {
+        QVector<Cue> cues;
+        // Excel: BOM, commas, CRLF, no header, a decimal comma in the wait column is not mixed up.
+        QVERIFY(cuesFromCsv(QString::fromUtf8("\xEF\xBB\xBF" "Q1,Opening,p1,\"Dim, then go\"\r\nQ2,Rain,,\r\n\r\n"), cues));
+        QCOMPARE(cues.size(), 2);
+        QCOMPARE(cues[0].number, QStringLiteral("Q1"));
+        QCOMPARE(cues[0].note, QStringLiteral("Dim, then go"));
+        QCOMPARE(cues[1].title, QStringLiteral("Rain"));
+        // Tabs, with a header in French-style capitalisation.
+        QVERIFY(cuesFromCsv(QStringLiteral("Number\tTitle\tScript\tNote\tStarts\tWait\n5\tThunder\t\t\tstart\t2\n"), cues));
+        QCOMPARE(cues.size(), 1);
+        QVERIFY(cues[0].follow == CueFollow::AfterStart);
+        QCOMPARE(cues[0].followDelay, 2.0);
+        // Semicolons with a decimal comma.
+        QVERIFY(cuesFromCsv(QStringLiteral("7;Bell;;;end;0,5\n"), cues));
+        QCOMPARE(cues[0].followDelay, 0.5);
+        QVERIFY(!cuesFromCsv(QStringLiteral("Number;Title\n\n"), cues));
+        QVERIFY(!cuesFromCsv(QString(), cues));
+    }
+
+    void mergingCuesKeepsWhatTheyDo()
+    {
+        Cue existing;
+        existing.number = QStringLiteral("Q2");
+        existing.title = QStringLiteral("Old title");
+        existing.steps = {CueStep{QStringLiteral("uid-1")}};
+        QVector<Cue> list = {existing};
+        Cue update;
+        update.number = QStringLiteral("Q2");
+        update.title = QStringLiteral("New title");
+        update.note = QStringLiteral("Careful");
+        Cue fresh;
+        fresh.number = QStringLiteral("Q3");
+        fresh.title = QStringLiteral("Added");
+        Cue unnumbered;
+        unnumbered.title = QStringLiteral("No number");
+        const CueMergeResult result = mergeCues(list, {update, fresh, unnumbered, unnumbered});
+        QCOMPARE(result.updated, 1);
+        QCOMPARE(result.added, 3);
+        QCOMPARE(list.size(), 4);
+        QCOMPARE(list[0].title, QStringLiteral("New title"));
+        QCOMPARE(list[0].note, QStringLiteral("Careful"));
+        QCOMPARE(list[0].steps.size(), 1); // still starts its sound
     }
 
     void midiMessages()
