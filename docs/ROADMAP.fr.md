@@ -179,7 +179,7 @@ existantes.
 - [ ] **Préréglages d'effets :** un clic pour « téléphone », « derrière une porte »,
       « mégaphone », « cathédrale », « petite pièce » ; construits à partir de l'égaliseur
       et de la réverbération existants, puis réglables
-- [ ] **Filtres passe-haut et passe-bas** avec une fréquence réglable (son étouffé de la
+- [x] **Filtres passe-haut et passe-bas** avec une fréquence réglable (son étouffé de la
       pièce voisine, voix de téléphone ou de talkie-walkie)
 - [ ] **Écho / retard :** durée, répétitions et mixage
 - [ ] **Compresseur / limiteur** pour égaliser le niveau des jingles parlés et des

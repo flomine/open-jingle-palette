@@ -63,7 +63,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     layout->addWidget(buildVolume());
     // The effects are grouped in tabs, so that the window stays small however many there are.
     m_tabs = new QTabWidget(this);
-    m_tabs->addTab(tabOf({buildEqualizer()}), tr("Tone"));
+    m_tabs->addTab(tabOf({buildEqualizer(), buildFilters()}), tr("Tone"));
     m_tabs->addTab(tabOf({buildReverb()}), tr("Space"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
@@ -182,8 +182,57 @@ QSlider *EffectsDialog::addValueRow(QGridLayout *grid, int row, const QString &l
         *value = static_cast<double>(v) / steps;
         changed();
     });
-    m_rows.append({slider, text, value, steps, std::move(format)});
+    m_rows.append({slider, text, value, steps, std::move(format), nullptr, nullptr});
     return slider;
+}
+
+QWidget *EffectsDialog::buildFilters()
+{
+    auto *group = new QGroupBox(tr("Filters"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    auto frequency = [](double hz) {
+        if (hz <= 0.0)
+            return tr("Off");
+        return hz >= 1000.0 ? tr("%1 kHz").arg(hz / 1000.0, 0, 'f', 1) : tr("%1 Hz").arg(std::lround(hz));
+    };
+    // Both sliders go from 0 to 100 and follow the pitch, not the frequency: the high-pass
+    // is off at the left end, the low-pass at the right end.
+    auto addFilter = [&](int row, const QString &label, double *value, double minimum, double maximum, bool high) {
+        auto *slider = new QSlider(Qt::Horizontal);
+        slider->setRange(0, 100);
+        auto *text = new QLabel;
+        text->setMinimumWidth(72);
+        grid->addWidget(new QLabel(label), row, 0);
+        grid->addWidget(slider, row, 1);
+        grid->addWidget(text, row, 2);
+        const double span = std::log(maximum / minimum);
+        auto toSlider = [=](double hz) {
+            if (hz <= 0.0)
+                return high ? 0 : 100;
+            const double x = std::clamp(std::log(hz / minimum) / span, 0.0, 1.0);
+            return high ? 1 + static_cast<int>(std::lround(x * 99.0)) : static_cast<int>(std::lround(x * 99.0));
+        };
+        auto fromSlider = [=](int v) {
+            if (high ? v <= 0 : v >= 100)
+                return 0.0;
+            const double x = (high ? v - 1 : v) / 99.0;
+            return std::round(minimum * std::exp(x * span));
+        };
+        connect(slider, &QSlider::valueChanged, this, [this, value, fromSlider](int v) {
+            if (m_loading)
+                return;
+            *value = fromSlider(v);
+            changed();
+        });
+        m_rows.append({slider, text, value, 1, frequency, toSlider, fromSlider});
+        return slider;
+    };
+    addFilter(0, tr("High-pass:"), &m_jingle.effects.highPass, Effects::kMinHighPassHz, Effects::kMaxHighPassHz, true)
+        ->setToolTip(tr("Cuts the low sounds: a thin, distant voice (telephone, walkie-talkie)"));
+    addFilter(1, tr("Low-pass:"), &m_jingle.effects.lowPass, Effects::kMinLowPassHz, Effects::kMaxLowPassHz, false)
+        ->setToolTip(tr("Cuts the high sounds: a muffled sound, as if heard from the next room"));
+    return group;
 }
 
 QWidget *EffectsDialog::buildSpeed()
@@ -267,7 +316,8 @@ void EffectsDialog::loadValues()
     for (int band = 0; band < Effects::kBands; ++band)
         m_bands[band]->setValue(static_cast<int>(std::lround(m_jingle.effects.eq[band] * kSteps)));
     for (const ValueRow &row : m_rows)
-        row.slider->setValue(static_cast<int>(std::lround(*row.value * row.steps)));
+        row.slider->setValue(row.toSlider ? row.toSlider(*row.value)
+                                          : static_cast<int>(std::lround(*row.value * row.steps)));
     m_curve->setCurrentIndex(std::max(0, m_curve->findData(static_cast<int>(m_jingle.effects.fadeCurve))));
     m_loading = false;
     changed();

@@ -15,7 +15,8 @@ constexpr double kPi = 3.14159265358979323846;
 // Coefficients from Robert Bristow-Johnson's "Audio EQ Cookbook".
 void Biquad::design(Type type, double frequency, double gainDb, double q, double sampleRate)
 {
-    if (gainDb == 0.0 || frequency <= 0.0 || frequency >= sampleRate / 2.0) {
+    const bool pass = type == Type::LowPass || type == Type::HighPass; // these have no gain
+    if ((!pass && gainDb == 0.0) || frequency <= 0.0 || frequency >= sampleRate / 2.0) {
         m_bypass = true;
         return;
     }
@@ -44,6 +45,22 @@ void Biquad::design(Type type, double frequency, double gainDb, double q, double
         a2 = (a + 1.0) + (a - 1.0) * cosw - s;
         break;
     }
+    case Type::LowPass:
+        b0 = (1.0 - cosw) / 2.0;
+        b1 = 1.0 - cosw;
+        b2 = (1.0 - cosw) / 2.0;
+        a0 = 1.0 + alpha;
+        a1 = -2.0 * cosw;
+        a2 = 1.0 - alpha;
+        break;
+    case Type::HighPass:
+        b0 = (1.0 + cosw) / 2.0;
+        b1 = -(1.0 + cosw);
+        b2 = (1.0 + cosw) / 2.0;
+        a0 = 1.0 + alpha;
+        a1 = -2.0 * cosw;
+        a2 = 1.0 - alpha;
+        break;
     case Type::HighShelf:
     default: {
         const double s = 2.0 * std::sqrt(a) * alpha;

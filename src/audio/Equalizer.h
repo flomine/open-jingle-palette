@@ -13,7 +13,7 @@ namespace ojp {
 // Second-order IIR filter (transposed direct form II), stereo.
 class Biquad {
 public:
-    enum class Type { LowShelf, Peak, HighShelf };
+    enum class Type { LowShelf, Peak, HighShelf, LowPass, HighPass };
 
     void design(Type type, double frequency, double gainDb, double q, double sampleRate);
     void reset();

@@ -26,6 +26,12 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
     boucle ne fait son fondu d'entrée que la première fois et jamais de fondu de sortie ;
   - *Courbe* est la forme des fondus : *Linéaire*, *Logarithmique* (rapide au début puis
     lente, proche de l'oreille) ou *Courbe en S* (lente aux deux bouts).
+- Onglet **Tonalité**, **Filtres** : un filtre *passe-haut* coupe les sons graves (une voix
+  mince et lointaine, comme au téléphone ou au talkie-walkie) et un filtre *passe-bas* coupe
+  les sons aigus (un son étouffé, comme entendu depuis la pièce voisine). Chacun a une
+  fréquence (passe-haut : de 20 Hz à 2 kHz, passe-bas : de 500 Hz à 20 kHz) et est
+  *Désactivé* au bout de son curseur. La pente est raide, 24 dB par octave, et on peut utiliser
+  les deux ensemble pour ne garder qu'une bande.
 - Onglet **Espace**, **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
 - Onglet **Vitesse** :

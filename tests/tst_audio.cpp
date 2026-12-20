@@ -6,6 +6,7 @@
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
 #include "audio/Equalizer.h"
+#include "audio/Filters.h"
 #include "audio/Reverb.h"
 #include "audio/Voice.h"
 
@@ -464,6 +465,35 @@ private slots:
         gains[0] = -12.0; // low shelf
         QVERIFY(peakAfter(gains, 40.0) < -9.0);
         QVERIFY(qAbs(peakAfter(gains, 4000.0)) < 0.5);
+    }
+
+    void highPassAndLowPassCutTheirSide()
+    {
+        auto level = [](double highPass, double lowPass, double frequency) {
+            Filters filters;
+            filters.configure(highPass, lowPass, kRate);
+            std::vector<float> data(kRate * 2);
+            for (int i = 0; i < kRate; ++i)
+                data[i * 2] = data[i * 2 + 1] = 0.1f * static_cast<float>(std::sin(2.0 * 3.141592653589793 * frequency * i / kRate));
+            filters.process(data.data(), kRate);
+            float peak = 0.0f;
+            for (int i = kRate / 2; i < kRate; ++i)
+                peak = std::max(peak, std::fabs(data[i * 2]));
+            return 20.0 * std::log10(peak / 0.1);
+        };
+        QVERIFY(!Filters().isActive());
+        QVERIFY(qAbs(level(0.0, 0.0, 1000.0)) < 0.01); // off: untouched
+        // High-pass at 1 kHz: the octave below is cut by about 24 dB, the octaves above are kept.
+        QVERIFY(level(1000.0, 0.0, 500.0) < -18.0);
+        QVERIFY(level(1000.0, 0.0, 100.0) < -50.0);
+        QVERIFY(qAbs(level(1000.0, 0.0, 4000.0)) < 0.5);
+        // Low-pass at 1 kHz: the other way round.
+        QVERIFY(level(0.0, 1000.0, 2000.0) < -18.0);
+        QVERIFY(level(0.0, 1000.0, 8000.0) < -50.0);
+        QVERIFY(qAbs(level(0.0, 1000.0, 250.0)) < 0.5);
+        // Both: a band.
+        QVERIFY(qAbs(level(300.0, 3000.0, 1000.0)) < 1.0);
+        QVERIFY(level(300.0, 3000.0, 50.0) < -30.0);
     }
 
     void reverbAddsATail()

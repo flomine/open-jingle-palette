@@ -36,6 +36,7 @@ private:
     QWidget *tabOf(const QList<QWidget *> &groups);
     QWidget *buildVolume();
     QWidget *buildEqualizer();
+    QWidget *buildFilters();
     QWidget *buildPanAndFades();
     QWidget *buildReverb();
     QWidget *buildSpeed();
@@ -61,6 +62,9 @@ private:
         double *value;
         int steps;
         std::function<QString(double)> format;
+        // Rows whose slider does not move linearly (the frequencies) map their own values.
+        std::function<int(double)> toSlider;
+        std::function<double(int)> fromSlider;
     };
     QVector<ValueRow> m_rows;
 };

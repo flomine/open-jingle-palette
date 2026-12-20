@@ -243,6 +243,7 @@ void Voice::render(float *mix, unsigned frames)
     if (effectsVersion != m_appliedEffectsVersion && m_effectsMutex.try_lock()) {
         const Effects effects = m_effects;
         m_effectsMutex.unlock();
+        m_filters.configure(effects.highPass, effects.lowPass, m_sampleRate);
         m_equalizer.configure(effects.eq, m_sampleRate);
         m_reverb.configure(effects.reverbMix / 100.0, effects.reverbRoom / 100.0, effects.reverbDamping / 100.0);
         // Pan works like a balance control: the side away from the pan is lowered.
@@ -256,6 +257,7 @@ void Voice::render(float *mix, unsigned frames)
     }
     if (m_consumed.load() == 0) {
         // A new playback must not hear the tail of the previous one.
+        m_filters.reset();
         m_equalizer.reset();
         m_reverb.reset();
     }
@@ -294,6 +296,7 @@ void Voice::render(float *mix, unsigned frames)
     while (done < frames) {
         const unsigned want = std::min<unsigned>(frames - done, kChunkFrames);
         const size_t got = m_ring.read(buffer, want * Decoder::kChannels) / Decoder::kChannels;
+        m_filters.process(buffer, got);
         m_equalizer.process(buffer, got);
         m_reverb.process(buffer, got);
         for (size_t i = 0; i < got; ++i) {

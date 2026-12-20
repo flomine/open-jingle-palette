@@ -167,6 +167,14 @@ QJsonObject Jingle::toJson() const
             eq.append(gain);
         object.insert(QStringLiteral("eq"), eq);
     }
+    if (effects.hasFilters()) {
+        QJsonObject filters;
+        if (effects.highPass > 0.0)
+            filters.insert(QStringLiteral("highPass"), effects.highPass);
+        if (effects.lowPass > 0.0)
+            filters.insert(QStringLiteral("lowPass"), effects.lowPass);
+        object.insert(QStringLiteral("filters"), filters);
+    }
     if (effects.hasReverb()) {
         QJsonObject reverb;
         reverb.insert(QStringLiteral("mix"), effects.reverbMix);
@@ -232,6 +240,13 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     const QJsonArray eq = object.value(QStringLiteral("eq")).toArray();
     for (int i = 0; i < Effects::kBands && i < eq.size(); ++i)
         jingle.effects.eq[i] = std::clamp(eq[i].toDouble(), -Effects::kMaxBandGain, Effects::kMaxBandGain);
+    const QJsonObject filters = object.value(QStringLiteral("filters")).toObject();
+    auto frequency = [&](const char *key, double low, double high) {
+        const double hz = filters.value(QLatin1String(key)).toDouble(0.0);
+        return hz > 0.0 ? std::clamp(hz, low, high) : 0.0;
+    };
+    jingle.effects.highPass = frequency("highPass", Effects::kMinHighPassHz, Effects::kMaxHighPassHz);
+    jingle.effects.lowPass = frequency("lowPass", Effects::kMinLowPassHz, Effects::kMaxLowPassHz);
     const QJsonObject reverb = object.value(QStringLiteral("reverb")).toObject();
     jingle.effects.reverbMix = std::clamp(reverb.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
     jingle.effects.reverbRoom = std::clamp(reverb.value(QStringLiteral("room")).toDouble(50.0), 0.0, 100.0);

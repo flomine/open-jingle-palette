@@ -180,6 +180,25 @@ private slots:
         QVERIFY(!full.freeRow(5));
     }
 
+    void filtersRoundTripAndStayInRange()
+    {
+        Jingle j = Jingle::fromPath(QStringLiteral("/a.wav"));
+        j.effects.highPass = 300.0;
+        j.effects.lowPass = 4000.0;
+        QVERIFY(j.effects.hasFilters() && !j.effects.isNeutral());
+        QCOMPARE(Jingle::fromJson(j.toJson()), j);
+        const Jingle plain = Jingle::fromPath(QStringLiteral("/b.wav"));
+        QVERIFY(!plain.toJson().contains(QStringLiteral("filters")));
+        QJsonObject odd = plain.toJson();
+        QJsonObject filters;
+        filters.insert(QStringLiteral("highPass"), 50000.0);
+        filters.insert(QStringLiteral("lowPass"), 3.0);
+        odd.insert(QStringLiteral("filters"), filters);
+        const Jingle clamped = Jingle::fromJson(odd);
+        QCOMPARE(clamped.effects.highPass, Effects::kMaxHighPassHz);
+        QCOMPARE(clamped.effects.lowPass, Effects::kMinLowPassHz);
+    }
+
     void panFadesAndOffsetRoundTrip()
     {
         Jingle j = Jingle::fromPath(QStringLiteral("/a.wav"));

@@ -195,53 +195,53 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="240"/>
         <source>Speed</source>
         <translation>Geschwindigkeit</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="246"/>
         <source>Tempo:</source>
         <translation>Tempo:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="199"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="248"/>
         <source>Faster or slower, without changing the pitch</source>
         <translation>Schneller oder langsamer, ohne die Tonhöhe zu ändern</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="200"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="249"/>
         <source>Pitch:</source>
         <translation>Tonhöhe:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="203"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="252"/>
         <source>%1%2 st</source>
         <translation>%1%2 st</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="205"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="254"/>
         <source>Higher or lower, in semitones, without changing the tempo</source>
         <translation>Höher oder tiefer, in Halbtönen, ohne das Tempo zu ändern</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="206"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="255"/>
         <source>Rate:</source>
         <translation>Abspielrate:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="208"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="257"/>
         <source>Changes tempo and pitch together, like a turntable</source>
         <translation>Ändert Tempo und Tonhöhe zusammen, wie bei einem Plattenspieler</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="209"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="258"/>
         <source>Speed changes are heard about one second later while playing.</source>
         <translation>Geschwindigkeitsänderungen sind beim Abspielen etwa eine Sekunde später zu hören.</translation>
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="68"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="218"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="267"/>
         <source>Pan and fades</source>
         <translation>Panorama und Blenden</translation>
     </message>
@@ -256,97 +256,137 @@
         <translation>Raum</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="221"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
+        <source>Filters</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="196"/>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
+        <source>%1 kHz</source>
+        <translation>%1 kHz</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="231"/>
+        <source>High-pass:</source>
+        <translation>Hochpass:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="232"/>
+        <source>Cuts the low sounds: a thin, distant voice (telephone, walkie-talkie)</source>
+        <translation>Schneidet die tiefen Töne ab: eine dünne, ferne Stimme (Telefon, Walkie-Talkie)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="233"/>
+        <source>Low-pass:</source>
+        <translation>Tiefpass:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="234"/>
+        <source>Cuts the high sounds: a muffled sound, as if heard from the next room</source>
+        <translation>Schneidet die hohen Töne ab: ein gedämpfter Klang, wie aus dem Nebenzimmer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="270"/>
         <source>Pan:</source>
         <translation>Panorama:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="224"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="273"/>
         <source>Centre</source>
         <translation>Mitte</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
         <source>Left %1 %</source>
         <translation>Links %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
         <source>Right %1 %</source>
         <translation>Rechts %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="227"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="276"/>
         <source>Moves the sound to the left or to the right</source>
         <translation>Verschiebt den Klang nach links oder rechts</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="228"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="277"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="229"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="278"/>
         <source>Fade in:</source>
         <translation>Einblendung:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="230"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="279"/>
         <source>The sound rises from silence when it starts</source>
         <translation>Der Klang steigt beim Start aus der Stille auf</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="231"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="280"/>
         <source>Fade out:</source>
         <translation>Ausblendung:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="232"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="281"/>
         <source>The sound falls to silence before its end</source>
         <translation>Der Klang fällt vor seinem Ende in die Stille ab</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="234"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="283"/>
         <source>Linear</source>
         <translation>Linear</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="235"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="284"/>
         <source>Logarithmic</source>
         <translation>Logarithmisch</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="236"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="285"/>
         <source>S-curve</source>
         <translation>S-Kurve</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="243"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="292"/>
         <source>Curve:</source>
         <translation>Kurve:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="250"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="299"/>
         <source>Reverb</source>
         <translation>Hall</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="254"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="303"/>
         <source>Amount:</source>
         <translation>Menge:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="255"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="304"/>
         <source>0 % turns the reverb off</source>
         <translation>0 % schaltet den Hall aus</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="256"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="305"/>
         <source>Room size:</source>
         <translation>Raumgröße:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="257"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="306"/>
         <source>Damping:</source>
         <translation>Dämpfung:</translation>
     </message>

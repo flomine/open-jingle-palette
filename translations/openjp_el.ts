@@ -195,53 +195,53 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="240"/>
         <source>Speed</source>
         <translation>Ταχύτητα</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="246"/>
         <source>Tempo:</source>
         <translation>Τέμπο:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="199"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="248"/>
         <source>Faster or slower, without changing the pitch</source>
         <translation>Πιο γρήγορα ή πιο αργά, χωρίς αλλαγή του τόνου</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="200"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="249"/>
         <source>Pitch:</source>
         <translation>Τόνος:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="203"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="252"/>
         <source>%1%2 st</source>
         <translation>%1%2 st</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="205"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="254"/>
         <source>Higher or lower, in semitones, without changing the tempo</source>
         <translation>Πιο ψηλά ή πιο χαμηλά, σε ημιτόνια, χωρίς αλλαγή του τέμπο</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="206"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="255"/>
         <source>Rate:</source>
         <translation>Ρυθμός:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="208"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="257"/>
         <source>Changes tempo and pitch together, like a turntable</source>
         <translation>Αλλάζει μαζί το τέμπο και τον τόνο, όπως σε πικάπ</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="209"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="258"/>
         <source>Speed changes are heard about one second later while playing.</source>
         <translation>Οι αλλαγές ταχύτητας ακούγονται περίπου ένα δευτερόλεπτο αργότερα κατά την αναπαραγωγή.</translation>
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="68"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="218"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="267"/>
         <source>Pan and fades</source>
         <translation>Πανοραμική και σβήσιμο</translation>
     </message>
@@ -256,97 +256,137 @@
         <translation>Χώρος</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="221"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
+        <source>Filters</source>
+        <translation>Φίλτρα</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="196"/>
+        <source>Off</source>
+        <translation>Ανενεργό</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
+        <source>%1 kHz</source>
+        <translation>%1 kHz</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="231"/>
+        <source>High-pass:</source>
+        <translation>Υψιπερατό:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="232"/>
+        <source>Cuts the low sounds: a thin, distant voice (telephone, walkie-talkie)</source>
+        <translation>Κόβει τους χαμηλούς ήχους: μια λεπτή, μακρινή φωνή (τηλέφωνο, walkie-talkie)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="233"/>
+        <source>Low-pass:</source>
+        <translation>Βαθυπερατό:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="234"/>
+        <source>Cuts the high sounds: a muffled sound, as if heard from the next room</source>
+        <translation>Κόβει τους υψηλούς ήχους: ένας πνιχτός ήχος, σαν να ακούγεται από το διπλανό δωμάτιο</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="270"/>
         <source>Pan:</source>
         <translation>Πανοραμική:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="224"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="273"/>
         <source>Centre</source>
         <translation>Κέντρο</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
         <source>Left %1 %</source>
         <translation>Αριστερά %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
         <source>Right %1 %</source>
         <translation>Δεξιά %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="227"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="276"/>
         <source>Moves the sound to the left or to the right</source>
         <translation>Μετακινεί τον ήχο προς τα αριστερά ή προς τα δεξιά</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="228"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="277"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="229"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="278"/>
         <source>Fade in:</source>
         <translation>Σταδιακή έναρξη:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="230"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="279"/>
         <source>The sound rises from silence when it starts</source>
         <translation>Ο ήχος ανεβαίνει από τη σιγή όταν ξεκινά</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="231"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="280"/>
         <source>Fade out:</source>
         <translation>Σταδιακό σβήσιμο:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="232"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="281"/>
         <source>The sound falls to silence before its end</source>
         <translation>Ο ήχος πέφτει στη σιγή πριν από το τέλος του</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="234"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="283"/>
         <source>Linear</source>
         <translation>Γραμμική</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="235"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="284"/>
         <source>Logarithmic</source>
         <translation>Λογαριθμική</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="236"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="285"/>
         <source>S-curve</source>
         <translation>Καμπύλη S</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="243"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="292"/>
         <source>Curve:</source>
         <translation>Καμπύλη:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="250"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="299"/>
         <source>Reverb</source>
         <translation>Αντήχηση</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="254"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="303"/>
         <source>Amount:</source>
         <translation>Ποσότητα:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="255"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="304"/>
         <source>0 % turns the reverb off</source>
         <translation>Το 0 % απενεργοποιεί την αντήχηση</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="256"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="305"/>
         <source>Room size:</source>
         <translation>Μέγεθος χώρου:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="257"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="306"/>
         <source>Damping:</source>
         <translation>Απόσβεση:</translation>
     </message>

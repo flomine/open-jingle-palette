@@ -23,6 +23,11 @@ fades*, *Speed*).
     the first time and never fades out;
   - *Curve* is the shape of the fades: *Linear*, *Logarithmic* (quick at first, then
     slow, close to the way the ear hears) or *S-curve* (slow at both ends).
+- **Tone** tab, **Filters**: a *high-pass* filter cuts the low sounds (a thin, distant voice,
+  like a telephone or a walkie-talkie) and a *low-pass* filter cuts the high sounds (a muffled
+  sound, as if heard from the next room). Each has a frequency (high-pass: 20 Hz to 2 kHz,
+  low-pass: 500 Hz to 20 kHz) and is *Off* at the end of its slider. The slope is steep, 24 dB
+  per octave, and both can be used together to keep only a band.
 - **Space** tab, **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
 - **Speed** tab:
   - *Tempo* makes the sound faster or slower without changing its pitch;

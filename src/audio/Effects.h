@@ -41,6 +41,15 @@ struct Effects {
 
     std::array<double, kBands> eq{}; // gain of each band, in dB
 
+    // Filters: the sounds below the high-pass frequency, or above the low-pass frequency, are
+    // cut, in hertz. 0 turns a filter off.
+    static constexpr double kMinHighPassHz = 20.0;
+    static constexpr double kMaxHighPassHz = 2000.0;
+    static constexpr double kMinLowPassHz = 500.0;
+    static constexpr double kMaxLowPassHz = 20000.0;
+    double highPass = 0.0;
+    double lowPass = 0.0;
+
     // Reverberation, in percent. A mix of 0 turns it off.
     double reverbMix = 0.0;
     double reverbRoom = 50.0;
@@ -76,14 +85,15 @@ struct Effects {
         }
         return false;
     }
+    bool hasFilters() const { return highPass > 0.0 || lowPass > 0.0; }
     bool hasReverb() const { return reverbMix > 0.0; }
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
     bool hasPan() const { return pan != 0.0; }
     bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
-    bool isNeutral() const { return !hasEq() && !hasReverb() && !hasSpeedChange() && !hasPan() && !hasFades(); }
+    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasReverb() && !hasSpeedChange() && !hasPan() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
-        return eq == other.eq && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
+        return eq == other.eq && highPass == other.highPass && lowPass == other.lowPass && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
                && reverbDamping == other.reverbDamping && tempo == other.tempo && pitch == other.pitch
                && rate == other.rate && pan == other.pan && fadeIn == other.fadeIn && fadeOut == other.fadeOut
                && fadeCurve == other.fadeCurve;
