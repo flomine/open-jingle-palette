@@ -10,7 +10,8 @@
 
 #include <memory>
 
-class RtMidiIn;
+// RtMidi 6.1 moved its classes into a namespace, so a forward declaration of RtMidiIn would clash.
+#include <RtMidi.h>
 
 namespace ojp {
 
