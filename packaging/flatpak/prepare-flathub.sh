@@ -12,7 +12,7 @@ set -eu
 TAG=${1:?usage: prepare-flathub.sh <tag> <output-directory>}
 OUT=${2:?usage: prepare-flathub.sh <tag> <output-directory>}
 SOURCE_DIR=$(cd "$(dirname "$0")/../.." && pwd)
-APP_ID=io.github.flomine.OpenJinglePalette
+APP_ID=io.github.flomine.open-jingle-palette
 
 COMMIT=$(git -C "$SOURCE_DIR" rev-parse "$TAG^{commit}")
 mkdir -p "$OUT"

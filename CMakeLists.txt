@@ -163,12 +163,12 @@ install(TARGETS openjp
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     BUNDLE DESTINATION .)
 if(UNIX AND NOT APPLE)
-    install(FILES packaging/io.github.flomine.OpenJinglePalette.desktop
+    install(FILES packaging/io.github.flomine.open-jingle-palette.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
     install(FILES resources/openjp.svg
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
-        RENAME io.github.flomine.OpenJinglePalette.svg)
-    install(FILES packaging/io.github.flomine.OpenJinglePalette.metainfo.xml
+        RENAME io.github.flomine.open-jingle-palette.svg)
+    install(FILES packaging/io.github.flomine.open-jingle-palette.metainfo.xml
         DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 endif()
 

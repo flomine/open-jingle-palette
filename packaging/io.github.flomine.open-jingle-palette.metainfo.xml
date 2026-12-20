@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.flomine.OpenJinglePalette</id>
+  <id>io.github.flomine.open-jingle-palette</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
   <name>Open Jingle Palette</name>
@@ -52,7 +52,7 @@
       </description>
     </release>
   </releases>
-  <launchable type="desktop-id">io.github.flomine.OpenJinglePalette.desktop</launchable>
+  <launchable type="desktop-id">io.github.flomine.open-jingle-palette.desktop</launchable>
   <screenshots>
     <screenshot type="default">
       <image>https://raw.githubusercontent.com/flomine/open-jingle-palette/main/docs/images/screenshot-dark.png</image>

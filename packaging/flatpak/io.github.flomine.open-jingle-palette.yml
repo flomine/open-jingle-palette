@@ -3,7 +3,7 @@
 # For a local test build use packaging/flatpak/build-flatpak.sh. To prepare the
 # file for Flathub use packaging/flatpak/prepare-flathub.sh <tag>, which fills in
 # the tag and the commit of the release.
-app-id: io.github.flomine.OpenJinglePalette
+app-id: io.github.flomine.open-jingle-palette
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk

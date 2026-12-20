@@ -14,7 +14,7 @@ SOURCE_DIR=$(cd "$(dirname "$0")/.." && pwd)
 BUILD_DIR=$(realpath -m "${1:-$SOURCE_DIR/build-appimage}")
 TOOLS_DIR="$BUILD_DIR/tools"
 APP_DIR="$BUILD_DIR/AppDir"
-APP_ID=io.github.flomine.OpenJinglePalette
+APP_ID=io.github.flomine.open-jingle-palette
 
 VERSION=$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' "$SOURCE_DIR/CMakeLists.txt" | head -n 1)
 if git -C "$SOURCE_DIR" describe --tags --exact-match >/dev/null 2>&1; then

@@ -19,7 +19,7 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName(QStringLiteral("OpenJinglePalette"));
     QApplication::setApplicationDisplayName(QStringLiteral("Open Jingle Palette"));
     QApplication::setApplicationVersion(QStringLiteral(OJP_VERSION));
-    QApplication::setDesktopFileName(QStringLiteral("io.github.flomine.OpenJinglePalette"));
+    QApplication::setDesktopFileName(QStringLiteral("io.github.flomine.open-jingle-palette"));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/resources/openjp.svg")));
 
     ojp::Settings settings;

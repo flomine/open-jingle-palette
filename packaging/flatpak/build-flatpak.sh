@@ -14,7 +14,7 @@ set -eu
 
 SOURCE_DIR=$(cd "$(dirname "$0")/../.." && pwd)
 BUILD_DIR=$(realpath -m "${1:-$SOURCE_DIR/build-flatpak}")
-APP_ID=io.github.flomine.OpenJinglePalette
+APP_ID=io.github.flomine.open-jingle-palette
 MANIFEST="$SOURCE_DIR/packaging/flatpak/$APP_ID.yml"
 
 mkdir -p "$BUILD_DIR"
