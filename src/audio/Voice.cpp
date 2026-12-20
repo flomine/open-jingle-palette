@@ -246,6 +246,9 @@ void Voice::render(float *mix, unsigned frames)
         m_effectsMutex.unlock();
         m_filters.configure(effects.highPass, effects.lowPass, m_sampleRate);
         m_equalizer.configure(effects.eq, m_sampleRate);
+        m_compressor.configure(effects.compThreshold, effects.compRatio, effects.compAttack, effects.compRelease,
+                               effects.compMakeup, m_sampleRate);
+        m_limiter.configure(effects.limitCeiling, m_sampleRate);
         m_echo.configure(effects.echoMix / 100.0, effects.echoTime / 1000.0, effects.echoRepeats / 100.0);
         m_reverb.configure(effects.reverbMix / 100.0, effects.reverbRoom / 100.0, effects.reverbDamping / 100.0);
         // Pan works like a balance control: the side away from the pan is lowered.
@@ -261,8 +264,10 @@ void Voice::render(float *mix, unsigned frames)
         // A new playback must not hear the tail of the previous one.
         m_filters.reset();
         m_equalizer.reset();
+        m_compressor.reset();
         m_echo.reset();
         m_reverb.reset();
+        m_limiter.reset();
     }
 
     const float target = m_targetGain.load();
@@ -301,8 +306,10 @@ void Voice::render(float *mix, unsigned frames)
         const size_t got = m_ring.read(buffer, want * Decoder::kChannels) / Decoder::kChannels;
         m_filters.process(buffer, got);
         m_equalizer.process(buffer, got);
+        m_compressor.process(buffer, got);
         m_echo.process(buffer, got);
         m_reverb.process(buffer, got);
+        m_limiter.process(buffer, got);
         for (size_t i = 0; i < got; ++i) {
             if (m_currentGain < target)
                 m_currentGain = std::min(target, m_currentGain + rampStep);

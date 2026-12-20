@@ -13,7 +13,7 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 ![La fenêtre Volume et effets](images/fr/effects.png)
 
 Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonalité*, *Espace*,
-*Panoramique et fondus*, *Vitesse*).
+*Dynamique*, *Panoramique et fondus*, *Vitesse*).
 
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
 - Onglet **Tonalité**, **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
@@ -32,6 +32,15 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
   fréquence (passe-haut : de 20 Hz à 2 kHz, passe-bas : de 500 Hz à 20 kHz) et est
   *Désactivé* au bout de son curseur. La pente est raide, 24 dB par octave, et on peut utiliser
   les deux ensemble pour ne garder qu'une bande.
+- Onglet **Dynamique**, **Compresseur** : il baisse le son quand il dépasse le *Seuil*, ce qui
+  égalise le niveau d'un jingle parlé ou d'une ambiance. Le *Rapport* dit à quel point (4:1
+  transforme 4 dB au-dessus du seuil en 1 dB), l'*Attaque* la vitesse à laquelle le son est
+  baissé, le *Relâchement* la vitesse à laquelle il revient, et le *Gain de compensation*
+  relève l'ensemble ensuite. Il est désactivé quand le seuil est tout à droite. Les deux
+  canaux sont baissés ensemble, l'image stéréo ne bouge donc pas.
+- Onglet **Dynamique**, **Limiteur** : rien ne dépasse le *Plafond*. Il agit tout de suite, aucun
+  pic ne passe, et il est le dernier maillon de la chaîne, après la réverbération. Il est
+  désactivé tout à droite.
 - Onglet **Espace**, **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
 - Onglet **Espace**, **Écho** : *Dosage* (0 % le désactive), *Durée de l'écho* (de 20 ms à

@@ -65,6 +65,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     m_tabs = new QTabWidget(this);
     m_tabs->addTab(tabOf({buildEqualizer(), buildFilters()}), tr("Tone"));
     m_tabs->addTab(tabOf({buildReverb(), buildEcho()}), tr("Space"));
+    m_tabs->addTab(tabOf({buildCompressor(), buildLimiter()}), tr("Dynamics"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
     layout->addWidget(m_tabs);
@@ -320,6 +321,40 @@ QWidget *EffectsDialog::buildEcho()
         ->setToolTip(tr("Time between the sound and its echo"));
     addValueRow(grid, 2, tr("Repeats:"), &m_jingle.effects.echoRepeats, 0.0, Effects::kMaxEchoRepeats, 1, percent)
         ->setToolTip(tr("How much of each echo comes back: the more, the longer the echo lasts"));
+    return group;
+}
+
+QWidget *EffectsDialog::buildCompressor()
+{
+    auto *group = new QGroupBox(tr("Compressor"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    auto milliseconds = [](double v) { return tr("%1 ms").arg(std::lround(v)); };
+    addValueRow(grid, 0, tr("Threshold:"), &m_jingle.effects.compThreshold, Effects::kMinThresholdDb, 0.0, 1,
+                [](double v) { return v >= 0.0 ? tr("Off") : formatDb(v); })
+        ->setToolTip(tr("Sounds louder than this are lowered; at the right end the compressor is off"));
+    addValueRow(grid, 1, tr("Ratio:"), &m_jingle.effects.compRatio, Effects::kMinRatio, Effects::kMaxRatio, 2,
+                [](double v) { return tr("%1:1").arg(v, 0, 'f', 1); })
+        ->setToolTip(tr("How strongly the sound above the threshold is lowered"));
+    addValueRow(grid, 2, tr("Attack:"), &m_jingle.effects.compAttack, Effects::kMinAttackMs, Effects::kMaxAttackMs, 1,
+                milliseconds)
+        ->setToolTip(tr("How fast the sound is lowered when it gets loud"));
+    addValueRow(grid, 3, tr("Release:"), &m_jingle.effects.compRelease, Effects::kMinReleaseMs, Effects::kMaxReleaseMs,
+                1, milliseconds)
+        ->setToolTip(tr("How fast the sound comes back when it gets softer"));
+    addValueRow(grid, 4, tr("Make-up gain:"), &m_jingle.effects.compMakeup, 0.0, Effects::kMaxMakeupDb, 2, formatDb)
+        ->setToolTip(tr("Raises the whole sound after it was compressed"));
+    return group;
+}
+
+QWidget *EffectsDialog::buildLimiter()
+{
+    auto *group = new QGroupBox(tr("Limiter"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    addValueRow(grid, 0, tr("Ceiling:"), &m_jingle.effects.limitCeiling, Effects::kMinCeilingDb, 0.0, 2,
+                [](double v) { return v >= 0.0 ? tr("Off") : formatDb(v); })
+        ->setToolTip(tr("Nothing goes above this level; at the right end the limiter is off"));
     return group;
 }
 

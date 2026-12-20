@@ -10,7 +10,7 @@ Right-click a button and choose **Volume and effects…**:
 
 ![The volume and effects window](images/en/effects.png)
 
-The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Pan and
+The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Dynamics*, *Pan and
 fades*, *Speed*).
 
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
@@ -28,6 +28,15 @@ fades*, *Speed*).
   sound, as if heard from the next room). Each has a frequency (high-pass: 20 Hz to 2 kHz,
   low-pass: 500 Hz to 20 kHz) and is *Off* at the end of its slider. The slope is steep, 24 dB
   per octave, and both can be used together to keep only a band.
+- **Dynamics** tab, **Compressor**: it lowers the sound when it goes above the *Threshold*, which
+  evens out the level of a spoken jingle or an ambience. *Ratio* is how strongly (4:1 turns
+  4 dB above the threshold into 1 dB), *Attack* how fast the sound is lowered, *Release* how
+  fast it comes back, and *Make-up gain* raises the whole sound afterwards. It is off when the
+  threshold is at the right end. Both channels are lowered together, so the stereo image does
+  not move.
+- **Dynamics** tab, **Limiter**: nothing goes above the *Ceiling*. It acts at once, so no peak
+  gets through, and is the last thing in the chain, after the reverb. It is off at the right
+  end.
 - **Space** tab, **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
 - **Space** tab, **Echo**: *Amount* (0 % turns it off), *Echo time* (20 ms to 1.5 s, the time
   between the sound and its echo) and *Repeats* (how much of each echo comes back, up to

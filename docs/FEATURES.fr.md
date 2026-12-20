@@ -62,6 +62,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 - Volume
 - Égaliseur graphique 7 bandes (63 Hz à 16 kHz, ±12 dB)
+- Compresseur et limiteur, pour égaliser le niveau d'un jingle parlé ou d'une ambiance
 - Filtres passe-haut et passe-bas (24 dB par octave, fréquence réglable)
 - Réverbération (dosage, taille de la pièce, amortissement) et écho (dosage, durée, répétitions)
 - Panoramique (gauche / droite)

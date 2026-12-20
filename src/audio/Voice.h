@@ -6,6 +6,7 @@
 #include "Decoder.h"
 #include "Effects.h"
 #include "Equalizer.h"
+#include "Dynamics.h"
 #include "Echo.h"
 #include "Filters.h"
 #include "Reverb.h"
@@ -156,8 +157,10 @@ private:
     uint32_t m_appliedEffectsVersion = 0;
     Filters m_filters;
     Equalizer m_equalizer;
+    Compressor m_compressor;
     Echo m_echo;
     Reverb m_reverb;
+    Limiter m_limiter;
     float m_currentGain = 1.0f;
     bool m_gainInitialised = false;
     float m_fadeLevel = 1.0f;

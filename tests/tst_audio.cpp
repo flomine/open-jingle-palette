@@ -5,6 +5,7 @@
 #include "audio/Analyzer.h"
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
+#include "audio/Dynamics.h"
 #include "audio/Echo.h"
 #include "audio/Equalizer.h"
 #include "audio/Filters.h"
@@ -466,6 +467,55 @@ private slots:
         gains[0] = -12.0; // low shelf
         QVERIFY(peakAfter(gains, 40.0) < -9.0);
         QVERIFY(qAbs(peakAfter(gains, 4000.0)) < 0.5);
+    }
+
+    void compressorEvensOutTheLevelAndLimiterStopsPeaks()
+    {
+        auto sine = [](double amplitude) {
+            std::vector<float> data(kRate * 2);
+            for (int i = 0; i < kRate; ++i)
+                data[i * 2] = data[i * 2 + 1] = static_cast<float>(amplitude * std::sin(2.0 * 3.141592653589793 * 440.0 * i / kRate));
+            return data;
+        };
+        auto peakOfSecondHalf = [](const std::vector<float> &data) {
+            float peak = 0.0f;
+            for (int i = kRate / 2; i < kRate; ++i)
+                peak = std::max(peak, std::fabs(data[i * 2]));
+            return peak;
+        };
+        Compressor compressor;
+        compressor.configure(0.0, 4.0, 10.0, 100.0, 0.0, kRate);
+        QVERIFY(!compressor.isActive());
+        // Threshold -20 dB, ratio 4:1: a full-scale sound ends 20 dB above the threshold,
+        // which becomes 5 dB: the output settles at -15 dBFS.
+        compressor.configure(-20.0, 4.0, 10.0, 100.0, 0.0, kRate);
+        std::vector<float> loud = sine(1.0);
+        compressor.process(loud.data(), kRate);
+        const double loudDb = 20.0 * std::log10(peakOfSecondHalf(loud));
+        QVERIFY2(qAbs(loudDb + 15.0) < 1.0, qPrintable(QString::number(loudDb)));
+        // Below the threshold nothing changes.
+        std::vector<float> soft = sine(0.05); // -26 dBFS
+        compressor.reset();
+        compressor.process(soft.data(), kRate);
+        QVERIFY(qAbs(peakOfSecondHalf(soft) - 0.05f) < 0.001f);
+        // The make-up gain raises the result.
+        compressor.configure(-20.0, 4.0, 10.0, 100.0, 6.0, kRate);
+        compressor.reset();
+        std::vector<float> made = sine(1.0);
+        compressor.process(made.data(), kRate);
+        QVERIFY(qAbs(20.0 * std::log10(peakOfSecondHalf(made)) + 9.0) < 1.0);
+
+        Limiter limiter;
+        limiter.configure(0.0, kRate);
+        QVERIFY(!limiter.isActive());
+        limiter.configure(-6.0, kRate);
+        std::vector<float> peaks = sine(1.0);
+        limiter.process(peaks.data(), kRate);
+        float most = 0.0f;
+        for (float v : peaks)
+            most = std::max(most, std::fabs(v));
+        QVERIFY2(most <= 0.5013f, qPrintable(QString::number(most))); // -6 dB, and never above
+        QVERIFY(most > 0.45f);
     }
 
     void echoRepeatsTheSoundAndDiesAway()

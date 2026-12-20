@@ -182,7 +182,7 @@ existantes.
 - [x] **Filtres passe-haut et passe-bas** avec une fréquence réglable (son étouffé de la
       pièce voisine, voix de téléphone ou de talkie-walkie)
 - [x] **Écho / retard :** durée, répétitions et mixage
-- [ ] **Compresseur / limiteur** pour égaliser le niveau des jingles parlés et des
+- [x] **Compresseur / limiteur** pour égaliser le niveau des jingles parlés et des
       ambiances
 - [ ] **Variation aléatoire :** une hauteur ou un volume légèrement différent à chaque
       lecture, pour les sons répétés comme des pas, des applaudissements ou des portes

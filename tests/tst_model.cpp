@@ -186,12 +186,19 @@ private slots:
         j.effects.highPass = 300.0;
         j.effects.lowPass = 4000.0;
         QVERIFY(j.effects.hasFilters() && !j.effects.isNeutral());
+        j.effects.compThreshold = -18.0;
+        j.effects.compRatio = 6.0;
+        j.effects.compAttack = 5.0;
+        j.effects.compRelease = 300.0;
+        j.effects.compMakeup = 3.0;
+        j.effects.limitCeiling = -3.0;
         j.effects.echoMix = 40.0;
         j.effects.echoTime = 500.0;
         j.effects.echoRepeats = 60.0;
         QCOMPARE(Jingle::fromJson(j.toJson()), j);
         const Jingle plain = Jingle::fromPath(QStringLiteral("/b.wav"));
-        QVERIFY(!plain.toJson().contains(QStringLiteral("filters")) && !plain.toJson().contains(QStringLiteral("echo")));
+        QVERIFY(!plain.toJson().contains(QStringLiteral("filters")) && !plain.toJson().contains(QStringLiteral("echo"))
+                && !plain.toJson().contains(QStringLiteral("compressor")) && !plain.toJson().contains(QStringLiteral("limiter")));
         QJsonObject odd = plain.toJson();
         QJsonObject filters;
         filters.insert(QStringLiteral("highPass"), 50000.0);
@@ -200,6 +207,18 @@ private slots:
         const Jingle clamped = Jingle::fromJson(odd);
         QCOMPARE(clamped.effects.highPass, Effects::kMaxHighPassHz);
         QCOMPARE(clamped.effects.lowPass, Effects::kMinLowPassHz);
+        // The compressor and the limiter come back in range too.
+        QJsonObject compressor;
+        compressor.insert(QStringLiteral("threshold"), -500.0);
+        compressor.insert(QStringLiteral("ratio"), 99.0);
+        compressor.insert(QStringLiteral("attack"), 0.0);
+        odd.insert(QStringLiteral("compressor"), compressor);
+        odd.insert(QStringLiteral("limiter"), -90.0);
+        const Jingle dynamic = Jingle::fromJson(odd);
+        QCOMPARE(dynamic.effects.compThreshold, Effects::kMinThresholdDb);
+        QCOMPARE(dynamic.effects.compRatio, Effects::kMaxRatio);
+        QCOMPARE(dynamic.effects.compAttack, Effects::kMinAttackMs);
+        QCOMPARE(dynamic.effects.limitCeiling, Effects::kMinCeilingDb);
     }
 
     void panFadesAndOffsetRoundTrip()

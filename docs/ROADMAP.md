@@ -169,7 +169,7 @@ button and use the existing effects chain and effects dialog.
 - [x] **High-pass and low-pass filters** with an adjustable frequency (muffled sound from
       the next room, telephone or walkie-talkie voice)
 - [x] **Echo / delay:** time, repeats and mix
-- [ ] **Compressor / limiter** to even out the level of spoken jingles and ambiences
+- [x] **Compressor / limiter** to even out the level of spoken jingles and ambiences
 - [ ] **Random variation:** a slightly different pitch or volume at each play, for
       repeated sounds such as footsteps, applause or doors
 - [ ] **Reverse playback**

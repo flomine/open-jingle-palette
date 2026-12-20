@@ -182,6 +182,17 @@ QJsonObject Jingle::toJson() const
         reverb.insert(QStringLiteral("damping"), effects.reverbDamping);
         object.insert(QStringLiteral("reverb"), reverb);
     }
+    if (effects.hasCompressor()) {
+        QJsonObject compressor;
+        compressor.insert(QStringLiteral("threshold"), effects.compThreshold);
+        compressor.insert(QStringLiteral("ratio"), effects.compRatio);
+        compressor.insert(QStringLiteral("attack"), effects.compAttack);
+        compressor.insert(QStringLiteral("release"), effects.compRelease);
+        compressor.insert(QStringLiteral("makeup"), effects.compMakeup);
+        object.insert(QStringLiteral("compressor"), compressor);
+    }
+    if (effects.hasLimiter())
+        object.insert(QStringLiteral("limiter"), effects.limitCeiling);
     if (effects.hasEcho()) {
         QJsonObject echo;
         echo.insert(QStringLiteral("mix"), effects.echoMix);
@@ -254,6 +265,23 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     };
     jingle.effects.highPass = frequency("highPass", Effects::kMinHighPassHz, Effects::kMaxHighPassHz);
     jingle.effects.lowPass = frequency("lowPass", Effects::kMinLowPassHz, Effects::kMaxLowPassHz);
+    const QJsonObject compressor = object.value(QStringLiteral("compressor")).toObject();
+    const double threshold = compressor.value(QStringLiteral("threshold")).toDouble(0.0);
+    if (threshold < 0.0) {
+        Effects &fx = jingle.effects;
+        fx.compThreshold = std::clamp(threshold, Effects::kMinThresholdDb, -0.5);
+        fx.compRatio = std::clamp(compressor.value(QStringLiteral("ratio")).toDouble(4.0), Effects::kMinRatio,
+                                  Effects::kMaxRatio);
+        fx.compAttack = std::clamp(compressor.value(QStringLiteral("attack")).toDouble(10.0), Effects::kMinAttackMs,
+                                   Effects::kMaxAttackMs);
+        fx.compRelease = std::clamp(compressor.value(QStringLiteral("release")).toDouble(150.0),
+                                    Effects::kMinReleaseMs, Effects::kMaxReleaseMs);
+        fx.compMakeup = std::clamp(compressor.value(QStringLiteral("makeup")).toDouble(0.0), 0.0,
+                                   Effects::kMaxMakeupDb);
+    }
+    const double ceiling = object.value(QStringLiteral("limiter")).toDouble(0.0);
+    if (ceiling < 0.0)
+        jingle.effects.limitCeiling = std::clamp(ceiling, Effects::kMinCeilingDb, Effects::kMaxCeilingDb);
     const QJsonObject echo = object.value(QStringLiteral("echo")).toObject();
     jingle.effects.echoMix = std::clamp(echo.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
     jingle.effects.echoTime = std::clamp(echo.value(QStringLiteral("time")).toDouble(350.0), Effects::kMinEchoMs,

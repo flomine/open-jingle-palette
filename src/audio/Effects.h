@@ -50,6 +50,26 @@ struct Effects {
     double highPass = 0.0;
     double lowPass = 0.0;
 
+    // Compressor: it works above the threshold in dB (0 turns it off); the ratio, the attack and
+    // release times in milliseconds and the make-up gain in dB. Limiter: the ceiling in dB
+    // that nothing goes above (0 turns it off).
+    static constexpr double kMinThresholdDb = -60.0;
+    static constexpr double kMinRatio = 1.5;
+    static constexpr double kMaxRatio = 20.0;
+    static constexpr double kMinAttackMs = 1.0;
+    static constexpr double kMaxAttackMs = 100.0;
+    static constexpr double kMinReleaseMs = 20.0;
+    static constexpr double kMaxReleaseMs = 1000.0;
+    static constexpr double kMaxMakeupDb = 24.0;
+    static constexpr double kMinCeilingDb = -24.0;
+    static constexpr double kMaxCeilingDb = -0.5;
+    double compThreshold = 0.0;
+    double compRatio = 4.0;
+    double compAttack = 10.0;
+    double compRelease = 150.0;
+    double compMakeup = 0.0;
+    double limitCeiling = 0.0;
+
     // Reverberation, in percent. A mix of 0 turns it off.
     double reverbMix = 0.0;
     double reverbRoom = 50.0;
@@ -95,17 +115,23 @@ struct Effects {
         return false;
     }
     bool hasFilters() const { return highPass > 0.0 || lowPass > 0.0; }
+    bool hasCompressor() const { return compThreshold < 0.0; }
+    bool hasLimiter() const { return limitCeiling < 0.0; }
     bool hasReverb() const { return reverbMix > 0.0; }
     bool hasEcho() const { return echoMix > 0.0; }
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
     bool hasPan() const { return pan != 0.0; }
     bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
-    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasReverb() && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasFades(); }
+    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasCompressor() && !hasLimiter() && !hasReverb()
+               && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
         return eq == other.eq && highPass == other.highPass && lowPass == other.lowPass && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
                && reverbDamping == other.reverbDamping && echoMix == other.echoMix && echoTime == other.echoTime
-               && echoRepeats == other.echoRepeats && tempo == other.tempo && pitch == other.pitch
+               && echoRepeats == other.echoRepeats && compThreshold == other.compThreshold
+               && compRatio == other.compRatio && compAttack == other.compAttack
+               && compRelease == other.compRelease && compMakeup == other.compMakeup
+               && limitCeiling == other.limitCeiling && tempo == other.tempo && pitch == other.pitch
                && rate == other.rate && pan == other.pan && fadeIn == other.fadeIn && fadeOut == other.fadeOut
                && fadeCurve == other.fadeCurve;
     }
