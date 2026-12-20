@@ -57,7 +57,7 @@ Set for each button and heard live while adjusting them:
 - Volume
 - 7-band graphic equalizer (63 Hz to 16 kHz, ±12 dB)
 - High-pass and low-pass filters (24 dB per octave, adjustable frequency)
-- Reverb (amount, room size, damping)
+- Reverb (amount, room size, damping) and echo (amount, time, repeats)
 - Pan (left / right)
 - Fade in and fade out for each button (up to 30 s), with a linear, logarithmic or S-curve shape
 - Tempo, pitch and rate changes; countdowns show the real remaining time

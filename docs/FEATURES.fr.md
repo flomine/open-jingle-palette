@@ -63,7 +63,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Volume
 - Égaliseur graphique 7 bandes (63 Hz à 16 kHz, ±12 dB)
 - Filtres passe-haut et passe-bas (24 dB par octave, fréquence réglable)
-- Réverbération (dosage, taille de la pièce, amortissement)
+- Réverbération (dosage, taille de la pièce, amortissement) et écho (dosage, durée, répétitions)
 - Panoramique (gauche / droite)
 - Fondu d'entrée et de sortie pour chaque bouton (jusqu'à 30 s), de forme linéaire, logarithmique ou en S
 - Changements de tempo, de hauteur et de vitesse de lecture ; les comptes à rebours

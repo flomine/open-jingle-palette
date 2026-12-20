@@ -34,6 +34,10 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
   les deux ensemble pour ne garder qu'une bande.
 - Onglet **Espace**, **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
+- Onglet **Espace**, **Écho** : *Dosage* (0 % le désactive), *Durée de l'écho* (de 20 ms à
+  1,5 s, le temps entre le son et son écho) et *Répétitions* (la part de chaque écho qui
+  revient, jusqu'à 90 % : plus elle est grande, plus l'écho dure). Chaque écho est plus doux
+  que le précédent.
 - Onglet **Vitesse** :
   - *Tempo* rend le son plus rapide ou plus lent sans changer sa hauteur ;
   - *Hauteur* le rend plus aigu ou plus grave, en demi-tons, sans changer son tempo ;

@@ -182,6 +182,13 @@ QJsonObject Jingle::toJson() const
         reverb.insert(QStringLiteral("damping"), effects.reverbDamping);
         object.insert(QStringLiteral("reverb"), reverb);
     }
+    if (effects.hasEcho()) {
+        QJsonObject echo;
+        echo.insert(QStringLiteral("mix"), effects.echoMix);
+        echo.insert(QStringLiteral("time"), effects.echoTime);
+        echo.insert(QStringLiteral("repeats"), effects.echoRepeats);
+        object.insert(QStringLiteral("echo"), echo);
+    }
     if (effects.hasPan())
         object.insert(QStringLiteral("pan"), effects.pan);
     if (effects.hasFades()) {
@@ -247,6 +254,12 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     };
     jingle.effects.highPass = frequency("highPass", Effects::kMinHighPassHz, Effects::kMaxHighPassHz);
     jingle.effects.lowPass = frequency("lowPass", Effects::kMinLowPassHz, Effects::kMaxLowPassHz);
+    const QJsonObject echo = object.value(QStringLiteral("echo")).toObject();
+    jingle.effects.echoMix = std::clamp(echo.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
+    jingle.effects.echoTime = std::clamp(echo.value(QStringLiteral("time")).toDouble(350.0), Effects::kMinEchoMs,
+                                         Effects::kMaxEchoMs);
+    jingle.effects.echoRepeats = std::clamp(echo.value(QStringLiteral("repeats")).toDouble(35.0), 0.0,
+                                            Effects::kMaxEchoRepeats);
     const QJsonObject reverb = object.value(QStringLiteral("reverb")).toObject();
     jingle.effects.reverbMix = std::clamp(reverb.value(QStringLiteral("mix")).toDouble(0.0), 0.0, 100.0);
     jingle.effects.reverbRoom = std::clamp(reverb.value(QStringLiteral("room")).toDouble(50.0), 0.0, 100.0);

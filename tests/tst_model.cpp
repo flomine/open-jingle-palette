@@ -186,9 +186,12 @@ private slots:
         j.effects.highPass = 300.0;
         j.effects.lowPass = 4000.0;
         QVERIFY(j.effects.hasFilters() && !j.effects.isNeutral());
+        j.effects.echoMix = 40.0;
+        j.effects.echoTime = 500.0;
+        j.effects.echoRepeats = 60.0;
         QCOMPARE(Jingle::fromJson(j.toJson()), j);
         const Jingle plain = Jingle::fromPath(QStringLiteral("/b.wav"));
-        QVERIFY(!plain.toJson().contains(QStringLiteral("filters")));
+        QVERIFY(!plain.toJson().contains(QStringLiteral("filters")) && !plain.toJson().contains(QStringLiteral("echo")));
         QJsonObject odd = plain.toJson();
         QJsonObject filters;
         filters.insert(QStringLiteral("highPass"), 50000.0);

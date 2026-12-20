@@ -39,6 +39,7 @@ private:
     QWidget *buildFilters();
     QWidget *buildPanAndFades();
     QWidget *buildReverb();
+    QWidget *buildEcho();
     QWidget *buildSpeed();
     // Adds a labelled slider bound to `value`; the slider moves by 1/steps.
     QSlider *addValueRow(QGridLayout *grid, int row, const QString &label, double *value, double minimum,

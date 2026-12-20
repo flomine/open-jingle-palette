@@ -6,6 +6,7 @@
 #include "Decoder.h"
 #include "Effects.h"
 #include "Equalizer.h"
+#include "Echo.h"
 #include "Filters.h"
 #include "Reverb.h"
 #include "RingBuffer.h"
@@ -155,6 +156,7 @@ private:
     uint32_t m_appliedEffectsVersion = 0;
     Filters m_filters;
     Equalizer m_equalizer;
+    Echo m_echo;
     Reverb m_reverb;
     float m_currentGain = 1.0f;
     bool m_gainInitialised = false;

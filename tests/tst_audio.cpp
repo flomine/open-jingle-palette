@@ -5,6 +5,7 @@
 #include "audio/Analyzer.h"
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
+#include "audio/Echo.h"
 #include "audio/Equalizer.h"
 #include "audio/Filters.h"
 #include "audio/Reverb.h"
@@ -465,6 +466,30 @@ private slots:
         gains[0] = -12.0; // low shelf
         QVERIFY(peakAfter(gains, 40.0) < -9.0);
         QVERIFY(qAbs(peakAfter(gains, 4000.0)) < 0.5);
+    }
+
+    void echoRepeatsTheSoundAndDiesAway()
+    {
+        Echo echo;
+        echo.prepare(kRate);
+        echo.configure(0.0, 0.1, 0.5);
+        QVERIFY(!echo.isActive());
+        echo.configure(1.0, 0.1, 0.5); // an echo every 0.1 s, half as loud each time
+        std::vector<float> data(kRate * 2, 0.0f);
+        data[0] = data[1] = 1.0f; // one click
+        echo.process(data.data(), kRate);
+        const int step = kRate / 10;
+        QCOMPARE(data[0], 1.0f);
+        QVERIFY(qAbs(data[step * 2] - 1.0f) < 1e-6f);        // first echo: as loud as the sound
+        QVERIFY(qAbs(data[step * 4] - 0.5f) < 1e-6f);        // second echo: half
+        QVERIFY(qAbs(data[step * 6] - 0.25f) < 1e-6f);       // third echo: a quarter
+        QCOMPARE(data[step * 2 + 2], 0.0f);                  // nothing between the echoes
+        // A new playback must not hear the echoes of the previous one.
+        echo.reset();
+        std::vector<float> silence(kRate, 0.0f);
+        echo.process(silence.data(), kRate / 2);
+        for (float v : silence)
+            QCOMPARE(v, 0.0f);
     }
 
     void highPassAndLowPassCutTheirSide()

@@ -29,6 +29,9 @@ fades*, *Speed*).
   low-pass: 500 Hz to 20 kHz) and is *Off* at the end of its slider. The slope is steep, 24 dB
   per octave, and both can be used together to keep only a band.
 - **Space** tab, **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
+- **Space** tab, **Echo**: *Amount* (0 % turns it off), *Echo time* (20 ms to 1.5 s, the time
+  between the sound and its echo) and *Repeats* (how much of each echo comes back, up to
+  90 %: the more, the longer the echo lasts). Each echo is softer than the one before.
 - **Speed** tab:
   - *Tempo* makes the sound faster or slower without changing its pitch;
   - *Pitch* makes it higher or lower, in semitones, without changing its tempo;

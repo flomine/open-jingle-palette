@@ -372,6 +372,7 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="303"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="316"/>
         <source>Amount:</source>
         <translation>Mennyiség:</translation>
     </message>
@@ -389,6 +390,41 @@
         <location filename="../src/ui/EffectsDialog.cpp" line="306"/>
         <source>Damping:</source>
         <translation>Csillapítás:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="312"/>
+        <source>Echo</source>
+        <translation>Visszhang</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="317"/>
+        <source>0 % turns the echo off</source>
+        <translation>A 0 % kikapcsolja a visszhangot</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="318"/>
+        <source>Echo time:</source>
+        <translation>Visszhang ideje:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="319"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="320"/>
+        <source>Time between the sound and its echo</source>
+        <translation>A hang és visszhangja közötti idő</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="321"/>
+        <source>Repeats:</source>
+        <translation>Ismétlések:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="322"/>
+        <source>How much of each echo comes back: the more, the longer the echo lasts</source>
+        <translation>Az egyes visszhangok mekkora része tér vissza: minél több, annál tovább tart a visszhang</translation>
     </message>
 </context>
 <context>

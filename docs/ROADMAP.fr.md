@@ -181,7 +181,7 @@ existantes.
       et de la réverbération existants, puis réglables
 - [x] **Filtres passe-haut et passe-bas** avec une fréquence réglable (son étouffé de la
       pièce voisine, voix de téléphone ou de talkie-walkie)
-- [ ] **Écho / retard :** durée, répétitions et mixage
+- [x] **Écho / retard :** durée, répétitions et mixage
 - [ ] **Compresseur / limiteur** pour égaliser le niveau des jingles parlés et des
       ambiances
 - [ ] **Variation aléatoire :** une hauteur ou un volume légèrement différent à chaque

@@ -372,6 +372,7 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="303"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="316"/>
         <source>Amount:</source>
         <translation>Menge:</translation>
     </message>
@@ -389,6 +390,41 @@
         <location filename="../src/ui/EffectsDialog.cpp" line="306"/>
         <source>Damping:</source>
         <translation>Dämpfung:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="312"/>
+        <source>Echo</source>
+        <translation>Echo</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="317"/>
+        <source>0 % turns the echo off</source>
+        <translation>0 % schaltet das Echo aus</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="318"/>
+        <source>Echo time:</source>
+        <translation>Echozeit:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="319"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="320"/>
+        <source>Time between the sound and its echo</source>
+        <translation>Zeit zwischen dem Klang und seinem Echo</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="321"/>
+        <source>Repeats:</source>
+        <translation>Wiederholungen:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="322"/>
+        <source>How much of each echo comes back: the more, the longer the echo lasts</source>
+        <translation>Wie viel von jedem Echo zurückkommt: je mehr, desto länger hält das Echo an</translation>
     </message>
 </context>
 <context>

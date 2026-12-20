@@ -55,6 +55,15 @@ struct Effects {
     double reverbRoom = 50.0;
     double reverbDamping = 50.0;
 
+    // Echo: the amount in percent (0 turns it off), the time between two echoes in
+    // milliseconds, and the repeats, the share of each echo that comes back in percent.
+    static constexpr double kMinEchoMs = 20.0;
+    static constexpr double kMaxEchoMs = 1500.0;
+    static constexpr double kMaxEchoRepeats = 90.0;
+    double echoMix = 0.0;
+    double echoTime = 350.0;
+    double echoRepeats = 35.0;
+
     // Speed changes. Tempo keeps the pitch, pitch keeps the tempo, rate
     // changes both like a turntable. Tempo and rate are in percent.
     static constexpr double kMinSpeedPercent = -50.0;
@@ -87,14 +96,16 @@ struct Effects {
     }
     bool hasFilters() const { return highPass > 0.0 || lowPass > 0.0; }
     bool hasReverb() const { return reverbMix > 0.0; }
+    bool hasEcho() const { return echoMix > 0.0; }
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
     bool hasPan() const { return pan != 0.0; }
     bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
-    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasReverb() && !hasSpeedChange() && !hasPan() && !hasFades(); }
+    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasReverb() && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
         return eq == other.eq && highPass == other.highPass && lowPass == other.lowPass && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
-               && reverbDamping == other.reverbDamping && tempo == other.tempo && pitch == other.pitch
+               && reverbDamping == other.reverbDamping && echoMix == other.echoMix && echoTime == other.echoTime
+               && echoRepeats == other.echoRepeats && tempo == other.tempo && pitch == other.pitch
                && rate == other.rate && pan == other.pan && fadeIn == other.fadeIn && fadeOut == other.fadeOut
                && fadeCurve == other.fadeCurve;
     }

@@ -64,7 +64,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     // The effects are grouped in tabs, so that the window stays small however many there are.
     m_tabs = new QTabWidget(this);
     m_tabs->addTab(tabOf({buildEqualizer(), buildFilters()}), tr("Tone"));
-    m_tabs->addTab(tabOf({buildReverb()}), tr("Space"));
+    m_tabs->addTab(tabOf({buildReverb(), buildEcho()}), tr("Space"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
     layout->addWidget(m_tabs);
@@ -304,6 +304,22 @@ QWidget *EffectsDialog::buildReverb()
         ->setToolTip(tr("0 % turns the reverb off"));
     addValueRow(grid, 1, tr("Room size:"), &m_jingle.effects.reverbRoom, 0.0, 100.0, 1, percent);
     addValueRow(grid, 2, tr("Damping:"), &m_jingle.effects.reverbDamping, 0.0, 100.0, 1, percent);
+    return group;
+}
+
+QWidget *EffectsDialog::buildEcho()
+{
+    auto *group = new QGroupBox(tr("Echo"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    auto percent = [](double v) { return QStringLiteral("%1 %").arg(std::lround(v)); };
+    addValueRow(grid, 0, tr("Amount:"), &m_jingle.effects.echoMix, 0.0, 100.0, 1, percent)
+        ->setToolTip(tr("0 % turns the echo off"));
+    addValueRow(grid, 1, tr("Echo time:"), &m_jingle.effects.echoTime, Effects::kMinEchoMs, Effects::kMaxEchoMs, 1,
+                [](double v) { return tr("%1 ms").arg(std::lround(v)); })
+        ->setToolTip(tr("Time between the sound and its echo"));
+    addValueRow(grid, 2, tr("Repeats:"), &m_jingle.effects.echoRepeats, 0.0, Effects::kMaxEchoRepeats, 1, percent)
+        ->setToolTip(tr("How much of each echo comes back: the more, the longer the echo lasts"));
     return group;
 }
 
