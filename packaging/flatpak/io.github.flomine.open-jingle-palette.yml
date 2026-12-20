@@ -27,6 +27,11 @@ finish-args:
   # gives the access to the graphics device.
   - --device=all
 
+# Older flatpak-builder versions install libraries in lib64, which pkg-config does not search.
+build-options:
+  env:
+    PKG_CONFIG_PATH: /app/lib/pkgconfig:/app/lib64/pkgconfig:/app/share/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig
+
 cleanup:
   - /include
   - /lib/cmake
@@ -38,6 +43,7 @@ modules:
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DBUILD_SHARED_LIBS=ON
+      - -DCMAKE_INSTALL_LIBDIR=lib
       - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       - -DSOUNDSTRETCH=OFF
     sources:
@@ -50,6 +56,7 @@ modules:
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DBUILD_SHARED_LIBS=ON
+      - -DCMAKE_INSTALL_LIBDIR=lib
       - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       - -DRTMIDI_BUILD_TESTING=OFF
     sources:
