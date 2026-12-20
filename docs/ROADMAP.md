@@ -173,7 +173,7 @@ button and use the existing effects chain and effects dialog.
 - [ ] **Random variation:** a slightly different pitch or volume at each play, for
       repeated sounds such as footsteps, applause or doors
 - [ ] **Reverse playback**
-- [ ] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)
+- [x] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)
 - [ ] **Mono and stereo width**, to check a mix on a mono system
 - [ ] **Seamless loop:** crossfade between the end and the start of a looped sound
 

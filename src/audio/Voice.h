@@ -6,6 +6,7 @@
 #include "Decoder.h"
 #include "Effects.h"
 #include "Equalizer.h"
+#include "Distortion.h"
 #include "Dynamics.h"
 #include "Echo.h"
 #include "Filters.h"
@@ -157,6 +158,8 @@ private:
     uint32_t m_appliedEffectsVersion = 0;
     Filters m_filters;
     Equalizer m_equalizer;
+    Distortion m_distortion;
+    BitCrusher m_crusher;
     Compressor m_compressor;
     Echo m_echo;
     Reverb m_reverb;

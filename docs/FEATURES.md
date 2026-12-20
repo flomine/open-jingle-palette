@@ -56,6 +56,7 @@ Set for each button and heard live while adjusting them:
 
 - Volume
 - 7-band graphic equalizer (63 Hz to 16 kHz, ±12 dB)
+- Distortion and bit crusher (old radio, damaged speaker, robot voice)
 - Compressor and limiter, to even out the level of a spoken jingle or an ambience
 - High-pass and low-pass filters (24 dB per octave, adjustable frequency)
 - Reverb (amount, room size, damping) and echo (amount, time, repeats)

@@ -10,7 +10,7 @@ Right-click a button and choose **Volume and effects…**:
 
 ![The volume and effects window](images/en/effects.png)
 
-The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Dynamics*, *Pan and
+The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Dynamics*, *Distortion*, *Pan and
 fades*, *Speed*).
 
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
@@ -37,6 +37,11 @@ fades*, *Speed*).
 - **Dynamics** tab, **Limiter**: nothing goes above the *Ceiling*. It acts at once, so no peak
   gets through, and is the last thing in the chain, after the reverb. It is off at the right
   end.
+- **Distortion** tab, **Distortion**: *Drive* (0 % turns it off) amplifies the sound and rounds
+  it off, like a saturated amplifier or a damaged loudspeaker.
+- **Distortion** tab, **Bit crusher**: *Bit depth* and *Sample rate* make the sound coarser, like
+  an old digital device or a robot voice. Both are off at the right end. It comes before the
+  compressor in the chain.
 - **Space** tab, **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
 - **Space** tab, **Echo**: *Amount* (0 % turns it off), *Echo time* (20 ms to 1.5 s, the time
   between the sound and its echo) and *Repeats* (how much of each echo comes back, up to

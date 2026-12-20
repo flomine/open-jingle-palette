@@ -246,6 +246,9 @@ void Voice::render(float *mix, unsigned frames)
         m_effectsMutex.unlock();
         m_filters.configure(effects.highPass, effects.lowPass, m_sampleRate);
         m_equalizer.configure(effects.eq, m_sampleRate);
+        m_distortion.configure(effects.distortion / 100.0);
+        m_crusher.configure(effects.crushBits, effects.crushRate >= Effects::kFullRate ? m_sampleRate : effects.crushRate,
+                            m_sampleRate);
         m_compressor.configure(effects.compThreshold, effects.compRatio, effects.compAttack, effects.compRelease,
                                effects.compMakeup, m_sampleRate);
         m_limiter.configure(effects.limitCeiling, m_sampleRate);
@@ -264,6 +267,7 @@ void Voice::render(float *mix, unsigned frames)
         // A new playback must not hear the tail of the previous one.
         m_filters.reset();
         m_equalizer.reset();
+        m_crusher.reset();
         m_compressor.reset();
         m_echo.reset();
         m_reverb.reset();
@@ -306,6 +310,8 @@ void Voice::render(float *mix, unsigned frames)
         const size_t got = m_ring.read(buffer, want * Decoder::kChannels) / Decoder::kChannels;
         m_filters.process(buffer, got);
         m_equalizer.process(buffer, got);
+        m_distortion.process(buffer, got);
+        m_crusher.process(buffer, got);
         m_compressor.process(buffer, got);
         m_echo.process(buffer, got);
         m_reverb.process(buffer, got);

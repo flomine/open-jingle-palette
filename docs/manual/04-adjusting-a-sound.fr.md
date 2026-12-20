@@ -13,7 +13,7 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 ![La fenêtre Volume et effets](images/fr/effects.png)
 
 Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonalité*, *Espace*,
-*Dynamique*, *Panoramique et fondus*, *Vitesse*).
+*Dynamique*, *Distorsion*, *Panoramique et fondus*, *Vitesse*).
 
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
 - Onglet **Tonalité**, **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
@@ -41,6 +41,11 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
 - Onglet **Dynamique**, **Limiteur** : rien ne dépasse le *Plafond*. Il agit tout de suite, aucun
   pic ne passe, et il est le dernier maillon de la chaîne, après la réverbération. Il est
   désactivé tout à droite.
+- Onglet **Distorsion**, **Distorsion** : la *Saturation* (0 % la désactive) amplifie le son et
+  l'arrondit, comme un ampli saturé ou un haut-parleur abîmé.
+- Onglet **Distorsion**, **Bit crusher** : la *Profondeur de bits* et la *Fréquence
+  d'échantillonnage* rendent le son plus grossier, comme un vieil appareil numérique ou une voix de
+  robot. Les deux sont désactivés tout à droite. Il passe avant le compresseur dans la chaîne.
 - Onglet **Espace**, **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
 - Onglet **Espace**, **Écho** : *Dosage* (0 % le désactive), *Durée de l'écho* (de 20 ms à

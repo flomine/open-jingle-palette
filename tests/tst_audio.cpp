@@ -5,6 +5,7 @@
 #include "audio/Analyzer.h"
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
+#include "audio/Distortion.h"
 #include "audio/Dynamics.h"
 #include "audio/Echo.h"
 #include "audio/Equalizer.h"
@@ -467,6 +468,42 @@ private slots:
         gains[0] = -12.0; // low shelf
         QVERIFY(peakAfter(gains, 40.0) < -9.0);
         QVERIFY(qAbs(peakAfter(gains, 4000.0)) < 0.5);
+    }
+
+    void distortionRoundsOffAndTheCrusherMakesTheSoundCoarser()
+    {
+        Distortion distortion;
+        distortion.configure(0.0);
+        QVERIFY(!distortion.isActive());
+        distortion.configure(1.0);
+        QVERIFY(distortion.isActive());
+        std::vector<float> data(kRate * 2);
+        for (int i = 0; i < kRate; ++i)
+            data[i * 2] = data[i * 2 + 1] = 0.1f * static_cast<float>(std::sin(2.0 * 3.141592653589793 * 440.0 * i / kRate));
+        distortion.process(data.data(), kRate);
+        float peak = 0.0f;
+        for (float v : data)
+            peak = std::max(peak, std::fabs(v));
+        QVERIFY(peak > 0.9f && peak <= 1.0f); // a quiet sound is pushed to the rounded-off top
+
+        BitCrusher crusher;
+        crusher.configure(16.0, kRate, kRate);
+        QVERIFY(!crusher.isActive());
+        crusher.configure(3.0, kRate, kRate); // 3 bits: steps of 1/4
+        std::vector<float> coarse(256 * 2);
+        for (int i = 0; i < 256; ++i)
+            coarse[i * 2] = coarse[i * 2 + 1] = 0.9f * static_cast<float>(std::sin(i * 0.1));
+        crusher.process(coarse.data(), 256);
+        for (int i = 0; i < 256; ++i)
+            QVERIFY(qAbs(coarse[i * 2] * 4.0f - std::round(coarse[i * 2] * 4.0f)) < 1e-5f);
+        crusher.configure(16.0, kRate / 4.0, kRate); // the rate divided by 4: samples are held
+        crusher.reset();
+        std::vector<float> held(64 * 2);
+        for (int i = 0; i < 64; ++i)
+            held[i * 2] = held[i * 2 + 1] = static_cast<float>(i) / 100.0f;
+        crusher.process(held.data(), 64);
+        for (int i = 0; i < 64; ++i)
+            QVERIFY(qAbs(held[i * 2] - static_cast<float>(i / 4 * 4) / 100.0f) < 1e-6f);
     }
 
     void compressorEvensOutTheLevelAndLimiterStopsPeaks()

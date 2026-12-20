@@ -40,6 +40,8 @@ private:
     QWidget *buildPanAndFades();
     QWidget *buildReverb();
     QWidget *buildEcho();
+    QWidget *buildDistortion();
+    QWidget *buildBitCrusher();
     QWidget *buildCompressor();
     QWidget *buildLimiter();
     QWidget *buildSpeed();

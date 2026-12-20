@@ -70,6 +70,16 @@ struct Effects {
     double compMakeup = 0.0;
     double limitCeiling = 0.0;
 
+    // Distortion: the drive in percent (0 turns it off). Bit crusher: the bits kept for each
+    // sample (16 leaves them as they are) and the sample rate in hertz (the highest leaves it).
+    static constexpr double kMinCrushBits = 3.0;
+    static constexpr double kFullBits = 16.0;
+    static constexpr double kMinCrushRate = 1000.0;
+    static constexpr double kFullRate = 24000.0;
+    double distortion = 0.0;
+    double crushBits = kFullBits;
+    double crushRate = kFullRate;
+
     // Reverberation, in percent. A mix of 0 turns it off.
     double reverbMix = 0.0;
     double reverbRoom = 50.0;
@@ -115,6 +125,8 @@ struct Effects {
         return false;
     }
     bool hasFilters() const { return highPass > 0.0 || lowPass > 0.0; }
+    bool hasDistortion() const { return distortion > 0.0; }
+    bool hasBitCrusher() const { return crushBits < kFullBits || crushRate < kFullRate; }
     bool hasCompressor() const { return compThreshold < 0.0; }
     bool hasLimiter() const { return limitCeiling < 0.0; }
     bool hasReverb() const { return reverbMix > 0.0; }
@@ -122,13 +134,14 @@ struct Effects {
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
     bool hasPan() const { return pan != 0.0; }
     bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
-    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasCompressor() && !hasLimiter() && !hasReverb()
+    bool isNeutral() const { return !hasEq() && !hasFilters() && !hasDistortion() && !hasBitCrusher() && !hasCompressor() && !hasLimiter() && !hasReverb()
                && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
         return eq == other.eq && highPass == other.highPass && lowPass == other.lowPass && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
                && reverbDamping == other.reverbDamping && echoMix == other.echoMix && echoTime == other.echoTime
-               && echoRepeats == other.echoRepeats && compThreshold == other.compThreshold
+               && echoRepeats == other.echoRepeats && distortion == other.distortion && crushBits == other.crushBits && crushRate == other.crushRate
+               && compThreshold == other.compThreshold
                && compRatio == other.compRatio && compAttack == other.compAttack
                && compRelease == other.compRelease && compMakeup == other.compMakeup
                && limitCeiling == other.limitCeiling && tempo == other.tempo && pitch == other.pitch

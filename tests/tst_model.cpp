@@ -186,6 +186,9 @@ private slots:
         j.effects.highPass = 300.0;
         j.effects.lowPass = 4000.0;
         QVERIFY(j.effects.hasFilters() && !j.effects.isNeutral());
+        j.effects.distortion = 35.0;
+        j.effects.crushBits = 8.0;
+        j.effects.crushRate = 8000.0;
         j.effects.compThreshold = -18.0;
         j.effects.compRatio = 6.0;
         j.effects.compAttack = 5.0;
@@ -198,6 +201,7 @@ private slots:
         QCOMPARE(Jingle::fromJson(j.toJson()), j);
         const Jingle plain = Jingle::fromPath(QStringLiteral("/b.wav"));
         QVERIFY(!plain.toJson().contains(QStringLiteral("filters")) && !plain.toJson().contains(QStringLiteral("echo"))
+                && !plain.toJson().contains(QStringLiteral("distortion")) && !plain.toJson().contains(QStringLiteral("crusher"))
                 && !plain.toJson().contains(QStringLiteral("compressor")) && !plain.toJson().contains(QStringLiteral("limiter")));
         QJsonObject odd = plain.toJson();
         QJsonObject filters;

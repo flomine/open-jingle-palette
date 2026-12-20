@@ -66,6 +66,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     m_tabs->addTab(tabOf({buildEqualizer(), buildFilters()}), tr("Tone"));
     m_tabs->addTab(tabOf({buildReverb(), buildEcho()}), tr("Space"));
     m_tabs->addTab(tabOf({buildCompressor(), buildLimiter()}), tr("Dynamics"));
+    m_tabs->addTab(tabOf({buildDistortion(), buildBitCrusher()}), tr("Distortion"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
     layout->addWidget(m_tabs);
@@ -321,6 +322,35 @@ QWidget *EffectsDialog::buildEcho()
         ->setToolTip(tr("Time between the sound and its echo"));
     addValueRow(grid, 2, tr("Repeats:"), &m_jingle.effects.echoRepeats, 0.0, Effects::kMaxEchoRepeats, 1, percent)
         ->setToolTip(tr("How much of each echo comes back: the more, the longer the echo lasts"));
+    return group;
+}
+
+QWidget *EffectsDialog::buildDistortion()
+{
+    auto *group = new QGroupBox(tr("Distortion"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    addValueRow(grid, 0, tr("Drive:"), &m_jingle.effects.distortion, 0.0, 100.0, 1,
+                [](double v) { return QStringLiteral("%1 %").arg(std::lround(v)); })
+        ->setToolTip(tr("0 % turns the distortion off; the more, the more the sound is saturated"));
+    return group;
+}
+
+QWidget *EffectsDialog::buildBitCrusher()
+{
+    auto *group = new QGroupBox(tr("Bit crusher"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    addValueRow(grid, 0, tr("Bit depth:"), &m_jingle.effects.crushBits, Effects::kMinCrushBits, Effects::kFullBits, 1,
+                [](double v) { return v >= Effects::kFullBits ? tr("Off") : tr("%1 bits").arg(std::lround(v)); })
+        ->setToolTip(tr("Fewer bits make the sound coarser; at the right end the sound is left as it is"));
+    addValueRow(grid, 1, tr("Sample rate:"), &m_jingle.effects.crushRate, Effects::kMinCrushRate, Effects::kFullRate, 1,
+                [](double v) {
+                    if (v >= Effects::kFullRate)
+                        return tr("Off");
+                    return v >= 1000.0 ? tr("%1 kHz").arg(v / 1000.0, 0, 'f', 1) : tr("%1 Hz").arg(std::lround(v));
+                })
+        ->setToolTip(tr("A lower rate makes the sound like an old digital device; at the right end the rate is left as it is"));
     return group;
 }
 

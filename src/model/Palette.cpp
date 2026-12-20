@@ -182,6 +182,14 @@ QJsonObject Jingle::toJson() const
         reverb.insert(QStringLiteral("damping"), effects.reverbDamping);
         object.insert(QStringLiteral("reverb"), reverb);
     }
+    if (effects.hasDistortion())
+        object.insert(QStringLiteral("distortion"), effects.distortion);
+    if (effects.hasBitCrusher()) {
+        QJsonObject crusher;
+        crusher.insert(QStringLiteral("bits"), effects.crushBits);
+        crusher.insert(QStringLiteral("rate"), effects.crushRate);
+        object.insert(QStringLiteral("crusher"), crusher);
+    }
     if (effects.hasCompressor()) {
         QJsonObject compressor;
         compressor.insert(QStringLiteral("threshold"), effects.compThreshold);
@@ -265,6 +273,12 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     };
     jingle.effects.highPass = frequency("highPass", Effects::kMinHighPassHz, Effects::kMaxHighPassHz);
     jingle.effects.lowPass = frequency("lowPass", Effects::kMinLowPassHz, Effects::kMaxLowPassHz);
+    jingle.effects.distortion = std::clamp(object.value(QStringLiteral("distortion")).toDouble(0.0), 0.0, 100.0);
+    const QJsonObject crusher = object.value(QStringLiteral("crusher")).toObject();
+    jingle.effects.crushBits = std::clamp(crusher.value(QStringLiteral("bits")).toDouble(Effects::kFullBits),
+                                          Effects::kMinCrushBits, Effects::kFullBits);
+    jingle.effects.crushRate = std::clamp(crusher.value(QStringLiteral("rate")).toDouble(Effects::kFullRate),
+                                          Effects::kMinCrushRate, Effects::kFullRate);
     const QJsonObject compressor = object.value(QStringLiteral("compressor")).toObject();
     const double threshold = compressor.value(QStringLiteral("threshold")).toDouble(0.0);
     if (threshold < 0.0) {
