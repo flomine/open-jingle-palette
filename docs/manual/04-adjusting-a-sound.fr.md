@@ -21,6 +21,8 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
 - Onglet **Panoramique et fondus** :
   - *Panoramique* déplace le son vers la gauche ou vers la droite (0 est le centre et
     laisse le son tel quel) ;
+  - *Largeur stéréo* : 100 % laisse le son tel quel, 0 % (*Mono*) mélange les deux côtés, pour
+    vérifier le rendu sur un récepteur mono, et jusqu'à 200 % le son est élargi ;
   - *Fondu d'entrée* fait monter le son depuis le silence quand il démarre, et *Fondu de
     sortie* le fait descendre jusqu'au silence avant sa fin, de 0 à 30 secondes. Un son en
     boucle ne fait son fondu d'entrée que la première fois et jamais de fondu de sortie ;

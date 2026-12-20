@@ -188,7 +188,7 @@ existantes.
       lecture, pour les sons répétés comme des pas, des applaudissements ou des portes
 - [ ] **Lecture à l'envers**
 - [x] **Distorsion / bit crusher** (vieille radio, haut-parleur abîmé, voix de robot)
-- [ ] **Mono et largeur stéréo**, pour vérifier un mixage sur un système mono
+- [x] **Mono et largeur stéréo**, pour vérifier un mixage sur un système mono
 - [ ] **Boucle sans coupure :** fondu enchaîné entre la fin et le début d'un son en boucle
 
 ---

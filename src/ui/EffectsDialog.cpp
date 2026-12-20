@@ -276,6 +276,13 @@ QWidget *EffectsDialog::buildPanAndFades()
                     return v < 0 ? tr("Left %1 %").arg(std::lround(-v)) : tr("Right %1 %").arg(std::lround(v));
                 })
         ->setToolTip(tr("Moves the sound to the left or to the right"));
+    addValueRow(grid, 4, tr("Stereo width:"), &m_jingle.effects.width, 0.0, Effects::kMaxWidth, 1,
+                [](double v) {
+                    if (std::lround(v) == 0)
+                        return tr("Mono");
+                    return std::lround(v) == 100 ? tr("Normal") : tr("%1 %").arg(std::lround(v));
+                })
+        ->setToolTip(tr("Mono mixes both sides together, to check how the sound is heard on a mono receiver; more than 100 % widens it"));
     auto seconds = [](double v) { return tr("%1 s").arg(v, 0, 'f', 1); };
     addValueRow(grid, 1, tr("Fade in:"), &m_jingle.effects.fadeIn, 0.0, Effects::kMaxFadeSeconds, 10, seconds)
         ->setToolTip(tr("The sound rises from silence when it starts"));

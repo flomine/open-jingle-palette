@@ -230,6 +230,7 @@ private slots:
         Jingle j = Jingle::fromPath(QStringLiteral("/a.wav"));
         j.offsetSeconds = 1.5;
         j.effects.pan = -40.0;
+        j.effects.width = 0.0;
         j.effects.fadeIn = 0.5;
         j.effects.fadeOut = 2.0;
         j.effects.fadeCurve = FadeCurve::SCurve;
@@ -244,10 +245,11 @@ private slots:
         // Neutral values leave no trace in the file, and wrong values are brought back in range.
         const Jingle plain = Jingle::fromPath(QStringLiteral("/b.wav"));
         const QJsonObject object = plain.toJson();
-        QVERIFY(!object.contains(QStringLiteral("pan")) && !object.contains(QStringLiteral("fade"))
+        QVERIFY(!object.contains(QStringLiteral("pan")) && !object.contains(QStringLiteral("width")) && !object.contains(QStringLiteral("fade"))
                 && !object.contains(QStringLiteral("offset")));
         QJsonObject odd = object;
         odd.insert(QStringLiteral("pan"), 900.0);
+        odd.insert(QStringLiteral("width"), 900.0);
         odd.insert(QStringLiteral("offset"), -3.0);
         QJsonObject fade;
         fade.insert(QStringLiteral("in"), 99.0);
@@ -255,6 +257,7 @@ private slots:
         odd.insert(QStringLiteral("fade"), fade);
         const Jingle clamped = Jingle::fromJson(odd);
         QCOMPARE(clamped.effects.pan, 100.0);
+        QCOMPARE(clamped.effects.width, Effects::kMaxWidth);
         QCOMPARE(clamped.offsetSeconds, 0.0);
         QCOMPARE(clamped.effects.fadeIn, Effects::kMaxFadeSeconds);
         QVERIFY(clamped.effects.fadeCurve == FadeCurve::SCurve);

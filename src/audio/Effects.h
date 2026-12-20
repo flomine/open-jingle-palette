@@ -106,6 +106,12 @@ struct Effects {
     // Pan, from -100 (left) to 100 (right); 0 is the centre and leaves the sound as it is.
     double pan = 0.0;
 
+    // Stereo width, in percent: 100 leaves the sound as it is, 0 makes it mono (to check how a
+    // mix sounds on a mono receiver) and more widens it.
+    static constexpr double kNormalWidth = 100.0;
+    static constexpr double kMaxWidth = 200.0;
+    double width = kNormalWidth;
+
     // Fades, in seconds: the sound rises from silence at its start and falls to
     // silence before its end. Looped sounds only fade in the first time.
     static constexpr double kMaxFadeSeconds = 30.0;
@@ -133,9 +139,10 @@ struct Effects {
     bool hasEcho() const { return echoMix > 0.0; }
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
     bool hasPan() const { return pan != 0.0; }
+    bool hasWidth() const { return width != kNormalWidth; }
     bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
     bool isNeutral() const { return !hasEq() && !hasFilters() && !hasDistortion() && !hasBitCrusher() && !hasCompressor() && !hasLimiter() && !hasReverb()
-               && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasFades(); }
+               && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasWidth() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
         return eq == other.eq && highPass == other.highPass && lowPass == other.lowPass && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
@@ -145,7 +152,7 @@ struct Effects {
                && compRatio == other.compRatio && compAttack == other.compAttack
                && compRelease == other.compRelease && compMakeup == other.compMakeup
                && limitCeiling == other.limitCeiling && tempo == other.tempo && pitch == other.pitch
-               && rate == other.rate && pan == other.pan && fadeIn == other.fadeIn && fadeOut == other.fadeOut
+               && rate == other.rate && pan == other.pan && width == other.width && fadeIn == other.fadeIn && fadeOut == other.fadeOut
                && fadeCurve == other.fadeCurve;
     }
     bool operator!=(const Effects &other) const { return !(*this == other); }

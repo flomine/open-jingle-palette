@@ -18,6 +18,8 @@ fades*, *Speed*).
 - **Pan and fades** tab:
   - *Pan* moves the sound to the left or to the right (0 is the centre and leaves the
     sound as it is);
+  - *Stereo width*: 100 % leaves the sound as it is, 0 % (*Mono*) mixes both sides together, to
+    check how the sound is heard on a mono receiver, and up to 200 % widens it;
   - *Fade in* makes the sound rise from silence when it starts, and *Fade out* makes it
     fall to silence before its end, from 0 to 30 seconds. A looped sound only fades in
     the first time and never fades out;

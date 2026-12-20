@@ -258,6 +258,7 @@ void Voice::render(float *mix, unsigned frames)
         const float pan = static_cast<float>(std::clamp(effects.pan / 100.0, -1.0, 1.0));
         m_panLeft = pan > 0.0f ? 1.0f - pan : 1.0f;
         m_panRight = pan < 0.0f ? 1.0f + pan : 1.0f;
+        m_width = static_cast<float>(std::clamp(effects.width, 0.0, Effects::kMaxWidth) / 100.0);
         m_fadeInSeconds = effects.fadeIn;
         m_fadeOutSeconds = effects.fadeOut;
         m_fadeCurve = effects.fadeCurve;
@@ -316,6 +317,7 @@ void Voice::render(float *mix, unsigned frames)
         m_echo.process(buffer, got);
         m_reverb.process(buffer, got);
         m_limiter.process(buffer, got);
+        applyStereoWidth(buffer, got, m_width);
         for (size_t i = 0; i < got; ++i) {
             if (m_currentGain < target)
                 m_currentGain = std::min(target, m_currentGain + rampStep);

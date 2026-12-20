@@ -7,6 +7,7 @@
 #include "audio/Engine.h"
 #include "audio/Distortion.h"
 #include "audio/Dynamics.h"
+#include "audio/Width.h"
 #include "audio/Echo.h"
 #include "audio/Equalizer.h"
 #include "audio/Filters.h"
@@ -332,6 +333,21 @@ private slots:
                 QVERIFY(left > 0.3f && right > 0.3f);
             }
         }
+    }
+
+    void stereoWidthMakesMonoOrWidens()
+    {
+        const float pair[2] = {0.8f, 0.2f};
+        float data[2] = {pair[0], pair[1]};
+        applyStereoWidth(data, 1, 1.0f);
+        QCOMPARE(data[0], 0.8f);
+        QCOMPARE(data[1], 0.2f);
+        applyStereoWidth(data, 1, 0.0f);
+        QVERIFY(qAbs(data[0] - 0.5f) < 1e-6f && qAbs(data[1] - 0.5f) < 1e-6f);
+        data[0] = pair[0];
+        data[1] = pair[1];
+        applyStereoWidth(data, 1, 2.0f);
+        QVERIFY(qAbs(data[0] - 1.1f) < 1e-6f && qAbs(data[1] + 0.1f) < 1e-6f);
     }
 
     void fadeInAndOut()

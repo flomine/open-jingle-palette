@@ -8,6 +8,7 @@
 #include "Equalizer.h"
 #include "Distortion.h"
 #include "Dynamics.h"
+#include "Width.h"
 #include "Echo.h"
 #include "Filters.h"
 #include "Reverb.h"
@@ -171,6 +172,7 @@ private:
     // Pan and fades of the effects being applied.
     float m_panLeft = 1.0f;
     float m_panRight = 1.0f;
+    float m_width = 1.0f;
     double m_fadeInSeconds = 0.0;
     double m_fadeOutSeconds = 0.0;
     FadeCurve m_fadeCurve = FadeCurve::Linear;

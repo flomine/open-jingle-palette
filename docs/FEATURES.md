@@ -60,7 +60,7 @@ Set for each button and heard live while adjusting them:
 - Compressor and limiter, to even out the level of a spoken jingle or an ambience
 - High-pass and low-pass filters (24 dB per octave, adjustable frequency)
 - Reverb (amount, room size, damping) and echo (amount, time, repeats)
-- Pan (left / right)
+- Pan (left / right) and stereo width, down to mono
 - Fade in and fade out for each button (up to 30 s), with a linear, logarithmic or S-curve shape
 - Tempo, pitch and rate changes; countdowns show the real remaining time
 

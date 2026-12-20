@@ -174,7 +174,7 @@ button and use the existing effects chain and effects dialog.
       repeated sounds such as footsteps, applause or doors
 - [ ] **Reverse playback**
 - [x] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)
-- [ ] **Mono and stereo width**, to check a mix on a mono system
+- [x] **Mono and stereo width**, to check a mix on a mono system
 - [ ] **Seamless loop:** crossfade between the end and the start of a looped sound
 
 ---
