@@ -4,6 +4,13 @@
 
 [English](README.md) | Français
 
+[![Build](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml/badge.svg)](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml)
+[![Dernière version](https://img.shields.io/github/v/release/flomine/open-jingle-palette)](https://github.com/flomine/open-jingle-palette/releases/latest)
+[![Licence : GPL v2](https://img.shields.io/badge/licence-GPL%20v2-blue)](LICENSE)
+![Plateformes : Linux et Windows](https://img.shields.io/badge/plateformes-Linux%20%7C%20Windows-lightgrey)
+![7 langues](https://img.shields.io/badge/langues-7-green)
+[![Site web](https://img.shields.io/badge/site%20web-mode%20d'emploi-orange)](https://flomine.github.io/open-jingle-palette/fr/)
+
 **Site web et mode d'emploi : <https://flomine.github.io/open-jingle-palette/fr/>**
 
 Un lecteur de sons instantané (« cartoucheur ») pour **Linux et Windows** : jingles,
