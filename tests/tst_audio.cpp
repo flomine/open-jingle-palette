@@ -6,6 +6,7 @@
 #include "audio/Decoder.h"
 #include "audio/Engine.h"
 #include "audio/Distortion.h"
+#include "audio/EffectPresets.h"
 #include "audio/Dynamics.h"
 #include "audio/Width.h"
 #include "audio/Echo.h"
@@ -13,6 +14,7 @@
 #include "audio/Filters.h"
 #include "audio/Reverb.h"
 #include "audio/Voice.h"
+#include "model/Palette.h"
 
 #include <QTemporaryDir>
 #include <QTest>
@@ -243,6 +245,34 @@ private slots:
                 QVERIFY(early > 0.2f && late < 0.01f);
             }
         }
+    }
+
+    void presetsReplaceTheSoundShapingEffectsOnly()
+    {
+        Effects base;
+        base.eq[3] = 6.0;
+        base.echoMix = 50.0;
+        base.pan = -30.0;
+        base.fadeIn = 1.0;
+        base.pitch = 2.0;
+        base.reverse = true;
+        for (int i = 0; i < kEffectPresetCount; ++i) {
+            const Effects fx = withPreset(base, static_cast<EffectPreset>(i));
+            QVERIFY(fx.eq[3] == 0.0 && fx.echoMix != 50.0); // the old shaping is gone
+            QVERIFY(fx != base);
+            // The rest is kept.
+            QCOMPARE(fx.pan, -30.0);
+            QCOMPARE(fx.fadeIn, 1.0);
+            QCOMPARE(fx.pitch, 2.0);
+            QVERIFY(fx.reverse);
+            // The values stay in range: they survive a save and a load.
+            Jingle j = Jingle::fromPath(QStringLiteral("/a.wav"));
+            j.effects = fx;
+            QCOMPARE(Jingle::fromJson(j.toJson()).effects, fx);
+        }
+        const Effects phone = withPreset(base, EffectPreset::Telephone);
+        QVERIFY(phone.highPass > 0.0 && phone.lowPass > 0.0 && phone.lowPass < 4000.0);
+        QVERIFY(withPreset(base, EffectPreset::Cathedral).reverbMix > withPreset(base, EffectPreset::SmallRoom).reverbMix);
     }
 
     void fadesOut()

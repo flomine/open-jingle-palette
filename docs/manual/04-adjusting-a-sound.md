@@ -13,6 +13,10 @@ Right-click a button and choose **Volume and effects…**:
 The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Dynamics*, *Distortion*, *Pan and
 fades*, *Speed*, *Playback*).
 
+- **Preset** (under the volume): *Telephone*, *Behind a door*, *Megaphone*, *Cathedral* or
+  *Small room*. A preset replaces the equalizer, filters, compressor, limiter, distortion, bit
+  crusher, reverb and echo with ready-made settings, which you can then adjust. Volume, pan,
+  fades, speed and the *Playback* settings are kept. **Cancel** undoes it.
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
 - **Tone** tab, **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
 - **Pan and fades** tab:

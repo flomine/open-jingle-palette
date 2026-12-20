@@ -176,7 +176,7 @@ Plus de façons de façonner le son de chaque bouton, pour la radio et le théâ
 effets sont propres à chaque bouton et utilisent la chaîne d'effets et la fenêtre d'effets
 existantes.
 
-- [ ] **Préréglages d'effets :** un clic pour « téléphone », « derrière une porte »,
+- [x] **Préréglages d'effets :** un clic pour « téléphone », « derrière une porte »,
       « mégaphone », « cathédrale », « petite pièce » ; construits à partir de l'égaliseur
       et de la réverbération existants, puis réglables
 - [x] **Filtres passe-haut et passe-bas** avec une fréquence réglable (son étouffé de la

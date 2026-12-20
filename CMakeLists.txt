@@ -51,6 +51,8 @@ add_library(ojp_core STATIC
     src/audio/Engine.cpp
     src/audio/Engine.h
     src/audio/Distortion.cpp
+    src/audio/EffectPresets.cpp
+    src/audio/EffectPresets.h
     src/audio/Distortion.h
     src/audio/Dynamics.cpp
     src/audio/Dynamics.h

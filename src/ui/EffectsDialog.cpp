@@ -3,6 +3,7 @@
 
 #include "EffectsDialog.h"
 
+#include "audio/EffectPresets.h"
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -62,6 +63,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     setWindowTitle(tr("Volume and effects – %1").arg(jingle.caption()));
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(buildVolume());
+    layout->addWidget(buildPresets());
     // The effects are grouped in tabs, so that the window stays small however many there are.
     m_tabs = new QTabWidget(this);
     m_tabs->addTab(tabOf({buildEqualizer(), buildFilters()}), tr("Tone"));
@@ -264,6 +266,30 @@ QWidget *EffectsDialog::buildSpeed()
     note->setEnabled(false);
     grid->addWidget(note, 3, 0, 1, 3);
     return group;
+}
+
+QWidget *EffectsDialog::buildPresets()
+{
+    auto *row = new QWidget(this);
+    auto *layout = new QHBoxLayout(row);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(new QLabel(tr("Preset:"), row));
+    m_presets = new QComboBox(row);
+    m_presets->setToolTip(tr("Replaces the equalizer, filters, dynamics, distortion, reverb and echo with ready-made settings; you can then adjust them"));
+    m_presets->addItem(tr("Choose a preset…"), -1);
+    const QStringList names = {tr("Telephone"), tr("Behind a door"), tr("Megaphone"), tr("Cathedral"), tr("Small room")};
+    for (int i = 0; i < kEffectPresetCount; ++i)
+        m_presets->addItem(names[i], i);
+    connect(m_presets, &QComboBox::activated, this, [this](int index) {
+        const int preset = m_presets->itemData(index).toInt();
+        if (preset < 0)
+            return;
+        m_jingle.effects = withPreset(m_jingle.effects, static_cast<EffectPreset>(preset));
+        loadValues();
+        m_presets->setCurrentIndex(0); // the list is a set of actions, not a state
+    });
+    layout->addWidget(m_presets, 1);
+    return row;
 }
 
 QWidget *EffectsDialog::buildReverse()

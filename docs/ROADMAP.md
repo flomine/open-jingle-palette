@@ -163,7 +163,7 @@ To make problems easier to report and to fix.
 More ways to shape the sound of each button, for radio and theatre. All effects are per
 button and use the existing effects chain and effects dialog.
 
-- [ ] **Effect presets:** one click for "telephone", "behind a door", "megaphone",
+- [x] **Effect presets:** one click for "telephone", "behind a door", "megaphone",
       "cathedral", "small room"; built from the equalizer and reverb that already exist,
       then adjustable
 - [x] **High-pass and low-pass filters** with an adjustable frequency (muffled sound from

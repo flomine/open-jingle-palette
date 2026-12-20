@@ -46,6 +46,7 @@ private:
     QWidget *buildCompressor();
     QWidget *buildLimiter();
     QWidget *buildSpeed();
+    QWidget *buildPresets();
     QWidget *buildReverse();
     QWidget *buildLoop();
     QWidget *buildVariation();
@@ -64,6 +65,7 @@ private:
     QLabel *m_volumeLabel = nullptr;
     QComboBox *m_curve = nullptr;
     QCheckBox *m_reverse = nullptr;
+    QComboBox *m_presets = nullptr;
     QVector<QSlider *> m_bands;
     QVector<QLabel *> m_bandLabels;
     struct ValueRow {

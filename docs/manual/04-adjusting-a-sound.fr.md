@@ -15,6 +15,11 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonalité*, *Espace*,
 *Dynamique*, *Distorsion*, *Panoramique et fondus*, *Vitesse*, *Lecture*).
 
+- **Préréglage** (sous le volume) : *Téléphone*, *Derrière une porte*, *Mégaphone*, *Cathédrale*
+  ou *Petite pièce*. Un préréglage remplace l'égaliseur, les filtres, le compresseur, le limiteur,
+  la distorsion, le bit crusher, la réverbération et l'écho par des réglages tout faits, que vous
+  pouvez ensuite ajuster. Le volume, le panoramique, les fondus, la vitesse et les réglages de
+  l'onglet *Lecture* sont conservés. **Annuler** défait le changement.
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
 - Onglet **Tonalité**, **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
   à zéro.
