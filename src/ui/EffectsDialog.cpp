@@ -66,6 +66,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     layout->addWidget(buildPresets());
     // The effects are grouped in tabs, so that the window stays small however many there are.
     m_tabs = new QTabWidget(this);
+    m_tabs->setUsesScrollButtons(false); // all the tabs stay visible; the window is as wide as they need
     m_tabs->addTab(tabOf({buildEqualizer(), buildFilters()}), tr("Tone"));
     m_tabs->addTab(tabOf({buildReverb(), buildEcho()}), tr("Space"));
     m_tabs->addTab(tabOf({buildCompressor(), buildLimiter()}), tr("Dynamics"));
