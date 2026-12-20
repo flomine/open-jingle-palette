@@ -6,6 +6,7 @@
 #include "model/Palette.h"
 
 #include <QDialog>
+#include <QList>
 #include <QVector>
 
 #include <functional>
@@ -14,6 +15,7 @@ class QComboBox;
 class QGridLayout;
 class QLabel;
 class QSlider;
+class QTabWidget;
 class QVBoxLayout;
 
 namespace ojp {
@@ -31,6 +33,7 @@ public:
 private:
     void changed();
     void loadValues();
+    QWidget *tabOf(const QList<QWidget *> &groups);
     QWidget *buildVolume();
     QWidget *buildEqualizer();
     QWidget *buildPanAndFades();
@@ -46,6 +49,7 @@ private:
     bool m_loading = false;
     bool m_percent = false; // volume slider in % of the original level instead of dB
 
+    QTabWidget *m_tabs = nullptr;
     QSlider *m_volume = nullptr;
     QLabel *m_volumeLabel = nullptr;
     QComboBox *m_curve = nullptr;

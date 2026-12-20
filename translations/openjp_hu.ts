@@ -11,7 +11,7 @@
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="42"/>
         <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux and Windows.&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.&lt;/p&gt;&lt;p&gt;Website and manual: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Source code: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Azonnali jingle-lejátszó rádiós stúdiókhoz, Linuxra és Windowsra.&lt;/p&gt;&lt;p&gt;A &lt;a href="https://github.com/nagyrobi/Jingle_Palette"&gt;Jingle Palette&lt;/a&gt; 4.4.5 szabad újraírása, amelynek forráskódját a GNU General Public License alatt tették közzé.&lt;/p&gt;&lt;p&gt;Ez a program szabad szoftver: terjesztheti és/vagy módosíthatja a Free Software Foundation által közzétett GNU General Public License 2. változatának vagy (az Ön választása szerint) bármely későbbi változatának feltételei szerint. A program SEMMILYEN GARANCIA nélkül érkezik.&lt;/p&gt;&lt;p&gt;Qt %2, FFmpeg (%3), SoundTouch és miniaudio %4 felhasználásával készült.&lt;/p&gt;&lt;p&gt;Weboldal és kézikönyv: &lt;a href="https://flomine.github.io/open-jingle-palette/"&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Forráskód: &lt;a href="https://github.com/flomine/open-jingle-palette"&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Azonnali jingle-lejátszó rádiós stúdiókhoz, Linuxra és Windowsra.&lt;/p&gt;&lt;p&gt;A &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5 szabad újraírása, amelynek forráskódját a GNU General Public License alatt tették közzé.&lt;/p&gt;&lt;p&gt;Ez a program szabad szoftver: terjesztheti és/vagy módosíthatja a Free Software Foundation által közzétett GNU General Public License 2. változatának vagy (az Ön választása szerint) bármely későbbi változatának feltételei szerint. A program SEMMILYEN GARANCIA nélkül érkezik.&lt;/p&gt;&lt;p&gt;Qt %2, FFmpeg (%3), SoundTouch és miniaudio %4 felhasználásával készült.&lt;/p&gt;&lt;p&gt;Weboldal és kézikönyv: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Forráskód: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="66"/>
@@ -31,12 +31,12 @@
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="82"/>
         <source>Version %1 is available: &lt;a href=&quot;%2&quot;&gt;download it&lt;/a&gt;.</source>
-        <translation>Elérhető a(z) %1 verzió: &lt;a href="%2"&gt;letöltés&lt;/a&gt;.</translation>
+        <translation>Elérhető a(z) %1 verzió: &lt;a href=&quot;%2&quot;&gt;letöltés&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="86"/>
         <source>No version has been published yet. &lt;a href=&quot;%1&quot;&gt;Releases&lt;/a&gt;</source>
-        <translation>Még nem jelent meg verzió. &lt;a href="%1"&gt;Kiadások&lt;/a&gt;</translation>
+        <translation>Még nem jelent meg verzió. &lt;a href=&quot;%1&quot;&gt;Kiadások&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="90"/>
@@ -159,182 +159,194 @@
 <context>
     <name>ojp::EffectsDialog</name>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="60"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="61"/>
         <source>Volume and effects – %1</source>
         <translation>Hangerő és effektek – %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="73"/>
         <source>Play / Stop</source>
         <translation>Lejátszás / Leállítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="74"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="78"/>
         <source>Reset all</source>
         <translation>Összes visszaállítása</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="94"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="108"/>
         <source>Volume</source>
         <translation>Hangerő</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="121"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="135"/>
         <source>Equalizer</source>
         <translation>Hangszínszabályzó</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="132"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="146"/>
         <source> Hz</source>
         <translation> Hz</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="144"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="158"/>
         <source>Flat</source>
         <translation>Sík</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="177"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
         <source>Speed</source>
         <translation>Sebesség</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="183"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
         <source>Tempo:</source>
         <translation>Tempó:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="185"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="199"/>
         <source>Faster or slower, without changing the pitch</source>
         <translation>Gyorsabb vagy lassabb, a hangmagasság megváltoztatása nélkül</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="186"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="200"/>
         <source>Pitch:</source>
         <translation>Hangmagasság:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="189"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="203"/>
         <source>%1%2 st</source>
         <translation>%1%2 félhang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="205"/>
         <source>Higher or lower, in semitones, without changing the tempo</source>
         <translation>Magasabb vagy mélyebb, félhangokban, a tempó megváltoztatása nélkül</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="192"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="206"/>
         <source>Rate:</source>
         <translation>Lejátszási sebesség:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="194"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="208"/>
         <source>Changes tempo and pitch together, like a turntable</source>
         <translation>A tempót és a hangmagasságot együtt változtatja, mint egy lemezjátszó</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="195"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="209"/>
         <source>Speed changes are heard about one second later while playing.</source>
         <translation>A sebességváltozás lejátszás közben körülbelül egy másodperc késéssel hallható.</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="204"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="68"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="218"/>
         <source>Pan and fades</source>
         <translation>Panoráma és áttűnések</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="207"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="66"/>
+        <source>Tone</source>
+        <translation>Hangszín</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="67"/>
+        <source>Space</source>
+        <translation>Tér</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="221"/>
         <source>Pan:</source>
         <translation>Panoráma:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="210"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="224"/>
         <source>Centre</source>
         <translation>Közép</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="211"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
         <source>Left %1 %</source>
         <translation>Bal %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="211"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
         <source>Right %1 %</source>
         <translation>Jobb %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="213"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="227"/>
         <source>Moves the sound to the left or to the right</source>
         <translation>A hangot balra vagy jobbra tolja</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="214"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="228"/>
         <source>%1 s</source>
         <translation>%1 mp</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="215"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="229"/>
         <source>Fade in:</source>
         <translation>Felúsztatás:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="216"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="230"/>
         <source>The sound rises from silence when it starts</source>
         <translation>A hang a némaságból emelkedik fel, amikor elindul</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="217"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="231"/>
         <source>Fade out:</source>
         <translation>Lehalkítás a végén:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="218"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="232"/>
         <source>The sound falls to silence before its end</source>
         <translation>A hang a vége előtt elhalkul a némaságig</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="220"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="234"/>
         <source>Linear</source>
         <translation>Lineáris</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="221"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="235"/>
         <source>Logarithmic</source>
         <translation>Logaritmikus</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="222"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="236"/>
         <source>S-curve</source>
         <translation>S-görbe</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="229"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="243"/>
         <source>Curve:</source>
         <translation>Görbe:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="236"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="250"/>
         <source>Reverb</source>
         <translation>Zengetés</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="240"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="254"/>
         <source>Amount:</source>
         <translation>Mennyiség:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="241"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="255"/>
         <source>0 % turns the reverb off</source>
         <translation>A 0 % kikapcsolja a zengetést</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="242"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="256"/>
         <source>Room size:</source>
         <translation>Szobaméret:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="243"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="257"/>
         <source>Damping:</source>
         <translation>Csillapítás:</translation>
     </message>
@@ -481,7 +493,7 @@
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="147"/>
         <source>&lt;a href=&quot;%1&quot;&gt;Version %2 is available&lt;/a&gt;</source>
-        <translation>&lt;a href="%1"&gt;Elérhető a(z) %2 verzió&lt;/a&gt;</translation>
+        <translation>&lt;a href=&quot;%1&quot;&gt;Elérhető a(z) %2 verzió&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="213"/>
@@ -2073,7 +2085,7 @@
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="205"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
         <source>None</source>
         <translation>Nincs</translation>
     </message>
@@ -2183,157 +2195,157 @@
         <translation>Rendszernyelv</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="141"/>
         <source>Language:</source>
         <translation>Nyelv:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="142"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
         <source>Dark</source>
         <translation>Sötét</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="144"/>
         <source>Light</source>
         <translation>Világos</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="145"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="146"/>
         <source>Colour scheme:</source>
         <translation>Színséma:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="147"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="148"/>
         <source>Right</source>
         <translation>Jobb</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="148"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="149"/>
         <source>Left</source>
         <translation>Bal</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="150"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="151"/>
         <source>Side of the window where the tabs (palettes, time, stream, project, groups) are</source>
         <translation>Az ablak azon oldala, ahol a fülek (paletták, idő, adatfolyam, projekt, csoportok) vannak</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="151"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
         <source>Side panel:</source>
         <translation>Oldalpanel:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="153"/>
         <source>Detailed log (every press of a button)</source>
         <translation>Részletes napló (minden gombnyomás)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="154"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="155"/>
         <source>The log file records problems and useful events in any case. This also records every button pressed, to find a problem that happened during a show. Nothing is sent anywhere.</source>
         <translation>A naplófájl minden esetben rögzíti a problémákat és a fontos eseményeket. Ez minden megnyomott gombot is rögzít, hogy az előadás közben történt problémát meg lehessen találni. Semmi sem kerül elküldésre.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="156"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="157"/>
         <source>Check for a new version at startup</source>
         <translation>Új verzió keresése indításkor</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="158"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="159"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Megkérdezi a GitHubot a legújabb kiadásról. Semmi más nem kerül elküldésre.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="164"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="165"/>
         <source>Jingle buttons</source>
         <translation>Jingle-gombok</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="167"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="168"/>
         <source>Default</source>
         <translation>Alapértelmezett</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="176"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="177"/>
         <source>Label font:</source>
         <translation>Feliratbetűtípus:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="177"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="178"/>
         <source>Bold</source>
         <translation>Félkövér</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="182"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="183"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="184"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
         <source>Labels shrink to fit small buttons but never grow beyond this size.</source>
         <translation>A feliratok a kis gombokhoz igazodva zsugorodnak, de ennél nagyobbra soha nem nőnek.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="186"/>
         <source>Largest label size:</source>
         <translation>Legnagyobb feliratméret:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="186"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="187"/>
         <source>Show button numbers</source>
         <translation>Gombszámok megjelenítése</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="188"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="189"/>
         <source>Show the length of idle jingles</source>
         <translation>A tétlen jinglék hosszának megjelenítése</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="193"/>
         <source>Show the indicators of the buttons as icons</source>
         <translation>A gombok jelzéseinek megjelenítése ikonként</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="195"/>
         <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
         <translation>Az ismétlés, lejátszási mód, kezdőpont, hangerő, normalizálás, effektek és a „tovább szól” jelzése betűk helyett kis ikonokkal jelenik meg.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Az egyes gombok hangerejének megjelenítése dB helyett %-ban</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="199"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>A 100 % a fájl eredeti szintje (0 dB).</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="200"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
         <source>Show a volume slider on each button</source>
         <translation>Hangerő-csúszka megjelenítése minden gombon</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="203"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>A csúszka eleinte zárolt: jobb kattintással oldható fel, és újabb jobb kattintással zárolható.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="207"/>
         <source>One row (6 buttons)</source>
         <translation>Egy sor (6 gomb)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="207"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="208"/>
         <source>Two rows (12 buttons)</source>
         <translation>Két sor (12 gomb)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="209"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="210"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Az állandó jinglék a megjelenített palettától függetlenül elérhetők maradnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="210"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="211"/>
         <source>Hot jingles:</source>
         <translation>Állandó jinglék:</translation>
     </message>

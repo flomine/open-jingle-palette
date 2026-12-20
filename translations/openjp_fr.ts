@@ -159,182 +159,194 @@
 <context>
     <name>ojp::EffectsDialog</name>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="60"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="61"/>
         <source>Volume and effects – %1</source>
         <translation>Volume et effets – %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="73"/>
         <source>Play / Stop</source>
         <translation>Lecture / Arrêt</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="74"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="78"/>
         <source>Reset all</source>
         <translation>Tout réinitialiser</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="94"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="108"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="121"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="135"/>
         <source>Equalizer</source>
         <translation>Égaliseur</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="132"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="146"/>
         <source> Hz</source>
         <translation> Hz</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="144"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="158"/>
         <source>Flat</source>
         <translation>À plat</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="177"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
         <source>Speed</source>
         <translation>Vitesse</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="183"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="197"/>
         <source>Tempo:</source>
         <translation>Tempo :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="185"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="199"/>
         <source>Faster or slower, without changing the pitch</source>
         <translation>Plus rapide ou plus lent, sans changer la hauteur</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="186"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="200"/>
         <source>Pitch:</source>
         <translation>Hauteur :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="189"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="203"/>
         <source>%1%2 st</source>
         <translation>%1%2 dt</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="191"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="205"/>
         <source>Higher or lower, in semitones, without changing the tempo</source>
         <translation>Plus aigu ou plus grave, en demi-tons, sans changer le tempo</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="192"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="206"/>
         <source>Rate:</source>
         <translation>Vitesse de lecture :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="194"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="208"/>
         <source>Changes tempo and pitch together, like a turntable</source>
         <translation>Change le tempo et la hauteur ensemble, comme une platine</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="195"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="209"/>
         <source>Speed changes are heard about one second later while playing.</source>
         <translation>Pendant la lecture, les changements de vitesse s’entendent environ une seconde plus tard.</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="204"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="68"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="218"/>
         <source>Pan and fades</source>
         <translation>Panoramique et fondus</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="207"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="66"/>
+        <source>Tone</source>
+        <translation>Tonalité</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="67"/>
+        <source>Space</source>
+        <translation>Espace</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="221"/>
         <source>Pan:</source>
         <translation>Panoramique :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="210"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="224"/>
         <source>Centre</source>
         <translation>Centre</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="211"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
         <source>Left %1 %</source>
         <translation>Gauche %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="211"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="225"/>
         <source>Right %1 %</source>
         <translation>Droite %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="213"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="227"/>
         <source>Moves the sound to the left or to the right</source>
         <translation>Déplace le son vers la gauche ou vers la droite</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="214"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="228"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="215"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="229"/>
         <source>Fade in:</source>
         <translation>Fondu d’entrée :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="216"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="230"/>
         <source>The sound rises from silence when it starts</source>
         <translation>Le son monte depuis le silence quand il démarre</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="217"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="231"/>
         <source>Fade out:</source>
         <translation>Fondu de sortie :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="218"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="232"/>
         <source>The sound falls to silence before its end</source>
         <translation>Le son descend jusqu’au silence avant sa fin</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="220"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="234"/>
         <source>Linear</source>
         <translation>Linéaire</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="221"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="235"/>
         <source>Logarithmic</source>
         <translation>Logarithmique</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="222"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="236"/>
         <source>S-curve</source>
         <translation>Courbe en S</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="229"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="243"/>
         <source>Curve:</source>
         <translation>Courbe :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="236"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="250"/>
         <source>Reverb</source>
         <translation>Réverbération</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="240"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="254"/>
         <source>Amount:</source>
         <translation>Dosage :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="241"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="255"/>
         <source>0 % turns the reverb off</source>
         <translation>0 % désactive la réverbération</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="242"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="256"/>
         <source>Room size:</source>
         <translation>Taille de la pièce :</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="243"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="257"/>
         <source>Damping:</source>
         <translation>Amortissement :</translation>
     </message>
@@ -2195,163 +2207,163 @@
         <translation>Langue du système</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="141"/>
         <source>Language:</source>
         <translation>Langue :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="142"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
         <source>Dark</source>
         <translation>Sombre</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="144"/>
         <source>Light</source>
         <translation>Clair</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="145"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="146"/>
         <source>Colour scheme:</source>
         <translation>Thème de couleurs :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="147"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="148"/>
         <source>Right</source>
         <translation>Droite</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="148"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="149"/>
         <source>Left</source>
         <translation>Gauche</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="150"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="151"/>
         <source>Side of the window where the tabs (palettes, time, stream, project, groups) are</source>
         <translation>Côté de la fenêtre où se trouvent les onglets (palettes, heure, flux, projet, groupes)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="151"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
         <source>Side panel:</source>
         <translation>Panneau latéral :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="153"/>
         <source>Detailed log (every press of a button)</source>
         <translation>Journal détaillé (chaque appui de bouton)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="154"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="155"/>
         <source>The log file records problems and useful events in any case. This also records every button pressed, to find a problem that happened during a show. Nothing is sent anywhere.</source>
         <translation>Le fichier journal note de toute façon les problèmes et les événements utiles. Ceci note aussi chaque bouton appuyé, pour retrouver un problème survenu pendant un spectacle. Rien n&apos;est envoyé nulle part.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="156"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="157"/>
         <source>Check for a new version at startup</source>
         <translation>Rechercher une nouvelle version au démarrage</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="158"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="159"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Demande à GitHub la dernière version publiée. Rien d’autre n’est envoyé.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="164"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="165"/>
         <source>Jingle buttons</source>
         <translation>Boutons de jingles</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="167"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="168"/>
         <source>Default</source>
         <translation>Par défaut</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="176"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="177"/>
         <source>Label font:</source>
         <translation>Police des libellés :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="177"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="178"/>
         <source>Bold</source>
         <translation>Gras</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="182"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="183"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="184"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
         <source>Labels shrink to fit small buttons but never grow beyond this size.</source>
         <translation>Les libellés rétrécissent dans les petits boutons mais ne dépassent jamais cette taille.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="186"/>
         <source>Largest label size:</source>
         <translation>Taille maximale des libellés :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="186"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="187"/>
         <source>Show button numbers</source>
         <translation>Afficher le numéro des boutons</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="188"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="189"/>
         <source>Show the length of idle jingles</source>
         <translation>Afficher la durée des jingles à l’arrêt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="193"/>
         <source>Show the indicators of the buttons as icons</source>
         <translation>Afficher les indicateurs des boutons sous forme d&apos;icônes</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="195"/>
         <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
         <translation>Boucle, mode de lecture, point de départ, volume, normalisation, effets et « ne pas interrompre » sont montrés par de petites icônes au lieu de lettres.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Afficher le volume des boutons en % plutôt qu’en dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="199"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>100 % correspond au niveau d’origine du fichier (0 dB).</translation>
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="205"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="200"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
         <source>Show a volume slider on each button</source>
         <translation>Afficher un curseur de volume sur chaque bouton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="203"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>Le curseur est d&apos;abord verrouillé : clic droit dessus pour le déverrouiller, et de nouveau pour le reverrouiller.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="207"/>
         <source>One row (6 buttons)</source>
         <translation>Une rangée (6 boutons)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="207"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="208"/>
         <source>Two rows (12 buttons)</source>
         <translation>Deux rangées (12 boutons)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="209"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="210"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Les jingles permanents restent disponibles quelle que soit la palette affichée.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="210"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="211"/>
         <source>Hot jingles:</source>
         <translation>Jingles permanents :</translation>
     </message>

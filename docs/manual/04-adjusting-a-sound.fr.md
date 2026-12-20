@@ -12,10 +12,13 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 
 ![La fenêtre Volume et effets](images/fr/effects.png)
 
+Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonalité*, *Espace*,
+*Panoramique et fondus*, *Vitesse*).
+
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
-- **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
+- Onglet **Tonalité**, **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
   à zéro.
-- **Panoramique et fondus** :
+- Onglet **Panoramique et fondus** :
   - *Panoramique* déplace le son vers la gauche ou vers la droite (0 est le centre et
     laisse le son tel quel) ;
   - *Fondu d'entrée* fait monter le son depuis le silence quand il démarre, et *Fondu de
@@ -23,9 +26,9 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
     boucle ne fait son fondu d'entrée que la première fois et jamais de fondu de sortie ;
   - *Courbe* est la forme des fondus : *Linéaire*, *Logarithmique* (rapide au début puis
     lente, proche de l'oreille) ou *Courbe en S* (lente aux deux bouts).
-- **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
+- Onglet **Espace**, **Réverbération** : *Dosage* (0 % la désactive), *Taille de la pièce* et
   *Amortissement*.
-- **Vitesse** :
+- Onglet **Vitesse** :
   - *Tempo* rend le son plus rapide ou plus lent sans changer sa hauteur ;
   - *Hauteur* le rend plus aigu ou plus grave, en demi-tons, sans changer son tempo ;
   - *Vitesse de lecture* change les deux ensemble, comme une platine.

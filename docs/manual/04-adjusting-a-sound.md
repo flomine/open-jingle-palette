@@ -10,9 +10,12 @@ Right-click a button and choose **Volume and effects…**:
 
 ![The volume and effects window](images/en/effects.png)
 
+The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Pan and
+fades*, *Speed*).
+
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
-- **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
-- **Pan and fades**:
+- **Tone** tab, **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
+- **Pan and fades** tab:
   - *Pan* moves the sound to the left or to the right (0 is the centre and leaves the
     sound as it is);
   - *Fade in* makes the sound rise from silence when it starts, and *Fade out* makes it
@@ -20,8 +23,8 @@ Right-click a button and choose **Volume and effects…**:
     the first time and never fades out;
   - *Curve* is the shape of the fades: *Linear*, *Logarithmic* (quick at first, then
     slow, close to the way the ear hears) or *S-curve* (slow at both ends).
-- **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
-- **Speed**:
+- **Space** tab, **Reverb**: *Amount* (0 % turns it off), *Room size* and *Damping*.
+- **Speed** tab:
   - *Tempo* makes the sound faster or slower without changing its pitch;
   - *Pitch* makes it higher or lower, in semitones, without changing its tempo;
   - *Rate* changes both together, like a turntable.

@@ -11,6 +11,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QSlider>
+#include <QTabWidget>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -60,10 +61,13 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     setWindowTitle(tr("Volume and effects – %1").arg(jingle.caption()));
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(buildVolume());
-    layout->addWidget(buildEqualizer());
-    layout->addWidget(buildPanAndFades());
-    layout->addWidget(buildReverb());
-    layout->addWidget(buildSpeed());
+    // The effects are grouped in tabs, so that the window stays small however many there are.
+    m_tabs = new QTabWidget(this);
+    m_tabs->addTab(tabOf({buildEqualizer()}), tr("Tone"));
+    m_tabs->addTab(tabOf({buildReverb()}), tr("Space"));
+    m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
+    m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
+    layout->addWidget(m_tabs);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     auto *play = buttons->addButton(tr("Play / Stop"), QDialogButtonBox::ActionRole);
@@ -87,6 +91,16 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     });
     layout->addWidget(buttons);
     loadValues();
+}
+
+QWidget *EffectsDialog::tabOf(const QList<QWidget *> &groups)
+{
+    auto *page = new QWidget(this);
+    auto *layout = new QVBoxLayout(page);
+    for (QWidget *group : groups)
+        layout->addWidget(group);
+    layout->addStretch(1);
+    return page;
 }
 
 QWidget *EffectsDialog::buildVolume()
