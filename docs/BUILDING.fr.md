@@ -79,8 +79,8 @@ Chaque envoi sur GitHub produit aussi un dossier Windows prêt à l'emploi (ongl
 ## Traduction
 
 L'interface existe en anglais (les textes d'origine), français, italien, espagnol,
-allemand et grec. Les traductions se trouvent dans `translations/`, un fichier `.ts` par
-langue (`openjp_fr.ts`, `openjp_it.ts`, `openjp_es.ts`, `openjp_de.ts`, `openjp_el.ts`).
+allemand, grec et hongrois. Les traductions se trouvent dans `translations/`, un fichier `.ts` par
+langue (`openjp_fr.ts`, `openjp_it.ts`, `openjp_es.ts`, `openjp_de.ts`, `openjp_el.ts`, `openjp_hu.ts`).
 Chaque nouveau texte de l'interface doit être traduit dans tous. Pour ajouter une langue,
 ajoutez un fichier `.ts` à l'appel `qt_add_translations` de `CMakeLists.txt`, lancez
 `cmake --build build --target openjp_lupdate` et traduisez le fichier avec Qt Linguist. Ajoutez ensuite la langue à la liste de

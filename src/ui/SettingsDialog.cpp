@@ -136,6 +136,7 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_language->addItem(QStringLiteral("Español"), QStringLiteral("es"));
     m_language->addItem(QStringLiteral("Deutsch"), QStringLiteral("de"));
     m_language->addItem(QStringLiteral("Ελληνικά"), QStringLiteral("el"));
+    m_language->addItem(QStringLiteral("Magyar"), QStringLiteral("hu"));
     m_language->setCurrentIndex(std::max(0, m_language->findData(settings.language())));
     displayForm->addRow(tr("Language:"), m_language);
     m_scheme = new QComboBox(display);

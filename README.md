@@ -34,7 +34,7 @@ Palettes made with Jingle Palette can be imported as they are.
 - Per-button effects heard live: volume, 7-band equalizer, reverb, tempo and pitch
 - **Time announce**, network streams, countdown with end warning, peak meter
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
-- Imports Jingle Palette palettes as they are; interface in English, French, Italian, Spanish, German and Greek
+- Imports Jingle Palette palettes as they are; interface in English, French, Italian, Spanish, German, Greek and Hungarian
 
 A light colour scheme is available too:
 

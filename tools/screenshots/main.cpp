@@ -265,9 +265,10 @@ int main(int argc, char *argv[])
     // The manual only has English and French pictures; the other languages are for checking
     // that the translated texts fit (the demo sounds keep their English names).
     const QStringList languages{QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it"),
-                                QStringLiteral("es"), QStringLiteral("de"), QStringLiteral("el")};
+                                QStringLiteral("es"), QStringLiteral("de"), QStringLiteral("el"),
+                                QStringLiteral("hu")};
     if (argc != 3 || !languages.contains(QString::fromLatin1(argv[1]))) {
-        std::fprintf(stderr, "usage: openjp_screenshots <en|fr|it|es|de|el> <output folder>\n");
+        std::fprintf(stderr, "usage: openjp_screenshots <en|fr|it|es|de|el|hu> <output folder>\n");
         return 2;
     }
     g_language = QString::fromLatin1(argv[1]);

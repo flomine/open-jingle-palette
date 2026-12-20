@@ -116,7 +116,7 @@ Precise control over how each sound starts and ends.
 - [x] **Loudness normalisation** (EBU R128) per button or for a whole palette, so
       that all sounds start at the same level
 - [x] Pan (left / right)
-- [x] Interface in **Italian, Spanish, German and Greek**, besides English and French
+- [x] Interface in **Italian, Spanish, German, Greek and Hungarian**, besides English and French
 - [ ] Preview inside the editor on the pre-listen output (see 1.8; until then the editor
       plays on the main output)
 

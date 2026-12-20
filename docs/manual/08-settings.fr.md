@@ -30,7 +30,7 @@ Cliquez sur **Réglages** en bas à droite.
   `dddd d MMMM yyyy` ; l'**Aperçu** montre le résultat.
 - **Garder la fenêtre au premier plan** : utile quand un autre programme tourne sur le
   même écran.
-- **Langue** : français, anglais, italien, espagnol, allemand, grec ou la langue du système. Le changement s'applique au
+- **Langue** : français, anglais, italien, espagnol, allemand, grec, hongrois ou la langue du système. Le changement s'applique au
   prochain démarrage.
 - **Thème de couleurs** : sombre (par défaut, reposant dans un studio en pénombre) ou
   clair (pour une pièce lumineuse). Le changement est immédiat, sans redémarrage.
