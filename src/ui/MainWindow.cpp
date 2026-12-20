@@ -610,6 +610,10 @@ void MainWindow::buildShortcuts()
     m_goShortcut->setContext(Qt::WindowShortcut);
     m_goShortcut->setEnabled(!m_library.cues.isEmpty());
     connect(m_goShortcut, &QShortcut::activated, this, &MainWindow::cueGo);
+    m_undoShortcut = new QShortcut(QKeySequence(m_settings.cueUndoKey()), this);
+    m_undoShortcut->setContext(Qt::WindowShortcut);
+    m_undoShortcut->setEnabled(!m_library.cues.isEmpty());
+    connect(m_undoShortcut, &QShortcut::activated, this, &MainWindow::cueUndo);
     shortcut(Qt::Key_M, [this] { m_autoMix->toggle(); });
     shortcut(Qt::Key_R, [this] { m_autoRepeat->toggle(); });
     shortcut(Qt::Key_H, [this] { m_touch->toggle(); });
@@ -1729,6 +1733,12 @@ QWidget *MainWindow::buildCuesTab()
     connect(m_goButton, &QPushButton::clicked, this, &MainWindow::cueGo);
     layout->addWidget(m_goButton);
 
+    m_undoGoButton = new QPushButton(tr("Undo GO"), page);
+    m_undoGoButton->setToolTip(tr("Take back the last GO: stops what that cue started and puts the cursor back on it"));
+    m_undoGoButton->setFocusPolicy(Qt::NoFocus);
+    connect(m_undoGoButton, &QPushButton::clicked, this, &MainWindow::cueUndo);
+    layout->addWidget(m_undoGoButton);
+
     auto *move = new QHBoxLayout;
     auto *back = new QPushButton(tr("◀ Back"), page);
     back->setToolTip(tr("Move the cursor to the previous cue without playing"));
@@ -1815,13 +1825,22 @@ void MainWindow::refreshCues()
         m_cueNext->setText(cues.isEmpty() ? tr("No cue yet: use Add.") : tr("End of the cue list"));
     }
     m_goButton->setEnabled(cursor < cues.size());
+    m_undoGoButton->setEnabled(m_player.canUndoGo());
     if (m_goShortcut)
         m_goShortcut->setEnabled(!cues.isEmpty());
+    if (m_undoShortcut)
+        m_undoShortcut->setEnabled(!cues.isEmpty());
 }
 
 void MainWindow::cueGo()
 {
     m_player.go();
+}
+
+void MainWindow::cueUndo()
+{
+    if (m_player.undoGo())
+        showMessage(tr("GO taken back"), 3000);
 }
 
 void MainWindow::cueMove(int step)
@@ -2383,6 +2402,8 @@ void MainWindow::applySettings()
     m_player.setNormalizeTarget(m_settings.normalizeTarget());
     if (m_goShortcut)
         m_goShortcut->setKey(QKeySequence(m_settings.cueGoKey()));
+    if (m_undoShortcut)
+        m_undoShortcut->setKey(QKeySequence(m_settings.cueUndoKey()));
     const JingleButton::Appearance appearance = m_settings.buttonAppearance();
     for (JingleButton *button : m_buttons)
         button->setAppearance(appearance);
@@ -2523,6 +2544,8 @@ void MainWindow::onMidiMessage(const MidiMessage &message)
         m_announceArm->toggle();
     } else if (action == QLatin1String("cue-go")) {
         cueGo();
+    } else if (action == QLatin1String("cue-undo")) {
+        cueUndo();
     } else if (action == QLatin1String("cue-back")) {
         cueMove(-1);
     } else if (action == QLatin1String("cue-forward")) {

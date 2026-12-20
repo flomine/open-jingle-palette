@@ -1040,6 +1040,7 @@ void Player::setCueCursor(int index)
     const int count = m_library ? static_cast<int>(m_library->cues.size()) : 0;
     m_cueCursor = std::clamp(index, 0, count);
     m_followArmed = false; // moving the cursor by hand cancels a cue that waits to follow
+    m_goUndoable = false;
     emit cueChanged();
 }
 
@@ -1047,6 +1048,7 @@ void Player::fireCue(int index)
 {
     const Cue &cue = m_library->cues[index];
     m_cueKeys.clear();
+    m_cueGroup = cue.groupId;
     m_cueFiredMs = m_clock.elapsed();
     QVector<Member> members;
     if (!cue.groupId.isEmpty()) {
@@ -1078,11 +1080,36 @@ void Player::go()
         return;
     const int index = m_cueCursor;
     m_followArmed = false;
+    m_cueBeforeLast = m_lastCue;
     m_lastCue = index;
     m_cueCursor = index + 1;
     fireCue(index);
+    m_goUndoable = true;
     armFollow();
     emit cueChanged();
+}
+
+bool Player::undoGo()
+{
+    if (!canUndoGo())
+        return false;
+    m_followArmed = false;
+    m_pendingSteps.remove(QStringLiteral("cue"));
+    if (!m_cueGroup.isEmpty())
+        m_pendingSteps.remove(m_cueGroup);
+    for (const QString &key : std::as_const(m_cueKeys)) {
+        removeRamps(key);
+        Entry *entry = entryFor(key);
+        if (entry && entry->voice && entry->voice->isActive() && !entry->voice->isFadingOut())
+            entry->voice->fadeOutAndStop(120);
+    }
+    m_cueKeys.clear();
+    m_cueGroup.clear();
+    m_cueCursor = m_lastCue;
+    m_lastCue = m_cueBeforeLast;
+    m_goUndoable = false;
+    emit cueChanged();
+    return true;
 }
 
 void Player::armFollow()

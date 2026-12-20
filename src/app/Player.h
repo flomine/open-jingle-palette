@@ -99,6 +99,11 @@ public:
     int lastCue() const { return m_lastCue; }
     // Fires the cue under the cursor and moves the cursor on.
     void go();
+    // Takes back the last GO: stops what that cue started (with a short fade), cancels
+    // what it still had to start, and puts the cursor back on it. It cannot bring back
+    // a sound that the cue stopped. False when there is nothing to take back.
+    bool undoGo();
+    bool canUndoGo() const { return m_goUndoable && m_lastCue >= 0; }
     // Brings every sound down to silence over `seconds` (also the protected ones).
     void fadeAll(double seconds);
     // A cue is waiting to start by itself (auto-follow).
@@ -255,6 +260,9 @@ private:
     qint64 m_lastDuckMs = 0;
     int m_cueCursor = 0;
     int m_lastCue = -1;
+    int m_cueBeforeLast = -1; // the cue fired before the last one
+    bool m_goUndoable = false;
+    QString m_cueGroup;       // the group the last cue started, if any
     QStringList m_cueKeys;   // sounds the last cue started, to know when it has ended
     bool m_followArmed = false;
     bool m_followWaitEnd = false;

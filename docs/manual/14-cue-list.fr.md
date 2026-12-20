@@ -36,6 +36,10 @@ Le panneau montre le repère joué en dernier (*En cours*) et celui que GO va la
 
 - **GO**, ou la **barre d'espace** (la touche se change dans les réglages ; elle n'est prise
   que si le projet a des repères), lance le repère suivant et avance.
+- **Annuler GO** (ou la touche **Retour arrière**, modifiable aussi) reprend le dernier GO :
+  ce que ce repère a lancé s'arrête par un court fondu, ce qu'il devait encore lancer est
+  annulé et le curseur revient sur lui, prêt à repartir. Cela ne ramène pas un son que le
+  repère avait arrêté, et ne vaut que pour le dernier GO : déplacer le curseur le rend définitif.
 - Un repère réglé pour suivre un autre part tout seul, et le panneau l'indique. Appuyer sur
   GO entre-temps le lance tout de suite.
 - **Retour** et **Passer** déplacent le curseur sans rien jouer, et un **double-clic** sur un
@@ -51,5 +55,5 @@ Le panneau montre le repère joué en dernier (*En cours*) et celui que GO va la
 **PDF…** exporte la liste sous forme de tableau (numéro, repère, texte, ce qu'il fait, départ,
 note) pour le régisseur.
 
-Dans les réglages MIDI, *Conduite : GO*, *Conduite : retour*, *Conduite : avancer* et *Tout en
+Dans les réglages MIDI, *Conduite : GO*, *Conduite : annuler GO*, *Conduite : retour*, *Conduite : avancer* et *Tout en
 fondu* peuvent être liés à une pédale ou à un pad.

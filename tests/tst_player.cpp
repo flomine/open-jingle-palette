@@ -661,6 +661,61 @@ private slots:
         player.stopAll();
     }
 
+    void undoGoTakesBackTheLastCue()
+    {
+        Library library;
+        Palette palette = m_palette;
+        makeCues(library, palette);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        QVERIFY(!player.undoGo()); // nothing to take back yet
+        QVERIFY(!player.canUndoGo());
+
+        player.go(); // Q1 starts A
+        QVERIFY(player.isSlotActive(0));
+        QVERIFY(player.canUndoGo());
+        QVERIFY(player.undoGo());
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0); }, 1500));
+        QCOMPARE(player.cueCursor(), 0);
+        QCOMPARE(player.lastCue(), -1);
+        QVERIFY(!player.canUndoGo()); // one step only
+        QVERIFY(!player.undoGo());
+
+        // Q2 starts B after 0.2 s: taken back at once, B never starts.
+        player.go();
+        player.go();
+        QCOMPARE(player.cueCursor(), 2);
+        QVERIFY(player.undoGo());
+        QCOMPARE(player.cueCursor(), 1);
+        QCOMPARE(player.lastCue(), 0); // back to Q1
+        QVERIFY(!player.isFollowPending());
+        QTest::qWait(500);
+        QVERIFY(!player.isSlotActive(1));
+        QCOMPARE(player.cueCursor(), 1); // Q3 did not follow either
+        player.stopAll();
+    }
+
+    void movingTheCursorMakesTheLastGoFinal()
+    {
+        Library library;
+        Palette palette = m_palette;
+        makeCues(library, palette);
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+        player.go();
+        player.setCueCursor(0);
+        QVERIFY(!player.canUndoGo());
+        QVERIFY(!player.undoGo());
+        QVERIFY(player.isSlotActive(0));
+        player.stopAll();
+    }
+
     void cursorMovesWithoutPlayingAndCancelsFollow()
     {
         Library library;

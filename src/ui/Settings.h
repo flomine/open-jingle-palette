@@ -99,6 +99,8 @@ public:
     void setWindowGeometry(const QByteArray &geometry);
     // Cue list: the key of GO, and how long "fade all" takes.
     QString cueGoKey() const;
+    QString cueUndoKey() const; // "Backspace" by default
+    void setCueUndoKey(const QString &key);
     void setCueGoKey(const QString &key);
     double fadeAllSeconds() const;
     void setFadeAllSeconds(double seconds);

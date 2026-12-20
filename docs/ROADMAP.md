@@ -196,6 +196,7 @@ This is how theatre sound is usually operated.
 - [x] **Fade all:** bring everything down over a chosen time, for a blackout or an
       interval
 - [x] Print or export the cue list (PDF) for the stage manager
+- [x] **Undo GO:** take back a GO fired by mistake
 - [x] MIDI and remote control of GO, back and fade all
 
 ---

@@ -121,6 +121,7 @@ private:
     QWidget *buildCuesTab();
     void refreshCues();
     void cueGo();
+    void cueUndo();
     void cueMove(int step);
     void addCue();
     void editCue();
@@ -233,6 +234,8 @@ private:
     QLabel *m_cueNext = nullptr;
     QPushButton *m_goButton = nullptr;
     QShortcut *m_goShortcut = nullptr;
+    QShortcut *m_undoShortcut = nullptr;
+    QPushButton *m_undoGoButton = nullptr;
     QPushButton *m_autoMix = nullptr;
     QPushButton *m_autoRepeat = nullptr;
     QPushButton *m_touch = nullptr;

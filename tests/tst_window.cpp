@@ -483,6 +483,29 @@ private slots:
         waitForSave();
     }
 
+    void theUndoKeyAndButtonTakeBackTheLastGo()
+    {
+        writeLibraryWithCues();
+        auto app = open();
+        MainWindow *w = app->window.get();
+        QPushButton *undo = pushButton(w, QStringLiteral("Undo GO"));
+        QVERIFY(undo);
+        QVERIFY(!undo->isEnabled());
+        QTest::keyClick(w, Qt::Key_Space);
+        QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(0), 3000);
+        QVERIFY(undo->isEnabled());
+        QTest::keyClick(w, Qt::Key_Backspace);
+        QCOMPARE(w->player().cueCursor(), 0);
+        QTRY_VERIFY_WITH_TIMEOUT(!w->player().isSlotActive(0), 3000);
+        QVERIFY(!undo->isEnabled());
+        QTest::keyClick(w, Qt::Key_Space);
+        QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(0), 3000);
+        click(undo);
+        QCOMPARE(w->player().cueCursor(), 0);
+        w->player().stopAll();
+        waitForSave();
+    }
+
     void withoutCuesTheGoKeyDoesNothing()
     {
         writeLibrary(2, 3, {0});

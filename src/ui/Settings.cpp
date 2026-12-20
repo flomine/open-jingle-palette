@@ -189,6 +189,8 @@ void Settings::removeRecentProject(const QString &file)
 QByteArray Settings::windowGeometry() const { return m_settings.value("window/geometry").toByteArray(); }
 void Settings::setWindowGeometry(const QByteArray &geometry) { m_settings.setValue("window/geometry", geometry); }
 QString Settings::cueGoKey() const { return m_settings.value("cues/goKey", QStringLiteral("Space")).toString(); }
+QString Settings::cueUndoKey() const { return m_settings.value("cues/undoKey", QStringLiteral("Backspace")).toString(); }
+void Settings::setCueUndoKey(const QString &key) { m_settings.setValue("cues/undoKey", key); }
 void Settings::setCueGoKey(const QString &key) { m_settings.setValue("cues/goKey", key); }
 double Settings::fadeAllSeconds() const { return m_settings.value("cues/fadeAllSeconds", 3.0).toDouble(); }
 void Settings::setFadeAllSeconds(double seconds) { m_settings.setValue("cues/fadeAllSeconds", seconds); }

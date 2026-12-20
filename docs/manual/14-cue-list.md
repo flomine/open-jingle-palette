@@ -31,6 +31,10 @@ script reference and its note.
 
 - **GO**, or the **Space bar** (the key can be changed in the settings; it is only taken
   while the project has cues), fires the next cue and moves on.
+- **Undo GO** (or **Backspace**, also changeable) takes back the last GO: what that cue
+  started stops with a short fade, what it still had to start is cancelled and the cursor
+  goes back to it, ready to fire again. It cannot bring back a sound that the cue had
+  stopped, and it only works for the last GO: moving the cursor makes it final.
 - A cue set to follow another one starts by itself, and the panel says so. Pressing GO
   meanwhile fires it at once.
 - **Back** and **Skip** move the cursor without playing anything, and a **double-click**
@@ -46,5 +50,5 @@ script reference and its note.
 **PDF…** exports the list as a table (number, cue, script, what it does, how it starts,
 note) for the stage manager.
 
-In the MIDI settings, *Cue list: GO*, *Cue list: back*, *Cue list: forward* and *Fade all*
+In the MIDI settings, *Cue list: GO*, *Cue list: undo GO*, *Cue list: back*, *Cue list: forward* and *Fade all*
 can be linked to a pedal or a pad.

@@ -37,6 +37,7 @@ private:
     QDoubleSpinBox *m_auxLevel = nullptr;
     QSpinBox *m_fade = nullptr;
     QKeySequenceEdit *m_goKey = nullptr;
+    QKeySequenceEdit *m_undoKey = nullptr;
     QDoubleSpinBox *m_fadeAll = nullptr;
     QDoubleSpinBox *m_normalizeTarget = nullptr;
     QSpinBox *m_warning = nullptr;

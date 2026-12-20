@@ -94,6 +94,9 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_goKey = new QKeySequenceEdit(QKeySequence(settings.cueGoKey()), cues);
     m_goKey->setToolTip(tr("The key that fires the next cue (GO). It is only used when the project has cues."));
     cueForm->addRow(tr("GO key:"), m_goKey);
+    m_undoKey = new QKeySequenceEdit(QKeySequence(settings.cueUndoKey()), cues);
+    m_undoKey->setToolTip(tr("The key that takes back the last GO. It is only used when the project has cues."));
+    cueForm->addRow(tr("Undo GO key:"), m_undoKey);
     m_fadeAll = new QDoubleSpinBox(cues);
     m_fadeAll->setRange(0.2, 120.0);
     m_fadeAll->setDecimals(1);
@@ -251,6 +254,7 @@ void SettingsDialog::apply()
     m_settings.setAuxDevice(m_auxDevice->currentData().toString());
     m_settings.setAuxLevel(m_auxLevel->value());
     m_settings.setFadeMilliseconds(m_fade->value());
+    m_settings.setCueUndoKey(m_undoKey->keySequence().isEmpty() ? QString() : QKeySequence(m_undoKey->keySequence()[0]).toString());
     m_settings.setCueGoKey(m_goKey->keySequence().isEmpty() ? QString() : QKeySequence(m_goKey->keySequence()[0]).toString());
     m_settings.setFadeAllSeconds(m_fadeAll->value());
     m_settings.setNormalizeTarget(m_normalizeTarget->value());

@@ -44,7 +44,7 @@ la [feuille de route](ROADMAP.fr.md).
 - **Protection contre l'arrêt** : un bouton protégé continue de jouer quand on appuie à
   nouveau dessus ou quand le mixage auto lance un autre jingle
 - Boucle, point de départ, point de fin et décalage pour chaque bouton ; pause et reprise
-- Conduite : repères numérotés avec notes et références au texte, joués avec un grand bouton GO
+- Conduite : repères numérotés avec notes et références au texte, joués avec un grand bouton GO (annulable)
   (espace), enchaînement automatique, retour / saut / aller à pour les répétitions, tout en
   fondu, export PDF, pilotage MIDI
 - Sons liés : des groupes de boutons (même d'autres palettes et des jingles permanents) lancés

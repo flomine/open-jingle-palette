@@ -124,6 +124,8 @@ QString MidiDialog::actionLabel(const QString &action)
         return tr("Assign mode");
     if (action == QLatin1String("cue-go"))
         return tr("Cue list: GO");
+    if (action == QLatin1String("cue-undo"))
+        return tr("Cue list: undo GO");
     if (action == QLatin1String("cue-back"))
         return tr("Cue list: back");
     if (action == QLatin1String("cue-forward"))
