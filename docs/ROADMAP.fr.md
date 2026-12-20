@@ -73,8 +73,8 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       d'un bouton à d'autres sans changer leurs sons
 - [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
       peut être modifié pendant que le bouton est à l'antenne ou que le mode spectacle
-      est actif (voir 1.7)
-- [ ] Annulation de ces opérations (voir 1.7)
+      est actif (voir 1.8)
+- [ ] Annulation de ces opérations (voir 1.8)
 
 ### Interface
 
@@ -125,7 +125,7 @@ Un contrôle précis du début et de la fin de chaque son.
       que tous les sons partent au même niveau
 - [x] Panoramique (gauche / droite)
 - [x] Interface en **italien, espagnol, allemand, grec et hongrois**, en plus du français et de l'anglais
-- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.8 ; d'ici là, l'éditeur
+- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.9 ; d'ici là, l'éditeur
       joue sur la sortie principale)
 
 ---
@@ -216,7 +216,28 @@ Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul 
 
 ---
 
-## 1.7 — Sécurité en représentation
+## 1.7 — Profils : seulement ce dont on a besoin
+
+Les radios et les théâtres n'utilisent pas les mêmes parties du programme. Un animateur
+radio n'a pas besoin de la conduite, un régisseur n'a pas besoin de l'annonce de l'heure.
+Chacun devrait ne voir que les fonctions dont il se sert.
+
+- [ ] Page **Fonctions** dans les réglages : un interrupteur par module (conduite, sons
+      liés, flux, heure, jingles permanents, effets…) ; un module masqué disparaît de la
+      fenêtre et rien n'est perdu, les données restent dans le fichier
+- [ ] **Préréglages** en un clic : *Radio*, *Théâtre*, *Tout* ; ils ne font que cocher les
+      interrupteurs, qu'on peut ensuite ajuster
+- [ ] Une question au premier lancement (« Pour quel usage ? ») qui choisit le
+      préréglage, avec *Tout* par défaut
+- [ ] Un module masqué désactive aussi ses raccourcis clavier et ses actions MIDI, pour
+      qu'une touche ne déclenche jamais quelque chose d'invisible
+- [ ] Un module masqué qui contient encore des données (par exemple une conduite) est
+      signalé, pour ne pas être oublié
+- [ ] Le manuel et le site indiquent quelles fonctions relèvent de quel profil
+
+---
+
+## 1.8 — Sécurité en représentation
 
 Rien ne doit mal tourner pendant une représentation.
 
@@ -238,7 +259,7 @@ Rien ne doit mal tourner pendant une représentation.
 
 ---
 
-## 1.8 — Écoute et sorties
+## 1.9 — Écoute et sorties
 
 - [ ] **Pré-écoute** au casque sur une seconde sortie, sans rien envoyer en salle
 - [ ] **Sorties multiples :** envoyer chaque bouton, groupe ou événement vers des sorties
@@ -251,7 +272,7 @@ Rien ne doit mal tourner pendant une représentation.
 
 ---
 
-## 1.9 — Pilotage à distance
+## 1.10 — Pilotage à distance
 
 Les sons peuvent être déclenchés loin de l'ordinateur : par le régisseur depuis les
 coulisses, ou par un comédien sur scène (une sonnerie de téléphone, une sonnette, un coup
@@ -289,27 +310,6 @@ de feu qui doit coïncider exactement avec le geste).
 - [ ] **Raccourci clavier par bouton**
 - [ ] Prise en charge d'une pédale USB (comme clavier ou périphérique MIDI)
 - [ ] Retour MIDI facultatif pour allumer les pads d'un contrôleur
-
----
-
-## 1.10 — Profils : seulement ce dont on a besoin
-
-Les radios et les théâtres n'utilisent pas les mêmes parties du programme. Un animateur
-radio n'a pas besoin de la conduite, un régisseur n'a pas besoin de l'annonce de l'heure.
-Chacun devrait ne voir que les fonctions dont il se sert.
-
-- [ ] Page **Fonctions** dans les réglages : un interrupteur par module (conduite, sons
-      liés, flux, heure, jingles permanents, effets…) ; un module masqué disparaît de la
-      fenêtre et rien n'est perdu, les données restent dans le fichier
-- [ ] **Préréglages** en un clic : *Radio*, *Théâtre*, *Tout* ; ils ne font que cocher les
-      interrupteurs, qu'on peut ensuite ajuster
-- [ ] Une question au premier lancement (« Pour quel usage ? ») qui choisit le
-      préréglage, avec *Tout* par défaut
-- [ ] Un module masqué désactive aussi ses raccourcis clavier et ses actions MIDI, pour
-      qu'une touche ne déclenche jamais quelque chose d'invisible
-- [ ] Un module masqué qui contient encore des données (par exemple une conduite) est
-      signalé, pour ne pas être oublié
-- [ ] Le manuel et le site indiquent quelles fonctions relèvent de quel profil
 
 ---
 

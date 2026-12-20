@@ -65,8 +65,8 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
 - [x] **Paste settings only:** apply volume, effects and colour of one button to
       others without changing their sounds
 - [ ] **Safety:** pasting over an assigned button asks for confirmation; nothing can
-      be changed while the button is on air or while show mode is on (see 1.7)
-- [ ] Undo for these operations (see 1.7)
+      be changed while the button is on air or while show mode is on (see 1.8)
+- [ ] Undo for these operations (see 1.8)
 
 ### Interface
 
@@ -117,7 +117,7 @@ Precise control over how each sound starts and ends.
       that all sounds start at the same level
 - [x] Pan (left / right)
 - [x] Interface in **Italian, Spanish, German, Greek and Hungarian**, besides English and French
-- [ ] Preview inside the editor on the pre-listen output (see 1.8; until then the editor
+- [ ] Preview inside the editor on the pre-listen output (see 1.9; until then the editor
       plays on the main output)
 
 ---
@@ -202,7 +202,28 @@ This is how theatre sound is usually operated.
 
 ---
 
-## 1.7 — Show safety
+## 1.7 — Profiles: only what you need
+
+Radio studios and theatres use different parts of the program. A radio host has no
+use for the cue list, a stage manager none for the time announcement. Each person
+should see only the features they work with.
+
+- [ ] **Features** page in the settings: one switch per module (cue list, linked
+      sounds, stream, time, hot jingles, effects…); a hidden module disappears
+      from the window and nothing is lost, the data stays in the file
+- [ ] **Presets** in one click: *Radio*, *Theatre*, *Everything*; they only tick the
+      switches, which can then be adjusted
+- [ ] A question on the first start ("What will you use it for?") that picks the
+      preset, with *Everything* by default
+- [ ] A hidden module also disables its keyboard shortcuts and MIDI actions, so that
+      a key never fires something that cannot be seen
+- [ ] A hidden module that still holds data (for example a cue list) is flagged, so
+      that it is not forgotten
+- [ ] The manual and the web site show which features belong to which profile
+
+---
+
+## 1.8 — Show safety
 
 Nothing should go wrong during a performance.
 
@@ -221,7 +242,7 @@ Nothing should go wrong during a performance.
 
 ---
 
-## 1.8 — Listening and outputs
+## 1.9 — Listening and outputs
 
 - [ ] **Pre-listen** on headphones through a second output, without sending anything
       to the house
@@ -235,7 +256,7 @@ Nothing should go wrong during a performance.
 
 ---
 
-## 1.9 — Remote control
+## 1.10 — Remote control
 
 Sounds can be triggered away from the computer: by the operator from the wings,
 or by an actor on stage (a phone ring, a doorbell, a gunshot that must match the
@@ -271,27 +292,6 @@ gesture exactly).
 - [ ] **Keyboard shortcut per button**
 - [ ] USB foot pedal support (as a keyboard or MIDI device)
 - [ ] Optional MIDI feedback to light the pads of a controller
-
----
-
-## 1.10 — Profiles: only what you need
-
-Radio studios and theatres use different parts of the program. A radio host has no
-use for the cue list, a stage manager none for the time announcement. Each person
-should see only the features they work with.
-
-- [ ] **Features** page in the settings: one switch per module (cue list, linked
-      sounds, stream, time, hot jingles, effects…); a hidden module disappears
-      from the window and nothing is lost, the data stays in the file
-- [ ] **Presets** in one click: *Radio*, *Theatre*, *Everything*; they only tick the
-      switches, which can then be adjusted
-- [ ] A question on the first start ("What will you use it for?") that picks the
-      preset, with *Everything* by default
-- [ ] A hidden module also disables its keyboard shortcuts and MIDI actions, so that
-      a key never fires something that cannot be seen
-- [ ] A hidden module that still holds data (for example a cue list) is flagged, so
-      that it is not forgotten
-- [ ] The manual and the web site show which features belong to which profile
 
 ---
 
