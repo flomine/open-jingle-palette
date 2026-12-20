@@ -193,6 +193,31 @@ private slots:
         QVERIFY(d.run(0.05) == 0.0f);
     }
 
+    void aSeamlessLoopMixesTheEndIntoTheStart()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        Effects fx;
+        fx.loopFade = 0.2;
+        voice->setEffects(fx);
+        d.engine.addVoice(voice);
+        d.run(0.05);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        const auto samples = d.collect(2.8);
+        QVERIFY(voice->isPlaying());
+        // The sound never drops out, also where the end meets the start.
+        for (double t = 0.1; t < 2.3; t += 0.02)
+            QVERIFY2(peakBetween(samples, 0, t, t + 0.02) > 0.05f, qPrintable(QString::number(t)));
+        // Each loop is 0.2 s shorter than the sound: after 0.8 s of the first pass the loops
+        // last 0.8 s, so 2.8 s played is 2.0 s into the loops: 2 loops and 0.4 s (without the
+        // seamless loop the position would be 0.8).
+        const double pos = voice->position();
+        QVERIFY2(pos > 0.25 && pos < 0.55, qPrintable(QString::number(pos)));
+        voice->stop();
+    }
+
     void fadesOut()
     {
         Driver d;

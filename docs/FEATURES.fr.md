@@ -66,6 +66,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Compresseur et limiteur, pour égaliser le niveau d'un jingle parlé ou d'une ambiance
 - Filtres passe-haut et passe-bas (24 dB par octave, fréquence réglable)
 - Réverbération (dosage, taille de la pièce, amortissement) et écho (dosage, durée, répétitions)
+- Boucle sans coupure : la fin d'un son en boucle est enchaînée à son début
 - Variation aléatoire de la hauteur et du volume à chaque lecture
 - Panoramique (gauche / droite) et largeur stéréo, jusqu'au mono
 - Fondu d'entrée et de sortie pour chaque bouton (jusqu'à 30 s), de forme linéaire, logarithmique ou en S

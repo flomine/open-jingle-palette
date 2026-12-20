@@ -175,7 +175,7 @@ button and use the existing effects chain and effects dialog.
 - [ ] **Reverse playback**
 - [x] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)
 - [x] **Mono and stereo width**, to check a mix on a mono system
-- [ ] **Seamless loop:** crossfade between the end and the start of a looped sound
+- [x] **Seamless loop:** crossfade between the end and the start of a looped sound
 
 ---
 

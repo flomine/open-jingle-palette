@@ -133,6 +133,8 @@ private:
     std::atomic<double> m_end{0.0};
     std::atomic<double> m_appliedEnd{0.0}; // end position of the audio in the ring buffer
     std::atomic<double> m_speed{1.0};
+    std::atomic<long> m_loopFadeFrames{0};   // seamless loop: the wanted fade, in frames
+    std::atomic<double> m_appliedFade{0.0}; // the fade really used, in seconds of the file
     std::atomic<uint64_t> m_consumed{0}; // frames played since the last rewind
     std::atomic<float> m_peakLeft{0.0f};
     std::atomic<float> m_peakRight{0.0f};

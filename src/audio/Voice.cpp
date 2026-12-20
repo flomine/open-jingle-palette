@@ -203,8 +203,10 @@ double Voice::position() const
     const double played = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
     const double total = effectiveEnd(start, m_appliedEnd.load());
     double seconds = first + played;
-    if (total > start && m_loop.load() && played >= total - first)
-        seconds = start + std::fmod(played - (total - first), total - start);
+    // With a seamless loop the end is mixed into the start, so each loop is shorter by the fade.
+    const double fade = m_loop.load() ? m_appliedFade.load() : 0.0;
+    if (total > start && m_loop.load() && played >= total - first - fade)
+        seconds = start + std::fmod(played - (total - first - fade), std::max(0.05, total - start - fade));
     if (total > 0.0)
         seconds = std::min(seconds, total);
     return seconds;
@@ -470,6 +472,71 @@ void Voice::decodeLoop()
         return true;
     };
 
+    // Seamless loop: the sound goes out delayed by the fade. At the end of the sound the delayed
+    // part is the tail, which is mixed with the beginning of the next loop.
+    std::vector<float> hold;
+    auto readLooped = [&](float *data) -> long {
+        long fade = 0;
+        if (m_loop.load() && !m_isStream && m_decoder->isSeekable()) {
+            const long wanted = m_loopFadeFrames.load();
+            // Keep at least two thirds of the sound as it is.
+            const long sound = segmentFrames > 0 ? segmentFrames
+                                                 : std::lround((m_duration.load() - m_appliedStart.load()) * m_sampleRate);
+            fade = std::clamp(sound / 3, 0L, wanted);
+        }
+        m_appliedFade.store(static_cast<double>(fade) / m_sampleRate);
+        if (fade <= 0 && hold.empty())
+            return readSegment(data);
+        auto give = [&](long frames) {
+            frames = std::min<long>(frames, std::min<long>(kChunkFrames, static_cast<long>(hold.size() / 2)));
+            std::copy(hold.begin(), hold.begin() + frames * 2, data);
+            hold.erase(hold.begin(), hold.begin() + frames * 2);
+            return frames;
+        };
+        if (fade <= 0)
+            return give(kChunkFrames); // the loop was turned off: let the rest go out
+        for (;;) {
+            const long n = readSegment(data);
+            if (n > 0) {
+                hold.insert(hold.end(), data, data + n * 2);
+                const long out = static_cast<long>(hold.size() / 2) - fade;
+                if (out > 0)
+                    return give(out);
+                continue;
+            }
+            const long tail = static_cast<long>(hold.size() / 2);
+            if (tail <= 0)
+                return 0;
+            if (!rewindSegment())
+                return give(kChunkFrames); // cannot loop: play the tail and end
+            std::vector<float> head(static_cast<size_t>(tail) * 2);
+            long got = 0;
+            while (got < tail) {
+                const long m = readSegment(chunk.data());
+                if (m <= 0)
+                    break;
+                const long use = std::min(m, tail - got);
+                std::copy(chunk.begin(), chunk.begin() + use * 2, head.begin() + got * 2);
+                got += use;
+            }
+            if (got <= 0) {
+                hold.clear();
+                return 0;
+            }
+            // Equal-power mix of the tail (going down) with the head (coming up).
+            std::vector<float> mixed(static_cast<size_t>(got) * 2);
+            const long tailStart = tail - got;
+            for (long i = 0; i < got; ++i) {
+                const double t = (static_cast<double>(i) + 0.5) / static_cast<double>(got);
+                const float down = static_cast<float>(std::cos(t * 1.5707963267948966));
+                const float up = static_cast<float>(std::sin(t * 1.5707963267948966));
+                for (int c = 0; c < 2; ++c)
+                    mixed[i * 2 + c] = hold[(tailStart + i) * 2 + c] * down + head[i * 2 + c] * up;
+            }
+            hold = std::move(mixed);
+        }
+    };
+
     while (!m_quit.load()) {
         if (m_needsRewind.load()) {
             m_resetEpoch.fetch_add(1);
@@ -485,6 +552,7 @@ void Voice::decodeLoop()
                 continue;
             }
             m_ring.reset();
+            hold.clear();
             m_consumed.store(0);
             m_eof.store(false);
             const double start = m_isStream ? 0.0 : std::min(m_start.load(), std::max(0.0, m_duration.load() - 0.05));
@@ -535,6 +603,7 @@ void Voice::decodeLoop()
                 stretcher.clear();
             stretcher.configure(effects);
             m_speed.store(effects.hasSpeedChange() ? effects.speed() : 1.0);
+            m_loopFadeFrames.store(std::lround(std::clamp(effects.loopFade, 0.0, Effects::kMaxLoopFade) * m_sampleRate));
             stretcherVersion = version;
         }
 
@@ -546,7 +615,7 @@ void Voice::decodeLoop()
                 m_ring.write(chunk.data(), static_cast<size_t>(got) * Decoder::kChannels);
                 didWork = got > 0;
             } else if (stretcher.available() == 0 && !inputDone) {
-                const long n = readSegment(chunk.data());
+                const long n = readLooped(chunk.data());
                 if (n > 0) {
                     stretcher.put(chunk.data(), n);
                     atStart = false;
@@ -563,7 +632,7 @@ void Voice::decodeLoop()
                 m_eof.store(true);
             }
         } else if (!m_eof.load() && m_ring.writeAvailable() >= chunk.size()) {
-            const long n = readSegment(chunk.data());
+            const long n = readLooped(chunk.data());
             if (n > 0) {
                 m_ring.write(chunk.data(), static_cast<size_t>(n) * Decoder::kChannels);
                 atStart = false;

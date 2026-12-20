@@ -60,6 +60,10 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
   - *Vitesse de lecture* change les deux ensemble, comme une platine.
 
   Les comptes à rebours indiquent la durée réelle, vitesse comprise.
+- Onglet **Lecture**, **Boucle sans coupure** : le *Fondu enchaîné* mélange la fin d'un son en
+  boucle avec son début, pour que la jonction ne s'entende pas (utile pour les ambiances et les
+  lits musicaux). Chaque boucle est raccourcie de la durée du fondu, limitée au tiers du son. Il
+  n'agit que sur un bouton en boucle et est désactivé tout à gauche.
 - Onglet **Lecture**, **Variation aléatoire** : la *Hauteur* (jusqu'à ± 3 demi-tons) et le *Volume*
   (jusqu'à ± 6 dB) changent d'une quantité aléatoire à chaque lecture, pour qu'un son répété,
   comme des pas ou des applaudissements, ne sonne pas exactement pareil à chaque fois. Les deux sont

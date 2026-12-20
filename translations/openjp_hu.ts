@@ -211,7 +211,7 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="252"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="273"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="284"/>
         <source>Pitch:</source>
         <translation>Hangmagasság:</translation>
     </message>
@@ -242,7 +242,7 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="70"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="284"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="295"/>
         <source>Pan and fades</source>
         <translation>Panoráma és áttűnések</translation>
     </message>
@@ -263,7 +263,7 @@
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="69"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="352"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="363"/>
         <source>Distortion</source>
         <translation>Torzítás</translation>
     </message>
@@ -280,23 +280,24 @@
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="199"/>
         <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="277"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="367"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="372"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="386"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="408"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="285"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="288"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="378"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="383"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="397"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="419"/>
         <source>Off</source>
         <translation>Ki</translation>
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="200"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="373"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="384"/>
         <source>%1 kHz</source>
         <translation>%1 kHz</translation>
     </message>
     <message>
         <location filename="../src/ui/EffectsDialog.cpp" line="200"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="373"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="384"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
@@ -321,304 +322,320 @@
         <translation>Levágja a magas hangokat: tompa hang, mintha a szomszéd szobából szólna</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="270"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="281"/>
         <source>Random variation</source>
         <translation>Véletlenszerű eltérés</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="285"/>
         <source>± %1 semitones</source>
         <translation>± %1 félhang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="275"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="286"/>
         <source>Each play is slightly higher or lower, for sounds that are repeated such as footsteps or applause</source>
         <translation>Minden lejátszás kicsit magasabb vagy mélyebb, ismétlődő hangokhoz, például lépésekhez vagy tapshoz</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="276"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="287"/>
         <source>Volume:</source>
         <translation>Hangerő:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="277"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="288"/>
         <source>± %1 dB</source>
         <translation>± %1 dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="278"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="289"/>
         <source>Each play is slightly louder or softer</source>
         <translation>Minden lejátszás kicsit hangosabb vagy halkabb</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="287"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="298"/>
         <source>Pan:</source>
         <translation>Panoráma:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="290"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="301"/>
         <source>Centre</source>
         <translation>Közép</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="291"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="302"/>
         <source>Left %1 %</source>
         <translation>Bal %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="291"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="302"/>
         <source>Right %1 %</source>
         <translation>Jobb %1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="293"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="304"/>
         <source>Moves the sound to the left or to the right</source>
         <translation>A hangot balra vagy jobbra tolja</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="294"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="305"/>
         <source>Stereo width:</source>
         <translation>Sztereó szélesség:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="297"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="308"/>
         <source>Mono</source>
         <translation>Mono</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="298"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="309"/>
         <source>Normal</source>
         <translation>Normál</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="298"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="309"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="300"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="311"/>
         <source>Mono mixes both sides together, to check how the sound is heard on a mono receiver; more than 100 % widens it</source>
         <translation>A mono összekeveri a két oldalt, hogy ellenőrizhesd, hogyan szól mono vevőn; 100 % fölött szélesebb lesz a hang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="301"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="274"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="312"/>
         <source>%1 s</source>
         <translation>%1 mp</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="302"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="270"/>
+        <source>Seamless loop</source>
+        <translation>Zökkenőmentes hurok</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="273"/>
+        <source>Crossfade:</source>
+        <translation>Átúsztatás:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="275"/>
+        <source>In a looped sound the end fades into the start so the join cannot be heard; each loop is shorter by this time</source>
+        <translation>Ismételt hangnál a vége beleolvad az elejébe, így az illesztés nem hallatszik; minden hurok ennyivel rövidebb</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/EffectsDialog.cpp" line="313"/>
         <source>Fade in:</source>
         <translation>Felúsztatás:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="303"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="314"/>
         <source>The sound rises from silence when it starts</source>
         <translation>A hang a némaságból emelkedik fel, amikor elindul</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="304"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="315"/>
         <source>Fade out:</source>
         <translation>Lehalkítás a végén:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="305"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="316"/>
         <source>The sound falls to silence before its end</source>
         <translation>A hang a vége előtt elhalkul a némaságig</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="307"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="318"/>
         <source>Linear</source>
         <translation>Lineáris</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="308"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="319"/>
         <source>Logarithmic</source>
         <translation>Logaritmikus</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="309"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="320"/>
         <source>S-curve</source>
         <translation>S-görbe</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="316"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="327"/>
         <source>Curve:</source>
         <translation>Görbe:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="323"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="334"/>
         <source>Reverb</source>
         <translation>Zengetés</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="327"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="340"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="338"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="351"/>
         <source>Amount:</source>
         <translation>Mennyiség:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="328"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="339"/>
         <source>0 % turns the reverb off</source>
         <translation>A 0 % kikapcsolja a zengetést</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="329"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="340"/>
         <source>Room size:</source>
         <translation>Szobaméret:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="330"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="341"/>
         <source>Damping:</source>
         <translation>Csillapítás:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="336"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="347"/>
         <source>Echo</source>
         <translation>Visszhang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="341"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="352"/>
         <source>0 % turns the echo off</source>
         <translation>A 0 % kikapcsolja a visszhangot</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="342"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="353"/>
         <source>Echo time:</source>
         <translation>Visszhang ideje:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="343"/>
-        <location filename="../src/ui/EffectsDialog.cpp" line="384"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="354"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="395"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="344"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="355"/>
         <source>Time between the sound and its echo</source>
         <translation>A hang és visszhangja közötti idő</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="345"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="356"/>
         <source>Repeats:</source>
         <translation>Ismétlések:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="346"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="357"/>
         <source>How much of each echo comes back: the more, the longer the echo lasts</source>
         <translation>Az egyes visszhangok mekkora része tér vissza: minél több, annál tovább tart a visszhang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="355"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="366"/>
         <source>Drive:</source>
         <translation>Telítés:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="357"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="368"/>
         <source>0 % turns the distortion off; the more, the more the sound is saturated</source>
         <translation>A 0 % kikapcsolja a torzítást; minél magasabb, annál telítettebb a hang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="363"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="374"/>
         <source>Bit crusher</source>
         <translation>Bitcrusher</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="366"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="377"/>
         <source>Bit depth:</source>
         <translation>Bitmélység:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="367"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="378"/>
         <source>%1 bits</source>
         <translation>%1 bit</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="368"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="379"/>
         <source>Fewer bits make the sound coarser; at the right end the sound is left as it is</source>
         <translation>Kevesebb bit durvábbá teszi a hangot; jobb szélen a hang változatlan marad</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="369"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="380"/>
         <source>Sample rate:</source>
         <translation>Mintavételi frekvencia:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="375"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="386"/>
         <source>A lower rate makes the sound like an old digital device; at the right end the rate is left as it is</source>
         <translation>Alacsonyabb frekvencia régi digitális készülék hangját adja; jobb szélen a frekvencia változatlan marad</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="381"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="392"/>
         <source>Compressor</source>
         <translation>Kompresszor</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="385"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="396"/>
         <source>Threshold:</source>
         <translation>Küszöb:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="387"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="398"/>
         <source>Sounds louder than this are lowered; at the right end the compressor is off</source>
         <translation>Az ennél hangosabb hangok halkabbak lesznek; a jobb szélső állásban a kompresszor ki van kapcsolva</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="388"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="399"/>
         <source>Ratio:</source>
         <translation>Arány:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="389"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="400"/>
         <source>%1:1</source>
         <translation>%1:1</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="390"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="401"/>
         <source>How strongly the sound above the threshold is lowered</source>
         <translation>Mennyire halkul le a küszöb fölötti hang</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="391"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="402"/>
         <source>Attack:</source>
         <translation>Felfutás:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="393"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="404"/>
         <source>How fast the sound is lowered when it gets loud</source>
         <translation>Milyen gyorsan halkul le a hang, amikor hangossá válik</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="394"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="405"/>
         <source>Release:</source>
         <translation>Visszaengedés:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="396"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="407"/>
         <source>How fast the sound comes back when it gets softer</source>
         <translation>Milyen gyorsan tér vissza a hang, amikor halkabbá válik</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="397"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="408"/>
         <source>Make-up gain:</source>
         <translation>Kiegyenlítő erősítés:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="398"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="409"/>
         <source>Raises the whole sound after it was compressed</source>
         <translation>A tömörítés után megemeli az egész hangot</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="404"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="415"/>
         <source>Limiter</source>
         <translation>Határoló</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="407"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="418"/>
         <source>Ceiling:</source>
         <translation>Plafon:</translation>
     </message>
     <message>
-        <location filename="../src/ui/EffectsDialog.cpp" line="409"/>
+        <location filename="../src/ui/EffectsDialog.cpp" line="420"/>
         <source>Nothing goes above this level; at the right end the limiter is off</source>
         <translation>Semmi sem megy e szint fölé; a jobb szélső állásban a határoló ki van kapcsolva</translation>
     </message>

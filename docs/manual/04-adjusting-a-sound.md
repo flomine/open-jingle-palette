@@ -54,6 +54,10 @@ fades*, *Speed*, *Playback*).
   - *Rate* changes both together, like a turntable.
 
   Countdowns show the real playing time, speed included.
+- **Playback** tab, **Seamless loop**: *Crossfade* mixes the end of a looped sound into its
+  start, so the join cannot be heard (useful for ambiences and music beds). Each loop becomes
+  shorter by the crossfade, which is limited to a third of the sound. It only acts on a button
+  that loops, and is off at the left end.
 - **Playback** tab, **Random variation**: *Pitch* (up to ± 3 semitones) and *Volume* (up to ± 6 dB)
   change by a random amount at each play, so a sound that is repeated, such as footsteps or
   applause, does not sound exactly the same every time. Both are off at the left end.

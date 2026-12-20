@@ -69,7 +69,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     m_tabs->addTab(tabOf({buildDistortion(), buildBitCrusher()}), tr("Distortion"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
-    m_tabs->addTab(tabOf({buildVariation()}), tr("Playback"));
+    m_tabs->addTab(tabOf({buildLoop(), buildVariation()}), tr("Playback"));
     layout->addWidget(m_tabs);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
@@ -263,6 +263,17 @@ QWidget *EffectsDialog::buildSpeed()
     note->setEnabled(false);
     grid->addWidget(note, 3, 0, 1, 3);
     return group;
+}
+
+QWidget *EffectsDialog::buildLoop()
+{
+    auto *loop = new QGroupBox(tr("Seamless loop"), this);
+    auto *loopGrid = new QGridLayout(loop);
+    loopGrid->setColumnStretch(1, 1);
+    addValueRow(loopGrid, 0, tr("Crossfade:"), &m_jingle.effects.loopFade, 0.0, Effects::kMaxLoopFade, 10,
+                [](double v) { return v <= 0.0 ? tr("Off") : tr("%1 s").arg(v, 0, 'f', 1); })
+        ->setToolTip(tr("In a looped sound the end fades into the start so the join cannot be heard; each loop is shorter by this time"));
+    return loop;
 }
 
 QWidget *EffectsDialog::buildVariation()

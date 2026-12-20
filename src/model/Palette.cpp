@@ -210,6 +210,8 @@ QJsonObject Jingle::toJson() const
     }
     if (effects.hasPan())
         object.insert(QStringLiteral("pan"), effects.pan);
+    if (effects.hasLoopFade())
+        object.insert(QStringLiteral("loopFade"), effects.loopFade);
     if (effects.hasVariation()) {
         QJsonObject vary;
         vary.insert(QStringLiteral("pitch"), effects.varyPitch);
@@ -315,6 +317,7 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.effects.reverbRoom = std::clamp(reverb.value(QStringLiteral("room")).toDouble(50.0), 0.0, 100.0);
     jingle.effects.reverbDamping = std::clamp(reverb.value(QStringLiteral("damping")).toDouble(50.0), 0.0, 100.0);
     jingle.effects.pan = std::clamp(object.value(QStringLiteral("pan")).toDouble(0.0), -100.0, 100.0);
+    jingle.effects.loopFade = std::clamp(object.value(QStringLiteral("loopFade")).toDouble(0.0), 0.0, Effects::kMaxLoopFade);
     const QJsonObject vary = object.value(QStringLiteral("vary")).toObject();
     jingle.effects.varyPitch = std::clamp(vary.value(QStringLiteral("pitch")).toDouble(0.0), 0.0, Effects::kMaxVaryPitch);
     jingle.effects.varyVolume = std::clamp(vary.value(QStringLiteral("volume")).toDouble(0.0), 0.0, Effects::kMaxVaryVolume);
