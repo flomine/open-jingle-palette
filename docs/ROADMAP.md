@@ -282,6 +282,8 @@ These items are worked on alongside the versions above.
       for every change
 - [ ] Measure and reduce start latency and memory use with large palettes
 - [ ] Packages: AUR, Flathub, Windows installer
+- [ ] macOS: test on real Macs and leave the beta, Intel build, signing by Apple
+      (the Apple silicon disk image is already built for each version, in beta)
 
 ---
 

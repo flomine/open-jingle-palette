@@ -40,6 +40,12 @@ English | [Français](11-troubleshooting.fr.md) · [Contents](README.md) · Prev
 The installer is not signed yet, so Windows SmartScreen shows *Windows protected your
 PC*. Click **More info**, then **Run anyway**.
 
+## macOS will not open the app
+
+The macOS version is in beta and is not signed by Apple. Right-click the app, choose
+**Open**, then confirm. If macOS says the app is damaged, run
+`xattr -dr com.apple.quarantine "/Applications/Open Jingle Palette.app"` in the Terminal.
+
 ## The AppImage does not start (Linux)
 
 - Make it executable: `chmod +x OpenJinglePalette-*.AppImage`.

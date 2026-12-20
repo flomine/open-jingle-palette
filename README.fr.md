@@ -7,13 +7,13 @@
 [![Build](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml/badge.svg)](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml)
 [![Dernière version](https://img.shields.io/github/v/release/flomine/open-jingle-palette)](https://github.com/flomine/open-jingle-palette/releases/latest)
 [![Licence : GPL v2](https://img.shields.io/badge/licence-GPL%20v2-blue)](LICENSE)
-![Plateformes : Linux et Windows](https://img.shields.io/badge/plateformes-Linux%20%7C%20Windows-lightgrey)
+![Plateformes : Linux, Windows et macOS (bêta)](https://img.shields.io/badge/plateformes-Linux%20%7C%20Windows%20%7C%20macOS%20(b%C3%AAta)-lightgrey)
 ![7 langues](https://img.shields.io/badge/langues-7-green)
 [![Site web](https://img.shields.io/badge/site%20web-mode%20d'emploi-orange)](https://flomine.github.io/open-jingle-palette/fr/)
 
 **Site web et mode d'emploi : <https://flomine.github.io/open-jingle-palette/fr/>**
 
-Un lecteur de sons instantané (« cartoucheur ») pour **Linux et Windows** : jingles,
+Un lecteur de sons instantané (« cartoucheur ») pour **Linux et Windows** (et macOS, en bêta) : jingles,
 fonds sonores, bruitages et musiques, chacun lancé d'une simple touche.
 
 Les sons sont rangés dans des palettes de grands boutons, aussi pratiques à la souris
@@ -68,6 +68,15 @@ Téléchargez la dernière version sur la
 
 L'installeur n'est pas encore signé, Windows SmartScreen peut donc afficher un
 avertissement : cliquez sur *Informations complémentaires*, puis *Exécuter quand même*.
+
+### macOS (bêta)
+
+macOS est la seule plateforme qui reste en bêta : elle est compilée automatiquement mais
+a été peu testée sur de vrais Mac. Téléchargez
+`OpenJinglePalette-<version>-macos-arm64-beta.dmg` (Apple silicon, macOS 14 ou plus
+récent), ouvrez-le et faites glisser *Open Jingle Palette* dans *Applications*.
+L'application n'est pas signée par Apple : la première fois, faites un clic droit dessus,
+choisissez *Ouvrir*, puis confirmez. Les retours sur les problèmes sont bienvenus.
 
 ### Linux
 

@@ -22,6 +22,23 @@ Les fichiers sont compilés à partir du code source public par
 [GitHub Actions](https://github.com/flomine/open-jingle-palette/actions), la compilation peut
 donc être vérifiée.
 
+## macOS (bêta)
+
+macOS est la seule plateforme qui reste en bêta : elle est compilée automatiquement mais a
+été peu testée sur de vrais Mac.
+
+Téléchargez `OpenJinglePalette-<version>-macos-arm64-beta.dmg` (Apple silicon, macOS 14 ou
+plus récent), ouvrez-le et faites glisser *Open Jingle Palette* dans *Applications*.
+
+### Avertissement de macOS
+
+L'application n'est pas signée par Apple : la première fois, macOS refuse de l'ouvrir d'un
+double-clic. Faites un clic droit (ou Contrôle-clic) sur l'application, choisissez
+*Ouvrir*, puis confirmez. Si macOS dit que l'application est endommagée, tapez
+`xattr -dr com.apple.quarantine "/Applications/Open Jingle Palette.app"` dans le Terminal.
+Les Mac à processeur Intel ne sont pas encore couverts : compilez depuis le code source
+(voir [Compiler depuis les sources](BUILDING.fr.md)).
+
 ## Linux
 
 Téléchargez `OpenJinglePalette-<version>-x86_64.AppImage`, rendez-le exécutable et lancez-le :

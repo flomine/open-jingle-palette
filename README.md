@@ -5,13 +5,13 @@ English | [Français](README.fr.md)
 [![Build](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml/badge.svg)](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/flomine/open-jingle-palette)](https://github.com/flomine/open-jingle-palette/releases/latest)
 [![License: GPL v2](https://img.shields.io/badge/license-GPL%20v2-blue)](LICENSE)
-![Platforms: Linux and Windows](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-lightgrey)
+![Platforms: Linux, Windows and macOS (beta)](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS%20(beta)-lightgrey)
 ![7 languages](https://img.shields.io/badge/languages-7-green)
 [![Website](https://img.shields.io/badge/website-manual%20and%20downloads-orange)](https://flomine.github.io/open-jingle-palette/)
 
 **Website and user manual: <https://flomine.github.io/open-jingle-palette/>**
 
-An instant sound player ("cart machine") for **Linux and Windows**: jingles, beds,
+An instant sound player ("cart machine") for **Linux and Windows** (and macOS, in beta): jingles, beds,
 sound effects and music, each started at a single touch.
 
 Sounds are organised in palettes of large buttons that work equally well with a mouse,
@@ -66,6 +66,14 @@ Download the latest version from the
 
 The installer is not signed yet, so Windows SmartScreen may show a warning: click
 *More info*, then *Run anyway*.
+
+### macOS (beta)
+
+macOS is the only platform that is still in beta: it is built automatically but has had
+little testing on real Macs. Download `OpenJinglePalette-<version>-macos-arm64-beta.dmg`
+(Apple silicon, macOS 14 or later), open it and drag *Open Jingle Palette* to
+*Applications*. The app is not signed by Apple, so the first time, right-click it, choose
+*Open*, then confirm. Reports of problems are welcome.
 
 ### Linux
 

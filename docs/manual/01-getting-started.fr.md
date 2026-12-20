@@ -12,6 +12,9 @@ Téléchargez la dernière version sur la
 - **Windows** : lancez l'installeur (`…-setup.exe`), puis démarrez *Open Jingle Palette*
   depuis le menu Démarrer. Le zip portable fonctionne aussi : décompressez-le et lancez
   `openjp.exe`.
+- **macOS** (bêta) : ouvrez le `.dmg` et faites glisser l'application dans *Applications* ;
+  la première fois, faites un clic droit dessus et choisissez *Ouvrir* (voir la
+  [page de téléchargement](../DOWNLOAD.fr.md)).
 - **Linux** : rendez l'AppImage exécutable (`chmod +x OpenJinglePalette-*.AppImage`) et
   lancez-la.
 

@@ -39,6 +39,10 @@ target_link_libraries(ojp_miniaudio PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
 if(UNIX AND NOT APPLE)
     target_link_libraries(ojp_miniaudio PUBLIC m)
 endif()
+if(APPLE)
+    target_link_libraries(ojp_miniaudio PUBLIC "-framework CoreFoundation" "-framework CoreAudio"
+        "-framework AudioToolbox")
+endif()
 set_target_properties(ojp_miniaudio PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # --- Core library: audio engine, model and playback logic --------------------
@@ -164,6 +168,19 @@ if(WIN32)
     # Icon and version information of openjp.exe.
     configure_file(resources/openjp.rc.in ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc @ONLY)
     target_sources(openjp PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/openjp.rc)
+endif()
+if(APPLE)
+    # The .app bundle: name, identifier, version and icon.
+    set(OJP_MAC_ICON ${CMAKE_CURRENT_SOURCE_DIR}/resources/openjp.icns)
+    target_sources(openjp PRIVATE ${OJP_MAC_ICON})
+    set_source_files_properties(${OJP_MAC_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    set_target_properties(openjp PROPERTIES
+        MACOSX_BUNDLE_BUNDLE_NAME "Open Jingle Palette"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.flomine.open-jingle-palette"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_ICON_FILE "openjp.icns"
+        MACOSX_BUNDLE_COPYRIGHT "GNU GPL v2 or later")
 endif()
 if(NOT MSVC)
     target_compile_options(openjp PRIVATE -Wall -Wextra)

@@ -76,6 +76,21 @@ Chaque envoi sur GitHub produit aussi un dossier Windows prêt à l'emploi (ongl
 *Actions*), et les releases le proposent en zip et en installeur réalisé avec
 [Inno Setup](https://jrsoftware.org/isinfo.php) (`packaging/windows/openjp.iss`).
 
+## macOS (bêta)
+
+Avec [Homebrew](https://brew.sh) :
+
+```sh
+brew install cmake ninja qt pkgconf ffmpeg soundtouch rtmidi
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
+cmake --build build
+sh packaging/macos/build-dmg.sh build <version> dist   # facultatif : crée le .dmg
+```
+
+Chaque envoi sur GitHub produit aussi l'image disque (onglet *Actions*) et les releases la
+joignent. Cette compilation ne fait jamais échouer l'ensemble : la prise en charge de macOS
+est en bêta et a été peu testée sur de vrais Mac.
+
 ## Traduction
 
 L'interface existe en anglais (les textes d'origine), français, italien, espagnol,

@@ -22,6 +22,22 @@ The files are built from the public source code by
 [GitHub Actions](https://github.com/flomine/open-jingle-palette/actions), so the build can
 be checked.
 
+## macOS (beta)
+
+macOS is the only platform that is still in beta: it is built automatically but has had
+little testing on real Macs.
+
+Download `OpenJinglePalette-<version>-macos-arm64-beta.dmg` (Apple silicon, macOS 14 or
+later), open it and drag *Open Jingle Palette* to *Applications*.
+
+### macOS warning
+
+The app is not signed by Apple, so macOS refuses to open it with a double-click the first
+time. Right-click (or Control-click) the app, choose *Open*, then confirm. If macOS says
+the app is damaged, run `xattr -dr com.apple.quarantine "/Applications/Open Jingle Palette.app"`
+in the Terminal. Macs with an Intel processor are not covered yet: build from the source
+code (see [Building from source](BUILDING.md)).
+
 ## Linux
 
 Download `OpenJinglePalette-<version>-x86_64.AppImage`, make it executable and run it:

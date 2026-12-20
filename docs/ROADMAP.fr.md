@@ -301,6 +301,8 @@ Ces points avancent en parallèle des versions ci-dessus.
 - [ ] Mesurer et réduire la latence de démarrage et la mémoire utilisée avec de grandes
       palettes
 - [ ] Paquets : AUR, Flathub, installeur Windows
+- [ ] macOS : tester sur de vrais Mac et sortir de la bêta, version Intel, signature par Apple
+      (l'image disque Apple silicon est déjà produite à chaque version, en bêta)
 
 ---
 
