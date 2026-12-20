@@ -58,7 +58,8 @@ Pour fabriquer un Flatpak (le format de Flathub), lancez `packaging/flatpak/buil
 il compile l'arbre de travail avec l'environnement KDE, l'installe pour l'utilisateur
 courant et lance les vérifications de Flathub sur le manifeste et sur le fichier appstream.
 Il faut `flatpak` et les paquets listés en haut du script.
-`packaging/flatpak/prepare-flathub.sh <tag>` écrit le manifeste à soumettre pour une version.
+`packaging/flatpak/prepare-flathub.sh <tag>` écrit le manifeste à soumettre pour une version. `packaging/flatpak/build-bundle.sh <version> <dossier>`
+fabrique le fichier `.flatpak` unique que la CI joint aux releases.
 
 ## Windows
 

@@ -119,6 +119,30 @@ jobs:
           name: OpenJinglePalette-windows-installer
           path: installer/*.exe
 
+  # A single-file Flatpak to download. It never makes the build fail and the release does
+  # not wait for it.
+  flatpak:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+      - name: Build the Flatpak
+        run: |
+          if [ "${GITHUB_REF#refs/tags/v}" != "$GITHUB_REF" ]; then
+            version=${GITHUB_REF_NAME#v}
+          else
+            version=$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' CMakeLists.txt | head -n 1)
+          fi
+          sh packaging/flatpak/build-bundle.sh "$version" dist-flatpak
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenJinglePalette-flatpak
+          path: dist-flatpak/*.flatpak
+
   # macOS is in beta: this job never makes the build fail, and the release does not wait
   # for a working disk image.
   macos:
@@ -154,7 +178,7 @@ jobs:
   # release with the AppImage and the Windows version attached.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [linux, appimage, windows, macos]
+    needs: [linux, appimage, windows, macos, flatpak]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -168,6 +192,8 @@ jobs:
           mkdir release
           cp artifacts/OpenJinglePalette-linux-appimage/*.AppImage release/
           cp artifacts/OpenJinglePalette-windows-installer/*.exe release/
+          # The Flatpak is attached when it was built.
+          cp artifacts/OpenJinglePalette-flatpak/*.flatpak release/ || true
           # macOS is in beta: its disk image is attached when it was built.
           cp artifacts/OpenJinglePalette-macos-dmg/*.dmg release/ || true
           mv artifacts/OpenJinglePalette-windows artifacts/OpenJinglePalette

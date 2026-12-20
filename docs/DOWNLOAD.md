@@ -53,6 +53,19 @@ chmod +x OpenJinglePalette-*.AppImage
 The AppImage works on recent distributions (2024 and later). Packages for Arch Linux
 (AUR) and Flathub are planned.
 
+Or download the **Flatpak**, `OpenJinglePalette-<version>-x86_64.flatpak`, and install it
+with a double-click in your software centre, or with:
+
+```sh
+flatpak install OpenJinglePalette-*.flatpak
+flatpak run io.github.flomine.open-jingle-palette
+```
+
+It needs Flatpak and the Flathub repository (most distributions have them; it fetches the
+KDE runtime it needs by itself). The app runs in a sandbox that can reach your home folder,
+`/media` and `/run/media`. There is no automatic update: download the new file for each
+version.
+
 ## From the source code
 
 See [Building from source](BUILDING.md).

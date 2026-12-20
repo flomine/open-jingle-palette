@@ -55,7 +55,8 @@ To make a Flatpak (the format of Flathub), run `packaging/flatpak/build-flatpak.
 builds the working tree with the KDE runtime, installs it for the current user and runs the
 checks of Flathub on the manifest and on the appstream file. It needs `flatpak` and the
 packages listed at the top of the script. `packaging/flatpak/prepare-flathub.sh <tag>`
-writes the manifest to submit for a release.
+writes the manifest to submit for a release. `packaging/flatpak/build-bundle.sh <version> <folder>`
+makes the single-file `.flatpak` that the CI attaches to releases.
 
 ## Windows
 
