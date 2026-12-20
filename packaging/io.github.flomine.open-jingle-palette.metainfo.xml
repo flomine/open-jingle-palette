@@ -26,6 +26,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.4.0" date="2026-12-20">
+      <description>
+        <p>Linked sounds: groups started by one press, ducking of the music under a voice, a log file for bug reports, indicators as icons, a side panel on either side, and the interface in Greek and Hungarian.</p>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-12-19">
       <description>
         <p>Sound editing: waveform editor, fades, pan, offset, loudness normalisation and a volume slider on each button. The interface is now also available in Italian, Spanish and German.</p>
