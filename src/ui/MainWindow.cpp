@@ -687,6 +687,8 @@ void MainWindow::showProject()
     m_paletteList->setCurrentRow(index);
     selectPalette(index);
     updateProjectWidgets();
+    m_player.setCueCursor(0);
+    refreshCues();
 }
 
 bool MainWindow::refuseIfAnyOnAir()

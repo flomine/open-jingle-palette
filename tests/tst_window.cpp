@@ -177,6 +177,8 @@ class TestWindow : public QObject {
         window->show();
         if (!QTest::qWaitForWindowExposed(window))
             qWarning("The window was not exposed");
+        window->activateWindow();
+        (void)QTest::qWaitForWindowActive(window);
     }
 
     struct Open {
@@ -189,6 +191,30 @@ class TestWindow : public QObject {
         opened->window = std::make_unique<MainWindow>(opened->settings);
         show(opened->window.get());
         return opened;
+    }
+
+    // A library of one palette with a sound on the first two buttons and two cues:
+    // the first plays button 1, the second plays button 2.
+    static void writeLibraryWithCues()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Test"));
+        palette.setGrid(2, 3);
+        for (int slot : {0, 1}) {
+            palette.jingles[slot].path = soundPath();
+            palette.jingles[slot].label = QStringLiteral("S%1").arg(slot + 1);
+        }
+        library.palettes.append(palette);
+        const QString id = library.palettes[0].id;
+        Cue first;
+        first.number = QStringLiteral("Q1");
+        first.steps = {CueStep{library.ensureUid(id, 0)}};
+        Cue second;
+        second.number = QStringLiteral("Q2");
+        second.steps = {CueStep{library.ensureUid(id, 1)}};
+        library.cues = {first, second};
+        QVERIFY(QDir().mkpath(QFileInfo(Settings::libraryFile()).absolutePath()));
+        QVERIFY(library.save(Settings::libraryFile()));
     }
 
 private slots:
@@ -433,6 +459,58 @@ private slots:
         const Palette palette = readLibrary().palettes[0];
         QVERIFY(!palette.jingles[0].isEmpty());
         QVERIFY(palette.jingles[3].isEmpty());
+    }
+
+    void theGoKeyFiresTheCuesOneByOne()
+    {
+        writeLibraryWithCues();
+        QCOMPARE(readLibrary().cues.size(), 2);
+        auto app = open();
+        MainWindow *w = app->window.get();
+        QCOMPARE(w->player().cueCursor(), 0);
+        QVERIFY(pushButton(w, QStringLiteral("GO"))->isEnabled());
+        QTest::keyClick(w, Qt::Key_Space);
+        QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(0), 3000);
+        QCOMPARE(w->player().cueCursor(), 1);
+        // The GO button does the same as the key.
+        QPushButton *go = pushButton(w, QStringLiteral("GO"));
+        QVERIFY(go);
+        click(go);
+        QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(1), 3000);
+        QCOMPARE(w->player().cueCursor(), 2);
+        QVERIFY(!go->isEnabled()); // end of the list
+        w->player().stopAll();
+        waitForSave();
+    }
+
+    void withoutCuesTheGoKeyDoesNothing()
+    {
+        writeLibrary(2, 3, {0});
+        auto app = open();
+        MainWindow *w = app->window.get();
+        QTest::keyClick(w, Qt::Key_Space);
+        QTest::qWait(300);
+        QVERIFY(!w->player().isSlotActive(0));
+        QCOMPARE(w->player().cueCursor(), 0);
+    }
+
+    void aCueKeepsItsButtonWhenTheButtonIsMoved()
+    {
+        writeLibraryWithCues();
+        {
+            auto app = open();
+            MainWindow *w = app->window.get();
+            emit gridButton(w, 0)->buttonDropped(0, 5, false); // move button 1 to the last place
+            QTest::keyClick(w, Qt::Key_Space);
+            QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(5), 3000);
+            QVERIFY(!w->player().isSlotActive(0));
+            w->player().stopAll();
+            waitForSave();
+        }
+        // After a restart the cue still points at the moved button.
+        const Library library = readLibrary();
+        QCOMPARE(library.cues.size(), 2);
+        QCOMPARE(library.locate(library.cues[0].steps[0].uid).slot, 5);
     }
 };
 
