@@ -122,7 +122,7 @@ jobs:
   # macOS is in beta: this job never makes the build fail, and the release does not wait
   # for a working disk image.
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
