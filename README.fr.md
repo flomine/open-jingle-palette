@@ -40,7 +40,7 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 - Palettes de 1 à 12 rangées de grands boutons (5 rangées de 6 par défaut ; copier, coller et déplacer les boutons), plus des **jingles permanents** toujours à l'écran
 - Démarrage instantané, presque tous les formats audio, les sons continuent quand on change de palette
 - **Mixage auto**, **relance auto** et **lecture maintenue**, pour tous les boutons ou bouton par bouton
-- Effets par bouton, entendus en direct : volume, égaliseur 7 bandes, réverbération, tempo et hauteur
+- Effets par bouton, entendus en direct : volume, égaliseur 7 bandes, filtres, écho, réverbération, compresseur, distorsion, préréglages, tempo et hauteur
 - **Top horaire**, flux réseau, compte à rebours avec alerte de fin, VU-mètre
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
 - Importe les palettes de Jingle Palette telles quelles ; interface en français, anglais, italien, espagnol, allemand, grec et hongrois
@@ -72,7 +72,9 @@ avertissement : cliquez sur *Informations complémentaires*, puis *Exécuter qua
 ### macOS (bêta)
 
 macOS est la seule plateforme qui reste en bêta : elle est compilée automatiquement mais
-a été peu testée sur de vrais Mac. Téléchargez
+a été peu testée sur de vrais Mac : **des testeurs sont recherchés**. Dites-nous sur le
+[suivi des tickets](https://github.com/flomine/open-jingle-palette/issues) si elle démarre, joue
+du son et répond à un contrôleur MIDI. Téléchargez
 `OpenJinglePalette-<version>-macos-arm64-beta.dmg` (Apple silicon, macOS 14 ou plus
 récent), ouvrez-le et faites glisser *Open Jingle Palette* dans *Applications*.
 L'application n'est pas signée par Apple : la première fois, faites un clic droit dessus,

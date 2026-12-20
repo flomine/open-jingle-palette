@@ -89,7 +89,7 @@ sh packaging/macos/build-dmg.sh build <version> dist   # facultatif : crée le .
 
 Chaque envoi sur GitHub produit aussi l'image disque (onglet *Actions*) et les releases la
 joignent. Cette compilation ne fait jamais échouer l'ensemble : la prise en charge de macOS
-est en bêta et a été peu testée sur de vrais Mac.
+est en bêta et a été peu testée sur de vrais Mac : des testeurs sont recherchés.
 
 ## Traduction
 

@@ -137,3 +137,5 @@ Set for each button and heard live while adjusting them:
 - Palettes saved automatically and atomically after every change
 - Check for a new version from the About dialog, or at startup if enabled
 - Interface in English, French, Italian, Spanish, German, Greek and Hungarian
+- Runs on Linux and Windows; a **beta** version for macOS (Apple silicon) is built too and
+  testers are wanted

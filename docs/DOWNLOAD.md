@@ -25,7 +25,10 @@ be checked.
 ## macOS (beta)
 
 macOS is the only platform that is still in beta: it is built automatically but has had
-little testing on real Macs.
+little testing on real Macs. **Testers are wanted**: tell us on the
+[issue tracker](https://github.com/flomine/open-jingle-palette/issues) whether it starts,
+plays sound, and answers a MIDI controller, and attach the log (see the *Reporting a
+problem* section of the manual).
 
 Download `OpenJinglePalette-<version>-macos-arm64-beta.dmg` (Apple silicon, macOS 14 or
 later), open it and drag *Open Jingle Palette* to *Applications*.

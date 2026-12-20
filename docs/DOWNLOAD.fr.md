@@ -25,7 +25,10 @@ donc être vérifiée.
 ## macOS (bêta)
 
 macOS est la seule plateforme qui reste en bêta : elle est compilée automatiquement mais a
-été peu testée sur de vrais Mac.
+été peu testée sur de vrais Mac. **Des testeurs sont recherchés** : dites-nous sur le
+[suivi des tickets](https://github.com/flomine/open-jingle-palette/issues) si elle démarre,
+joue du son et répond à un contrôleur MIDI, en joignant le journal (voir la section
+*Signaler un problème* du mode d'emploi).
 
 Téléchargez `OpenJinglePalette-<version>-macos-arm64-beta.dmg` (Apple silicon, macOS 14 ou
 plus récent), ouvrez-le et faites glisser *Open Jingle Palette* dans *Applications*.

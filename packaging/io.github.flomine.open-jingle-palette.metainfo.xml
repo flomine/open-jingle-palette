@@ -16,7 +16,7 @@
     </p>
     <p>
       Sounds can be edited without touching the files: start and end points, fades,
-      pan, volume, loudness normalisation, an equalizer, reverb and speed. Buttons can
+      pan, volume, loudness normalisation, an equalizer, filters, echo, reverb, compressor, distortion, presets and speed. Buttons can
       be linked in groups started by a single press, a voice can lower the music under
       it, and a whole show can be kept in one project file. MIDI controllers and
       keyboard shortcuts can trigger the buttons.
@@ -26,6 +26,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.5.0" date="2026-12-20">
+      <description>
+        <p>More effects: presets, high-pass and low-pass filters, echo, compressor and limiter, distortion and bit crusher, stereo width and mono, random variation, reverse playback and a seamless loop, in a window with tabs. A beta version for macOS.</p>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-20">
       <description>
         <p>Linked sounds: groups started by one press, ducking of the music under a voice, a log file for bug reports, indicators as icons, a side panel on either side, and the interface in Greek and Hungarian.</p>

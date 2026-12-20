@@ -146,3 +146,5 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Recherche d'une nouvelle version depuis la fenêtre « À propos », ou au démarrage si
   l'option est activée
 - Interface en français, anglais, italien, espagnol, allemand, grec et hongrois
+- Fonctionne sous Linux et Windows ; une version **bêta** pour macOS (Apple silicon) est aussi
+  compilée, et des testeurs sont recherchés

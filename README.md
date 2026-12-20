@@ -38,7 +38,7 @@ Palettes made with Jingle Palette can be imported as they are.
 - Palettes of 1 to 12 rows of large buttons (5 rows of 6 by default; copy, paste and move buttons), plus **hot jingles** always on screen
 - Instant start, almost any audio format, sounds keep playing across palettes
 - **Auto mix**, **auto repeat** and **touch play**, globally or per button
-- Per-button effects heard live: volume, 7-band equalizer, reverb, tempo and pitch
+- Per-button effects heard live: volume, 7-band equalizer, filters, echo, reverb, compressor, distortion, presets, tempo and pitch
 - **Time announce**, network streams, countdown with end warning, peak meter
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
 - Imports Jingle Palette palettes as they are; interface in English, French, Italian, Spanish, German, Greek and Hungarian
@@ -70,7 +70,9 @@ The installer is not signed yet, so Windows SmartScreen may show a warning: clic
 ### macOS (beta)
 
 macOS is the only platform that is still in beta: it is built automatically but has had
-little testing on real Macs. Download `OpenJinglePalette-<version>-macos-arm64-beta.dmg`
+little testing on real Macs, so **testers are wanted**: tell us on the
+[issue tracker](https://github.com/flomine/open-jingle-palette/issues) whether it starts, plays
+sound and answers a MIDI controller. Download `OpenJinglePalette-<version>-macos-arm64-beta.dmg`
 (Apple silicon, macOS 14 or later), open it and drag *Open Jingle Palette* to
 *Applications*. The app is not signed by Apple, so the first time, right-click it, choose
 *Open*, then confirm. Reports of problems are welcome.

@@ -14,7 +14,7 @@ Téléchargez la dernière version sur la
   `openjp.exe`.
 - **macOS** (bêta) : ouvrez le `.dmg` et faites glisser l'application dans *Applications* ;
   la première fois, faites un clic droit dessus et choisissez *Ouvrir* (voir la
-  [page de téléchargement](../DOWNLOAD.fr.md)).
+  [page de téléchargement](../DOWNLOAD.fr.md)). Des testeurs sont recherchés.
 - **Linux** : rendez l'AppImage exécutable (`chmod +x OpenJinglePalette-*.AppImage`) et
   lancez-la.
 

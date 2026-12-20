@@ -85,7 +85,7 @@ sh packaging/macos/build-dmg.sh build <version> dist   # optional: makes the .dm
 
 Every push to GitHub also builds the disk image (see the *Actions* tab) and releases attach
 it. This build never makes the whole build fail: macOS support is in beta and has had
-little testing on real Macs.
+little testing on real Macs, so testers are wanted.
 
 ## Translating
 

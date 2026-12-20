@@ -10,7 +10,7 @@ Download the latest version from the
 - **Windows**: run the installer (`…-setup.exe`), then start *Open Jingle Palette* from
   the Start menu. The portable zip works too: unzip it and run `openjp.exe`.
 - **macOS** (beta): open the `.dmg` and drag the app to *Applications*; the first time,
-  right-click it and choose *Open* (see the [download page](../DOWNLOAD.md)).
+  right-click it and choose *Open* (see the [download page](../DOWNLOAD.md)). Testers are wanted.
 - **Linux**: make the AppImage executable (`chmod +x OpenJinglePalette-*.AppImage`) and
   run it.
 
