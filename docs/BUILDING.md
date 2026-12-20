@@ -77,7 +77,7 @@ and releases include it as a zip and as an installer made with
 With [Homebrew](https://brew.sh):
 
 ```sh
-brew install cmake ninja qt pkgconf ffmpeg soundtouch rtmidi
+brew install cmake ninja qt pkgconf ffmpeg sound-touch rtmidi
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
 cmake --build build
 sh packaging/macos/build-dmg.sh build <version> dist   # optional: makes the .dmg

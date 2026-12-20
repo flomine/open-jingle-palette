@@ -127,7 +127,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
-        run: brew install ninja qt pkgconf ffmpeg soundtouch rtmidi
+        run: brew install ninja qt pkgconf ffmpeg sound-touch rtmidi
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
       - name: Build
