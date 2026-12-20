@@ -274,6 +274,27 @@ gesture exactly).
 
 ---
 
+## 1.10 — Profiles: only what you need
+
+Radio studios and theatres use different parts of the program. A radio host has no
+use for the cue list, a stage manager none for the time announcement. Each person
+should see only the features they work with.
+
+- [ ] **Features** page in the settings: one switch per module (cue list, linked
+      sounds, stream, time, hot jingles, effects…); a hidden module disappears
+      from the window and nothing is lost, the data stays in the file
+- [ ] **Presets** in one click: *Radio*, *Theatre*, *Everything*; they only tick the
+      switches, which can then be adjusted
+- [ ] A question on the first start ("What will you use it for?") that picks the
+      preset, with *Everything* by default
+- [ ] A hidden module also disables its keyboard shortcuts and MIDI actions, so that
+      a key never fires something that cannot be seen
+- [ ] A hidden module that still holds data (for example a cue list) is flagged, so
+      that it is not forgotten
+- [ ] The manual and the web site show which features belong to which profile
+
+---
+
 ## Throughout: performance and stability
 
 These items are worked on alongside the versions above.
