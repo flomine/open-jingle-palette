@@ -14,7 +14,7 @@ namespace ojp::test {
 
 // Writes a 16-bit stereo PCM WAV file containing a sine wave.
 inline bool writeSineWav(const QString &fileName, double seconds, double frequency = 440.0,
-                         int sampleRate = 44100, double amplitude = 0.5)
+                         int sampleRate = 44100, double amplitude = 0.5, double silentFrom = -1.0)
 {
     const auto frames = static_cast<uint32_t>(seconds * sampleRate);
     const uint32_t dataBytes = frames * 4;
@@ -40,7 +40,8 @@ inline bool writeSineWav(const QString &fileName, double seconds, double frequen
     data.append("data");
     put32(dataBytes);
     for (uint32_t i = 0; i < frames; ++i) {
-        const auto s = static_cast<int16_t>(amplitude * 32767.0
+        const bool silent = silentFrom >= 0.0 && i >= silentFrom * sampleRate;
+        const auto s = static_cast<int16_t>(silent ? 0.0 : amplitude * 32767.0
                                             * std::sin(2.0 * 3.14159265358979323846 * frequency * i / sampleRate));
         put16(static_cast<uint16_t>(s));
         put16(static_cast<uint16_t>(s));

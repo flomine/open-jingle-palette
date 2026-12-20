@@ -203,6 +203,11 @@ double Voice::position() const
     const double played = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
     const double total = effectiveEnd(start, m_appliedEnd.load());
     double seconds = first + played;
+    if (m_reversed.load()) {
+        // Reversed: the sound goes from its end down to its start.
+        const double length = std::max(0.05, total - start);
+        return std::clamp(total - std::fmod(played + m_appliedOffset.load(), length), start, total);
+    }
     // With a seamless loop the end is mixed into the start, so each loop is shorter by the fade.
     const double fade = m_loop.load() ? m_appliedFade.load() : 0.0;
     if (total > start && m_loop.load() && played >= total - first - fade)
@@ -456,7 +461,17 @@ void Voice::decodeLoop()
     long segmentFrames = -1;
 
     // Like Decoder::read(), but reports the end once the end position is reached.
+    std::vector<float> reversedSound; // the whole segment, last frame first
+    size_t reversedPos = 0;           // frames already given
+    bool reversed = false;
     auto readSegment = [&](float *data) -> long {
+        if (reversed) {
+            const size_t total = reversedSound.size() / 2;
+            const size_t n = std::min<size_t>(kChunkFrames, total - std::min(total, reversedPos));
+            std::copy(reversedSound.begin() + reversedPos * 2, reversedSound.begin() + (reversedPos + n) * 2, data);
+            reversedPos += n;
+            return static_cast<long>(n);
+        }
         if (framesLeft == 0)
             return 0;
         const long want = framesLeft < 0 ? kChunkFrames : std::min(framesLeft, kChunkFrames);
@@ -466,6 +481,10 @@ void Voice::decodeLoop()
         return n;
     };
     auto rewindSegment = [&] {
+        if (reversed) {
+            reversedPos = 0;
+            return true;
+        }
         if (!m_decoder->seek(m_appliedStart.load()))
             return false;
         framesLeft = segmentFrames;
@@ -568,7 +587,38 @@ void Voice::decodeLoop()
             const double first = start + offset;
             segmentFrames = cut ? std::lround((end - start) * m_sampleRate) : -1;
             framesLeft = cut ? std::lround((end - first) * m_sampleRate) : -1;
-            if (!atStart || first > 0.0) {
+            // Reverse playback: the whole segment is read and turned round.
+            reversed = false;
+            reversedSound.clear();
+            reversedSound.shrink_to_fit();
+            reversedPos = 0;
+            m_reversed.store(false);
+            if (!m_isStream && m_reverse.load() && m_decoder->isSeekable()) {
+                const double stopAtSeconds = stopAt > start ? stopAt : m_duration.load();
+                const long wanted = std::lround((stopAtSeconds - start) * m_sampleRate);
+                if (wanted > 0 && wanted <= std::lround(Effects::kMaxReverseSeconds * m_sampleRate)
+                    && m_decoder->seek(start)) {
+                    reversedSound.reserve(static_cast<size_t>(wanted) * 2);
+                    long left = wanted;
+                    while (left > 0 && !m_quit.load()) {
+                        const long n = m_decoder->read(chunk.data(), std::min(left, kChunkFrames));
+                        if (n <= 0)
+                            break;
+                        reversedSound.insert(reversedSound.end(), chunk.begin(), chunk.begin() + n * 2);
+                        left -= n;
+                    }
+                    const size_t frames = reversedSound.size() / 2;
+                    for (size_t i = 0; i < frames / 2; ++i) {
+                        std::swap(reversedSound[i * 2], reversedSound[(frames - 1 - i) * 2]);
+                        std::swap(reversedSound[i * 2 + 1], reversedSound[(frames - 1 - i) * 2 + 1]);
+                    }
+                    reversed = frames > 0;
+                    reversedPos = reversed ? std::min(frames - 1, static_cast<size_t>(std::lround(offset * m_sampleRate))) : 0;
+                    m_reversed.store(reversed);
+                    atStart = false; // the decoder was moved: seek again before the next normal play
+                }
+            }
+            if (!reversed && (!atStart || first > 0.0)) {
                 bool ok = !m_isStream && m_decoder->seek(first);
                 if (!ok) {
                     // Live streams are reconnected to get the current audio.
@@ -581,7 +631,7 @@ void Voice::decodeLoop()
                 if (!ok)
                     m_eof.store(true);
             }
-            atStart = true;
+            atStart = !reversed;
             workingEpoch = epoch;
             primed = false;
             stretcher.clear();
@@ -602,6 +652,12 @@ void Voice::decodeLoop()
             if (stretcher.isActive() && !effects.hasSpeedChange())
                 stretcher.clear();
             stretcher.configure(effects);
+            if (effects.reverse != m_reverse.load()) {
+                m_reverse.store(effects.reverse);
+                // A sound that is waiting is read again; one that plays changes at its next play.
+                if (m_state.load() == State::Stopped)
+                    m_needsRewind.store(true);
+            }
             m_speed.store(effects.hasSpeedChange() ? effects.speed() : 1.0);
             m_loopFadeFrames.store(std::lround(std::clamp(effects.loopFade, 0.0, Effects::kMaxLoopFade) * m_sampleRate));
             stretcherVersion = version;

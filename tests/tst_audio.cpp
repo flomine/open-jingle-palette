@@ -218,6 +218,33 @@ private slots:
         voice->stop();
     }
 
+    void reversePlaysTheSoundBackwards()
+    {
+        // 0.5 s of sound followed by 0.5 s of silence.
+        const QString half = m_dir.filePath(QStringLiteral("half.wav"));
+        QVERIFY(test::writeSineWav(half, 1.0, 440.0, 44100, 0.5, 0.5));
+        for (const bool reverse : {false, true}) {
+            Driver d;
+            auto voice = std::make_shared<Voice>(half.toStdString(), kRate);
+            Effects fx;
+            fx.reverse = reverse;
+            voice->setEffects(fx);
+            d.engine.addVoice(voice);
+            d.run(0.1);
+            voice->play();
+            QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+            const auto samples = d.collect(0.9);
+            const float early = peakBetween(samples, 0, 0.05, 0.4);
+            const float late = peakBetween(samples, 0, 0.6, 0.85);
+            if (reverse) {
+                QVERIFY(early < 0.01f && late > 0.2f);
+                QVERIFY(voice->position() < 0.5); // going down from the end
+            } else {
+                QVERIFY(early > 0.2f && late < 0.01f);
+            }
+        }
+    }
+
     void fadesOut()
     {
         Driver d;

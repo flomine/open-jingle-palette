@@ -172,7 +172,7 @@ button and use the existing effects chain and effects dialog.
 - [x] **Compressor / limiter** to even out the level of spoken jingles and ambiences
 - [x] **Random variation:** a slightly different pitch or volume at each play, for
       repeated sounds such as footsteps, applause or doors
-- [ ] **Reverse playback**
+- [x] **Reverse playback**
 - [x] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)
 - [x] **Mono and stereo width**, to check a mix on a mono system
 - [x] **Seamless loop:** crossfade between the end and the start of a looped sound

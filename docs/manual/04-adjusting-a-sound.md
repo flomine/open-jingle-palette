@@ -54,6 +54,9 @@ fades*, *Speed*, *Playback*).
   - *Rate* changes both together, like a turntable.
 
   Countdowns show the real playing time, speed included.
+- **Playback** tab, **Reverse**: plays the sound from its end to its start. The sound is kept in
+  memory while it plays, so this works for files of up to 3 minutes, not for a stream. The
+  change is heard at the next play.
 - **Playback** tab, **Seamless loop**: *Crossfade* mixes the end of a looped sound into its
   start, so the join cannot be heard (useful for ambiences and music beds). Each loop becomes
   shorter by the crossfade, which is limited to a third of the sound. It only acts on a button

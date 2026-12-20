@@ -186,7 +186,7 @@ existantes.
       ambiances
 - [x] **Variation aléatoire :** une hauteur ou un volume légèrement différent à chaque
       lecture, pour les sons répétés comme des pas, des applaudissements ou des portes
-- [ ] **Lecture à l'envers**
+- [x] **Lecture à l'envers**
 - [x] **Distorsion / bit crusher** (vieille radio, haut-parleur abîmé, voix de robot)
 - [x] **Mono et largeur stéréo**, pour vérifier un mixage sur un système mono
 - [x] **Boucle sans coupure :** fondu enchaîné entre la fin et le début d'un son en boucle

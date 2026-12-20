@@ -3,6 +3,7 @@
 
 #include "EffectsDialog.h"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QGridLayout>
@@ -69,7 +70,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     m_tabs->addTab(tabOf({buildDistortion(), buildBitCrusher()}), tr("Distortion"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
-    m_tabs->addTab(tabOf({buildLoop(), buildVariation()}), tr("Playback"));
+    m_tabs->addTab(tabOf({buildReverse(), buildLoop(), buildVariation()}), tr("Playback"));
     layout->addWidget(m_tabs);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
@@ -265,6 +266,27 @@ QWidget *EffectsDialog::buildSpeed()
     return group;
 }
 
+QWidget *EffectsDialog::buildReverse()
+{
+    auto *group = new QGroupBox(tr("Reverse"), this);
+    auto *layout = new QVBoxLayout(group);
+    m_reverse = new QCheckBox(tr("Play the sound backwards"), group);
+    m_reverse->setToolTip(tr("Plays from the end to the start. Only for files of up to 3 minutes; the change is heard at the next play"));
+    const QString path = m_jingle.path;
+    if (path.contains(QStringLiteral("://")) && !path.startsWith(QStringLiteral("file://"))) {
+        m_reverse->setEnabled(false);
+        m_reverse->setToolTip(tr("Not available for a stream"));
+    }
+    connect(m_reverse, &QCheckBox::toggled, this, [this](bool on) {
+        if (m_loading)
+            return;
+        m_jingle.effects.reverse = on;
+        changed();
+    });
+    layout->addWidget(m_reverse);
+    return group;
+}
+
 QWidget *EffectsDialog::buildLoop()
 {
     auto *loop = new QGroupBox(tr("Seamless loop"), this);
@@ -433,6 +455,7 @@ void EffectsDialog::loadValues()
         row.slider->setValue(row.toSlider ? row.toSlider(*row.value)
                                           : static_cast<int>(std::lround(*row.value * row.steps)));
     m_curve->setCurrentIndex(std::max(0, m_curve->findData(static_cast<int>(m_jingle.effects.fadeCurve))));
+    m_reverse->setChecked(m_jingle.effects.reverse);
     m_loading = false;
     changed();
 }

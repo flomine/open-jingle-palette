@@ -11,6 +11,7 @@
 
 #include <functional>
 
+class QCheckBox;
 class QComboBox;
 class QGridLayout;
 class QLabel;
@@ -45,6 +46,7 @@ private:
     QWidget *buildCompressor();
     QWidget *buildLimiter();
     QWidget *buildSpeed();
+    QWidget *buildReverse();
     QWidget *buildLoop();
     QWidget *buildVariation();
     // Adds a labelled slider bound to `value`; the slider moves by 1/steps.
@@ -61,6 +63,7 @@ private:
     QSlider *m_volume = nullptr;
     QLabel *m_volumeLabel = nullptr;
     QComboBox *m_curve = nullptr;
+    QCheckBox *m_reverse = nullptr;
     QVector<QSlider *> m_bands;
     QVector<QLabel *> m_bandLabels;
     struct ValueRow {

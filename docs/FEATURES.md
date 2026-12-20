@@ -60,6 +60,7 @@ Set for each button and heard live while adjusting them:
 - Compressor and limiter, to even out the level of a spoken jingle or an ambience
 - High-pass and low-pass filters (24 dB per octave, adjustable frequency)
 - Reverb (amount, room size, damping) and echo (amount, time, repeats)
+- Reverse playback (files up to 3 minutes)
 - Seamless loop: the end of a looped sound is crossfaded into its start
 - Random variation of pitch and volume at each play
 - Pan (left / right) and stereo width, down to mono

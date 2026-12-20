@@ -60,6 +60,9 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
   - *Vitesse de lecture* change les deux ensemble, comme une platine.
 
   Les comptes à rebours indiquent la durée réelle, vitesse comprise.
+- Onglet **Lecture**, **À l'envers** : joue le son de sa fin vers son début. Le son est gardé en
+  mémoire pendant la lecture : cela fonctionne pour des fichiers de 3 minutes au plus, pas pour
+  un flux. Le changement s'entend à la lecture suivante.
 - Onglet **Lecture**, **Boucle sans coupure** : le *Fondu enchaîné* mélange la fin d'un son en
   boucle avec son début, pour que la jonction ne s'entende pas (utile pour les ambiances et les
   lits musicaux). Chaque boucle est raccourcie de la durée du fondu, limitée au tiers du son. Il

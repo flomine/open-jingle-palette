@@ -106,6 +106,11 @@ struct Effects {
     // Pan, from -100 (left) to 100 (right); 0 is the centre and leaves the sound as it is.
     double pan = 0.0;
 
+    // Reverse playback, from the end to the start. The sound is kept in memory while it plays,
+    // so only a sound up to this length can be reversed; the change is heard at the next play.
+    static constexpr double kMaxReverseSeconds = 180.0;
+    bool reverse = false;
+
     // Seamless loop, in seconds: in a looped sound the end fades into the start over this time,
     // so the join cannot be heard. The loop is shorter by the same time. 0 turns it off.
     static constexpr double kMaxLoopFade = 5.0;
@@ -151,12 +156,13 @@ struct Effects {
     bool hasEcho() const { return echoMix > 0.0; }
     bool hasSpeedChange() const { return tempo != 0.0 || pitch != 0.0 || rate != 0.0; }
     bool hasPan() const { return pan != 0.0; }
+    bool hasReverse() const { return reverse; }
     bool hasLoopFade() const { return loopFade > 0.0; }
     bool hasVariation() const { return varyPitch > 0.0 || varyVolume > 0.0; }
     bool hasWidth() const { return width != kNormalWidth; }
     bool hasFades() const { return fadeIn > 0.0 || fadeOut > 0.0; }
     bool isNeutral() const { return !hasEq() && !hasFilters() && !hasDistortion() && !hasBitCrusher() && !hasCompressor() && !hasLimiter() && !hasReverb()
-               && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasWidth() && !hasVariation() && !hasLoopFade() && !hasFades(); }
+               && !hasEcho() && !hasSpeedChange() && !hasPan() && !hasWidth() && !hasVariation() && !hasLoopFade() && !hasReverse() && !hasFades(); }
     bool operator==(const Effects &other) const
     {
         return eq == other.eq && highPass == other.highPass && lowPass == other.lowPass && reverbMix == other.reverbMix && reverbRoom == other.reverbRoom
@@ -166,7 +172,7 @@ struct Effects {
                && compRatio == other.compRatio && compAttack == other.compAttack
                && compRelease == other.compRelease && compMakeup == other.compMakeup
                && limitCeiling == other.limitCeiling && tempo == other.tempo && pitch == other.pitch
-               && rate == other.rate && pan == other.pan && width == other.width && loopFade == other.loopFade && varyPitch == other.varyPitch && varyVolume == other.varyVolume && fadeIn == other.fadeIn && fadeOut == other.fadeOut
+               && rate == other.rate && pan == other.pan && width == other.width && loopFade == other.loopFade && reverse == other.reverse && varyPitch == other.varyPitch && varyVolume == other.varyVolume && fadeIn == other.fadeIn && fadeOut == other.fadeOut
                && fadeCurve == other.fadeCurve;
     }
     bool operator!=(const Effects &other) const { return !(*this == other); }
