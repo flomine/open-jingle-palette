@@ -91,6 +91,7 @@ Set for each button and heard live while adjusting them:
 - Stereo peak meter
 - Dark theme designed for dimmed studios and stages, and a light theme for bright rooms
 - Corner indicators of the buttons as letters or as icons, readable on any button colour
+- Raised, 3D-looking buttons (gradient, light edge, shadow), switchable to flat
 - A log file for bug reports (version, system, devices, problems), with an optional detailed mode and a button to copy the diagnostic information
 - Side panel on the right or on the left of the window, as you prefer
 

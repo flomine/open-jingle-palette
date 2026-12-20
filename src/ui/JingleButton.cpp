@@ -311,9 +311,27 @@ void JingleButton::paintEvent(QPaintEvent *)
     if (m_down && m_view.state != S::Playing)
         fill = fill.darker(125);
 
+    // Raised look: a shadow under the button, a gradient on its face, a light edge on top.
+    // A pressed button or a playing one sinks: no shadow, the face moves down.
+    const bool raised = m_appearance.raised && m_view.state != S::Empty;
+    const bool sunk = m_down || m_view.state == S::Playing;
+    const double lift = raised ? std::clamp(box.height() / 28.0, 1.5, 3.0) : 0.0;
+    const QRectF face = !raised ? box : sunk ? box.adjusted(0, lift, 0, 0) : box.adjusted(0, 0, 0, -lift);
     QPainterPath path;
-    path.addRoundedRect(box, radius, radius);
-    painter.fillPath(path, fill);
+    path.addRoundedRect(face, radius, radius);
+    if (raised) {
+        if (!sunk) {
+            QPainterPath shadow;
+            shadow.addRoundedRect(box.adjusted(0, lift, 0, 0), radius, radius);
+            painter.fillPath(shadow, QColor(0, 0, 0, 120));
+        }
+        QLinearGradient gradient(face.topLeft(), face.bottomLeft());
+        gradient.setColorAt(0.0, sunk ? fill.darker(112) : fill.lighter(118));
+        gradient.setColorAt(1.0, sunk ? fill.lighter(106) : fill.darker(118));
+        painter.fillPath(path, gradient);
+    } else {
+        painter.fillPath(path, fill);
+    }
     // While playing, a stripe keeps the custom colour visible.
     if (m_view.color.isValid() && (m_view.state == S::Playing || (m_view.state == S::Paused && m_view.blinkOn))) {
         painter.save();
@@ -354,8 +372,13 @@ void JingleButton::paintEvent(QPaintEvent *)
         outlineWidth = 1.5;
     }
     painter.setPen(QPen(outline, outlineWidth));
-    painter.drawRoundedRect(box.adjusted(outlineWidth / 2, outlineWidth / 2, -outlineWidth / 2, -outlineWidth / 2),
+    painter.drawRoundedRect(face.adjusted(outlineWidth / 2, outlineWidth / 2, -outlineWidth / 2, -outlineWidth / 2),
                             radius, radius);
+    if (raised && !sunk && outlineWidth < 2.0) {
+        // The light edge along the top of the face.
+        painter.setPen(QPen(QColor(255, 255, 255, 70), 1.0));
+        painter.drawLine(QPointF(face.left() + radius, face.top() + 1.5), QPointF(face.right() - radius, face.top() + 1.5));
+    }
 
     // Small labels in the corners.
     const double small = std::clamp(box.height() / 7.0, 7.0, 12.0);

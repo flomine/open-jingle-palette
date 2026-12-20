@@ -59,12 +59,13 @@ public:
         bool volumeInPercent = false; // per-button volume shown in % instead of dB
         bool volumeSlider = true;     // a (lockable) volume slider along the right edge
         bool iconBadges = false;      // corner indicators as icons instead of letters
+        bool raised = true;           // 3D look: gradient, light edge, shadow
         bool operator==(const Appearance &o) const
         {
             return fontFamily == o.fontFamily && bold == o.bold && maxPointSize == o.maxPointSize
                    && showNumbers == o.showNumbers && showLengths == o.showLengths
                    && volumeInPercent == o.volumeInPercent && volumeSlider == o.volumeSlider
-                   && iconBadges == o.iconBadges;
+                   && iconBadges == o.iconBadges && raised == o.raised;
         }
     };
     void setAppearance(const Appearance &appearance);

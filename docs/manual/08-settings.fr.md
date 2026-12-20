@@ -59,4 +59,6 @@ Cliquez sur **Réglages** en bas à droite.
   point de départ, volume, normalisation, effets et « ne pas interrompre » apparaissent en
   petites icônes sur des disques sombres au lieu de lettres (voir
   [Premiers pas](01-getting-started.fr.md)).
+- **Boutons en relief (aspect 3D)** : un dégradé, un liseré clair et une ombre donnent du
+  relief aux boutons ; un bouton enfoncé ou en lecture s'enfonce. Décochez pour des boutons plats.
 - **Jingles permanents** : aucun, une rangée (6 boutons) ou deux rangées (12 boutons).

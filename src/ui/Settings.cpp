@@ -79,6 +79,7 @@ JingleButton::Appearance Settings::buttonAppearance() const
     a.volumeInPercent = m_settings.value("buttons/volumeInPercent", false).toBool();
     a.volumeSlider = m_settings.value("buttons/volumeSlider", true).toBool();
     a.iconBadges = m_settings.value("buttons/iconBadges", false).toBool();
+    a.raised = m_settings.value("buttons/raised", true).toBool();
     return a;
 }
 
@@ -92,6 +93,7 @@ void Settings::setButtonAppearance(const JingleButton::Appearance &a)
     m_settings.setValue("buttons/volumeInPercent", a.volumeInPercent);
     m_settings.setValue("buttons/volumeSlider", a.volumeSlider);
     m_settings.setValue("buttons/iconBadges", a.iconBadges);
+    m_settings.setValue("buttons/raised", a.raised);
 }
 
 int Settings::hotRows() const { return m_settings.value("buttons/hotRows", 1).toInt(); }

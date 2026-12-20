@@ -55,4 +55,6 @@ Click **Settings** at the bottom right.
 - **Show the indicators of the buttons as icons**: loop, play mode, start position,
   volume, normalisation, effects and keep-playing appear as small icons on dark discs
   instead of letters (see [Getting started](01-getting-started.md)).
+- **Raised buttons (3D look)**: a gradient, a light edge and a shadow give the buttons some
+  relief; a button that is pressed or playing sinks. Untick it for flat buttons.
 - **Hot jingles**: none, one row (6 buttons) or two rows (12 buttons).

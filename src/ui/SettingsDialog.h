@@ -56,6 +56,7 @@ private:
     QCheckBox *m_showNumbers = nullptr;
     QCheckBox *m_showLengths = nullptr;
     QCheckBox *m_iconBadges = nullptr;
+    QCheckBox *m_raised = nullptr;
     QCheckBox *m_detailedLog = nullptr;
     QCheckBox *m_volumePercent = nullptr;
     QCheckBox *m_volumeSlider = nullptr;
