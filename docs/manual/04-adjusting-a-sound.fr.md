@@ -13,7 +13,7 @@ Faites un clic droit sur un bouton et choisissez **Volume et effets…** :
 ![La fenêtre Volume et effets](images/fr/effects.png)
 
 Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonalité*, *Espace*,
-*Dynamique*, *Distorsion*, *Panoramique et fondus*, *Vitesse*).
+*Dynamique*, *Distorsion*, *Panoramique et fondus*, *Vitesse*, *Lecture*).
 
 - **Volume** : de −40 à +12 dB ; 0 dB laisse le fichier tel quel.
 - Onglet **Tonalité**, **Égaliseur** : sept bandes de 63 Hz à 16 kHz, ±12 dB chacune. **À plat** les remet
@@ -60,6 +60,10 @@ Le volume est en haut de la fenêtre ; les effets sont dans des onglets (*Tonali
   - *Vitesse de lecture* change les deux ensemble, comme une platine.
 
   Les comptes à rebours indiquent la durée réelle, vitesse comprise.
+- Onglet **Lecture**, **Variation aléatoire** : la *Hauteur* (jusqu'à ± 3 demi-tons) et le *Volume*
+  (jusqu'à ± 6 dB) changent d'une quantité aléatoire à chaque lecture, pour qu'un son répété,
+  comme des pas ou des applaudissements, ne sonne pas exactement pareil à chaque fois. Les deux sont
+  désactivés tout à gauche.
 
 Les changements s'entendent immédiatement pendant la lecture ; ceux de vitesse prennent
 environ une seconde. **Lecture / Arrêt** joue le bouton sans quitter la fenêtre.

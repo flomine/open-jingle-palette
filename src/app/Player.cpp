@@ -8,6 +8,7 @@
 #include "audio/Voice.h"
 
 #include <QFileInfo>
+#include <QRandomGenerator>
 
 #include <algorithm>
 
@@ -202,6 +203,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     if (!entry.voice)
         return;
     entry.baseDb = jingle.effectiveGainDb(m_normalizeTarget);
+    entry.effects = jingle.effects;
     entry.duck = jingle.duck;
     entry.duckAmountDb = std::min(0.0, jingle.duckDb);
     entry.duckDownMs = static_cast<int>(jingle.duckDown * 1000.0);
@@ -214,13 +216,20 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.voice->setStart(jingle.startSeconds);
     entry.voice->setEnd(jingle.endSeconds);
     entry.voice->setOffset(jingle.offsetSeconds);
-    entry.voice->setEffects(jingle.effects);
+    sendEffects(entry);
+}
+
+void Player::sendEffects(Entry &entry)
+{
+    Effects fx = entry.effects;
+    fx.pitch = std::clamp(fx.pitch + entry.varyPitch, -Effects::kMaxPitchSemitones, Effects::kMaxPitchSemitones);
+    entry.voice->setEffects(fx);
 }
 
 void Player::applyLevel(Entry &entry)
 {
     if (entry.voice)
-        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.levelDb + entry.duckLevelDb)));
+        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.varyDb + entry.levelDb + entry.duckLevelDb)));
 }
 
 void Player::removeRamps(const QString &key)
@@ -431,11 +440,21 @@ void Player::startKey(const QString &key, bool fadeOthers, bool resetLevel)
     }
     if (fadeOthers)
         fadeOutOthers({key});
+    rollVariation(*entry);
     if (entry->voice->isActive())
         entry->voice->restart();
     else
         entry->voice->play();
     noteStarted(key);
+}
+
+void Player::rollVariation(Entry &entry)
+{
+    auto roll = [](double range) { return range > 0.0 ? (QRandomGenerator::global()->generateDouble() * 2.0 - 1.0) * range : 0.0; };
+    entry.varyDb = roll(entry.effects.varyVolume);
+    entry.varyPitch = roll(entry.effects.varyPitch);
+    applyLevel(entry);
+    sendEffects(entry);
 }
 
 PlayMode Player::effectiveMode(const Jingle &jingle) const
@@ -843,6 +862,18 @@ void Player::runStep(const Member &member)
         }
         break;
     }
+}
+
+double Player::variationDb(int slot) const
+{
+    const Entry *entry = entryFor(keyFor(slot));
+    return entry ? entry->varyDb : 0.0;
+}
+
+double Player::variationPitch(int slot) const
+{
+    const Entry *entry = entryFor(keyFor(slot));
+    return entry ? entry->varyPitch : 0.0;
 }
 
 double Player::duckLevelDb(int slot) const

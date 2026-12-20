@@ -45,6 +45,7 @@ private:
     QWidget *buildCompressor();
     QWidget *buildLimiter();
     QWidget *buildSpeed();
+    QWidget *buildVariation();
     // Adds a labelled slider bound to `value`; the slider moves by 1/steps.
     QSlider *addValueRow(QGridLayout *grid, int row, const QString &label, double *value, double minimum,
                          double maximum, int steps, std::function<QString(double)> format);

@@ -478,6 +478,32 @@ private slots:
         player.stopAll();
     }
 
+    void randomVariationChangesAtEachPlayAndStaysInRange()
+    {
+        Palette palette = m_palette;
+        palette.jingles[0].effects.varyPitch = 2.0;
+        palette.jingles[0].effects.varyVolume = 4.0;
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        QSet<int> seen;
+        for (int i = 0; i < 12; ++i) {
+            player.press(0);
+            QVERIFY(qAbs(player.variationDb(0)) <= 4.0);
+            QVERIFY(qAbs(player.variationPitch(0)) <= 2.0);
+            seen.insert(static_cast<int>(player.variationDb(0) * 1000));
+            player.stopAll();
+            QTest::qWait(30);
+        }
+        QVERIFY(seen.size() > 3);
+        // Without variation, nothing moves.
+        player.press(1);
+        QCOMPARE(player.variationDb(1), 0.0);
+        QCOMPARE(player.variationPitch(1), 0.0);
+        player.stopAll();
+    }
+
     void aSoundThatDucksLowersTheOthersAndLetsThemComeBack()
     {
         Palette palette = m_palette;

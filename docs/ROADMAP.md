@@ -170,7 +170,7 @@ button and use the existing effects chain and effects dialog.
       the next room, telephone or walkie-talkie voice)
 - [x] **Echo / delay:** time, repeats and mix
 - [x] **Compressor / limiter** to even out the level of spoken jingles and ambiences
-- [ ] **Random variation:** a slightly different pitch or volume at each play, for
+- [x] **Random variation:** a slightly different pitch or volume at each play, for
       repeated sounds such as footsteps, applause or doors
 - [ ] **Reverse playback**
 - [x] **Distortion / bit crusher** (old radio, damaged speaker, robot voice)

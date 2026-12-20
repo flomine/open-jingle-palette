@@ -69,6 +69,7 @@ EffectsDialog::EffectsDialog(const Jingle &jingle, std::function<void(const Jing
     m_tabs->addTab(tabOf({buildDistortion(), buildBitCrusher()}), tr("Distortion"));
     m_tabs->addTab(tabOf({buildPanAndFades()}), tr("Pan and fades"));
     m_tabs->addTab(tabOf({buildSpeed()}), tr("Speed"));
+    m_tabs->addTab(tabOf({buildVariation()}), tr("Playback"));
     layout->addWidget(m_tabs);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
@@ -261,6 +262,20 @@ QWidget *EffectsDialog::buildSpeed()
     note->setWordWrap(true);
     note->setEnabled(false);
     grid->addWidget(note, 3, 0, 1, 3);
+    return group;
+}
+
+QWidget *EffectsDialog::buildVariation()
+{
+    auto *group = new QGroupBox(tr("Random variation"), this);
+    auto *grid = new QGridLayout(group);
+    grid->setColumnStretch(1, 1);
+    addValueRow(grid, 0, tr("Pitch:"), &m_jingle.effects.varyPitch, 0.0, Effects::kMaxVaryPitch, 10,
+                [](double v) { return v <= 0.0 ? tr("Off") : tr("± %1 semitones").arg(v, 0, 'f', 1); })
+        ->setToolTip(tr("Each play is slightly higher or lower, for sounds that are repeated such as footsteps or applause"));
+    addValueRow(grid, 1, tr("Volume:"), &m_jingle.effects.varyVolume, 0.0, Effects::kMaxVaryVolume, 10,
+                [](double v) { return v <= 0.0 ? tr("Off") : tr("± %1 dB").arg(v, 0, 'f', 1); })
+        ->setToolTip(tr("Each play is slightly louder or softer"));
     return group;
 }
 

@@ -11,7 +11,7 @@ Right-click a button and choose **Volume and effects…**:
 ![The volume and effects window](images/en/effects.png)
 
 The volume is at the top of the window; the effects are in tabs (*Tone*, *Space*, *Dynamics*, *Distortion*, *Pan and
-fades*, *Speed*).
+fades*, *Speed*, *Playback*).
 
 - **Volume**: from −40 to +12 dB; 0 dB leaves the file as it is.
 - **Tone** tab, **Equalizer**: seven bands from 63 Hz to 16 kHz, ±12 dB each. **Flat** resets them.
@@ -54,6 +54,9 @@ fades*, *Speed*).
   - *Rate* changes both together, like a turntable.
 
   Countdowns show the real playing time, speed included.
+- **Playback** tab, **Random variation**: *Pitch* (up to ± 3 semitones) and *Volume* (up to ± 6 dB)
+  change by a random amount at each play, so a sound that is repeated, such as footsteps or
+  applause, does not sound exactly the same every time. Both are off at the left end.
 
 Changes are heard immediately while the sound plays; speed changes take about one
 second. **Play / Stop** plays the button without leaving the window. **Reset all**

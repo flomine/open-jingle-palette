@@ -117,6 +117,9 @@ public:
 
     // How much ducking lowers the sound of a button right now, in dB (0 or negative).
     double duckLevelDb(int slot) const;
+    // The random variation picked for the last play of a button: volume in dB, pitch in semitones.
+    double variationDb(int slot) const;
+    double variationPitch(int slot) const;
 
     DisplayInfo displayInfo() const;
 
@@ -159,6 +162,9 @@ private:
         bool noStop = false;
         double speed = 1.0;
         double baseDb = 0.0;  // the volume of the button, normalisation included
+        Effects effects;      // as set on the button, before any random variation
+        double varyDb = 0.0;  // random variation of the volume for this play
+        double varyPitch = 0.0; // random variation of the pitch for this play, in semitones
         double levelDb = 0.0; // set by a group on top of baseDb (see GroupAction)
         // Ducking: this sound lowers the others (duck) or is lowered by them (duckLevelDb).
         bool duck = false;
@@ -197,6 +203,8 @@ private:
     const Jingle *findJingle(const QString &paletteId, int slot) const;
     void runStep(const Member &member);
     void applyLevel(Entry &entry);
+    void sendEffects(Entry &entry);
+    void rollVariation(Entry &entry);
     void removeRamps(const QString &key);
     void pollGroups();
     void pollDucking(qint64 now);
