@@ -47,6 +47,8 @@ DisplayPanel::DisplayPanel(QWidget *parent)
 
 void DisplayPanel::setView(const View &view)
 {
+    if (view == m_view)
+        return; // nothing to redraw: the clock only changes once a second
     m_view = view;
     update();
 }

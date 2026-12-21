@@ -6,6 +6,8 @@
 #include <QColor>
 #include <QWidget>
 
+#include <cmath>
+
 namespace ojp {
 
 // The "digital display": remaining time of the jingle on air, current
@@ -28,6 +30,13 @@ public:
         QString week;
         QString announce;  // time announce status, empty if off
         QString stream;    // stream status, empty if off
+        bool operator==(const View &o) const
+        {
+            return palette == o.palette && title == o.title && active == o.active && looping == o.looping
+                   && std::abs(remaining - o.remaining) < 0.04 && warning == o.warning
+                   && warningColor == o.warningColor && clock == o.clock && date == o.date && week == o.week
+                   && announce == o.announce && stream == o.stream;
+        }
     };
     void setView(const View &view);
 

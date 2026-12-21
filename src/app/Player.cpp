@@ -17,6 +17,7 @@ namespace ojp {
 namespace {
 
 constexpr int kTickMs = 25;
+constexpr int kSyncEveryTicks = 10;
 const QString kJinglePrefix = QStringLiteral("jingle:");
 const QString kHotPrefix = QStringLiteral("hot:");
 const QString kSignalKey = QStringLiteral("announce:signal");
@@ -1170,7 +1171,12 @@ void Player::fadeAll(double seconds)
 void Player::poll()
 {
     m_engine.collectGarbage();
-    syncPalette();
+    // The setters already keep the sounds in step with the palettes; this only frees what
+    // went silent and picks up edits made in place, so a quarter of a second is enough.
+    if (++m_syncTicks >= kSyncEveryTicks) {
+        m_syncTicks = 0;
+        syncPalette();
+    }
     pollGroups();
     pollCues();
 

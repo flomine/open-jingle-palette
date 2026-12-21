@@ -259,6 +259,7 @@ private:
     QVector<Ramp> m_ramps;
     qint64 m_lastDuckMs = 0;
     int m_cueCursor = 0;
+    int m_syncTicks = 0;
     int m_lastCue = -1;
     int m_cueBeforeLast = -1; // the cue fired before the last one
     bool m_goUndoable = false;

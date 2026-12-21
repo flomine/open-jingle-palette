@@ -2676,7 +2676,7 @@ void MainWindow::onTick()
             view.modeBadge = tr("HOLD");
             break;
         }
-        view.blinkOn = blink;
+        view.blinkOn = blink && info.state == Player::SlotState::Paused; // only a paused button blinks
         view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
                        && info.duration > 0.0 && info.remaining < m_warningSeconds && !info.fadingOut;
         if (m_mode == Mode::Assign || (m_mode == Mode::PickAnnounceJingle && !jingle.isEmpty()))

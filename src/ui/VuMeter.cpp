@@ -55,9 +55,16 @@ void VuMeter::addPeaks(float left, float right)
     const qint64 now = m_clock.elapsed();
     const double elapsed = (now - m_last) / 1000.0;
     m_last = now;
+    const Channel before[2] = {m_channels[0], m_channels[1]};
     update(m_channels[0], left, elapsed);
     update(m_channels[1], right, elapsed);
-    QWidget::update();
+    // Silence leaves the bars where they are: no need to draw them again.
+    bool changed = false;
+    for (int i = 0; i < 2; ++i)
+        changed = changed || std::abs(m_channels[i].level - before[i].level) > 0.05
+                  || std::abs(m_channels[i].hold - before[i].hold) > 0.05;
+    if (changed)
+        QWidget::update();
 }
 
 void VuMeter::paintEvent(QPaintEvent *)

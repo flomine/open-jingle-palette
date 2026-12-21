@@ -15,6 +15,7 @@ namespace ojp {
 namespace {
 
 constexpr long kChunkFrames = 1024;
+constexpr int kIdleWaitMs = 200; // decoding thread of a voice that waits for a press
 constexpr double kFileBufferSeconds = 0.75;
 constexpr double kStreamBufferSeconds = 3.0;
 constexpr double kFilePrimeSeconds = 0.25;
@@ -141,11 +142,14 @@ void Voice::fadeOutAndStop(int milliseconds)
 
 void Voice::setEffects(const Effects &effects)
 {
-    std::lock_guard<std::mutex> lock(m_effectsMutex);
-    if (effects == m_effects)
-        return;
-    m_effects = effects;
-    m_effectsVersion.fetch_add(1);
+    {
+        std::lock_guard<std::mutex> lock(m_effectsMutex);
+        if (effects == m_effects)
+            return;
+        m_effects = effects;
+        m_effectsVersion.fetch_add(1);
+    }
+    wake(); // an idle decoding thread sleeps for a long time
 }
 
 void Voice::setStart(double seconds)
@@ -707,8 +711,13 @@ void Voice::decodeLoop()
         }
 
         if (!didWork) {
+            // A voice that is ready and waiting for a press has nothing to refill: it sleeps
+            // for a long time (play(), stop() and the setters wake it). With a hundred buttons,
+            // waking every one of them 200 times a second used a large part of a core.
+            const bool idle = primed && m_state.load() == State::Stopped && !m_pendingPlay.load()
+                              && !m_needsRewind.load() && m_resetEpoch.load() == workingEpoch;
             std::unique_lock<std::mutex> lock(m_mutex);
-            m_cv.wait_for(lock, std::chrono::milliseconds(5));
+            m_cv.wait_for(lock, std::chrono::milliseconds(idle ? kIdleWaitMs : 5));
         }
     }
 }

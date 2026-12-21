@@ -1,0 +1,266 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Open Jingle Palette - instant jingle player for radio studios.
+
+// Performance checks: how long the pieces that matter for latency and smoothness take.
+// The limits are generous (they must hold on a slow CI machine) but they catch a change
+// that makes a path ten times slower. Measured values are printed with qInfo.
+
+#include "TestUtils.h"
+#include "audio/Engine.h"
+#include "audio/Voice.h"
+#include "model/Palette.h"
+#include "ui/MainWindow.h"
+#include "ui/Settings.h"
+
+#include <QApplication>
+#include <QDir>
+#include <QTemporaryDir>
+#include <QTest>
+
+#include <algorithm>
+#include <chrono>
+#include <ctime>
+#include <memory>
+#include <vector>
+
+using namespace ojp;
+
+namespace {
+
+constexpr int kRate = Engine::kSampleRate;
+QTemporaryDir *g_home = nullptr;
+
+using Clock = std::chrono::steady_clock;
+
+double microseconds(Clock::time_point from, Clock::time_point to)
+{
+    return std::chrono::duration<double, std::micro>(to - from).count();
+}
+
+QString soundPath()
+{
+    const QString path = g_home->filePath(QStringLiteral("perf.wav"));
+    if (!QFile::exists(path))
+        test::writeSineWav(path, 4.0);
+    return path;
+}
+
+// An effects chain with everything switched on.
+Effects everything()
+{
+    Effects e;
+    for (double &gain : e.eq)
+        gain = 3.0;
+    e.highPass = 80.0;
+    e.lowPass = 12000.0;
+    e.compThreshold = -18.0;
+    e.limitCeiling = -3.0;
+    e.distortion = 20.0;
+    e.crushBits = 10.0;
+    e.crushRate = 12000.0;
+    e.reverbMix = 30.0;
+    e.echoMix = 30.0;
+    e.width = 150.0;
+    return e;
+}
+
+} // namespace
+
+class TestPerf : public QObject {
+    Q_OBJECT
+
+    // Waits until the voice is decoded and primed, as the engine would be running.
+    static void prime(Engine &engine, const std::shared_ptr<Voice> &voice)
+    {
+        std::vector<float> block(256 * 2);
+        for (int i = 0; i < 2000 && !voice->isLoaded(); ++i) {
+            engine.process(block.data(), 256);
+            QTest::qWait(1);
+        }
+        QVERIFY(voice->isLoaded());
+        QTest::qWait(100); // the decoding thread fills the buffer
+    }
+
+private slots:
+    void aPressReachesTheOutputInTheNextBlock()
+    {
+        Engine engine;
+        auto voice = std::make_shared<Voice>(soundPath().toStdString(), kRate);
+        engine.addVoice(voice);
+        prime(engine, voice);
+
+        // play() is what a button press does on the audio side.
+        std::vector<double> calls;
+        std::vector<int> firstSound;
+        for (int round = 0; round < 20; ++round) {
+            voice->stop();
+            std::vector<float> block(128 * 2);
+            for (int i = 0; i < 400 && voice->isActive(); ++i)
+                engine.process(block.data(), 128);
+            // The audio callback acknowledges the rewind, then the sound is primed again.
+            for (int i = 0; i < 100; ++i) {
+                engine.process(block.data(), 128);
+                QTest::qWait(2);
+            }
+            const auto before = Clock::now();
+            voice->play();
+            calls.push_back(microseconds(before, Clock::now()));
+            engine.process(block.data(), 128);
+            int first = -1;
+            for (int i = 0; i < 128 && first < 0; ++i) {
+                if (std::fabs(block[static_cast<size_t>(i) * 2]) > 0.001f)
+                    first = i;
+            }
+            firstSound.push_back(first);
+        }
+        std::sort(calls.begin(), calls.end());
+        qInfo("play(): median %.1f us, worst %.1f us", calls[calls.size() / 2], calls.back());
+        QVERIFY2(calls.back() < 5000.0, "play() took more than 5 ms");
+        // The sound is in the very first block that follows (a 440 Hz sine starts at zero).
+        for (int first : firstSound)
+            QVERIFY2(first >= 0 && first < 100, qPrintable(QStringLiteral("first sound at %1").arg(first)));
+    }
+
+    void aSoundCanBePlayedAgainRightAfterItsEnd()
+    {
+        // The decoding thread of an idle voice sleeps for a long time: it must not sleep
+        // through the rewind that follows the end of a sound.
+        const QString shortSound = g_home->filePath(QStringLiteral("short.wav"));
+        QVERIFY(test::writeSineWav(shortSound, 0.3));
+        Engine engine;
+        auto voice = std::make_shared<Voice>(shortSound.toStdString(), kRate);
+        engine.addVoice(voice);
+        prime(engine, voice);
+        std::vector<float> block(128 * 2);
+        for (int round = 0; round < 3; ++round) {
+            voice->play();
+            for (int i = 0; i < 600 && voice->isActive(); ++i)
+                engine.process(block.data(), 128);
+            QVERIFY(!voice->isActive());
+            // Back at the start and primed within a few blocks of audio, not a long sleep.
+            const auto from = Clock::now();
+            bool ready = false;
+            while (microseconds(from, Clock::now()) < 150000.0 && !ready) {
+                engine.process(block.data(), 128);
+                voice->play();
+                ready = voice->isPlaying();
+                if (!ready)
+                    QTest::qWait(1);
+            }
+            QVERIFY2(ready, "the sound was not ready again within 150 ms of its end");
+            voice->stop();
+            for (int i = 0; i < 200; ++i) {
+                engine.process(block.data(), 128);
+                QTest::qWait(1);
+            }
+        }
+    }
+
+    void renderingTheVoicesLeavesPlentyOfTime()
+    {
+        constexpr unsigned kFrames = 256; // 5.3 ms: a typical low-latency buffer
+        const double budgetUs = kFrames * 1e6 / kRate;
+        for (bool withEffects : {false, true}) {
+            Engine engine;
+            std::vector<std::shared_ptr<Voice>> voices;
+            const int count = withEffects ? 4 : 48; // four voices with the whole chain is already a lot
+            for (int i = 0; i < count; ++i) {
+                auto voice = std::make_shared<Voice>(soundPath().toStdString(), kRate);
+                voice->setLoop(true);
+                voice->setGain(0.05f);
+                if (withEffects)
+                    voice->setEffects(everything());
+                engine.addVoice(voice);
+                voices.push_back(voice);
+            }
+            for (const auto &voice : voices)
+                prime(engine, voice);
+            for (const auto &voice : voices)
+                voice->play();
+            std::vector<float> block(kFrames * 2);
+            for (int i = 0; i < 20; ++i) { // warm up, effects settings are applied
+                engine.process(block.data(), kFrames);
+                QTest::qWait(2);
+            }
+            std::vector<double> times;
+            for (int i = 0; i < 300; ++i) {
+                const auto before = Clock::now();
+                engine.process(block.data(), kFrames);
+                times.push_back(microseconds(before, Clock::now()));
+                if (i % 20 == 0)
+                    QTest::qWait(1); // let the decoding threads keep up
+            }
+            std::sort(times.begin(), times.end());
+            const double median = times[times.size() / 2];
+            const double worst = times.back();
+            qInfo("%d voices%s: median %.0f us, worst %.0f us, budget %.0f us per block", count,
+                  withEffects ? " with every effect" : "", median, worst, budgetUs);
+            // Without effects a quarter of the buffer is plenty; with the whole chain on four
+            // voices, three quarters: a slow machine must still never miss a buffer.
+            const double limit = withEffects ? 0.75 : 0.25;
+            QVERIFY2(median < budgetUs * limit, "rendering takes too large a part of the audio buffer");
+            for (const auto &voice : voices)
+                voice->stop();
+        }
+    }
+
+    void aBigProjectKeepsTheWindowLight()
+    {
+        // 30 palettes of 12 x 10 buttons; a few buttons of the other palettes are in groups,
+        // so that the player keeps them ready, as in a real show.
+        Library library;
+        const Group group = library.addGroup(QStringLiteral("Hot"));
+        for (int p = 0; p < 30; ++p) {
+            Palette palette = Palette::create(QStringLiteral("Palette %1").arg(p + 1));
+            palette.setGrid(10, 12);
+            for (int slot = 0; slot < palette.size(); ++slot) {
+                palette.jingles[slot].path = soundPath();
+                palette.jingles[slot].label = QStringLiteral("Sound %1").arg(slot + 1);
+                if (p > 0 && slot < 3)
+                    palette.jingles[slot].groupId = group.id;
+            }
+            library.palettes.append(palette);
+        }
+        QVERIFY(QDir().mkpath(QFileInfo(Settings::libraryFile()).absolutePath()));
+        QVERIFY(library.save(Settings::libraryFile()));
+
+        Settings settings;
+        MainWindow window(settings);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QTest::qWait(5000); // the sounds are loaded in the background
+
+        int ticks = 0;
+        const QMetaObject::Connection connection =
+            connect(&window.player(), &Player::tick, this, [&ticks] { ++ticks; });
+        const std::clock_t cpuBefore = std::clock();
+        const auto wallBefore = Clock::now();
+        QTest::qWait(2000);
+        const double cpuMs = 1000.0 * static_cast<double>(std::clock() - cpuBefore) / CLOCKS_PER_SEC;
+        const double wallMs = microseconds(wallBefore, Clock::now()) / 1000.0;
+        disconnect(connection);
+        QVERIFY(ticks > 10);
+        const double perTick = cpuMs / ticks;
+        qInfo("idle, 120 buttons and 30 palettes: %.2f ms of CPU per tick (%d ticks in %.0f ms, %.1f %% of one core)",
+              perTick, ticks, wallMs, 100.0 * cpuMs / wallMs);
+        // A tick comes every 25 ms; the window must not use more than a fifth of it.
+        QVERIFY2(perTick < 5.0, "a tick of the window takes more than 5 ms");
+    }
+};
+
+int main(int argc, char **argv)
+{
+    QTemporaryDir home;
+    g_home = &home;
+    qputenv("XDG_DATA_HOME", QDir(home.path()).filePath(QStringLiteral("data")).toUtf8());
+    qputenv("XDG_CONFIG_HOME", QDir(home.path()).filePath(QStringLiteral("config")).toUtf8());
+    qputenv("OJP_NULL_AUDIO", "1");
+    qputenv("QT_QPA_PLATFORM", "offscreen");
+    QApplication app(argc, argv);
+    QApplication::setOrganizationName(QStringLiteral("OpenJinglePalette"));
+    QApplication::setApplicationName(QStringLiteral("OpenJinglePalette"));
+    TestPerf test;
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "tst_perf.moc"

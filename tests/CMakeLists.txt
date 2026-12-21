@@ -29,3 +29,9 @@ add_executable(tst_ui tst_ui.cpp)
 target_link_libraries(tst_ui PRIVATE ojp_ui Qt6::Test)
 add_test(NAME tst_ui COMMAND tst_ui)
 set_tests_properties(tst_ui PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen")
+
+# Performance: latency of a press, cost of rendering and of the window's timer.
+add_executable(tst_perf tst_perf.cpp TestUtils.h)
+target_link_libraries(tst_perf PRIVATE ojp_ui Qt6::Test)
+add_test(NAME tst_perf COMMAND tst_perf)
+set_tests_properties(tst_perf PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen" LABELS perf)
