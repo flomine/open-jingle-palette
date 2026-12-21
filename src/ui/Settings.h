@@ -43,6 +43,11 @@ public:
     void setTimeFormat(const QString &format);
     QString dateFormat() const;
     void setDateFormat(const QString &format);
+    // The parts of the program that are shown (see Features.h); all of them by default.
+    bool featureEnabled(const QString &id) const;
+    void setFeatureEnabled(const QString &id, bool on);
+    bool featuresAsked() const; // the question of the first start was answered
+    void setFeaturesAsked(bool asked);
     bool showSpectrum() const; // bars of the sound spectrum in the display
     void setShowSpectrum(bool on);
     bool alwaysOnTop() const;

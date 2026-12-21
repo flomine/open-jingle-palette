@@ -11,6 +11,7 @@
 #include "model/Project.h"
 
 #include <QMainWindow>
+#include <QMap>
 #include <QSet>
 #include <QTimer>
 #include <QVector>
@@ -44,6 +45,10 @@ public:
     ~MainWindow() override;
 
     Player &player() { return m_player; }
+
+    // On the very first start, asks which parts of the program to show. Does nothing when the
+    // question was already answered or when the program already holds palettes.
+    void askAboutFeatures();
 
 protected:
     void closeEvent(QCloseEvent *event) override;
@@ -178,6 +183,11 @@ private:
 
     // Settings
     void applySettings();
+    // Shows or hides the parts of the program that were switched off in the settings.
+    void applyFeatures();
+    bool featureOn(const QString &id) const;
+    bool cuesAvailable() const; // the cue list is shown and holds cues
+    QMap<QString, QString> featureNotes() const; // what the hidden parts still hold
     void openSettings();
     void applySidePanelPosition();
     void showAbout();
@@ -209,6 +219,7 @@ private:
 
     // Widgets
     DisplayPanel *m_display = nullptr;
+    QPushButton *m_midiButton = nullptr;
     VuMeter *m_vu = nullptr;
     Spectrum m_spectrum;                // bars of the display
     std::vector<float> m_spectrumLevels; // analysis of the last tick

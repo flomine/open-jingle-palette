@@ -8,6 +8,8 @@
 #include "TestUtils.h"
 #include "model/Palette.h"
 #include "ui/JingleButton.h"
+#include "ui/Features.h"
+#include "ui/FeaturesDialog.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
 
@@ -21,6 +23,7 @@
 #include <QPushButton>
 #include <QTemporaryDir>
 #include <QTabWidget>
+#include <QScopeGuard>
 #include <QTest>
 #include <QTimer>
 
@@ -515,6 +518,72 @@ private slots:
         QTest::qWait(300);
         QVERIFY(!w->player().isSlotActive(0));
         QCOMPARE(w->player().cueCursor(), 0);
+    }
+
+    void hiddenFeaturesDisappearAndTheirKeysDoNothing()
+    {
+        writeLibraryWithCues();
+        Settings settings;
+        auto restore = qScopeGuard([&] {
+            for (const QString &id : feature::all())
+                settings.setFeatureEnabled(id, true);
+        });
+        for (const QString &id : feature::all())
+            settings.setFeatureEnabled(id, false);
+        {
+            auto window = std::make_unique<MainWindow>(settings);
+            show(window.get());
+            auto *panel = window->findChild<QTabWidget *>(QStringLiteral("sidePanel"));
+            QVERIFY(panel);
+            QVERIFY(panel->isTabVisible(0)); // palettes
+            QVERIFY(panel->isTabVisible(3)); // project
+            for (int hidden : {1, 2, 4, 5}) // time, stream, groups, cues
+                QVERIFY2(!panel->isTabVisible(hidden), qPrintable(QString::number(hidden)));
+            QVERIFY(!window->findChild<QWidget *>(QStringLiteral("hotPanel"))->isVisible());
+            if (auto *midi = window->findChild<QPushButton *>(QStringLiteral("midi")))
+                QVERIFY(!midi->isVisible());
+            // The GO key does nothing although the project holds cues, and they are kept.
+            QTest::keyClick(window.get(), Qt::Key_Space);
+            QTest::qWait(300);
+            QVERIFY(!window->player().isSlotActive(0));
+            QCOMPARE(window->player().cueCursor(), 0);
+        }
+        // Everything comes back, with the cues untouched.
+        for (const QString &id : feature::all())
+            settings.setFeatureEnabled(id, true);
+        auto window = std::make_unique<MainWindow>(settings);
+        show(window.get());
+        auto *panel = window->findChild<QTabWidget *>(QStringLiteral("sidePanel"));
+        for (int tab = 0; tab < panel->count(); ++tab)
+            QVERIFY(panel->isTabVisible(tab));
+        QVERIFY(window->findChild<QWidget *>(QStringLiteral("hotPanel"))->isVisible());
+        QTest::keyClick(window.get(), Qt::Key_Space);
+        QTRY_VERIFY_WITH_TIMEOUT(window->player().isSlotActive(0), 3000);
+        window->player().stopAll();
+        waitForSave();
+    }
+
+    void theFeaturesWindowShowsEverythingAndNotesWhatIsKept()
+    {
+        QMap<QString, bool> off;
+        for (const QString &id : feature::all())
+            off.insert(id, false);
+        FeaturesDialog dialog(off, {{feature::kCues, QStringLiteral("3 cues are kept")}});
+        dialog.show();
+        for (bool shown : dialog.values())
+            QVERIFY(!shown);
+        // The note of a hidden part is visible, and goes away when the part is shown again.
+        QLabel *note = nullptr;
+        for (QLabel *label : dialog.findChildren<QLabel *>()) {
+            if (label->text() == QLatin1String("3 cues are kept"))
+                note = label;
+        }
+        QVERIFY(note);
+        QVERIFY(note->isVisible());
+        click(pushButton(&dialog, QStringLiteral("Show everything")));
+        for (bool shown : dialog.values())
+            QVERIFY(shown);
+        QVERIFY(!note->isVisible());
     }
 
     void aCueKeepsItsButtonWhenTheButtonIsMoved()

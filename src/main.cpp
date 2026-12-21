@@ -46,6 +46,7 @@ int main(int argc, char *argv[])
 
     ojp::MainWindow window(settings);
     window.show();
+    window.askAboutFeatures();
     const int result = app.exec();
     ojp::log::stop();
     return result;

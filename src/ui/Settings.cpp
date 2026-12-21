@@ -66,6 +66,13 @@ QString Settings::dateFormat() const
     return m_settings.value("display/dateFormat", QStringLiteral("dddd d MMMM yyyy")).toString();
 }
 void Settings::setDateFormat(const QString &format) { m_settings.setValue("display/dateFormat", format); }
+bool Settings::featureEnabled(const QString &id) const
+{
+    return m_settings.value(QStringLiteral("features/") + id, true).toBool();
+}
+void Settings::setFeatureEnabled(const QString &id, bool on) { m_settings.setValue(QStringLiteral("features/") + id, on); }
+bool Settings::featuresAsked() const { return m_settings.value("features/asked", false).toBool(); }
+void Settings::setFeaturesAsked(bool asked) { m_settings.setValue("features/asked", asked); }
 bool Settings::showSpectrum() const { return m_settings.value("display/spectrum", true).toBool(); }
 void Settings::setShowSpectrum(bool on) { m_settings.setValue("display/spectrum", on); }
 bool Settings::alwaysOnTop() const { return m_settings.value("window/alwaysOnTop", false).toBool(); }

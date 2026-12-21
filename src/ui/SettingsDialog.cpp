@@ -3,6 +3,8 @@
 
 #include "SettingsDialog.h"
 
+#include "Features.h"
+#include "FeaturesDialog.h"
 #include "Settings.h"
 #include "audio/Engine.h"
 
@@ -239,7 +241,16 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     buttonForm->addRow(tr("Hot jingles:"), m_hotRows);
     layout->addWidget(buttonGroup);
 
+    for (const QString &id : feature::all())
+        m_features.insert(id, settings.featureEnabled(id));
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    auto *featuresButton = buttons->addButton(tr("Features…"), QDialogButtonBox::ActionRole);
+    featuresButton->setToolTip(tr("Choose the parts of the program that are shown"));
+    connect(featuresButton, &QPushButton::clicked, this, [this] {
+        FeaturesDialog dialog(m_features, m_featureNotes, this);
+        if (dialog.exec() == QDialog::Accepted)
+            m_features = dialog.values();
+    });
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     layout->addWidget(buttons);
@@ -266,6 +277,8 @@ void SettingsDialog::apply()
     m_settings.setWarningColor(m_color);
     m_settings.setTimeFormat(m_timeFormat->text());
     m_settings.setDateFormat(m_dateFormat->text());
+    for (auto it = m_features.cbegin(); it != m_features.cend(); ++it)
+        m_settings.setFeatureEnabled(it.key(), it.value());
     m_settings.setShowSpectrum(m_spectrum->isChecked());
     m_settings.setAlwaysOnTop(m_onTop->isChecked());
     m_settings.setCheckUpdatesAtStartup(m_checkUpdates->isChecked());

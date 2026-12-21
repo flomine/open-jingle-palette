@@ -92,6 +92,11 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
   fichier, ce qui relocalise aussi les autres sons du même dossier déplacé
 - Les palettes actuelles peuvent être enregistrées comme premier projet à tout moment
 
+## Fonctions
+
+- Chaque partie du programme peut être masquée dans les réglages (conduite, sons liés, flux, annonce de l'heure, jingles permanents, fenêtre de volume et d'effets, MIDI), avec ses touches et ses actions MIDI ; rien n'est supprimé et ce qu'une partie masquée contient est conservé
+- Au premier démarrage, une question : tout afficher, ou choisir les fonctions
+
 ## Affichage
 
 - Grand compte à rebours à sept segments du jingle à l'antenne, avec alerte de fin réglable, barre d'avancement, temps écoulé et durée totale, et nombre de sons à l'antenne

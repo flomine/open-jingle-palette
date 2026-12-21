@@ -119,6 +119,9 @@ add_library(ojp_ui STATIC
     src/ui/DisplayPanel.h
     src/ui/EffectsDialog.cpp
     src/ui/EffectsDialog.h
+    src/ui/Features.h
+    src/ui/FeaturesDialog.cpp
+    src/ui/FeaturesDialog.h
     src/ui/CueDialog.cpp
     src/ui/CueExport.cpp
     src/ui/CueExport.h

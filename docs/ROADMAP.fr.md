@@ -216,27 +216,26 @@ Mener un spectacle depuis une liste numérotée qui suit le texte, avec un seul 
 
 ---
 
-## 1.7 — Profils : seulement ce dont on a besoin
+## 1.7 — Fonctions : seulement ce dont on a besoin
 
 Les radios et les théâtres n'utilisent pas les mêmes parties du programme. Un animateur
 radio n'a pas besoin de la conduite, un régisseur n'a pas besoin de l'annonce de l'heure.
 Chacun devrait ne voir que les fonctions dont il se sert.
 
-- [ ] Page **Fonctions** dans les réglages : un interrupteur par module (conduite, sons
-      liés, flux, heure, jingles permanents, effets…) ; un module masqué disparaît de la
-      fenêtre et rien n'est perdu, les données restent dans le fichier
-- [ ] **Préréglages** en un clic : *Radio*, *Théâtre*, *Tout* ; ils ne font que cocher les
-      interrupteurs, qu'on peut ensuite ajuster
-- [ ] Une question au premier lancement (« Pour quel usage ? ») qui choisit le
-      préréglage, avec *Tout* par défaut
-- [ ] Un module masqué désactive aussi ses raccourcis clavier et ses actions MIDI, pour
-      qu'une touche ne déclenche jamais quelque chose d'invisible
-- [ ] Un module masqué qui contient encore des données (par exemple une conduite) est
-      signalé, pour ne pas être oublié
-- [ ] Le manuel et le site indiquent quelles fonctions relèvent de quel profil
+- [x] Fenêtre **Fonctions** dans les réglages : un interrupteur par partie (conduite,
+      sons liés, flux, annonce de l'heure, jingles permanents, volume et effets, MIDI) ;
+      une partie masquée disparaît de la fenêtre et rien n'est perdu, les données restent
+      dans le fichier
+- [x] Une question au premier démarrage : tout afficher, ou choisir les fonctions
+- [x] Une partie masquée désactive aussi ses raccourcis clavier et ses actions MIDI, pour
+      qu'une touche ne déclenche jamais quelque chose qu'on ne voit pas
+- [x] Une partie masquée qui contient encore des données (repères, groupes, jingles
+      permanents) le signale dans la fenêtre
 - [x] Un **afficheur** plus vivant : compte à rebours et heure à sept segments, barre
-      d'avancement, temps écoulé et durée totale, nombre de sons à l'antenne, et repère que
+      d'avancement, temps écoulé et durée totale, nombre de sons à l'antenne, repère que
       GO lancerait ensuite, et des barres de spectre animées
+- [ ] Profils prêts à l'emploi (radio, théâtre…), quand des gens qui y travaillent auront
+      dit ce qu'ils masquent ; pour l'instant chacun coche ce qu'il utilise
 
 ---
 

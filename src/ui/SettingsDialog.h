@@ -5,6 +5,7 @@
 
 #include <QColor>
 #include <QDialog>
+#include <QMap>
 
 class QCheckBox;
 class QKeySequenceEdit;
@@ -27,6 +28,8 @@ public:
     // Writes the values back to the settings.
     void apply();
     bool languageChanged() const { return m_languageChanged; }
+    // What each hidden part of the program still holds, for the Features window (id -> text).
+    void setFeatureNotes(const QMap<QString, QString> &notes) { m_featureNotes = notes; }
 
 private:
     void updateColorButton();
@@ -45,6 +48,8 @@ private:
     QColor m_color;
     QLineEdit *m_timeFormat = nullptr;
     QLineEdit *m_dateFormat = nullptr;
+    QMap<QString, bool> m_features;
+    QMap<QString, QString> m_featureNotes;
     QCheckBox *m_onTop = nullptr;
     QCheckBox *m_spectrum = nullptr;
     QComboBox *m_language = nullptr;

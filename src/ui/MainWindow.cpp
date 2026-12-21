@@ -7,6 +7,8 @@
 #include "DisplayPanel.h"
 #include "DuckingDialog.h"
 #include "EffectsDialog.h"
+#include "Features.h"
+#include "FeaturesDialog.h"
 #include "JingleButton.h"
 #include "Settings.h"
 #include "CueDialog.h"
@@ -572,6 +574,7 @@ QWidget *MainWindow::buildControlBar()
     });
 #ifdef OJP_HAVE_MIDI
     auto *midi = new QPushButton(tr("MIDI"), bar);
+    m_midiButton = midi;
     midi->setObjectName(QStringLiteral("midi"));
     midi->setFocusPolicy(Qt::NoFocus);
     midi->setToolTip(tr("Control the jingles from a MIDI keyboard, pad or console"));
@@ -610,11 +613,11 @@ void MainWindow::buildShortcuts()
     });
     m_goShortcut = new QShortcut(QKeySequence(m_settings.cueGoKey()), this);
     m_goShortcut->setContext(Qt::WindowShortcut);
-    m_goShortcut->setEnabled(!m_library.cues.isEmpty());
+    m_goShortcut->setEnabled(cuesAvailable());
     connect(m_goShortcut, &QShortcut::activated, this, &MainWindow::cueGo);
     m_undoShortcut = new QShortcut(QKeySequence(m_settings.cueUndoKey()), this);
     m_undoShortcut->setContext(Qt::WindowShortcut);
-    m_undoShortcut->setEnabled(!m_library.cues.isEmpty());
+    m_undoShortcut->setEnabled(cuesAvailable());
     connect(m_undoShortcut, &QShortcut::activated, this, &MainWindow::cueUndo);
     shortcut(Qt::Key_M, [this] { m_autoMix->toggle(); });
     shortcut(Qt::Key_R, [this] { m_autoRepeat->toggle(); });
@@ -622,14 +625,20 @@ void MainWindow::buildShortcuts()
     shortcut(Qt::Key_A, [this] { m_assign->toggle(); });
     shortcut(Qt::Key_E, [this] { newPalette(); });
     shortcut(Qt::Key_N, [this] {
+        if (!featureOn(feature::kTime))
+            return;
         m_tabs->setCurrentIndex(1);
         m_announceArm->toggle();
     });
     shortcut(Qt::Key_C, [this] {
+        if (!featureOn(feature::kTime))
+            return;
         m_tabs->setCurrentIndex(1);
         m_announcePick->toggle();
     });
     shortcut(Qt::Key_L, [this] {
+        if (!featureOn(feature::kStream))
+            return;
         m_tabs->setCurrentIndex(2);
         m_streamUrl->setFocus();
     });
@@ -1059,7 +1068,7 @@ void MainWindow::buildGrid(int rows, int columns)
 
 void MainWindow::applyHotRows()
 {
-    m_hotRows = std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kHotColumns);
+    m_hotRows = featureOn(feature::kHot) ? std::clamp(m_settings.hotRows(), 0, Player::kHotSlots / kHotColumns) : 0;
     m_hotPanel->setVisible(m_hotRows > 0);
     // Hot rows get the same height as the palette rows.
     m_buttonsColumn->setStretch(0, std::max(1, m_hotRows));
@@ -1350,7 +1359,8 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         });
         colors->addAction(tr("No colour"), this, [this, slot] { setColor(slot, QString()); })
             ->setEnabled(!jingle.color.isEmpty());
-        menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
+        if (featureOn(feature::kEffects))
+            menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
         menu.addAction(tr("Waveform…"), this, [this, slot] { editWaveform(slot); })
             ->setEnabled(!Decoder::isUrl(jingle.path.toStdString()));
         menu.addAction(tr("Start position…"), this, [this, slot] { editStart(slot); });
@@ -1375,19 +1385,21 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         loop->setCheckable(true);
         loop->setChecked(jingle.loop);
         loop->setEnabled(!active);
-        QMenu *groups = menu.addMenu(tr("Group"));
-        for (const Group &group : std::as_const(m_library.groups)) {
-            QAction *action = groups->addAction(group.name, this, [this, slot, id = group.id] { setGroup(slot, id); });
-            action->setCheckable(true);
-            action->setChecked(jingle.groupId == group.id);
+        if (featureOn(feature::kGroups)) {
+            QMenu *groups = menu.addMenu(tr("Group"));
+            for (const Group &group : std::as_const(m_library.groups)) {
+                QAction *action = groups->addAction(group.name, this, [this, slot, id = group.id] { setGroup(slot, id); });
+                action->setCheckable(true);
+                action->setChecked(jingle.groupId == group.id);
+            }
+            if (!m_library.groups.isEmpty())
+                groups->addSeparator();
+            groups->addAction(tr("New group…"), this, [this, slot] { newGroupFor(slot); });
+            groups->addAction(tr("Role in the group…"), this, [this, slot] { editGroupRole(slot); })
+                ->setEnabled(!jingle.groupId.isEmpty());
+            groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
+                ->setEnabled(!jingle.groupId.isEmpty());
         }
-        if (!m_library.groups.isEmpty())
-            groups->addSeparator();
-        groups->addAction(tr("New group…"), this, [this, slot] { newGroupFor(slot); });
-        groups->addAction(tr("Role in the group…"), this, [this, slot] { editGroupRole(slot); })
-            ->setEnabled(!jingle.groupId.isEmpty());
-        groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
-            ->setEnabled(!jingle.groupId.isEmpty());
         QAction *ducking = menu.addAction(tr("Ducking…"), this, [this, slot] { editDucking(slot); });
         ducking->setCheckable(true);
         ducking->setChecked(jingle.duck);
@@ -1841,24 +1853,28 @@ void MainWindow::refreshCues()
     m_goButton->setEnabled(cursor < cues.size());
     m_undoGoButton->setEnabled(m_player.canUndoGo());
     if (m_goShortcut)
-        m_goShortcut->setEnabled(!cues.isEmpty());
+        m_goShortcut->setEnabled(cuesAvailable());
     if (m_undoShortcut)
-        m_undoShortcut->setEnabled(!cues.isEmpty());
+        m_undoShortcut->setEnabled(cuesAvailable());
 }
 
 void MainWindow::cueGo()
 {
+    if (!featureOn(feature::kCues))
+        return;
     m_player.go();
 }
 
 void MainWindow::cueUndo()
 {
-    if (m_player.undoGo())
+    if (featureOn(feature::kCues) && m_player.undoGo())
         showMessage(tr("GO taken back"), 3000);
 }
 
 void MainWindow::cueMove(int step)
 {
+    if (!featureOn(feature::kCues))
+        return;
     m_player.setCueCursor(m_player.cueCursor() + step);
 }
 
@@ -2449,6 +2465,92 @@ void MainWindow::toggleStream(bool on)
 // ---------------------------------------------------------------------------
 // Settings
 
+bool MainWindow::featureOn(const QString &id) const
+{
+    return m_settings.featureEnabled(id);
+}
+
+bool MainWindow::cuesAvailable() const
+{
+    return featureOn(feature::kCues) && !m_library.cues.isEmpty();
+}
+
+QMap<QString, QString> MainWindow::featureNotes() const
+{
+    QMap<QString, QString> notes;
+    if (!m_library.cues.isEmpty())
+        notes.insert(feature::kCues, tr("The project holds %1 cues; they are kept.").arg(m_library.cues.size()));
+    if (!m_library.groups.isEmpty())
+        notes.insert(feature::kGroups, tr("The project holds %1 groups; they are kept and still work.").arg(m_library.groups.size()));
+    int hot = 0;
+    for (const Jingle &jingle : m_library.hot.jingles)
+        hot += jingle.isEmpty() ? 0 : 1;
+    if (hot > 0)
+        notes.insert(feature::kHot, tr("The project holds %1 hot jingles; they are kept.").arg(hot));
+    return notes;
+}
+
+void MainWindow::applyFeatures()
+{
+    // The side tabs keep their place (their index is saved and used by the keys): they are hidden.
+    constexpr int kTimeTab = 1, kStreamTab = 2, kGroupsTab = 4, kCuesTab = 5;
+    m_tabs->setTabVisible(kTimeTab, featureOn(feature::kTime));
+    m_tabs->setTabVisible(kStreamTab, featureOn(feature::kStream));
+    m_tabs->setTabVisible(kGroupsTab, featureOn(feature::kGroups));
+    m_tabs->setTabVisible(kCuesTab, featureOn(feature::kCues));
+    if (!m_tabs->isTabVisible(m_tabs->currentIndex()))
+        m_tabs->setCurrentIndex(0);
+    if (!featureOn(feature::kTime))
+        m_announceArm->setChecked(false);
+    if (!featureOn(feature::kStream) && m_streamPlay->isChecked())
+        m_streamPlay->setChecked(false);
+    applyHotRows();
+    if (m_goShortcut)
+        m_goShortcut->setEnabled(cuesAvailable());
+    if (m_undoShortcut)
+        m_undoShortcut->setEnabled(cuesAvailable());
+    if (m_midiButton)
+        m_midiButton->setVisible(featureOn(feature::kMidi));
+#ifdef OJP_HAVE_MIDI
+    if (m_midi) {
+        if (!featureOn(feature::kMidi))
+            m_midi->close();
+        else if (m_midi->portName().isEmpty())
+            m_midi->open(m_settings.midiPort());
+    }
+#endif
+}
+
+void MainWindow::askAboutFeatures()
+{
+    if (m_settings.featuresAsked())
+        return;
+    m_settings.setFeaturesAsked(true);
+    // Someone who already uses the program keeps everything and is not asked.
+    if (QFileInfo::exists(Settings::libraryFile()) || !m_settings.lastProject().isEmpty())
+        return;
+    QMessageBox box(QMessageBox::Question, windowTitle(),
+                    tr("Which parts of the program do you want to see?\n\nYou can change this at any time in "
+                       "Settings, with the Features button."),
+                    QMessageBox::NoButton, this);
+    QPushButton *all = box.addButton(tr("Show everything"), QMessageBox::AcceptRole);
+    QPushButton *choose = box.addButton(tr("I choose the features"), QMessageBox::ActionRole);
+    box.setDefaultButton(all);
+    box.exec();
+    if (box.clickedButton() != choose)
+        return;
+    QMap<QString, bool> current;
+    for (const QString &id : feature::all())
+        current.insert(id, featureOn(id));
+    FeaturesDialog dialog(current, featureNotes(), this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const QMap<QString, bool> chosen = dialog.values();
+    for (auto it = chosen.cbegin(); it != chosen.cend(); ++it)
+        m_settings.setFeatureEnabled(it.key(), it.value());
+    applyFeatures();
+}
+
 void MainWindow::applySettings()
 {
     m_timeFormat = m_settings.timeFormat();
@@ -2466,7 +2568,7 @@ void MainWindow::applySettings()
         button->setAppearance(appearance);
     for (JingleButton *button : m_hotButtons)
         button->setAppearance(appearance);
-    applyHotRows();
+    applyFeatures();
     const bool onTop = m_settings.alwaysOnTop();
     if (onTop != bool(windowFlags() & Qt::WindowStaysOnTopHint)) {
         const bool visible = isVisible();
@@ -2486,6 +2588,7 @@ void MainWindow::applySidePanelPosition()
 void MainWindow::openSettings()
 {
     SettingsDialog dialog(m_settings, this);
+    dialog.setFeatureNotes(featureNotes());
     const QString previousDevice = m_settings.outputDevice();
     const QString previousAux = m_settings.auxDevice();
     if (dialog.exec() != QDialog::Accepted)
@@ -2519,6 +2622,8 @@ void MainWindow::setupMidi()
 {
 #ifdef OJP_HAVE_MIDI
     m_midi = new MidiInput(this);
+    if (!featureOn(feature::kMidi))
+        return; // the port is opened when the part is shown again, see applyFeatures()
     m_midiMap.fromJson(m_settings.midiBindings());
     m_midiProgramChange = m_settings.midiProgramChange();
     connect(m_midi, &MidiInput::messageReceived, this, &MainWindow::onMidiMessage);
@@ -2558,7 +2663,7 @@ void MainWindow::openMidiSettings()
 
 void MainWindow::onMidiMessage(const MidiMessage &message)
 {
-    if (m_midiDialogOpen)
+    if (m_midiDialogOpen || !featureOn(feature::kMidi))
         return;
     if (message.kind == MidiMessage::Kind::Program) {
         if (m_midiProgramChange && message.number < m_library.palettes.size())
@@ -2598,7 +2703,8 @@ void MainWindow::onMidiMessage(const MidiMessage &message)
     } else if (action == QLatin1String("assign")) {
         m_assign->toggle();
     } else if (action == QLatin1String("time-announce")) {
-        m_announceArm->toggle();
+        if (featureOn(feature::kTime))
+            m_announceArm->toggle();
     } else if (action == QLatin1String("cue-go")) {
         cueGo();
     } else if (action == QLatin1String("cue-undo")) {
@@ -2700,7 +2806,7 @@ void MainWindow::onTick()
     view.remaining = info.remaining;
     view.duration = info.duration;
     view.playing = info.playing;
-    if (const auto &cues = m_library.cues; !cues.isEmpty()) {
+    if (const auto &cues = m_library.cues; featureOn(feature::kCues) && !cues.isEmpty()) {
         const int cursor = m_player.cueCursor();
         view.nextCue = cursor >= 0 && cursor < cues.size() ? tr("GO: %1").arg(cues.at(cursor).label()) : tr("End of the cue list");
     }

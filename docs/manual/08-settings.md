@@ -19,6 +19,20 @@ Click **Settings** at the bottom right.
 - **Normalisation target**: the loudness, in LUFS, that normalised buttons are brought to
   (−23 by default).
 
+## Features
+
+The **Features…** button at the bottom of the settings window lists the parts of the program
+that can be hidden: the cue list, linked sounds, the stream, the time announce, the hot
+jingles, the volume and effects window of a button, and MIDI. Untick what you do not use.
+
+- A hidden part disappears from the window, and its keys and MIDI actions stop working, so
+  that a key never starts something you cannot see.
+- Nothing is deleted. A project that holds cues, groups or hot jingles keeps them, and the
+  window says so under the unticked part. Tick it again and everything is back.
+- **Show everything** ticks all the boxes.
+
+On the very first start, the program asks whether to show everything or to let you choose.
+
 ## Display
 
 - **End warning**: how many seconds before the end the display and the button turn red;

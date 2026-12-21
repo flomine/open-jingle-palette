@@ -202,27 +202,25 @@ This is how theatre sound is usually operated.
 
 ---
 
-## 1.7 — Profiles: only what you need
+## 1.7 — Features: only what you need
 
 Radio studios and theatres use different parts of the program. A radio host has no
 use for the cue list, a stage manager none for the time announcement. Each person
 should see only the features they work with.
 
-- [ ] **Features** page in the settings: one switch per module (cue list, linked
-      sounds, stream, time, hot jingles, effects…); a hidden module disappears
-      from the window and nothing is lost, the data stays in the file
-- [ ] **Presets** in one click: *Radio*, *Theatre*, *Everything*; they only tick the
-      switches, which can then be adjusted
-- [ ] A question on the first start ("What will you use it for?") that picks the
-      preset, with *Everything* by default
-- [ ] A hidden module also disables its keyboard shortcuts and MIDI actions, so that
+- [x] **Features** window in the settings: one switch per part (cue list, linked
+      sounds, stream, time announce, hot jingles, volume and effects, MIDI); a hidden
+      part disappears from the window and nothing is lost, the data stays in the file
+- [x] A first-start question: show everything, or choose the features
+- [x] A hidden part also disables its keyboard shortcuts and MIDI actions, so that
       a key never fires something that cannot be seen
-- [ ] A hidden module that still holds data (for example a cue list) is flagged, so
-      that it is not forgotten
-- [ ] The manual and the web site show which features belong to which profile
+- [x] A hidden part that still holds data (cues, groups, hot jingles) says so in the
+      window
 - [x] A livelier **display**: seven-segment countdown and clock, progress bar, elapsed and
-      total time, number of sounds on air, the cue GO would start next, and animated spectrum
-      bars
+      total time, number of sounds on air, the cue GO would start next, and animated
+      spectrum bars
+- [ ] Ready-made profiles (radio, theatre…), once people who work in them have said what
+      they hide; for now everyone ticks what they use
 
 ---
 

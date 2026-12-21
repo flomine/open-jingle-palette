@@ -22,6 +22,23 @@ Cliquez sur **Réglages** en bas à droite.
 - **Cible de normalisation** : le niveau sonore, en LUFS, auquel sont amenés les boutons
   normalisés (−23 par défaut).
 
+## Fonctions
+
+Le bouton **Fonctions…** en bas de la fenêtre des réglages liste les parties du programme
+que l'on peut masquer : la conduite, les sons liés, le flux, l'annonce de l'heure, les
+jingles permanents, la fenêtre de volume et d'effets d'un bouton, et le MIDI. Décochez ce
+dont vous ne vous servez pas.
+
+- Une partie masquée disparaît de la fenêtre, et ses touches et ses actions MIDI cessent de
+  fonctionner : une touche ne déclenche jamais quelque chose que vous ne voyez pas.
+- Rien n'est supprimé. Un projet qui contient des repères, des groupes ou des jingles
+  permanents les conserve, et la fenêtre le rappelle sous la partie décochée. Cochez-la à
+  nouveau et tout revient.
+- **Tout afficher** coche toutes les cases.
+
+Au tout premier démarrage, le programme demande s'il faut tout afficher ou vous laisser
+choisir.
+
 ## Affichage
 
 - **Alerte de fin** : combien de secondes avant la fin l'afficheur et le bouton passent

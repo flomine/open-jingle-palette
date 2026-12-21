@@ -84,6 +84,11 @@ Set for each button and heard live while adjusting them:
   file, which also relinks the other sounds of the same moved folder
 - The current palettes can be saved as a first project at any time
 
+## Features
+
+- Every part of the program can be hidden in the settings (cue list, linked sounds, stream, time announce, hot jingles, volume and effects window, MIDI), with its keys and MIDI actions; nothing is deleted and what a hidden part holds is kept
+- On the first start, a question: show everything, or choose the features
+
 ## Display
 
 - Large seven-segment countdown of the jingle on air, with a configurable end-of-jingle warning, a progress bar, elapsed and total time, and the number of sounds on air
