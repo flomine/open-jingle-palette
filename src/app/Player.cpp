@@ -261,7 +261,12 @@ Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
         log::warning(QStringLiteral("Sound file not found: %1").arg(jingle.path));
     } else {
         entry.voice = std::make_shared<Voice>(jingle.path.toUtf8().toStdString(), Engine::kSampleRate);
-        m_engine.addVoice(entry.voice);
+        if (!m_engine.addVoice(entry.voice)) {
+            // Every place is taken: such a button would look ready and stay silent.
+            log::warning(QStringLiteral("Too many sounds are loaded (%1): %2 cannot be played").arg(Engine::kMaxVoices).arg(jingle.path));
+            entry.voice.reset();
+            entry.error = tr("Too many sounds are loaded at the same time.");
+        }
     }
     applyJingle(entry, jingle);
     return &m_entries.insert(key, entry).value();
@@ -364,6 +369,11 @@ Player::SlotInfo Player::slotInfo(int slot) const
     const Entry *entry = entryFor(keyFor(slot));
     if (!entry || entry->missing) {
         info.state = SlotState::Missing;
+        return info;
+    }
+    if (!entry->voice) {
+        info.state = SlotState::Error;
+        info.error = entry->error;
         return info;
     }
     const Voice &voice = *entry->voice;

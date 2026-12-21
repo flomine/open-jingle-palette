@@ -8,6 +8,10 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <condition_variable>
+#include <functional>
+#include <mutex>
+#include <thread>
 #include <type_traits>
 
 namespace ojp {
@@ -21,6 +25,45 @@ constexpr double kStreamBufferSeconds = 3.0;
 constexpr double kFilePrimeSeconds = 0.25;
 constexpr double kStreamPrimeSeconds = 1.0;
 constexpr double kGainRampSeconds = 0.005;
+
+// Opening a file and reading its first fraction of a second is the heavy part of a voice's
+// life. A palette of 120 sounds starts 120 threads at once, which starve the main thread of
+// the window (about 300 ms to switch palette on four cores): only a few of them load at a time.
+class LoadGate {
+public:
+    static LoadGate &instance()
+    {
+        static LoadGate gate;
+        return gate;
+    }
+    // Waits for a free place; false if `quit` was set while waiting.
+    bool enter(const std::atomic<bool> &quit)
+    {
+        std::unique_lock<std::mutex> lock(m_mutex);
+        while (m_busy >= m_limit) {
+            if (quit.load())
+                return false;
+            m_cv.wait_for(lock, std::chrono::milliseconds(20));
+        }
+        ++m_busy;
+        return true;
+    }
+    void leave()
+    {
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            --m_busy;
+        }
+        m_cv.notify_one();
+    }
+
+private:
+    LoadGate() : m_limit(std::max(2, static_cast<int>(std::thread::hardware_concurrency()) / 2)) {}
+    std::mutex m_mutex;
+    std::condition_variable m_cv;
+    int m_busy = 0;
+    const int m_limit;
+};
 
 void storeMax(std::atomic<float> &target, float value)
 {
@@ -452,6 +495,21 @@ private:
 void Voice::decodeLoop()
 {
     std::string error;
+    // The place in the loading queue is kept until the sound is ready to be played.
+    // (A stream may take ten seconds to answer: it must not hold up the files.)
+    bool loading = !m_isStream && LoadGate::instance().enter(m_quit);
+    if (!m_isStream && !loading)
+        return;
+    auto doneLoading = [&loading] {
+        if (loading) {
+            LoadGate::instance().leave();
+            loading = false;
+        }
+    };
+    struct Leave {
+        std::function<void()> f;
+        ~Leave() { f(); }
+    } leaveAtExit{doneLoading};
     if (!m_decoder->open(m_source, m_sampleRate, &error)) {
         {
             std::lock_guard<std::mutex> lock(m_errorMutex);
@@ -735,6 +793,7 @@ void Voice::decodeLoop()
 
         if (!primed && (m_eof.load() || m_ring.readAvailable() >= primeSamples)) {
             primed = true;
+            doneLoading();
             m_primedEpoch.store(epoch);
             startIfPrimed();
         }

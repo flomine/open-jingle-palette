@@ -7,6 +7,7 @@
 
 #include "TestUtils.h"
 #include "audio/Engine.h"
+#include "app/Player.h"
 #include "audio/Voice.h"
 #include "model/Palette.h"
 #include "ui/MainWindow.h"
@@ -82,17 +83,31 @@ class TestPerf : public QObject {
     }
 
 private slots:
-    void zzMemory()
+    // First of the tests, so that the memory it measures is not memory that others freed.
+    void aReadyVoiceDoesNotHoldMuchMemory()
     {
-        auto rss = [] { QFile f(QStringLiteral("/proc/self/statm")); f.open(QIODevice::ReadOnly); return f.readAll().split(' ')[1].toLong() * 4; };
+#ifdef Q_OS_LINUX
+        // A project keeps a voice for every filled button, a hundred or more: the echo and the
+        // reverb must only take their memory when an effect uses them.
+        auto residentKb = [] {
+            QFile f(QStringLiteral("/proc/self/statm"));
+            return f.open(QIODevice::ReadOnly) ? f.readAll().split(' ')[1].toLong() * 4 : 0L;
+        };
         Engine engine;
-        const long base = rss();
+        const long before = residentKb();
         std::vector<std::shared_ptr<Voice>> voices;
-        for (int i = 0; i < 100; ++i) { auto v = std::make_shared<Voice>(soundPath().toStdString(), kRate); engine.addVoice(v); voices.push_back(v); }
-        fprintf(stderr, "PROF constructed: %ld KB per voice\n", (rss() - base) / 100);
-        for (auto &v : voices) prime(engine, v);
-        QTest::qWait(500);
-        fprintf(stderr, "PROF primed: %ld KB per voice\n", (rss() - base) / 100);
+        for (int i = 0; i < 100; ++i) {
+            voices.push_back(std::make_shared<Voice>(soundPath().toStdString(), kRate));
+            engine.addVoice(voices.back());
+        }
+        for (const auto &voice : voices)
+            prime(engine, voice);
+        const long perVoice = (residentKb() - before) / 100;
+        qInfo("a ready voice holds %ld KB", perVoice);
+        QVERIFY2(perVoice < 1100, "a ready voice holds more than 1.1 MB");
+#else
+        QSKIP("Memory is only measured on Linux");
+#endif
     }
 
     void aPressReachesTheOutputInTheNextBlock()
@@ -169,30 +184,70 @@ private slots:
         }
     }
 
-    void aReadyVoiceDoesNotHoldMuchMemory()
+    void aBigLibrarySavesAndLoadsQuickly()
     {
-#ifdef Q_OS_LINUX
-        // A project keeps a voice for every filled button, a hundred or more: the echo and the
-        // reverb must only take their memory when an effect uses them.
-        auto residentKb = [] {
-            QFile f(QStringLiteral("/proc/self/statm"));
-            return f.open(QIODevice::ReadOnly) ? f.readAll().split(' ')[1].toLong() * 4 : 0L;
-        };
-        Engine engine;
-        const long before = residentKb();
-        std::vector<std::shared_ptr<Voice>> voices;
-        for (int i = 0; i < 100; ++i) {
-            voices.push_back(std::make_shared<Voice>(soundPath().toStdString(), kRate));
-            engine.addVoice(voices.back());
+        // The library is written on the main thread after every change (400 ms later).
+        Library library;
+        for (int p = 0; p < 30; ++p) {
+            Palette palette = Palette::create(QStringLiteral("Palette %1").arg(p + 1));
+            palette.setGrid(12, 10);
+            for (int slot = 0; slot < palette.size(); ++slot) {
+                palette.jingles[slot].path = QStringLiteral("/home/someone/sounds/effects/ambiences/file %1.wav").arg(slot);
+                palette.jingles[slot].label = QStringLiteral("Sound %1").arg(slot + 1);
+                palette.jingles[slot].effects.reverbMix = 20.0;
+            }
+            library.palettes.append(palette);
         }
-        for (const auto &voice : voices)
-            prime(engine, voice);
-        const long perVoice = (residentKb() - before) / 100;
-        qInfo("a ready voice holds %ld KB", perVoice);
-        QVERIFY2(perVoice < 1100, "a ready voice holds more than 1.1 MB");
-#else
-        QSKIP("Memory is only measured on Linux");
-#endif
+        const QString file = g_home->filePath(QStringLiteral("big-library.json"));
+        const auto beforeSave = Clock::now();
+        QVERIFY(library.save(file));
+        const double saveMs = microseconds(beforeSave, Clock::now()) / 1000.0;
+        Library back;
+        const auto beforeLoad = Clock::now();
+        QVERIFY(back.load(file));
+        const double loadMs = microseconds(beforeLoad, Clock::now()) / 1000.0;
+        qInfo("3600 buttons: save %.1f ms, load %.1f ms", saveMs, loadMs);
+        QCOMPARE(back.palettes.size(), 30);
+        QVERIFY2(saveMs < 250.0, "saving the library takes more than 250 ms");
+        QVERIFY2(loadMs < 250.0, "loading the library takes more than 250 ms");
+    }
+
+    void switchingToABigPaletteDoesNotFreezeTheWindow()
+    {
+        Library library;
+        for (int p = 0; p < 2; ++p) {
+            Palette palette = Palette::create(QStringLiteral("Palette %1").arg(p + 1));
+            palette.setGrid(12, 10);
+            for (int slot = 0; slot < palette.size(); ++slot)
+                palette.jingles[slot].path = soundPath();
+            library.palettes.append(palette);
+        }
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        std::vector<double> times;
+        for (int round = 0; round < 6; ++round) {
+            const auto before = Clock::now();
+            player.setPalette(library.palettes[round % 2]);
+            times.push_back(microseconds(before, Clock::now()) / 1000.0);
+            QTest::qWait(300); // the old sounds are released, the new ones load
+        }
+        // They are all ready to play a moment later, even if they load a few at a time.
+        const auto loadStart = Clock::now();
+        auto allReady = [&] {
+            for (int slot = 0; slot < 120; ++slot) {
+                if (player.slotInfo(slot).state != Player::SlotState::Ready)
+                    return false;
+            }
+            return true;
+        };
+        while (!allReady() && microseconds(loadStart, Clock::now()) < 5e6)
+            QTest::qWait(20);
+        QVERIFY2(allReady(), "the 120 sounds are not all ready after 5 s");
+        qInfo("all 120 sounds ready %.0f ms after the last switch", microseconds(loadStart, Clock::now()) / 1000.0);
+        std::sort(times.begin(), times.end());
+        qInfo("switching to a palette of 120 sounds: median %.1f ms, worst %.1f ms", times[times.size() / 2], times.back());
+        QVERIFY2(times.back() < 150.0, "switching palettes blocks the window for more than 150 ms");
     }
 
     void renderingTheVoicesLeavesPlentyOfTime()
@@ -251,7 +306,7 @@ private slots:
         const Group group = library.addGroup(QStringLiteral("Hot"));
         for (int p = 0; p < 30; ++p) {
             Palette palette = Palette::create(QStringLiteral("Palette %1").arg(p + 1));
-            palette.setGrid(10, 12);
+            palette.setGrid(12, 10);
             for (int slot = 0; slot < palette.size(); ++slot) {
                 palette.jingles[slot].path = soundPath();
                 palette.jingles[slot].label = QStringLiteral("Sound %1").arg(slot + 1);

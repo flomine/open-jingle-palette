@@ -824,6 +824,21 @@ private slots:
         QVERIFY2(crossings > 420, qPrintable(QString::number(crossings)));
     }
 
+    void theEngineSaysWhenItHasNoPlaceLeft()
+    {
+        Engine engine;
+        std::vector<std::shared_ptr<Voice>> voices;
+        for (int i = 0; i < Engine::kMaxVoices; ++i) {
+            voices.push_back(std::make_shared<Voice>("/nonexistent/sound.wav", kRate));
+            QVERIFY(engine.addVoice(voices.back()));
+        }
+        auto extra = std::make_shared<Voice>("/nonexistent/sound.wav", kRate);
+        QVERIFY(!engine.addVoice(extra));
+        QVERIFY(engine.addVoice(voices.front())); // already there
+        engine.removeVoice(voices.back());
+        QVERIFY(engine.addVoice(extra)); // a place was freed
+    }
+
     void effectsAreAppliedLive()
     {
         Driver d;

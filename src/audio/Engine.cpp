@@ -244,17 +244,20 @@ void Engine::stop()
     m_retired.clear();
 }
 
-void Engine::addVoice(const std::shared_ptr<Voice> &voice)
+bool Engine::addVoice(const std::shared_ptr<Voice> &voice)
 {
-    if (!voice || std::find(m_voices.begin(), m_voices.end(), voice) != m_voices.end())
-        return;
+    if (!voice)
+        return false;
+    if (std::find(m_voices.begin(), m_voices.end(), voice) != m_voices.end())
+        return true;
     for (auto &slot : m_slots) {
         if (slot.load() == nullptr) {
             m_voices.push_back(voice);
             slot.store(voice.get());
-            return;
+            return true;
         }
     }
+    return false;
 }
 
 void Engine::removeVoice(const std::shared_ptr<Voice> &voice)

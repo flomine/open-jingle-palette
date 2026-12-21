@@ -178,6 +178,7 @@ private:
         QString source;
         QString title;
         bool missing = false;
+        QString error; // why there is no voice, if it is not the missing file
         bool noStop = false;
         double speed = 1.0;
         double baseDb = 0.0;  // the volume of the button, normalisation included

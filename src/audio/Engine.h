@@ -40,7 +40,8 @@ public:
     std::string deviceName() const { return m_deviceName; }
 
     // Voices must be registered to be heard. Registration is cheap.
-    void addVoice(const std::shared_ptr<Voice> &voice);
+    // False if all the places are taken (kMaxVoices): the voice would never be heard.
+    bool addVoice(const std::shared_ptr<Voice> &voice);
     void removeVoice(const std::shared_ptr<Voice> &voice);
     // Frees removed voices once the audio thread can no longer use them.
     void collectGarbage();
