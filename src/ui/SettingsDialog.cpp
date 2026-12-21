@@ -23,6 +23,7 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QTabWidget>
 #include <QVBoxLayout>
 
 namespace ojp {
@@ -33,6 +34,16 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
 {
     setWindowTitle(tr("Settings"));
     auto *layout = new QVBoxLayout(this);
+    // One tab per group, so that the window stays low on a small screen.
+    auto *tabs = new QTabWidget(this);
+    layout->addWidget(tabs);
+    auto addPage = [tabs](QWidget *content, const QString &title) {
+        auto *page = new QWidget(tabs);
+        auto *column = new QVBoxLayout(page);
+        column->addWidget(content);
+        column->addStretch(1);
+        tabs->addTab(page, title);
+    };
 
     // Audio
     auto *audio = new QGroupBox(tr("Audio"), this);
@@ -88,7 +99,7 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_normalizeTarget->setToolTip(tr("Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 "
                                      "broadcast standard."));
     audioForm->addRow(tr("Normalisation target:"), m_normalizeTarget);
-    layout->addWidget(audio);
+    addPage(audio, tr("Audio"));
 
     // Cue list
     auto *cues = new QGroupBox(tr("Cue list"), this);
@@ -107,7 +118,7 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_fadeAll->setValue(settings.fadeAllSeconds());
     m_fadeAll->setToolTip(tr("How long “Fade all” takes to bring everything down."));
     cueForm->addRow(tr("Fade all duration:"), m_fadeAll);
-    layout->addWidget(cues);
+    addPage(cues, tr("Cue list"));
 
     // Display
     auto *display = new QGroupBox(tr("Display"), this);
@@ -184,7 +195,7 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_checkUpdates->setChecked(settings.checkUpdatesAtStartup());
     m_checkUpdates->setToolTip(tr("Asks GitHub for the latest release. Nothing else is sent."));
     displayForm->addRow(QString(), m_checkUpdates);
-    layout->addWidget(display);
+    addPage(display, tr("Display"));
 
     // Buttons
     const JingleButton::Appearance appearance = settings.buttonAppearance();
@@ -239,7 +250,7 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_hotRows->setCurrentIndex(std::max(0, m_hotRows->findData(settings.hotRows())));
     m_hotRows->setToolTip(tr("Hot jingles stay available whatever the palette shown."));
     buttonForm->addRow(tr("Hot jingles:"), m_hotRows);
-    layout->addWidget(buttonGroup);
+    addPage(buttonGroup, tr("Jingle buttons"));
 
     for (const QString &id : feature::all())
         m_features.insert(id, settings.featureEnabled(id));
