@@ -157,6 +157,39 @@ void writeDemoLibrary()
     library.hot.jingles[0].color = QStringLiteral("#c62828");
     library.hot.jingles[1] = jingle("Laughter", "Rires", 6, 620);
     library.hot.jingles[2] = jingle("Blackout", "Noir", 4, 80);
+
+    // A few cues for the manual.
+    const QString id = library.palettes[0].id;
+    auto step = [&](int slot, GroupAction action = GroupAction::Play, double delay = 0.0, double fade = 0.0) {
+        CueStep s;
+        s.uid = library.ensureUid(id, slot);
+        s.action = action;
+        s.delay = delay;
+        s.fade = fade;
+        return s;
+    };
+    auto cue = [&](const QString &number, const QString &title, const QString &script, const QString &note,
+                   const QVector<CueStep> &steps) {
+        Cue c;
+        c.number = number;
+        c.title = title;
+        c.script = script;
+        c.note = note;
+        c.steps = steps;
+        return c;
+    };
+    Cue q1 = cue(QStringLiteral("Q1"), t("Opening music", "Musique d'ouverture"), QStringLiteral("p. 1"), QString(),
+                 {step(7)});
+    Cue q2 = cue(QStringLiteral("Q2"), t("Rain starts", "La pluie commence"), QStringLiteral("p. 6"),
+                 t("Thunder after 3 s", "Orage après 3 s"), {step(2), step(1, GroupAction::Play, 3.0)});
+    Cue q3 = cue(QStringLiteral("Q3"), t("The postman enters", "Le facteur entre"), t("page 14, line 3", "page 14, ligne 3"),
+                 t("Wait for the knock", "Attendre qu'on frappe"), {step(0)});
+    Cue q4 = cue(QStringLiteral("Q4"), t("Phone rings", "Le téléphone sonne"), QStringLiteral("p. 15"), QString(), {step(3)});
+    q4.follow = CueFollow::AfterEnd;
+    q4.followDelay = 2.0;
+    Cue q5 = cue(QStringLiteral("Q5"), t("Interval", "Entracte"), QString(), t("Rain fades out", "La pluie s'éteint"),
+                 {step(2, GroupAction::FadeOut, 0.0, 3.0), step(11)});
+    library.cues = {q1, q2, q3, q4, q5};
     library.save(Settings::libraryFile());
 }
 
@@ -544,6 +577,14 @@ int main(int argc, char *argv[])
         combo->setCurrentText(QStringLiteral("http://radio.example.org:8000/live"));
     wait(200);
     save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-stream"));
+    for (int i = 0; i < tabs->count(); ++i) {
+        if (tabs->tabText(i) == t("Cues", "Conduite")) {
+            tabs->setCurrentIndex(i);
+            window.player().setCueCursor(2);
+            wait(300);
+            save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-cues"));
+        }
+    }
     tabs->setCurrentIndex(0);
 
     // --- Dialogs -----------------------------------------------------------------------

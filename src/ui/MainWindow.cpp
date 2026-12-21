@@ -1777,10 +1777,19 @@ QWidget *MainWindow::buildCuesTab()
     add(tr("Up"), tr("Move the selected cue up"), 1, 0, [this] { moveCue(-1); });
     add(tr("Down"), tr("Move the selected cue down"), 1, 1, [this] { moveCue(1); });
     add(tr("PDF…"), tr("Export the cue list as a PDF for the stage manager"), 1, 2, [this] { exportCues(); });
-    add(tr("Import CSV…"), tr("Add the cues of a spreadsheet (CSV): number, title, script, note"), 2, 0,
-        [this] { importCuesCsv(); });
-    add(tr("Export CSV…"), tr("Save the cue list as a spreadsheet (CSV) file"), 2, 1, [this] { exportCuesCsv(); });
     layout->addLayout(edit);
+    auto *csv = new QHBoxLayout;
+    auto *importCsv = new QPushButton(tr("Import CSV…"), page);
+    importCsv->setToolTip(tr("Add the cues of a spreadsheet (CSV): number, title, script, note"));
+    auto *exportCsv = new QPushButton(tr("Export CSV…"), page);
+    exportCsv->setToolTip(tr("Save the cue list as a spreadsheet (CSV) file"));
+    for (QPushButton *b : {importCsv, exportCsv}) {
+        b->setFocusPolicy(Qt::NoFocus);
+        csv->addWidget(b);
+    }
+    connect(importCsv, &QPushButton::clicked, this, [this] { importCuesCsv(); });
+    connect(exportCsv, &QPushButton::clicked, this, [this] { exportCuesCsv(); });
+    layout->addLayout(csv);
     refreshCues();
     return page;
 }
