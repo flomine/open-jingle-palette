@@ -153,7 +153,7 @@ qt_add_resources(ojp_ui "resources"
 )
 file(GLOB_RECURSE OJP_TRANSLATABLE_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.h)
 qt_add_translations(ojp_ui
-    TS_FILES translations/openjp_fr.ts translations/openjp_it.ts translations/openjp_es.ts translations/openjp_de.ts translations/openjp_el.ts translations/openjp_hu.ts
+    TS_FILES translations/openjp_fr.ts translations/openjp_it.ts translations/openjp_es.ts translations/openjp_de.ts translations/openjp_el.ts translations/openjp_hu.ts translations/openjp_pt_BR.ts
     SOURCES ${OJP_TRANSLATABLE_SOURCES}
     RESOURCE_PREFIX "/i18n"
     LUPDATE_OPTIONS -no-obsolete)

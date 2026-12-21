@@ -46,7 +46,7 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 - **Top horaire**, flux réseau, compte à rebours à sept segments avec alerte de fin, barres de spectre, VU-mètre
 - **Seulement ce dont vous avez besoin** : les parties du programme que vous n'utilisez pas se masquent dans les réglages
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
-- Importe les palettes de Jingle Palette telles quelles ; interface en français, anglais, italien, espagnol, allemand, grec et hongrois
+- Importe les palettes de Jingle Palette telles quelles ; interface en français, anglais, italien, espagnol, allemand, grec, hongrois et portugais du Brésil
 
 Un thème clair est aussi disponible :
 

@@ -45,7 +45,7 @@ Las paletas creadas con Jingle Palette se pueden importar tal cual.
 - **Señal horaria**, streams de red, cuenta atrás de siete segmentos con aviso final, barras de espectro, medidor de picos
 - **Solo lo que necesita**: las partes del programa que no usa se pueden ocultar en los ajustes
 - **Control MIDI**, atajos de teclado, salida auxiliar para un codificador de streaming
-- Importa las paletas de Jingle Palette tal cual; interfaz en inglés, francés, italiano, español, alemán, griego y húngaro
+- Importa las paletas de Jingle Palette tal cual; interfaz en inglés, francés, italiano, español, alemán, griego, húngaro y portugués de Brasil
 
 También hay un esquema de colores claro:
 

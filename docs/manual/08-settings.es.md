@@ -56,7 +56,7 @@ Estas opciones aparecen atenuadas cuando la lista de cues está desactivada en *
   (activado por defecto). Se omiten cuando la ventana es demasiado estrecha.
 - **Mantener la ventana por encima de las demás**: útil cuando otro programa funciona en la misma
   pantalla.
-- **Idioma**: inglés, francés, italiano, español, alemán, griego, húngaro o el idioma del sistema. Cambia en el siguiente
+- **Idioma**: inglés, francés, italiano, español, alemán, griego, húngaro, portugués de Brasil o el idioma del sistema. Cambia en el siguiente
   arranque.
 - **Esquema de colores**: oscuro (el predeterminado, agradable a la vista en un estudio en penumbra) o claro
   (para una sala luminosa). Cambia al instante, sin reiniciar. El reloj y el medidor de nivel

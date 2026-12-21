@@ -93,8 +93,8 @@ probado poco en Mac reales, así que buscamos probadores.
 ## Traducir
 
 La interfaz existe en inglés (los textos originales), francés, italiano, español, alemán,
-griego y húngaro. Las traducciones están en `translations/`, un archivo `.ts` por idioma
-(`openjp_fr.ts`, `openjp_it.ts`, `openjp_es.ts`, `openjp_de.ts`, `openjp_el.ts`, `openjp_hu.ts`). Cada
+griego, húngaro y portugués de Brasil. Las traducciones están en `translations/`, un archivo `.ts` por idioma
+(`openjp_fr.ts`, `openjp_it.ts`, `openjp_es.ts`, `openjp_de.ts`, `openjp_el.ts`, `openjp_hu.ts`, `openjp_pt_BR.ts`). Cada
 texto nuevo de la interfaz debe traducirse en todos ellos. Para añadir un idioma, añada un archivo `.ts`
 a la llamada `qt_add_translations` de `CMakeLists.txt`, ejecute
 `cmake --build build --target openjp_lupdate` y traduzca el archivo con Qt Linguist. Después añada el idioma a la lista de

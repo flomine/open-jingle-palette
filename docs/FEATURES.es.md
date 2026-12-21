@@ -148,6 +148,6 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 - Exportación e importación de todas las paletas como copia de seguridad JSON
 - Paletas guardadas automáticamente y de forma atómica después de cada cambio
 - Comprobación de una versión nueva desde el cuadro Acerca de, o al arrancar si está activada
-- Interfaz en inglés, francés, italiano, español, alemán, griego y húngaro
+- Interfaz en inglés, francés, italiano, español, alemán, griego, húngaro y portugués de Brasil
 - Funciona en Linux y Windows; también se compila una versión **beta** para macOS (Apple silicon) y
   buscamos probadores

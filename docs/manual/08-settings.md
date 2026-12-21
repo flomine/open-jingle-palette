@@ -54,7 +54,7 @@ These options are greyed out when the cue list is switched off in **Features**.
   (on by default). They are left out when the window is too narrow.
 - **Keep the window above the others**: useful when another program runs on the same
   screen.
-- **Language**: English, French, Italian, Spanish, German, Greek, Hungarian or the language of the system. It changes at the next
+- **Language**: English, French, Italian, Spanish, German, Greek, Hungarian, Brazilian Portuguese or the language of the system. It changes at the next
   start.
 - **Colour scheme**: dark (the default, easy on the eyes in a dimmed studio) or light
   (for a bright room). It changes at once, with no restart. The clock and the level

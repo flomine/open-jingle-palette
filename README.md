@@ -43,7 +43,7 @@ Palettes made with Jingle Palette can be imported as they are.
 - **Time announce**, network streams, seven-segment countdown with end warning, spectrum bars, peak meter
 - **Only what you need**: the parts of the program you do not use can be hidden in the settings
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
-- Imports Jingle Palette palettes as they are; interface in English, French, Italian, Spanish, German, Greek and Hungarian
+- Imports Jingle Palette palettes as they are; interface in English, French, Italian, Spanish, German, Greek, Hungarian and Brazilian Portuguese
 
 A light colour scheme is available too:
 

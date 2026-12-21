@@ -300,9 +300,9 @@ int main(int argc, char *argv[])
     // that the translated texts fit (the demo sounds keep their English names).
     const QStringList languages{QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it"),
                                 QStringLiteral("es"), QStringLiteral("de"), QStringLiteral("el"),
-                                QStringLiteral("hu")};
+                                QStringLiteral("hu"), QStringLiteral("pt_BR")};
     if (argc != 3 || !languages.contains(QString::fromLatin1(argv[1]))) {
-        std::fprintf(stderr, "usage: openjp_screenshots <en|fr|it|es|de|el|hu> <output folder>\n");
+        std::fprintf(stderr, "usage: openjp_screenshots <en|fr|it|es|de|el|hu|pt_BR> <output folder>\n");
         return 2;
     }
     g_language = QString::fromLatin1(argv[1]);

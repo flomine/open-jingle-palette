@@ -156,6 +156,6 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - Palettes enregistrées automatiquement et de façon sûre après chaque modification
 - Recherche d'une nouvelle version depuis la fenêtre « À propos », ou au démarrage si
   l'option est activée
-- Interface en français, anglais, italien, espagnol, allemand, grec et hongrois
+- Interface en français, anglais, italien, espagnol, allemand, grec, hongrois et portugais du Brésil
 - Fonctionne sous Linux et Windows ; une version **bêta** pour macOS (Apple silicon) est aussi
   compilée, et des testeurs sont recherchés
