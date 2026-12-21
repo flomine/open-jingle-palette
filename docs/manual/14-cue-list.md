@@ -7,6 +7,8 @@ In the theatre, the sound follows the script. The **Cues** tab of the side panel
 after another with a single large **GO** button. The cue list is saved with the palettes,
 and with the project when there is one.
 
+![The Cues tab](images/en/tab-cues.png)
+
 ## Writing the list
 
 **Add** creates a cue after the selected one, with the next number. For each cue:

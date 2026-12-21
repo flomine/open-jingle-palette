@@ -9,6 +9,8 @@ Au théâtre, le son suit le texte. L'onglet **Conduite** du panneau latéral co
 après l'autre avec un seul grand bouton **GO**. La conduite est enregistrée avec les
 palettes, et avec le projet quand il y en a un.
 
+![L'onglet Conduite](images/fr/tab-cues.png)
+
 ## Écrire la conduite
 
 **Ajouter** crée un repère après celui qui est sélectionné, avec le numéro suivant. Pour

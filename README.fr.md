@@ -26,8 +26,9 @@ qu'au clavier, sur un écran tactile ou avec un contrôleur MIDI.
 - **Studios de radio** : jingles, fonds et virgules à l'antenne, top horaire, mixage
   automatique entre jingles, sortie vers un encodeur de diffusion
 - **Théâtre et spectacle vivant** : bruitages et ambiances envoyés depuis la régie, avec
-  démarrage instantané, fondus, boucles et effets par son ; la [conduite son, les sons
-  liés et le déclenchement par les comédiens](docs/ROADMAP.fr.md) sont en préparation
+  démarrage instantané, fondus, boucles et effets par son ; une conduite pilotée par un
+  bouton GO et les sons liés sont là, le [déclenchement par les comédiens](docs/ROADMAP.fr.md)
+  est en préparation
 - **Événements, sport, écoles, podcasts et quiz** : musiques d'entrée, applaudissements,
   buzzers, ponctuations…
 

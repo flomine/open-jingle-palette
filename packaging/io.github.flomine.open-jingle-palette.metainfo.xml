@@ -26,6 +26,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.6.0" date="2026-12-21">
+      <description>
+        <p>Cue list for theatre: numbered cues run with a large GO button, with auto-follow, undo GO, fade all, PDF and spreadsheet (CSV) export and import, and MIDI control. Raised, 3D-looking buttons.</p>
+      </description>
+    </release>
     <release version="1.5.0" date="2026-12-20">
       <description>
         <p>More effects: presets, high-pass and low-pass filters, echo, compressor and limiter, distortion and bit crusher, stereo width and mono, random variation, reverse playback and a seamless loop, in a window with tabs. A beta version for macOS.</p>

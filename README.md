@@ -24,8 +24,8 @@ a keyboard, a touch screen or a MIDI controller.
 - **Radio studios**: jingles, beds and liners on air, time announce, auto mix between
   jingles, streaming encoder output
 - **Theatre and live shows**: sound effects and ambiences cued from the wings, with
-  instant start, fades, loops and per-sound effects; [cue lists, linked sounds and
-  actor-triggered sounds](docs/ROADMAP.md) are on the way
+  instant start, fades, loops and per-sound effects; a cue list run with one GO
+  button and linked sounds are there, [actor-triggered sounds](docs/ROADMAP.md) are on the way
 - **Events, sports, schools, podcasts and quizzes**: walk-on music, applause, buzzers,
   stingers…
 
