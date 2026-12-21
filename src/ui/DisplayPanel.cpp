@@ -73,6 +73,47 @@ void drawSegment(QPainter &painter, const QPolygonF &shape, const QColor &color,
     painter.drawPolygon(shape);
 }
 
+// The bars of the spectrum, in blocks like a studio meter: green, then yellow, then red for the
+// strongest levels. The blocks that are off stay faintly visible, as on the digits.
+void drawSpectrum(QPainter &painter, const QRectF &area, const QVector<float> &bands, const QVector<float> &peaks)
+{
+    const int count = bands.size();
+    if (count == 0 || area.width() < count * 3.0)
+        return;
+    const double gap = std::clamp(area.width() / count * 0.18, 1.0, 3.0);
+    const double barWidth = (area.width() - gap * (count - 1)) / count;
+    const double block = 3.0;
+    const int rows = std::max(4, static_cast<int>(area.height() / (block + 1.0)));
+    const double rowHeight = area.height() / rows;
+    auto colorOf = [rows](int row) {
+        const double t = (row + 1.0) / rows;
+        return t < 0.6 ? QColor(0x4e, 0xe0, 0x78) : (t < 0.85 ? QColor(0xec, 0xcd, 0x3c) : QColor(0xe9, 0x4b, 0x3c));
+    };
+    painter.save();
+    painter.setPen(Qt::NoPen);
+    for (int b = 0; b < count; ++b) {
+        const double x = area.left() + b * (barWidth + gap);
+        const int lit = static_cast<int>(std::lround(std::clamp(bands[b], 0.0f, 1.0f) * rows));
+        for (int row = 0; row < rows; ++row) {
+            QColor color = colorOf(row);
+            if (row >= lit)
+                color.setAlpha(18);
+            painter.setBrush(color);
+            const double y = area.bottom() - (row + 1) * rowHeight;
+            painter.drawRect(QRectF(x, y + 0.5, barWidth, rowHeight - 1.0));
+        }
+        if (b < peaks.size() && peaks[b] > 0.0f) {
+            const int mark = std::clamp(static_cast<int>(std::lround(peaks[b] * rows)), 1, rows) - 1;
+            if (mark >= lit) {
+                painter.setBrush(QColor(235, 240, 235, 220));
+                const double y = area.bottom() - (mark + 1) * rowHeight;
+                painter.drawRect(QRectF(x, y + 0.5, barWidth, std::max(1.0, rowHeight * 0.4)));
+            }
+        }
+    }
+    painter.restore();
+}
+
 bool fitsSevenSegments(const QString &text)
 {
     for (const QChar c : text) {
@@ -190,11 +231,16 @@ void DisplayPanel::paintEvent(QPaintEvent *)
 
     const double h = box.height();
     const QRectF inner = box.adjusted(14, 8, -14, -8);
-    const double leftWidth = inner.width() * 0.34;
+    // The spectrum bars take the room between the text and the countdown, if the panel is wide enough.
+    const bool spectrum = !m_view.bands.isEmpty() && inner.width() >= 640;
+    const double leftWidth = inner.width() * (spectrum ? 0.25 : 0.34);
+    const double spectrumWidth = spectrum ? inner.width() * 0.2 : 0.0;
     const double rightWidth = inner.width() * 0.28;
     const QRectF left(inner.left(), inner.top(), leftWidth, inner.height());
+    const QRectF bars(left.right() + 10, inner.top() + 4, std::max(0.0, spectrumWidth - 10), inner.height() - 8);
     const QRectF right(inner.right() - rightWidth, inner.top(), rightWidth, inner.height());
-    const QRectF center(left.right() + 8, inner.top(), right.left() - left.right() - 16, inner.height());
+    const QRectF center(left.right() + spectrumWidth + 8, inner.top(), right.left() - left.right() - spectrumWidth - 16,
+                        inner.height());
 
     const QColor text = m_view.warning ? theme::kWarningText : theme::kDisplayText;
     const QColor dim = QColor(text.red(), text.green(), text.blue(), 120);
@@ -226,6 +272,9 @@ void DisplayPanel::paintEvent(QPaintEvent *)
                          QFontMetricsF(label).elidedText(line, Qt::ElideRight, left.width()));
         y -= labelLine;
     }
+
+    if (spectrum)
+        drawSpectrum(painter, bars, m_view.bands, m_view.peaks);
 
     // Center: countdown in seven segments, progress bar, elapsed time.
     const QColor countdownColor = m_view.warning ? QColor(Qt::white) : (m_view.active ? text : dim);

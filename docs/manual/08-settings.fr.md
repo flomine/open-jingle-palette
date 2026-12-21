@@ -28,6 +28,8 @@ Cliquez sur **Réglages** en bas à droite.
   au rouge ; 0 désactive l'alerte. **Couleur d'alerte** choisit sa couleur.
 - **Format de l'heure** et **Format de la date** : par exemple `HH:mm:ss` et
   `dddd d MMMM yyyy` ; l'**Aperçu** montre le résultat.
+- **Afficher le spectre du son dans l'afficheur** : les barres entre le texte et le compte à
+  rebours (activé par défaut). Elles disparaissent quand la fenêtre est trop étroite.
 - **Garder la fenêtre au premier plan** : utile quand un autre programme tourne sur le
   même écran.
 - **Langue** : français, anglais, italien, espagnol, allemand, grec, hongrois ou la langue du système. Le changement s'applique au

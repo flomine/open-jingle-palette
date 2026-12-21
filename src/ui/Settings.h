@@ -43,6 +43,8 @@ public:
     void setTimeFormat(const QString &format);
     QString dateFormat() const;
     void setDateFormat(const QString &format);
+    bool showSpectrum() const; // bars of the sound spectrum in the display
+    void setShowSpectrum(bool on);
     bool alwaysOnTop() const;
     void setAlwaysOnTop(bool on);
     JingleButton::Appearance buttonAppearance() const;

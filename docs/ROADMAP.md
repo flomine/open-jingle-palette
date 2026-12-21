@@ -221,7 +221,8 @@ should see only the features they work with.
       that it is not forgotten
 - [ ] The manual and the web site show which features belong to which profile
 - [x] A livelier **display**: seven-segment countdown and clock, progress bar, elapsed and
-      total time, number of sounds on air, and the cue GO would start next
+      total time, number of sounds on air, the cue GO would start next, and animated spectrum
+      bars
 
 ---
 

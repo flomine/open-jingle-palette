@@ -13,13 +13,16 @@
 #include "audio/Equalizer.h"
 #include "audio/Filters.h"
 #include "audio/Reverb.h"
+#include "audio/Spectrum.h"
 #include "audio/Voice.h"
 #include "model/Palette.h"
 
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <thread>
 #include <vector>
 
@@ -822,6 +825,58 @@ private slots:
             crossings += (samples[(i - 1) * 2] < 0.0f) != (samples[i * 2] < 0.0f);
         // 0.3 s of 880 Hz is about 528 zero crossings, of 440 Hz about 264.
         QVERIFY2(crossings > 420, qPrintable(QString::number(crossings)));
+    }
+
+    void theSpectrumPutsASineInItsBand()
+    {
+        Spectrum spectrum(24, kRate);
+        std::vector<float> samples(Spectrum::kSize);
+        std::vector<float> levels;
+        spectrum.analyse(samples.data(), levels); // silence
+        QCOMPARE(int(levels.size()), 24);
+        for (float level : levels)
+            QCOMPARE(level, 0.0f);
+        for (int i = 0; i < Spectrum::kSize; ++i)
+            samples[size_t(i)] = 0.5f * std::sin(2.0f * 3.14159265f * 1000.0f * float(i) / kRate);
+        spectrum.analyse(samples.data(), levels);
+        const int loudest = int(std::max_element(levels.begin(), levels.end()) - levels.begin());
+        // 1 kHz on a scale from 40 Hz to 16 kHz in 24 bands is about band 13.
+        QVERIFY2(loudest >= 11 && loudest <= 14, qPrintable(QString::number(loudest)));
+        QVERIFY(levels[size_t(loudest)] > 0.8f);
+        QVERIFY(levels[2] < 0.5f);  // far below
+        QVERIFY(levels[22] < 0.5f); // far above
+        // A louder sound moves the bars up.
+        for (float &x : samples)
+            x *= 0.1f;
+        std::vector<float> quiet;
+        spectrum.analyse(samples.data(), quiet);
+        QVERIFY(quiet[size_t(loudest)] < levels[size_t(loudest)]);
+    }
+
+    void theEngineKeepsTheLastFramesForTheSpectrum()
+    {
+        Driver d;
+        std::vector<float> recent(Spectrum::kSize, 1.0f);
+        d.engine.recentOutput(recent.data(), Spectrum::kSize);
+        for (float x : recent)
+            QCOMPARE(x, 0.0f); // nothing played yet
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        QVERIFY(d.run(0.3) > 0.2f);
+        d.engine.recentOutput(recent.data(), Spectrum::kSize);
+        float peak = 0.0f;
+        for (float x : recent)
+            peak = std::max(peak, std::fabs(x));
+        QVERIFY(peak > 0.2f);
+        // After the end only silence is left in the last frames.
+        QVERIFY(d.runUntil([&] { return !voice->isActive(); }, 3.0));
+        d.run(0.2);
+        d.engine.recentOutput(recent.data(), Spectrum::kSize);
+        for (float x : recent)
+            QCOMPARE(x, 0.0f);
     }
 
     void theEngineSaysWhenItHasNoPlaceLeft()

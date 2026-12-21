@@ -69,6 +69,8 @@ add_library(ojp_core STATIC
     src/audio/Filters.h
     src/audio/Reverb.cpp
     src/audio/Reverb.h
+    src/audio/Spectrum.cpp
+    src/audio/Spectrum.h
     src/audio/RingBuffer.h
     src/audio/Voice.cpp
     src/audio/Voice.h

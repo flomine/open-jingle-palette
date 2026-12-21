@@ -33,7 +33,10 @@ se termine, il affiche le précédent encore en lecture. Un son en boucle affich
 Sous le compte à rebours, une fine barre montre l'avancement du son, avec le temps écoulé
 et la durée totale (*0:03 / 0:07*) et, quand plusieurs sons sont à l'antenne, leur nombre.
 Si le projet a une conduite, la gauche de l'afficheur indique le repère que le prochain
-**GO** va lancer. Le compte à rebours et l'heure sont dessinés comme sur un afficheur à sept
+**GO** va lancer. Entre le texte et le compte à
+rebours, des barres montrent le spectre du son, des graves à gauche aux aigus à droite, en
+vert, jaune et rouge, avec un repère qui retombe lentement derrière chaque crête (on peut les
+désactiver dans les réglages). Le compte à rebours et l'heure sont dessinés comme sur un afficheur à sept
 segments ; un format d'heure avec des lettres (comme AM/PM) utilise la police ordinaire.
 
 Quelques secondes avant la fin (3 par défaut, voir le [chapitre 8](08-settings.fr.md)),

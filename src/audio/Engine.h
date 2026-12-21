@@ -21,6 +21,7 @@ class Engine {
 public:
     static constexpr int kSampleRate = 48000;
     static constexpr int kMaxVoices = 256;
+    static constexpr int kScopeFrames = 8192; // frames kept for the spectrum display (a power of two)
 
     Engine();
     ~Engine();
@@ -50,6 +51,9 @@ public:
     float masterGain() const { return m_masterGain.load(); }
     // Peak levels of the master output since the last call.
     void takePeak(float &left, float &right);
+    // The last `count` mono frames sent to the output (at most kScopeFrames), oldest first, for
+    // the spectrum display. Frames not played yet are zero.
+    void recentOutput(float *out, int count) const;
 
     // Mixes `frames` stereo frames. Called by the device; public for tests.
     void process(float *out, unsigned frames);
@@ -99,6 +103,10 @@ private:
     std::atomic<float> m_masterGain{1.0f};
     std::atomic<float> m_peakLeft{0.0f};
     std::atomic<float> m_peakRight{0.0f};
+    // The last frames of the output, mixed to mono, for the spectrum display. Written by the audio
+    // thread, read by the window: a torn read only moves a bar a little.
+    std::array<std::atomic<float>, kScopeFrames> m_scope{};
+    std::atomic<uint32_t> m_scopeWritten{0};
 };
 
 } // namespace ojp

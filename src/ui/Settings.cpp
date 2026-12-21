@@ -66,6 +66,8 @@ QString Settings::dateFormat() const
     return m_settings.value("display/dateFormat", QStringLiteral("dddd d MMMM yyyy")).toString();
 }
 void Settings::setDateFormat(const QString &format) { m_settings.setValue("display/dateFormat", format); }
+bool Settings::showSpectrum() const { return m_settings.value("display/spectrum", true).toBool(); }
+void Settings::setShowSpectrum(bool on) { m_settings.setValue("display/spectrum", on); }
 bool Settings::alwaysOnTop() const { return m_settings.value("window/alwaysOnTop", false).toBool(); }
 void Settings::setAlwaysOnTop(bool on) { m_settings.setValue("window/alwaysOnTop", on); }
 JingleButton::Appearance Settings::buttonAppearance() const

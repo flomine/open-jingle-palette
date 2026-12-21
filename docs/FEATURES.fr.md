@@ -96,6 +96,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 - Grand compte à rebours à sept segments du jingle à l'antenne, avec alerte de fin réglable, barre d'avancement, temps écoulé et durée totale, et nombre de sons à l'antenne
 - Le repère que GO lancerait ensuite, affiché sur l'afficheur
+- Barres de spectre animées (24 bandes, du vert au rouge, avec des repères de crête qui retombent), désactivables
 - Heure, date et numéro de semaine, aux formats réglables
 - VU-mètre stéréo
 - Thème sombre pensé pour les studios et les régies dans la pénombre, et thème clair pour les pièces lumineuses

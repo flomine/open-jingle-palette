@@ -25,6 +25,8 @@ Click **Settings** at the bottom right.
   0 turns the warning off. **Warning colour** chooses its colour.
 - **Time format** and **Date format**: for example `HH:mm:ss` and `dddd d MMMM yyyy`; the
   **Preview** shows the result.
+- **Show the sound spectrum in the display**: the bars between the text and the countdown
+  (on by default). They are left out when the window is too narrow.
 - **Keep the window above the others**: useful when another program runs on the same
   screen.
 - **Language**: English, French, Italian, Spanish, German, Greek, Hungarian or the language of the system. It changes at the next

@@ -288,6 +288,15 @@ void Engine::takePeak(float &left, float &right)
     right = m_peakRight.exchange(0.0f);
 }
 
+void Engine::recentOutput(float *out, int count) const
+{
+    count = std::clamp(count, 0, kScopeFrames);
+    const uint32_t end = m_scopeWritten.load(std::memory_order_acquire);
+    for (int i = 0; i < count; ++i)
+        out[i] = m_scope[(end - static_cast<uint32_t>(count) + static_cast<uint32_t>(i)) & (kScopeFrames - 1)].load(
+            std::memory_order_relaxed);
+}
+
 void Engine::process(float *out, unsigned frames)
 {
     std::fill(out, out + static_cast<size_t>(frames) * 2, 0.0f);
@@ -315,6 +324,7 @@ void Engine::process(float *out, unsigned frames)
     const float master = m_masterGain.load();
     float peakL = 0.0f;
     float peakR = 0.0f;
+    const uint32_t scopeAt = m_scopeWritten.load(std::memory_order_relaxed);
     for (unsigned i = 0; i < frames; ++i) {
         float &l = out[i * 2];
         float &r = out[i * 2 + 1];
@@ -322,7 +332,9 @@ void Engine::process(float *out, unsigned frames)
         r = std::clamp(r * master, -1.0f, 1.0f);
         peakL = std::max(peakL, std::fabs(l));
         peakR = std::max(peakR, std::fabs(r));
+        m_scope[(scopeAt + i) & (kScopeFrames - 1)].store((l + r) * 0.5f, std::memory_order_relaxed);
     }
+    m_scopeWritten.store(scopeAt + frames, std::memory_order_release);
     if (peakL > m_peakLeft.load(std::memory_order_relaxed))
         m_peakLeft.store(peakL, std::memory_order_relaxed);
     if (peakR > m_peakRight.load(std::memory_order_relaxed))

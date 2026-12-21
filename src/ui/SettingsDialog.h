@@ -46,6 +46,7 @@ private:
     QLineEdit *m_timeFormat = nullptr;
     QLineEdit *m_dateFormat = nullptr;
     QCheckBox *m_onTop = nullptr;
+    QCheckBox *m_spectrum = nullptr;
     QComboBox *m_language = nullptr;
     QComboBox *m_scheme = nullptr;
     QComboBox *m_sidePanel = nullptr;

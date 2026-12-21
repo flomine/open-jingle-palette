@@ -144,6 +144,10 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     displayForm->addRow(tr("Date format:"), m_dateFormat);
     displayForm->addRow(tr("Preview:"), preview);
 
+    m_spectrum = new QCheckBox(tr("Show the sound spectrum in the display"), display);
+    m_spectrum->setChecked(settings.showSpectrum());
+    displayForm->addRow(QString(), m_spectrum);
+
     m_onTop = new QCheckBox(tr("Keep the window above the others"), display);
     m_onTop->setChecked(settings.alwaysOnTop());
     displayForm->addRow(QString(), m_onTop);
@@ -262,6 +266,7 @@ void SettingsDialog::apply()
     m_settings.setWarningColor(m_color);
     m_settings.setTimeFormat(m_timeFormat->text());
     m_settings.setDateFormat(m_dateFormat->text());
+    m_settings.setShowSpectrum(m_spectrum->isChecked());
     m_settings.setAlwaysOnTop(m_onTop->isChecked());
     m_settings.setCheckUpdatesAtStartup(m_checkUpdates->isChecked());
     JingleButton::Appearance appearance;

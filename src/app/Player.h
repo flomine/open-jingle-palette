@@ -66,6 +66,8 @@ public:
     void setMasterVolume(int percent);
     int masterVolume() const { return m_masterVolume; }
     void takeMasterPeak(float &left, float &right);
+    // The last `count` frames of the output, mixed to mono (see Engine::recentOutput).
+    void recentOutput(float *out, int count) const { m_engine.recentOutput(out, count); }
 
     // --- Palette ---
     // Slots 0..size-1 are the buttons of the current palette; slots from

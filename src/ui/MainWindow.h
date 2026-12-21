@@ -7,6 +7,7 @@
 #include "app/Player.h"
 #include "model/MidiMap.h"
 #include "model/Palette.h"
+#include "audio/Spectrum.h"
 #include "model/Project.h"
 
 #include <QMainWindow>
@@ -209,6 +210,10 @@ private:
     // Widgets
     DisplayPanel *m_display = nullptr;
     VuMeter *m_vu = nullptr;
+    Spectrum m_spectrum;                // bars of the display
+    std::vector<float> m_spectrumLevels; // analysis of the last tick
+    QVector<float> m_bandShown;          // with attack and release
+    QVector<float> m_bandPeaks;
     QVector<JingleButton *> m_buttons;
     QGridLayout *m_grid = nullptr;
     int m_gridColumns = 0;

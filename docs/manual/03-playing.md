@@ -27,7 +27,10 @@ ends, it shows the previous one still playing. A loop shows *LOOP* instead of a 
 
 Under the countdown, a thin bar shows how far the sound has played, with the elapsed and
 total time (*0:03 / 0:07*) and, when several sounds are on air, how many. If the project has
-a cue list, the left of the display shows the cue the next **GO** will start. The countdown
+a cue list, the left of the display shows the cue the next **GO** will start. Between the text and the countdown,
+bars show the sound spectrum from the lows on the left to the highs on the right, in green,
+yellow and red, with a mark that falls slowly behind each peak (it can be switched off in the
+settings). The countdown
 and the clock are drawn like a seven-segment display; a time format with letters (such as
 AM/PM) uses the plain font.
 

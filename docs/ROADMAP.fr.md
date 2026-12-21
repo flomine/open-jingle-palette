@@ -236,7 +236,7 @@ Chacun devrait ne voir que les fonctions dont il se sert.
 - [ ] Le manuel et le site indiquent quelles fonctions relèvent de quel profil
 - [x] Un **afficheur** plus vivant : compte à rebours et heure à sept segments, barre
       d'avancement, temps écoulé et durée totale, nombre de sons à l'antenne, et repère que
-      GO lancerait ensuite
+      GO lancerait ensuite, et des barres de spectre animées
 
 ---
 

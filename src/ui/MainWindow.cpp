@@ -60,6 +60,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 namespace ojp {
@@ -2702,6 +2703,31 @@ void MainWindow::onTick()
     if (const auto &cues = m_library.cues; !cues.isEmpty()) {
         const int cursor = m_player.cueCursor();
         view.nextCue = cursor >= 0 && cursor < cues.size() ? tr("GO: %1").arg(cues.at(cursor).label()) : tr("End of the cue list");
+    }
+    if (m_settings.showSpectrum()) {
+        std::array<float, Spectrum::kSize> recent;
+        m_player.recentOutput(recent.data(), Spectrum::kSize);
+        m_spectrum.analyse(recent.data(), m_spectrumLevels);
+        const int bands = m_spectrum.bands();
+        if (m_bandShown.size() != bands) {
+            m_bandShown.fill(0.0f, bands);
+            m_bandPeaks.fill(0.0f, bands);
+        }
+        for (int b = 0; b < bands; ++b) {
+            // Quick to rise, slower to fall; the peak mark falls slowest. Rounded to 1/48 (one block
+            // of the display) so that the panel is only redrawn when a bar really moves.
+            const float level = m_spectrumLevels[static_cast<size_t>(b)];
+            float &shown = m_bandShown[b];
+            shown = level > shown ? level : std::max(level, shown * 0.84f - 0.004f);
+            float &peak = m_bandPeaks[b];
+            peak = shown > peak ? shown : std::max(shown, peak - 0.014f);
+        }
+        view.bands.resize(bands);
+        view.peaks.resize(bands);
+        for (int b = 0; b < bands; ++b) {
+            view.bands[b] = std::round(m_bandShown[b] * 48.0f) / 48.0f;
+            view.peaks[b] = std::round(m_bandPeaks[b] * 48.0f) / 48.0f;
+        }
     }
     view.warning = info.active && !info.looping && info.duration > 0.0 && m_warningSeconds > 0
                    && info.remaining < m_warningSeconds && blink;
