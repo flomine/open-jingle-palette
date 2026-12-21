@@ -184,6 +184,10 @@ def main() -> int:
         target = out / dest
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(source, lang, dest, mapping, assets), encoding="utf-8")
+    # Files copied as they are to the root of the site (search engine verification, robots.txt…).
+    static = Path(__file__).resolve().parent / "static"
+    for path in sorted(static.glob("*")) if static.is_dir() else []:
+        shutil.copyfile(path, out / path.name)
     (out / "style.css").write_text(STYLE.strip() + "\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
