@@ -2,7 +2,7 @@
 
 # Open Jingle Palette
 
-[English](README.md) | Français
+[English](README.md) | Français | [Español](README.es.md)
 
 [![Build](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml/badge.svg)](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml)
 [![Dernière version](https://img.shields.io/github/v/release/flomine/open-jingle-palette)](https://github.com/flomine/open-jingle-palette/releases/latest)

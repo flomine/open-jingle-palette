@@ -1,6 +1,6 @@
 # Features
 
-English | [Français](FEATURES.fr.md)
+English | [Français](FEATURES.fr.md) | [Español](FEATURES.es.md)
 
 A complete list of what Open Jingle Palette can do. For what is planned, see the
 [roadmap](ROADMAP.md).

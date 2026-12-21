@@ -1,6 +1,6 @@
 # Roadmap
 
-English | [Français](ROADMAP.fr.md)
+English | [Français](ROADMAP.fr.md) | [Español](ROADMAP.es.md)
 
 This roadmap describes where Open Jingle Palette is heading. It is meant both for
 radio studios and for theatre companies, who need to run the sound of a show from

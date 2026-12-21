@@ -2,7 +2,7 @@
 
 # Feuille de route
 
-[English](ROADMAP.md) | Français
+[English](ROADMAP.md) | Français | [Español](ROADMAP.es.md)
 
 Cette feuille de route décrit la direction que prend Open Jingle Palette. Elle s'adresse
 aux studios de radio comme aux troupes de théâtre, qui doivent mener le son d'un
