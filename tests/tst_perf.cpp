@@ -20,9 +20,14 @@
 
 #include <algorithm>
 #include <chrono>
-#include <ctime>
 #include <memory>
 #include <vector>
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#else
+#include <sys/resource.h>
+#endif
 
 using namespace ojp;
 
@@ -36,6 +41,26 @@ using Clock = std::chrono::steady_clock;
 double microseconds(Clock::time_point from, Clock::time_point to)
 {
     return std::chrono::duration<double, std::micro>(to - from).count();
+}
+
+// CPU time used by the whole process, in milliseconds. (std::clock() gives the elapsed time
+// with the Windows runtime, which would make a sleeping process look busy.)
+double processCpuMs()
+{
+#ifdef Q_OS_WIN
+    FILETIME created, exited, kernel, user;
+    if (!GetProcessTimes(GetCurrentProcess(), &created, &exited, &kernel, &user))
+        return 0.0;
+    auto ms = [](const FILETIME &t) {
+        return static_cast<double>((static_cast<unsigned long long>(t.dwHighDateTime) << 32) | t.dwLowDateTime) / 1e4;
+    };
+    return ms(kernel) + ms(user);
+#else
+    rusage usage{};
+    getrusage(RUSAGE_SELF, &usage);
+    auto ms = [](const timeval &t) { return 1000.0 * t.tv_sec + t.tv_usec / 1000.0; };
+    return ms(usage.ru_utime) + ms(usage.ru_stime);
+#endif
 }
 
 QString soundPath()
@@ -318,19 +343,24 @@ private slots:
         QVERIFY(QDir().mkpath(QFileInfo(Settings::libraryFile()).absolutePath()));
         QVERIFY(library.save(Settings::libraryFile()));
 
+        // Progress marks: if a slow machine hangs here, the log says where.
+        qInfo("big project: library saved, opening the window");
         Settings settings;
         MainWindow window(settings);
+        qInfo("big project: window built");
         window.show();
         QVERIFY(QTest::qWaitForWindowExposed(&window));
+        qInfo("big project: window shown, waiting for the sounds");
         QTest::qWait(5000); // the sounds are loaded in the background
+        qInfo("big project: measuring");
 
         int ticks = 0;
         const QMetaObject::Connection connection =
             connect(&window.player(), &Player::tick, this, [&ticks] { ++ticks; });
-        const std::clock_t cpuBefore = std::clock();
+        const double cpuBefore = processCpuMs();
         const auto wallBefore = Clock::now();
         QTest::qWait(2000);
-        const double cpuMs = 1000.0 * static_cast<double>(std::clock() - cpuBefore) / CLOCKS_PER_SEC;
+        const double cpuMs = processCpuMs() - cpuBefore;
         const double wallMs = microseconds(wallBefore, Clock::now()) / 1000.0;
         disconnect(connection);
         QVERIFY(ticks > 10);
