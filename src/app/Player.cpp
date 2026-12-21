@@ -441,12 +441,30 @@ void Player::startKey(const QString &key, bool fadeOthers, bool resetLevel)
     }
     if (fadeOthers)
         fadeOutOthers({key});
-    rollVariation(*entry);
+    // The variation is rolled while the sound is idle (see pollVariation), so that it is
+    // already in the buffer when the button is pressed; here only if it came too late.
+    if (entry->varyDue || entry->voice->isActive())
+        rollVariation(*entry);
     if (entry->voice->isActive())
         entry->voice->restart();
     else
         entry->voice->play();
+    entry->varyDue = true;
     noteStarted(key);
+}
+
+// Rolls the next random variation of every idle sound that has one. A change of pitch makes
+// the sound read again, which takes a few milliseconds: that must not happen at the press.
+void Player::pollVariation()
+{
+    for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
+        Entry &entry = it.value();
+        if (!entry.varyDue || !entry.voice || entry.voice->isActive())
+            continue;
+        entry.varyDue = false;
+        if (entry.effects.hasVariation())
+            rollVariation(entry);
+    }
 }
 
 void Player::rollVariation(Entry &entry)
@@ -1177,6 +1195,7 @@ void Player::poll()
         m_syncTicks = 0;
         syncPalette();
     }
+    pollVariation();
     pollGroups();
     pollCues();
 

@@ -182,6 +182,7 @@ private:
         double speed = 1.0;
         double baseDb = 0.0;  // the volume of the button, normalisation included
         Effects effects;      // as set on the button, before any random variation
+        bool varyDue = true;  // the variation for the next play is not rolled yet
         double varyDb = 0.0;  // random variation of the volume for this play
         double varyPitch = 0.0; // random variation of the pitch for this play, in semitones
         double levelDb = 0.0; // set by a group on top of baseDb (see GroupAction)
@@ -231,6 +232,7 @@ private:
     void fireCue(int index);
     void armFollow();
     void pollCues();
+    void pollVariation();
     Member memberForStep(const CueStep &step) const;
     Entry *entryFor(const QString &key);
     const Entry *entryFor(const QString &key) const;

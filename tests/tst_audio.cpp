@@ -802,6 +802,28 @@ private slots:
         QVERIFY2(qAbs(seconds - 2.0) < 0.12, qPrintable(QString::number(seconds)));
     }
 
+    void aPressRightAfterAPitchChangeUsesTheNewPitch()
+    {
+        // The pitch varies at each press: it is set, then the button is played at once.
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        d.run(0.3); // primed at the normal pitch
+        Effects higher;
+        higher.pitch = 12.0; // an octave: 880 Hz instead of 440 Hz
+        voice->setEffects(higher);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        const std::vector<float> samples = d.collect(0.3);
+        int crossings = 0;
+        for (size_t i = 1; i < samples.size() / 2; ++i)
+            crossings += (samples[(i - 1) * 2] < 0.0f) != (samples[i * 2] < 0.0f);
+        // 0.3 s of 880 Hz is about 528 zero crossings, of 440 Hz about 264.
+        QVERIFY2(crossings > 420, qPrintable(QString::number(crossings)));
+    }
+
     void effectsAreAppliedLive()
     {
         Driver d;

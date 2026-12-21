@@ -142,13 +142,22 @@ void Voice::fadeOutAndStop(int milliseconds)
 
 void Voice::setEffects(const Effects &effects)
 {
+    bool soundChanged = false;
     {
         std::lock_guard<std::mutex> lock(m_effectsMutex);
         if (effects == m_effects)
             return;
+        // What is read from the file (speed, pitch, direction) is already in the buffer of a
+        // sound that waits for a press, and the audio thread cannot change it.
+        soundChanged = effects.tempo != m_effects.tempo || effects.pitch != m_effects.pitch
+                       || effects.rate != m_effects.rate || effects.reverse != m_effects.reverse;
         m_effects = effects;
         m_effectsVersion.fetch_add(1);
     }
+    // A waiting sound is read again with the new setting, and a press that comes before it is
+    // ready starts it as soon as it is, instead of playing the old buffer.
+    if (soundChanged)
+        refillIfStopped();
     wake(); // an idle decoding thread sleeps for a long time
 }
 
@@ -465,7 +474,6 @@ void Voice::decodeLoop()
     bool atStart = true;
     TimeStretcher stretcher(m_sampleRate);
     uint32_t stretcherVersion = 0;
-    std::array<double, 3> lastSpeedKey{0.0, 0.0, 0.0}; // tempo, pitch and rate that were applied
     bool inputDone = false; // the decoder has no more input for the stretcher
     long framesLeft = -1;   // frames before the end position, -1 = no end position
     long segmentFrames = -1;
@@ -676,12 +684,6 @@ void Voice::decodeLoop()
                 m_effectsVersion.fetch_add(1);
             if (stretcher.isActive() && !effects.hasSpeedChange())
                 stretcher.clear();
-            // A sound that waits for a press was buffered at the old speed: read it again,
-            // otherwise its first three quarters of a second would still use the old setting.
-            const std::array<double, 3> speedKey{effects.tempo, effects.pitch, effects.rate};
-            if (speedKey != lastSpeedKey && primed && m_state.load() == State::Stopped)
-                m_needsRewind.store(true);
-            lastSpeedKey = speedKey;
             stretcher.configure(effects);
             if (effects.reverse != m_reverse.load()) {
                 m_reverse.store(effects.reverse);
