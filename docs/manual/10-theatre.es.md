@@ -6,15 +6,16 @@
 
 Open Jingle Palette nació como una herramienta de radio, pero su inicio instantáneo, sus botones grandes
 y sus ajustes por sonido lo convierten en un buen compañero para el sonido de un espectáculo. Así
-se le puede sacar partido hoy. Una lista de cues con un botón GO, sonidos enlazados, un
-modo espectáculo bloqueado y disparadores para actores están [previstos](../ROADMAP.es.md).
+se le puede sacar partido. Tiene una [lista de cues](14-cue-list.es.md) con un botón GO y
+[sonidos enlazados](13-linked-sounds.es.md); un modo espectáculo bloqueado y disparadores para actores
+están [previstos](../ROADMAP.es.md).
 
 ## Preparar el espectáculo
 
 - **Una paleta por acto o por escena**, con su nombre («Acto 1», «Acto 2 – la tormenta»).
   Ponga los sonidos en el orden del guion: los botones 1, 2, 3… siguen los cues.
-- **Escriba el cue en la etiqueta**, por ejemplo *Q12 Timbre*, para que el número del
-  botón coincida con su guion anotado.
+- **Numere los cues** como su guion anotado, en la [lista de cues](14-cue-list.es.md)
+  (*Q12 — el timbre*), o al menos en la etiqueta del botón (*Q12 Timbre*).
 - **Color por tipo de sonido**: un color para los ambientes, uno para los efectos, uno para la música.
   Los encontrará de un vistazo en la oscuridad.
 - **Guarde todos los sonidos en una carpeta** junto al espectáculo y copie toda la carpeta

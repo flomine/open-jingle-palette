@@ -14,14 +14,17 @@ Download the latest version from the
 - **Linux**: make the AppImage executable (`chmod +x OpenJinglePalette-*.AppImage`) and
   run it.
 
-On first start, the window shows an empty palette called *My palette*.
+On first start, the program asks whether to show everything or let you choose the parts you
+work with (see **Features** in [chapter 8](08-settings.md)), then the window shows an empty
+palette called *My palette*.
 
 ## The window
 
 ![The main window](images/en/overview.png)
 
-1. **Display**: the countdown of the sound on air, its name and the palette, the time,
-   the date and the week number. The countdown turns red a few seconds before the end.
+1. **Display**: the countdown of the sound on air in large seven-segment digits, its name
+   and the palette, a progress bar, the spectrum bars, the time, the date and the week number
+   (see [chapter 3](03-playing.md)). The countdown turns red a few seconds before the end.
 2. **Peak meter**: the level of the left and right channels.
 3. **Hot jingles**: buttons that stay on screen whatever the palette
    (see [chapter 5](05-palettes-and-hot-jingles.md)).

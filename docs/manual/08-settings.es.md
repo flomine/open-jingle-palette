@@ -9,19 +9,6 @@ Haga clic en **Ajustes**, abajo a la derecha. La ventana tiene cinco pestañas: 
 
 ![La ventana de ajustes](images/en/settings.png)
 
-## Audio
-
-- **Dispositivo de salida**: la tarjeta de sonido o la salida que se usa. *Predeterminado del sistema* sigue los
-  ajustes del sistema. Si falta el dispositivo elegido, el programa usa el predeterminado y lo
-  indica; sin ningún dispositivo, sigue funcionando en silencio.
-- **Salida auxiliar**: un segundo dispositivo que recibe una copia de los sonidos, por ejemplo
-  un cable de audio virtual que alimenta un codificador de streaming, o una grabadora. El control principal de **Volumen**
-  no la afecta, de modo que bajar los altavoces del estudio nunca cambia lo que se
-  envía. **Nivel auxiliar** fija su propio nivel.
-- **Fundido de la mezcla auto**: cuánto tarda la mezcla auto en atenuar los demás sonidos.
-- **Objetivo de normalización**: la sonoridad, en LUFS, a la que se llevan los botones normalizados
-  (−23 por defecto).
-
 ## Funciones
 
 La primera pestaña de la ventana de ajustes, **Funciones**, lista las partes del programa
@@ -37,6 +24,27 @@ fijos, la ventana de volumen y efectos de un botón, y MIDI. Desmarque lo que no
   atenuadas en sus pestañas.
 
 En el primerísimo arranque, el programa pregunta si se muestra todo o si quiere elegir.
+
+## Audio
+
+- **Dispositivo de salida**: la tarjeta de sonido o la salida que se usa. *Predeterminado del sistema* sigue los
+  ajustes del sistema. Si falta el dispositivo elegido, el programa usa el predeterminado y lo
+  indica; sin ningún dispositivo, sigue funcionando en silencio.
+- **Salida auxiliar**: un segundo dispositivo que recibe una copia de los sonidos, por ejemplo
+  un cable de audio virtual que alimenta un codificador de streaming, o una grabadora. El control principal de **Volumen**
+  no la afecta, de modo que bajar los altavoces del estudio nunca cambia lo que se
+  envía. **Nivel auxiliar** fija su propio nivel.
+- **Fundido de la mezcla auto**: cuánto tarda la mezcla auto en atenuar los demás sonidos.
+- **Objetivo de normalización**: la sonoridad, en LUFS, a la que se llevan los botones normalizados
+  (−23 por defecto).
+
+## Lista de cues
+
+- **Tecla GO**: la tecla que lanza el siguiente cue (Espacio por defecto).
+- **Tecla Deshacer GO**: la tecla que deshace el último GO (Retroceso por defecto).
+- **Duración de Todo en fundido**: el tiempo que tarda **Todo en fundido** en bajarlo todo.
+
+Estas opciones aparecen atenuadas cuando la lista de cues está desactivada en **Funciones**.
 
 ## Pantalla
 

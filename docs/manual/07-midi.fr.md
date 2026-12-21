@@ -4,6 +4,8 @@
 
 [English](07-midi.md) | Français | [Español](07-midi.es.md) · [Sommaire](README.fr.md) · Précédent : [Top horaire et flux](06-time-announce-and-streams.fr.md) · Suivant : [Réglages](08-settings.fr.md)
 
+> Le bouton **MIDI** peut être masqué : s'il manque, recochez MIDI dans **Réglages → Fonctions** (voir le [chapitre 8](08-settings.fr.md)). Tant que le MIDI est masqué, le port est fermé et aucun message MIDI ne fait rien.
+
 Un clavier MIDI, un contrôleur à pads ou une console avec MIDI peut jouer les boutons :
 pratique dans une petite régie, ou pour garder les yeux sur la scène.
 

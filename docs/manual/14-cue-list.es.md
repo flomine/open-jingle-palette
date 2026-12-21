@@ -4,6 +4,8 @@
 
 [English](14-cue-list.md) | [Français](14-cue-list.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Sonidos enlazados](13-linked-sounds.es.md)
 
+> La pestaña **Cues**, el botón GO y sus teclas se pueden ocultar: si faltan, vuelva a marcar *Lista de cues* en **Ajustes → Funciones** (vea el [capítulo 8](08-settings.es.md)). Los cues siguen en el proyecto.
+
 En el teatro, el sonido sigue el guion. La pestaña **Cues** del panel lateral contiene la
 **lista de cues** del espectáculo: líneas numeradas como *Q12 — entra el cartero*, que se reproducen una
 tras otra con un único y gran botón **GO**. La lista de cues se guarda con las paletas

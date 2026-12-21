@@ -39,7 +39,9 @@ Palettes made with Jingle Palette can be imported as they are.
 - Instant start, almost any audio format, sounds keep playing across palettes
 - **Auto mix**, **auto repeat** and **touch play**, globally or per button
 - Per-button effects heard live: volume, 7-band equalizer, filters, echo, reverb, compressor, distortion, presets, tempo and pitch
-- **Time announce**, network streams, countdown with end warning, peak meter
+- **Cue list** run with one GO button, **linked sounds** started by one press, one **project** file per show with its sounds
+- **Time announce**, network streams, seven-segment countdown with end warning, spectrum bars, peak meter
+- **Only what you need**: the parts of the program you do not use can be hidden in the settings
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder
 - Imports Jingle Palette palettes as they are; interface in English, French, Italian, Spanish, German, Greek and Hungarian
 

@@ -2,6 +2,8 @@
 
 English | [Français](14-cue-list.fr.md) | [Español](14-cue-list.es.md) · [Contents](README.md) · Previous: [Linked sounds](13-linked-sounds.md)
 
+> The **Cues** tab, the GO button and its keys can be hidden: if they are missing, tick *Cue list* again in **Settings → Features** (see [chapter 8](08-settings.md)). The cues stay in the project.
+
 In the theatre, the sound follows the script. The **Cues** tab of the side panel holds the
 **cue list** of the show: numbered lines such as *Q12 — the postman enters*, played one
 after another with a single large **GO** button. The cue list is saved with the palettes,

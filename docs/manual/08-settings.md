@@ -7,19 +7,6 @@ Click **Settings** at the bottom right. The window has five tabs: **Features**, 
 
 ![The settings window](images/en/settings.png)
 
-## Audio
-
-- **Output device**: the sound card or output used. *System default* follows the system
-  settings. If the chosen device is missing, the program uses the default one and says
-  so; without any device, it keeps working silently.
-- **Auxiliary output**: a second device that receives a copy of the sounds, for example
-  a virtual audio cable feeding a streaming encoder, or a recorder. The main **Volume**
-  slider does not affect it, so turning down the studio speakers never changes what is
-  sent. **Auxiliary level** sets its own level.
-- **Auto mix fade**: how long auto mix takes to fade out the other sounds.
-- **Normalisation target**: the loudness, in LUFS, that normalised buttons are brought to
-  (−23 by default).
-
 ## Features
 
 The first tab of the settings window, **Features**, lists the parts of the program
@@ -35,6 +22,27 @@ jingles, the volume and effects window of a button, and MIDI. Untick what you do
   greyed out in their tabs.
 
 On the very first start, the program asks whether to show everything or to let you choose.
+
+## Audio
+
+- **Output device**: the sound card or output used. *System default* follows the system
+  settings. If the chosen device is missing, the program uses the default one and says
+  so; without any device, it keeps working silently.
+- **Auxiliary output**: a second device that receives a copy of the sounds, for example
+  a virtual audio cable feeding a streaming encoder, or a recorder. The main **Volume**
+  slider does not affect it, so turning down the studio speakers never changes what is
+  sent. **Auxiliary level** sets its own level.
+- **Auto mix fade**: how long auto mix takes to fade out the other sounds.
+- **Normalisation target**: the loudness, in LUFS, that normalised buttons are brought to
+  (−23 by default).
+
+## Cue list
+
+- **GO key**: the key that fires the next cue (Space by default).
+- **Undo GO key**: the key that takes back the last GO (Backspace by default).
+- **Fade all duration**: how long **Fade all** takes to bring everything down.
+
+These options are greyed out when the cue list is switched off in **Features**.
 
 ## Display
 

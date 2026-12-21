@@ -42,7 +42,9 @@ Les palettes créées avec Jingle Palette s'importent telles quelles.
 - Démarrage instantané, presque tous les formats audio, les sons continuent quand on change de palette
 - **Mixage auto**, **relance auto** et **lecture maintenue**, pour tous les boutons ou bouton par bouton
 - Effets par bouton, entendus en direct : volume, égaliseur 7 bandes, filtres, écho, réverbération, compresseur, distorsion, préréglages, tempo et hauteur
-- **Top horaire**, flux réseau, compte à rebours avec alerte de fin, VU-mètre
+- **Conduite** menée avec un bouton GO, **sons liés** lancés d'un seul appui, un fichier de **projet** par spectacle avec ses sons
+- **Top horaire**, flux réseau, compte à rebours à sept segments avec alerte de fin, barres de spectre, VU-mètre
+- **Seulement ce dont vous avez besoin** : les parties du programme que vous n'utilisez pas se masquent dans les réglages
 - **Pilotage MIDI**, raccourcis clavier, sortie auxiliaire pour un encodeur de diffusion
 - Importe les palettes de Jingle Palette telles quelles ; interface en français, anglais, italien, espagnol, allemand, grec et hongrois
 

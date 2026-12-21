@@ -9,20 +9,6 @@ Cliquez sur **Réglages** en bas à droite. La fenêtre a cinq onglets : **Fonct
 
 ![La fenêtre Réglages](images/fr/settings.png)
 
-## Audio
-
-- **Sortie audio** : la carte son ou la sortie utilisée. *Périphérique par défaut* suit
-  les réglages du système. Si le périphérique choisi est absent, le programme utilise
-  celui par défaut et le signale ; sans aucun périphérique, il continue de fonctionner
-  sans son.
-- **Sortie auxiliaire** : un second périphérique qui reçoit une copie des sons, par
-  exemple un câble audio virtuel relié à un encodeur de diffusion, ou un enregistreur.
-  Le curseur **Volume** principal ne l'affecte pas : baisser les enceintes du studio ne
-  change jamais ce qui est envoyé. **Niveau auxiliaire** règle son propre niveau.
-- **Fondu du mixage auto** : le temps que met le mixage auto pour baisser les autres sons.
-- **Cible de normalisation** : le niveau sonore, en LUFS, auquel sont amenés les boutons
-  normalisés (−23 par défaut).
-
 ## Fonctions
 
 Le premier onglet de la fenêtre des réglages, **Fonctions**, liste les parties du programme
@@ -41,6 +27,28 @@ dont vous ne vous servez pas.
 
 Au tout premier démarrage, le programme demande s'il faut tout afficher ou vous laisser
 choisir.
+
+## Audio
+
+- **Sortie audio** : la carte son ou la sortie utilisée. *Périphérique par défaut* suit
+  les réglages du système. Si le périphérique choisi est absent, le programme utilise
+  celui par défaut et le signale ; sans aucun périphérique, il continue de fonctionner
+  sans son.
+- **Sortie auxiliaire** : un second périphérique qui reçoit une copie des sons, par
+  exemple un câble audio virtuel relié à un encodeur de diffusion, ou un enregistreur.
+  Le curseur **Volume** principal ne l'affecte pas : baisser les enceintes du studio ne
+  change jamais ce qui est envoyé. **Niveau auxiliaire** règle son propre niveau.
+- **Fondu du mixage auto** : le temps que met le mixage auto pour baisser les autres sons.
+- **Cible de normalisation** : le niveau sonore, en LUFS, auquel sont amenés les boutons
+  normalisés (−23 par défaut).
+
+## Conduite
+
+- **Touche GO** : la touche qui lance le repère suivant (Espace par défaut).
+- **Touche Annuler GO** : la touche qui reprend le dernier GO (Retour arrière par défaut).
+- **Durée de Tout en fondu** : le temps que met **Tout en fondu** pour tout baisser.
+
+Ces options sont grisées quand la conduite est désactivée dans **Fonctions**.
 
 ## Affichage
 

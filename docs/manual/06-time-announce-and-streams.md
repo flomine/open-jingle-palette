@@ -2,6 +2,8 @@
 
 English | [Français](06-time-announce-and-streams.fr.md) | [Español](06-time-announce-and-streams.es.md) · [Contents](README.md) · Previous: [Palettes and hot jingles](05-palettes-and-hot-jingles.md) · Next: [MIDI control](07-midi.md)
 
+> The **Time** and **Stream** tabs can be hidden: if one is missing, tick it again in **Settings → Features** (see [chapter 8](08-settings.md)).
+
 ## Time announce
 
 The time announce plays a time signal at a precise moment, for example the six pips

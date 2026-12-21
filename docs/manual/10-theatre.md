@@ -4,15 +4,16 @@ English | [Français](10-theatre.fr.md) | [Español](10-theatre.es.md) · [Conte
 
 Open Jingle Palette started as a radio tool, but its instant start, its large buttons
 and its per-sound settings make it a good companion for the sound of a show. Here is
-how to make the most of it today. A cue list with a GO button, linked sounds, a
-locked show mode and actor triggers are [planned](../ROADMAP.md).
+how to make the most of it. It has a [cue list](14-cue-list.md) with a GO button and
+[linked sounds](13-linked-sounds.md); a locked show mode and actor triggers are
+[planned](../ROADMAP.md).
 
 ## Prepare the show
 
 - **One palette per act or per scene**, named after it ("Act 1", "Act 2 – the storm").
   Put the sounds in the order of the script: buttons 1, 2, 3… follow the cues.
-- **Write the cue in the label**, for example *Q12 Doorbell*, so that the number on the
-  button matches your annotated script.
+- **Number the cues** like your annotated script, in the [cue list](14-cue-list.md)
+  (*Q12 — the doorbell*), or at least in the label of the button (*Q12 Doorbell*).
 - **Colour by kind of sound**: one colour for ambiences, one for effects, one for music.
   You will find them at a glance in the dark.
 - **Keep all the sounds in one folder** next to the show, and copy the whole folder

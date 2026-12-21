@@ -4,6 +4,8 @@
 
 [English](06-time-announce-and-streams.md) | [Français](06-time-announce-and-streams.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Paletas y jingles fijos](05-palettes-and-hot-jingles.es.md) · Siguiente: [Control MIDI](07-midi.es.md)
 
+> Las pestañas **Hora** y **Stream** se pueden ocultar: si falta una, vuelva a marcarla en **Ajustes → Funciones** (vea el [capítulo 8](08-settings.es.md)).
+
 ## Señal horaria
 
 La señal horaria reproduce una señal de la hora en un momento preciso, por ejemplo los seis pitidos

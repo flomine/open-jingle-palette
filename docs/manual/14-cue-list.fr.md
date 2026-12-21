@@ -4,6 +4,8 @@
 
 [English](14-cue-list.md) | Français | [Español](14-cue-list.es.md) · [Sommaire](README.fr.md) · Précédent : [Les sons liés](13-linked-sounds.fr.md)
 
+> L'onglet **Conduite**, le bouton GO et ses touches peuvent être masqués : s'ils manquent, recochez *Conduite* dans **Réglages → Fonctions** (voir le [chapitre 8](08-settings.fr.md)). Les repères restent dans le projet.
+
 Au théâtre, le son suit le texte. L'onglet **Conduite** du panneau latéral contient la
 **conduite** du spectacle : des lignes numérotées comme *Q12 — le facteur entre*, jouées l'une
 après l'autre avec un seul grand bouton **GO**. La conduite est enregistrée avec les

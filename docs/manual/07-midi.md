@@ -2,6 +2,8 @@
 
 English | [Français](07-midi.fr.md) | [Español](07-midi.es.md) · [Contents](README.md) · Previous: [Time announce and streams](06-time-announce-and-streams.md) · Next: [Settings](08-settings.md)
 
+> The **MIDI** button can be hidden: if it is missing, tick MIDI again in **Settings → Features** (see [chapter 8](08-settings.md)). While MIDI is hidden, the port is closed and no MIDI message does anything.
+
 A MIDI keyboard, a pad controller or a mixing console with MIDI can play the buttons:
 handy in a small booth, or to keep your eyes on the stage.
 

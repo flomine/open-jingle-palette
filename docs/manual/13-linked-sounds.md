@@ -2,6 +2,8 @@
 
 English | [Français](13-linked-sounds.fr.md) | [Español](13-linked-sounds.es.md) · [Contents](README.md) · Previous: [Projects](12-projects.md) · Next: [The cue list](14-cue-list.md)
 
+> The **Groups** tab and the *Group* menu of the buttons can be hidden: if they are missing, tick *Linked sounds* again in **Settings → Features** (see [chapter 8](08-settings.md)). Groups already in the project keep working.
+
 Some effects are made of several sounds: thunder, rain two seconds later, a door slamming
 at five. A **group** links the buttons of such a scene so that one press starts all of
 them, each at the right moment.

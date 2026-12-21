@@ -4,6 +4,8 @@
 
 [English](07-midi.md) | [Français](07-midi.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Señal horaria y streams](06-time-announce-and-streams.es.md) · Siguiente: [Ajustes](08-settings.es.md)
 
+> El botón **MIDI** se puede ocultar: si falta, vuelva a marcar MIDI en **Ajustes → Funciones** (vea el [capítulo 8](08-settings.es.md)). Mientras el MIDI está oculto, el puerto está cerrado y ningún mensaje MIDI hace nada.
+
 Un teclado MIDI, un controlador de pads o una mesa de mezclas con MIDI pueden reproducir los botones:
 práctico en una cabina pequeña, o para no apartar la vista del escenario.
 

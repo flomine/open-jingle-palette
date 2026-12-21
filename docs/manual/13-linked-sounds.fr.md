@@ -4,6 +4,8 @@
 
 [English](13-linked-sounds.md) | Français | [Español](13-linked-sounds.es.md) · [Sommaire](README.fr.md) · Précédent : [Les projets](12-projects.fr.md) · Suivant : [La conduite](14-cue-list.fr.md)
 
+> L'onglet **Groupes** et le menu *Groupe* des boutons peuvent être masqués : s'ils manquent, recochez *Sons liés* dans **Réglages → Fonctions** (voir le [chapitre 8](08-settings.fr.md)). Les groupes déjà dans le projet continuent de fonctionner.
+
 Certains effets sont faits de plusieurs sons : le tonnerre, la pluie deux secondes plus
 tard, une porte qui claque à cinq. Un **groupe** relie les boutons d'une telle scène pour
 qu'un seul appui les démarre tous, chacun au bon moment.

@@ -16,14 +16,17 @@ Descargue la última versión desde la
 - **Linux**: haga ejecutable el AppImage (`chmod +x OpenJinglePalette-*.AppImage`) y
   ejecútelo.
 
-En el primer arranque, la ventana muestra una paleta vacía llamada *Mi paleta*.
+En el primer arranque, el programa pregunta si se muestra todo o si usted elige las partes con
+las que trabaja (vea **Funciones** en el [capítulo 8](08-settings.es.md)); después la ventana
+muestra una paleta vacía llamada *Mi paleta*.
 
 ## La ventana
 
 ![La ventana principal](images/en/overview.png)
 
-1. **Pantalla**: la cuenta atrás del sonido en el aire, su nombre y la paleta, la hora,
-   la fecha y el número de semana. La cuenta atrás se pone en rojo unos segundos antes del final.
+1. **Pantalla**: la cuenta atrás del sonido en el aire en grandes dígitos de siete segmentos,
+   su nombre y la paleta, una barra de progreso, las barras de espectro, la hora, la fecha y el
+   número de semana (vea el [capítulo 3](03-playing.es.md)). La cuenta atrás se pone en rojo unos segundos antes del final.
 2. **Medidor de picos**: el nivel de los canales izquierdo y derecho.
 3. **Jingles fijos**: botones que se quedan en pantalla sea cual sea la paleta
    (vea el [capítulo 5](05-palettes-and-hot-jingles.es.md)).

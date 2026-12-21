@@ -18,15 +18,18 @@ Téléchargez la dernière version sur la
 - **Linux** : rendez l'AppImage exécutable (`chmod +x OpenJinglePalette-*.AppImage`) et
   lancez-la.
 
-Au premier démarrage, la fenêtre affiche une palette vide appelée *Ma palette*.
+Au premier démarrage, le programme demande s'il faut tout afficher ou vous laisser choisir
+les parties dont vous vous servez (voir **Fonctions** au [chapitre 8](08-settings.fr.md)),
+puis la fenêtre affiche une palette vide appelée *Ma palette*.
 
 ## La fenêtre
 
 ![La fenêtre principale](images/fr/overview.png)
 
-1. **Afficheur** : le compte à rebours du son à l'antenne, son nom et celui de la
-   palette, l'heure, la date et le numéro de semaine. Le compte à rebours passe au rouge
-   quelques secondes avant la fin.
+1. **Afficheur** : le compte à rebours du son à l'antenne en grands chiffres à sept
+   segments, son nom et celui de la palette, une barre d'avancement, les barres de spectre,
+   l'heure, la date et le numéro de semaine (voir le [chapitre 3](03-playing.fr.md)). Le
+   compte à rebours passe au rouge quelques secondes avant la fin.
 2. **VU-mètre** : le niveau des canaux gauche et droit.
 3. **Jingles permanents** : des boutons qui restent à l'écran quelle que soit la palette
    (voir le [chapitre 5](05-palettes-and-hot-jingles.fr.md)).

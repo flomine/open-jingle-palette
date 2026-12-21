@@ -6,17 +6,17 @@
 
 Open Jingle Palette est né pour la radio, mais son démarrage instantané, ses grands
 boutons et ses réglages par son en font un bon compagnon pour la régie d'un spectacle.
-Voici comment en tirer le meilleur dès aujourd'hui. Une conduite avec bouton GO, des
-sons liés, un mode spectacle verrouillé et le déclenchement par les comédiens sont
-[prévus](../ROADMAP.fr.md).
+Voici comment en tirer le meilleur. Il a une [conduite](14-cue-list.fr.md) avec bouton GO et
+des [sons liés](13-linked-sounds.fr.md) ; un mode spectacle verrouillé et le déclenchement
+par les comédiens sont [prévus](../ROADMAP.fr.md).
 
 ## Préparer le spectacle
 
 - **Une palette par acte ou par scène**, nommée en conséquence (« Acte 1 », « Acte 2 –
   l'orage »). Rangez les sons dans l'ordre du texte : les boutons 1, 2, 3… suivent les
   effets.
-- **Écrivez le numéro d'effet dans le libellé**, par exemple *Q12 Sonnette*, pour que le
-  bouton corresponde à votre texte annoté.
+- **Numérotez les repères** comme votre texte annoté, dans la [conduite](14-cue-list.fr.md)
+  (*Q12 — la sonnette*), ou au moins dans le libellé du bouton (*Q12 Sonnette*).
 - **Une couleur par type de son** : une pour les ambiances, une pour les bruitages, une
   pour les musiques. Vous les retrouverez d'un coup d'œil dans le noir.
 - **Gardez tous les sons dans un seul dossier** à côté du spectacle, et copiez tout le
