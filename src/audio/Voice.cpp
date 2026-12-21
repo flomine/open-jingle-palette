@@ -460,6 +460,7 @@ void Voice::decodeLoop()
     bool atStart = true;
     TimeStretcher stretcher(m_sampleRate);
     uint32_t stretcherVersion = 0;
+    std::array<double, 3> lastSpeedKey{0.0, 0.0, 0.0}; // tempo, pitch and rate that were applied
     bool inputDone = false; // the decoder has no more input for the stretcher
     long framesLeft = -1;   // frames before the end position, -1 = no end position
     long segmentFrames = -1;
@@ -655,6 +656,12 @@ void Voice::decodeLoop()
             }
             if (stretcher.isActive() && !effects.hasSpeedChange())
                 stretcher.clear();
+            // A sound that waits for a press was buffered at the old speed: read it again,
+            // otherwise its first three quarters of a second would still use the old setting.
+            const std::array<double, 3> speedKey{effects.tempo, effects.pitch, effects.rate};
+            if (speedKey != lastSpeedKey && primed && m_state.load() == State::Stopped)
+                m_needsRewind.store(true);
+            lastSpeedKey = speedKey;
             stretcher.configure(effects);
             if (effects.reverse != m_reverse.load()) {
                 m_reverse.store(effects.reverse);

@@ -773,6 +773,35 @@ private slots:
         QVERIFY2(qAbs(voice->remaining() - 0.4) < 0.06, qPrintable(QString::number(voice->remaining())));
     }
 
+    void aSpeedChangeReachesASoundThatWasAlreadyBuffered()
+    {
+        Driver d;
+        const QString longSound = m_dir.filePath(QStringLiteral("four.wav"));
+        QVERIFY(test::writeSineWav(longSound, 4.0));
+        auto voice = std::make_shared<Voice>(longSound.toStdString(), kRate);
+        d.engine.addVoice(voice);
+        QVERIFY(d.runUntil([&] { return voice->isLoaded(); }));
+        d.run(0.3); // primed at the normal speed
+        Effects faster;
+        faster.tempo = 100.0;
+        voice->setEffects(faster);
+        d.run(0.3);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        // Twice as fast: two seconds of sound, not two seconds and a third.
+        long sounding = 0;
+        int blocks = 0;
+        while (voice->isActive() && blocks < 20000) {
+            d.engine.process(d.buffer.data(), 480);
+            for (int i = 0; i < 480; ++i)
+                sounding += std::fabs(d.buffer[i * 2]) > 1e-6f || std::fabs(d.buffer[i * 2 + 1]) > 1e-6f;
+            std::this_thread::sleep_for(std::chrono::microseconds(100));
+            ++blocks;
+        }
+        const double seconds = static_cast<double>(sounding) / kRate;
+        QVERIFY2(qAbs(seconds - 2.0) < 0.12, qPrintable(QString::number(seconds)));
+    }
+
     void effectsAreAppliedLive()
     {
         Driver d;
