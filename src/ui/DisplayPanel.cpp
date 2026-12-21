@@ -113,10 +113,10 @@ void drawSevenSegments(QPainter &painter, const QRectF &area, const QString &tex
     else if (alignment & Qt::AlignHCenter)
         x = area.left() + (area.width() - width) / 2.0;
     const double y = area.top() + (area.height() - h) / 2.0;
-    const double t = h * 0.12;
+    const double t = h * 0.1;
     const double gap = t * 0.14;
     QColor off = on;
-    off.setAlpha(26);
+    off.setAlpha(13);
 
     painter.save();
     painter.setRenderHint(QPainter::Antialiasing);
@@ -229,7 +229,7 @@ void DisplayPanel::paintEvent(QPaintEvent *)
 
     // Center: countdown in seven segments, progress bar, elapsed time.
     const QColor countdownColor = m_view.warning ? QColor(Qt::white) : (m_view.active ? text : dim);
-    const double digitsHeight = std::min(center.height() * 0.6, center.width() / 5.0);
+    const double digitsHeight = std::min(center.height() * 0.5, center.width() / 6.0);
     const QRectF digits(center.left(), center.top(), center.width(), digitsHeight);
     if (m_view.active && m_view.looping) {
         QFont big = monoFont(10, true);
@@ -264,7 +264,7 @@ void DisplayPanel::paintEvent(QPaintEvent *)
                      Qt::AlignHCenter | Qt::AlignTop, info);
 
     // Right: clock, date and week.
-    const double clockLine = std::min(right.height() * 0.4, right.width() / 4.6);
+    const double clockLine = std::min(right.height() * 0.32, right.width() / 5.5);
     const QRectF clockArea(right.left(), right.top(), right.width(), clockLine);
     if (fitsSevenSegments(m_view.clock)) {
         drawSevenSegments(painter, clockArea, m_view.clock, text, Qt::AlignRight);
@@ -278,10 +278,10 @@ void DisplayPanel::paintEvent(QPaintEvent *)
     }
     painter.setFont(label);
     painter.setPen(dim);
-    painter.drawText(QRectF(right.left(), right.top() + clockLine, right.width(), labelLine),
+    painter.drawText(QRectF(right.left(), right.top() + clockLine + 6, right.width(), labelLine),
                      Qt::AlignRight | Qt::AlignVCenter,
                      QFontMetricsF(label).elidedText(m_view.date, Qt::ElideLeft, right.width()));
-    painter.drawText(QRectF(right.left(), right.top() + clockLine + labelLine, right.width(), labelLine),
+    painter.drawText(QRectF(right.left(), right.top() + clockLine + 6 + labelLine, right.width(), labelLine),
                      Qt::AlignRight | Qt::AlignVCenter, m_view.week);
 }
 
