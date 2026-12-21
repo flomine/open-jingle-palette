@@ -40,14 +40,14 @@ Una lista completa de lo que puede hacer Open Jingle Palette. Para lo que está 
   de nuevo para reiniciar, o reproducir mientras se mantiene pulsado
 - **Protección contra la parada**: un botón protegido sigue sonando cuando se vuelve a pulsar o cuando
   la mezcla auto lanza otro jingle
-- Bucle, posición de inicio (punto de cue), posición de fin y desfase para cada botón; pausa y reanudación
+- Bucle, posición de inicio (punto de cue), posición de fin y retraso para cada botón; pausa y reanudación
 - Lista de cues: cues numerados con notas y referencias al guion, que se manejan con un gran botón GO (Espacio),
   seguimiento automático, deshacer GO, retroceder / saltar / ir a un cue para los ensayos, todo en fundido, exportación a PDF, importación / exportación CSV (hoja de cálculo), control MIDI
 - Sonidos enlazados: grupos de botones (también de otras paletas y de los jingles fijos) que arrancan con una sola
   pulsación, cada uno con su propio retardo, volumen y acción (parar, fundir a un nivel, fundido de salida, reiniciar)
 - Ducking: una voz baja el volumen de los demás sonidos (todos, los de su paleta o los miembros de un grupo) mientras suena,
   con su propia cantidad y sus propios tiempos de bajada y de recuperación
-- Editor de forma de onda: zoom, cursor de reproducción y marcadores de inicio, fin, desfase y fundido que se pueden arrastrar
+- Editor de forma de onda: zoom, cursor de reproducción y marcadores de inicio, fin, retraso y fundido que se pueden arrastrar
 - Control de volumen en cada botón, bloqueado por defecto (clic derecho para desbloquearlo) para que
   no se mueva por accidente
 - Normalización de sonoridad (EBU R128) por botón o para toda una paleta, medida en

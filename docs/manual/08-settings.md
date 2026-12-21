@@ -1,6 +1,6 @@
 # 8. Settings
 
-English | [Français](08-settings.fr.md) · [Contents](README.md) · Previous: [MIDI control](07-midi.md) · Next: [Coming from Jingle Palette](09-coming-from-jingle-palette.md)
+English | [Français](08-settings.fr.md) | [Español](08-settings.es.md) · [Contents](README.md) · Previous: [MIDI control](07-midi.md) · Next: [Coming from Jingle Palette](09-coming-from-jingle-palette.md)
 
 Click **Settings** at the bottom right. The window has five tabs: **Features**, **Audio**,
 **Cue list**, **Display** and **Jingle buttons**.

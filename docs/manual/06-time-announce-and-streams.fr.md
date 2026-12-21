@@ -2,7 +2,7 @@
 
 # 6. Top horaire et flux
 
-[English](06-time-announce-and-streams.md) | Français · [Sommaire](README.fr.md) · Précédent : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md) · Suivant : [Pilotage MIDI](07-midi.fr.md)
+[English](06-time-announce-and-streams.md) | Français | [Español](06-time-announce-and-streams.es.md) · [Sommaire](README.fr.md) · Précédent : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md) · Suivant : [Pilotage MIDI](07-midi.fr.md)
 
 ## Le top horaire
 

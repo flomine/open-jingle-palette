@@ -2,7 +2,7 @@
 
 # 11. Dépannage
 
-[English](11-troubleshooting.md) | Français · [Sommaire](README.fr.md) · Précédent : [Au théâtre](10-theatre.fr.md) · Suivant : [Les projets](12-projects.fr.md)
+[English](11-troubleshooting.md) | Français | [Español](11-troubleshooting.es.md) · [Sommaire](README.fr.md) · Précédent : [Au théâtre](10-theatre.fr.md) · Suivant : [Les projets](12-projects.fr.md)
 
 ## Pas de son
 

@@ -108,7 +108,7 @@ Control preciso de cómo empieza y termina cada sonido.
 
 - [x] **Editor de forma de onda** para cada botón, con zoom y cursor de reproducción
 - [x] **Recorte:** puntos de entrada y de salida (cortar el principio y/o el final)
-- [x] **Desfase:** empezar un poco después del punto de entrada, independiente del
+- [x] **Retraso:** empezar un poco después del punto de entrada, independiente del
       recorte para que los bucles sigan usando la región recortada
 - [x] **Fundido de entrada y de salida** por botón, con elección de la curva (lineal,
       logarítmica, en S)

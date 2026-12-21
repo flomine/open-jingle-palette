@@ -2,7 +2,7 @@
 
 # 13. Les sons liés
 
-[English](13-linked-sounds.md) | Français · [Sommaire](README.fr.md) · Précédent : [Les projets](12-projects.fr.md) · Suivant : [La conduite](14-cue-list.fr.md)
+[English](13-linked-sounds.md) | Français | [Español](13-linked-sounds.es.md) · [Sommaire](README.fr.md) · Précédent : [Les projets](12-projects.fr.md) · Suivant : [La conduite](14-cue-list.fr.md)
 
 Certains effets sont faits de plusieurs sons : le tonnerre, la pluie deux secondes plus
 tard, une porte qui claque à cinq. Un **groupe** relie les boutons d'une telle scène pour

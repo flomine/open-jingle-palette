@@ -1,6 +1,6 @@
 # 7. MIDI control
 
-English | [Français](07-midi.fr.md) · [Contents](README.md) · Previous: [Time announce and streams](06-time-announce-and-streams.md) · Next: [Settings](08-settings.md)
+English | [Français](07-midi.fr.md) | [Español](07-midi.es.md) · [Contents](README.md) · Previous: [Time announce and streams](06-time-announce-and-streams.md) · Next: [Settings](08-settings.md)
 
 A MIDI keyboard, a pad controller or a mixing console with MIDI can play the buttons:
 handy in a small booth, or to keep your eyes on the stage.

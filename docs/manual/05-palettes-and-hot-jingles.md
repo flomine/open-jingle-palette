@@ -1,6 +1,6 @@
 # 5. Palettes and hot jingles
 
-English | [Français](05-palettes-and-hot-jingles.fr.md) · [Contents](README.md) · Previous: [Adjusting a sound](04-adjusting-a-sound.md) · Next: [Time announce and streams](06-time-announce-and-streams.md)
+English | [Français](05-palettes-and-hot-jingles.fr.md) | [Español](05-palettes-and-hot-jingles.es.md) · [Contents](README.md) · Previous: [Adjusting a sound](04-adjusting-a-sound.md) · Next: [Time announce and streams](06-time-announce-and-streams.md)
 
 ## Palettes
 

@@ -2,7 +2,7 @@
 
 # 7. Pilotage MIDI
 
-[English](07-midi.md) | Français · [Sommaire](README.fr.md) · Précédent : [Top horaire et flux](06-time-announce-and-streams.fr.md) · Suivant : [Réglages](08-settings.fr.md)
+[English](07-midi.md) | Français | [Español](07-midi.es.md) · [Sommaire](README.fr.md) · Précédent : [Top horaire et flux](06-time-announce-and-streams.fr.md) · Suivant : [Réglages](08-settings.fr.md)
 
 Un clavier MIDI, un contrôleur à pads ou une console avec MIDI peut jouer les boutons :
 pratique dans une petite régie, ou pour garder les yeux sur la scène.

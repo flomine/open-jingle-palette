@@ -1,6 +1,6 @@
 # 4. Adjusting a sound
 
-English | [Français](04-adjusting-a-sound.fr.md) · [Contents](README.md) · Previous: [Playing](03-playing.md) · Next: [Palettes and hot jingles](05-palettes-and-hot-jingles.md)
+English | [Français](04-adjusting-a-sound.fr.md) | [Español](04-adjusting-a-sound.es.md) · [Contents](README.md) · Previous: [Playing](03-playing.md) · Next: [Palettes and hot jingles](05-palettes-and-hot-jingles.md)
 
 All these settings belong to one button and are saved with the palette.
 

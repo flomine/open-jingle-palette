@@ -2,7 +2,7 @@
 
 # Mode d'emploi
 
-[English](README.md) | Français
+[English](README.md) | Français | [Español](README.es.md)
 
 Un guide court et illustré d'Open Jingle Palette, organisé par tâche.
 

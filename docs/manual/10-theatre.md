@@ -1,6 +1,6 @@
 # 10. Using it in the theatre
 
-English | [Français](10-theatre.fr.md) · [Contents](README.md) · Previous: [Coming from Jingle Palette](09-coming-from-jingle-palette.md) · Next: [Troubleshooting](11-troubleshooting.md)
+English | [Français](10-theatre.fr.md) | [Español](10-theatre.es.md) · [Contents](README.md) · Previous: [Coming from Jingle Palette](09-coming-from-jingle-palette.md) · Next: [Troubleshooting](11-troubleshooting.md)
 
 Open Jingle Palette started as a radio tool, but its instant start, its large buttons
 and its per-sound settings make it a good companion for the sound of a show. Here is
