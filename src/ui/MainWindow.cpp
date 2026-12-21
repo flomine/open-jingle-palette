@@ -2697,6 +2697,12 @@ void MainWindow::onTick()
     view.active = info.active;
     view.looping = info.looping;
     view.remaining = info.remaining;
+    view.duration = info.duration;
+    view.playing = info.playing;
+    if (const auto &cues = m_library.cues; !cues.isEmpty()) {
+        const int cursor = m_player.cueCursor();
+        view.nextCue = cursor >= 0 && cursor < cues.size() ? tr("GO: %1").arg(cues.at(cursor).label()) : tr("End of the cue list");
+    }
     view.warning = info.active && !info.looping && info.duration > 0.0 && m_warningSeconds > 0
                    && info.remaining < m_warningSeconds && blink;
     view.warningColor = m_warningColor;

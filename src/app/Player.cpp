@@ -594,12 +594,14 @@ Player::DisplayInfo Player::displayInfo() const
         const Voice &voice = *entry->voice;
         if (!(voice.isPlaying() || voice.isPaused()) || voice.isFadingOut())
             continue;
+        ++info.playing;
+        if (info.active)
+            continue; // the last one started is the one counted down
         info.active = true;
         info.title = entry->title;
         info.remaining = voice.remaining();
         info.duration = voice.duration();
         info.looping = voice.loop();
-        break;
     }
     return info;
 }

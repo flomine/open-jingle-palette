@@ -234,6 +234,9 @@ Chacun devrait ne voir que les fonctions dont il se sert.
 - [ ] Un module masqué qui contient encore des données (par exemple une conduite) est
       signalé, pour ne pas être oublié
 - [ ] Le manuel et le site indiquent quelles fonctions relèvent de quel profil
+- [x] Un **afficheur** plus vivant : compte à rebours et heure à sept segments, barre
+      d'avancement, temps écoulé et durée totale, nombre de sons à l'antenne, et repère que
+      GO lancerait ensuite
 
 ---
 

@@ -95,6 +95,23 @@ private slots:
         QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
     }
 
+    void theDisplayCountsTheSoundsOnAir()
+    {
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(m_palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready
+                                     && player.slotInfo(1).state == Player::SlotState::Ready; }));
+        QCOMPARE(player.displayInfo().playing, 0);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.displayInfo().playing == 1; }));
+        QVERIFY(player.displayInfo().duration > 3.0);
+        player.press(1);
+        QVERIFY(waitFor([&] { return player.displayInfo().playing == 2; }));
+        player.stopAll();
+        QVERIFY(waitFor([&] { return player.displayInfo().playing == 0; }));
+    }
+
     void autoRepeatRestarts()
     {
         Player player;

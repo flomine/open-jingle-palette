@@ -46,6 +46,7 @@ public:
         double remaining = 0.0;
         double duration = 0.0;
         bool looping = false;
+        int playing = 0;      // sounds on air (not fading out), the counted one included
     };
 
     enum class StreamState { Stopped, Connecting, Playing, Error };

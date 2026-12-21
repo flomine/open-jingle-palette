@@ -86,7 +86,8 @@ Set for each button and heard live while adjusting them:
 
 ## Display
 
-- Large countdown of the jingle on air, with a configurable end-of-jingle warning
+- Large seven-segment countdown of the jingle on air, with a configurable end-of-jingle warning, a progress bar, elapsed and total time, and the number of sounds on air
+- The cue GO would start next, shown on the display
 - Time, date and week number, in configurable formats
 - Stereo peak meter
 - Dark theme designed for dimmed studios and stages, and a light theme for bright rooms

@@ -94,7 +94,8 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 ## Affichage
 
-- Grand compte à rebours du jingle à l'antenne, avec alerte de fin réglable
+- Grand compte à rebours à sept segments du jingle à l'antenne, avec alerte de fin réglable, barre d'avancement, temps écoulé et durée totale, et nombre de sons à l'antenne
+- Le repère que GO lancerait ensuite, affiché sur l'afficheur
 - Heure, date et numéro de semaine, aux formats réglables
 - VU-mètre stéréo
 - Thème sombre pensé pour les studios et les régies dans la pénombre, et thème clair pour les pièces lumineuses

@@ -330,9 +330,19 @@
 <context>
     <name>ojp::DisplayPanel</name>
     <message>
-        <location filename="../src/ui/DisplayPanel.cpp" line="112"/>
+        <location filename="../src/ui/DisplayPanel.cpp" line="239"/>
         <source>LOOP</source>
         <translation>HUROK</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/DisplayPanel.cpp" line="258"/>
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/DisplayPanel.cpp" line="260"/>
+        <source>%1 playing</source>
+        <translation>%1 szól</translation>
     </message>
 </context>
 <context>
@@ -1081,7 +1091,7 @@
         <location filename="../src/ui/MainWindow.cpp" line="85"/>
         <location filename="../src/ui/MainWindow.cpp" line="793"/>
         <location filename="../src/ui/MainWindow.cpp" line="1181"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1967"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1976"/>
         <source>All files</source>
         <translation>Minden fájl</translation>
     </message>
@@ -1152,7 +1162,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="282"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2011"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2020"/>
         <source>New</source>
         <translation>Új</translation>
     </message>
@@ -1163,7 +1173,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="283"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2012"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2021"/>
         <source>Rename</source>
         <translation>Átnevezés</translation>
     </message>
@@ -1185,7 +1195,7 @@
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="285"/>
         <location filename="../src/ui/MainWindow.cpp" line="1776"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2013"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2022"/>
         <source>Delete</source>
         <translation>Törlés</translation>
     </message>
@@ -1328,7 +1338,7 @@
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="369"/>
         <location filename="../src/ui/MainWindow.cpp" line="453"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2395"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2404"/>
         <source>None</source>
         <translation>Nincs</translation>
     </message>
@@ -1364,7 +1374,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="404"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2406"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2415"/>
         <source>Time announce</source>
         <translation>Idő bemondása</translation>
     </message>
@@ -1445,7 +1455,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="498"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2713"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2728"/>
         <source>Not connected</source>
         <translation>Nincs kapcsolat</translation>
     </message>
@@ -1720,7 +1730,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1125"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2060"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2069"/>
         <source>New name:</source>
         <translation>Új név:</translation>
     </message>
@@ -1806,7 +1816,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1314"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2007"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2016"/>
         <source>Stop</source>
         <translation>Leállítás</translation>
     </message>
@@ -1958,7 +1968,7 @@
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1377"/>
         <location filename="../src/ui/MainWindow.cpp" line="1672"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2045"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2054"/>
         <source>Group</source>
         <translation>Csoport</translation>
     </message>
@@ -2157,13 +2167,13 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1671"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2044"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2053"/>
         <source>New group</source>
         <translation>Új csoport</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1671"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2044"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2053"/>
         <source>Name of the new group:</source>
         <translation>Az új csoport neve:</translation>
     </message>
@@ -2273,353 +2283,359 @@
         <translation>A cue-lista exportálása PDF-be a rendezőasszisztensnek</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1780"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1782"/>
         <source>Import CSV…</source>
         <translation>CSV importálása…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1780"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1783"/>
         <source>Add the cues of a spreadsheet (CSV): number, title, script, note</source>
         <translation>Hozzáadja egy táblázat (CSV) cue-it: szám, cím, szöveg, megjegyzés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1782"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1784"/>
         <source>Export CSV…</source>
         <translation>CSV exportálása…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1782"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1785"/>
         <source>Save the cue list as a spreadsheet (CSV) file</source>
         <translation>A cue-listát táblázatfájlba (CSV) menti</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1802"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1811"/>
         <source>(no title)</source>
         <translation>(cím nélkül)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1817"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1826"/>
         <source>Now: %1</source>
         <translation>Most: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1817"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1826"/>
         <source>Nothing played yet</source>
         <translation>Még semmi sem szólt</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1820"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1829"/>
         <source>Next: %1</source>
         <translation>Következő: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1822"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1831"/>
         <source>Script: %1</source>
         <translation>Szöveg: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1826"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1835"/>
         <source>It starts by itself.</source>
         <translation>Magától elindul.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1829"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1838"/>
         <source>No cue yet: use Add.</source>
         <translation>Még nincs cue: használja a Hozzáadást.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1829"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1838"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2704"/>
         <source>End of the cue list</source>
         <translation>A cue-lista vége</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1847"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1856"/>
         <source>GO taken back</source>
         <translation>GO visszavonva</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1898"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1907"/>
         <source>Delete the cue “%1”?</source>
         <translation>Törli a(z) „%1” cue-t?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1922"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1942"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1931"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1951"/>
         <source>There is no cue to export.</source>
         <translation>Nincs exportálandó cue.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1925"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1945"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1934"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1954"/>
         <source>Cue list</source>
         <translation>Cue-lista</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1926"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1946"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1935"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1955"/>
         <source>Export the cue list</source>
         <translation>A cue-lista exportálása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1928"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1937"/>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1934"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1960"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1943"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1969"/>
         <source>Cue list exported to %1</source>
         <translation>A cue-lista exportálva ide: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1936"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1955"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1945"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1964"/>
         <source>The cue list could not be exported.</source>
         <translation>A cue-listát nem sikerült exportálni.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1948"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1966"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1957"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1975"/>
         <source>Spreadsheet</source>
         <translation>Táblázat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1965"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1974"/>
         <source>Import cues</source>
         <translation>Cue-k importálása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1973"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1982"/>
         <source>No cue could be read from this file.</source>
         <translation>Ebből a fájlból nem olvasható be cue.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1979"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1988"/>
         <source>%1 cue(s) added, %2 updated</source>
         <translation>%1 cue hozzáadva, %2 frissítve</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1986"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1995"/>
         <source>A group links buttons, even from other palettes or the hot jingles: pressing one that plays starts them all, each after its own delay. Add a button to a group from its menu.</source>
         <translation>A csoport gombokat kapcsol össze, akár más paletták vagy az állandó jinglék közül is: egy lejátszó gomb megnyomása mindet elindítja, mindegyiket a saját késleltetésével. Gombot a menüjéből adhat a csoporthoz.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2003"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2012"/>
         <source>Start</source>
         <translation>Indítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2003"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2012"/>
         <source>Start the selected group</source>
         <translation>A kijelölt csoport indítása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2007"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2016"/>
         <source>Stop the selected group, with the sounds still waiting</source>
         <translation>A kijelölt csoport leállítása, a még várakozó hangokkal együtt</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2011"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2020"/>
         <source>Create an empty group</source>
         <translation>Üres csoport létrehozása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2012"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2021"/>
         <source>Rename the selected group</source>
         <translation>A kijelölt csoport átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2013"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2022"/>
         <source>Delete the selected group; its buttons stay where they are</source>
         <translation>A kijelölt csoport törlése; a gombjai a helyükön maradnak</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="2033"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2042"/>
         <source>%1 (%n button(s))</source>
         <translation>
             <numerusform>%1 (%n gomb)</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2060"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2069"/>
         <source>Rename the group</source>
         <translation>A csoport átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2075"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2084"/>
         <source>Delete the group “%1”? Its buttons are kept.</source>
         <translation>Törli a(z) „%1” csoportot? A gombjai megmaradnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2089"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2098"/>
         <source>Start position</source>
         <translation>Kezdőpont</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2090"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2099"/>
         <source>Start “%1” after this many seconds (loops also come back here):</source>
         <translation>A(z) „%1” indítása ennyi másodperc után (a hurkok is ide térnek vissza):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2105"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2114"/>
         <source>End position</source>
         <translation>Végpont</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2106"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2115"/>
         <source>Stop “%1” at this many seconds from the beginning of the file (0: play to the end):</source>
         <translation>A(z) „%1” leállítása a fájl elejétől számított ennyi másodpercnél (0: lejátszás a végéig):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2112"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2121"/>
         <source>The end position must come after the start position.</source>
         <translation>A végpontnak a kezdőpont után kell lennie.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2125"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2134"/>
         <source>Offset</source>
         <translation>Eltolás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2126"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2135"/>
         <source>Start “%1” this many seconds after its start position the first time (0: no offset). Loops still go back to the start position:</source>
         <translation>A(z) „%1” indítása a kezdőpontja után ennyi másodperccel az első alkalommal (0: nincs eltolás). A hurkok továbbra is a kezdőpontra térnek vissza:</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2189"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2198"/>
         <source>Could not measure the loudness of %1</source>
         <translation>A(z) %1 hangosságát nem sikerült megmérni</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2191"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2200"/>
         <source>%1 is silent: its level is left unchanged</source>
         <translation>A(z) %1 néma: a szintje változatlan marad</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2210"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2219"/>
         <source>Label</source>
         <translation>Felirat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2211"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2220"/>
         <source>Text shown on the button (leave empty to show the file name):</source>
         <translation>A gombon megjelenő szöveg (hagyja üresen a fájlnév megjelenítéséhez):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2266"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2320"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2275"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2329"/>
         <source>Replace “%1” on this button with “%2”?</source>
         <translation>Lecseréli a gombon a(z) „%1” hangot erre: „%2”?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2297"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2306"/>
         <source>Nothing to copy: button %1 is empty.</source>
         <translation>Nincs mit másolni: a(z) %1. gomb üres.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2302"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2311"/>
         <source>“%1” copied.</source>
         <translation>„%1” másolva.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2310"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2333"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2319"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2342"/>
         <source>Nothing to paste: copy a button first.</source>
         <translation>Nincs mit beilleszteni: előbb másoljon egy gombot.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2337"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2346"/>
         <source>Button %1 is empty: there is no sound to apply the settings to.</source>
         <translation>A(z) %1. gomb üres: nincs hang, amelyre a beállítások alkalmazhatók.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2355"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2364"/>
         <source>“%1” will play after the time signal.</source>
         <translation>A(z) „%1” az időjelzés után fog szólni.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2393"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2402"/>
         <source>Built-in pips</source>
         <translation>Beépített sípszavak</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2409"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2418"/>
         <source>Ready for %1</source>
         <translation>Készen áll: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2413"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2705"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2422"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2720"/>
         <source>Time signal on air</source>
         <translation>Időjelzés szól</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2426"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2435"/>
         <source>Enter the address of the stream, for example http://example.org:8000/live</source>
         <translation>Adja meg az adatfolyam címét, például http://example.org:8000/live</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2505"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2514"/>
         <source>The new language will be used after a restart.</source>
         <translation>Az új nyelv újraindítás után lép életbe.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2661"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2670"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2664"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2673"/>
         <source>REP</source>
         <translation>ISM</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2667"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2676"/>
         <source>HOLD</source>
         <translation>TART</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2696"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2704"/>
+        <source>GO: %1</source>
+        <translation>GO: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="2711"/>
         <source>Week %1</source>
         <translation>%1. hét</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2702"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2717"/>
         <source>Time signal at %1</source>
         <translation>Időjelzés ekkor: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2720"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2735"/>
         <source>Connecting…</source>
         <translation>Kapcsolódás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2721"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2736"/>
         <source>Stream: connecting…</source>
         <translation>Adatfolyam: kapcsolódás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2724"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2739"/>
         <source>Playing</source>
         <translation>Lejátszás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2725"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2740"/>
         <source>Stream on air</source>
         <translation>Adatfolyam szól</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2728"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2743"/>
         <source>Connection failed: %1</source>
         <translation>A kapcsolat sikertelen: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2729"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2744"/>
         <source>Stream error</source>
         <translation>Adatfolyam-hiba</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2749"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2764"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Hang szól. Mégis kilép?</translation>
     </message>
@@ -2799,23 +2815,28 @@
 <context>
     <name>ojp::Player</name>
     <message>
-        <location filename="../src/app/Player.cpp" line="58"/>
+        <location filename="../src/app/Player.cpp" line="59"/>
         <source>No audio device could be opened; running without sound.</source>
         <translation>Nem sikerült hangeszközt megnyitni; hang nélkül fut.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="59"/>
+        <location filename="../src/app/Player.cpp" line="60"/>
         <source>The selected audio device is not available; using the default device.</source>
         <translation>A kiválasztott hangeszköz nem érhető el; az alapértelmezettet használja.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="64"/>
-        <location filename="../src/app/Player.cpp" line="82"/>
+        <location filename="../src/app/Player.cpp" line="65"/>
+        <location filename="../src/app/Player.cpp" line="83"/>
         <source>The auxiliary output device is not available.</source>
         <translation>A kiegészítő kimeneti eszköz nem érhető el.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1179"/>
+        <location filename="../src/app/Player.cpp" line="268"/>
+        <source>Too many sounds are loaded at the same time.</source>
+        <translation>Túl sok hang van egyszerre betöltve.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="1216"/>
         <source>The stream has ended.</source>
         <translation>Az adatfolyam véget ért.</translation>
     </message>

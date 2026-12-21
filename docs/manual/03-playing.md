@@ -25,6 +25,12 @@ choose **Resume**) to continue where it stopped.
 The large countdown shows the time left of the last sound started. When that sound
 ends, it shows the previous one still playing. A loop shows *LOOP* instead of a time.
 
+Under the countdown, a thin bar shows how far the sound has played, with the elapsed and
+total time (*0:03 / 0:07*) and, when several sounds are on air, how many. If the project has
+a cue list, the left of the display shows the cue the next **GO** will start. The countdown
+and the clock are drawn like a seven-segment display; a time format with letters (such as
+AM/PM) uses the plain font.
+
 A few seconds before the end (3 by default, see [chapter 8](08-settings.md)), the
 display blinks red and the button gets a red outline: time to get the next sound ready.
 

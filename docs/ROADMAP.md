@@ -220,6 +220,8 @@ should see only the features they work with.
 - [ ] A hidden module that still holds data (for example a cue list) is flagged, so
       that it is not forgotten
 - [ ] The manual and the web site show which features belong to which profile
+- [x] A livelier **display**: seven-segment countdown and clock, progress bar, elapsed and
+      total time, number of sounds on air, and the cue GO would start next
 
 ---
 
