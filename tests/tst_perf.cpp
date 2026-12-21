@@ -15,6 +15,7 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -346,6 +347,9 @@ private slots:
         // Progress marks: if a slow machine hangs here, the log says where.
         qInfo("big project: library saved, opening the window");
         Settings settings;
+        // Another test may have left a last project behind (macOS shares its settings between
+        // the programs): the window would ask about it in a dialog nobody closes.
+        settings.setLastProject(QString());
         MainWindow window(settings);
         qInfo("big project: window built");
         window.show();
@@ -380,6 +384,9 @@ int main(int argc, char **argv)
     qputenv("XDG_CONFIG_HOME", QDir(home.path()).filePath(QStringLiteral("config")).toUtf8());
     qputenv("OJP_NULL_AUDIO", "1");
     qputenv("QT_QPA_PLATFORM", "offscreen");
+    // macOS and Windows ignore XDG_CONFIG_HOME: keep the settings in the temporary folder too.
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, QDir(home.path()).filePath(QStringLiteral("config")));
     QApplication app(argc, argv);
     QApplication::setOrganizationName(QStringLiteral("OpenJinglePalette"));
     QApplication::setApplicationName(QStringLiteral("OpenJinglePalette"));
