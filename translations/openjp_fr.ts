@@ -971,87 +971,90 @@
 <context>
     <name>ojp::FeaturesDialog</name>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="20"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="86"/>
         <source>Features</source>
         <translation>Fonctions</translation>
     </message>
+</context>
+<context>
+    <name>ojp::FeaturesPage</name>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="22"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="21"/>
         <source>Choose the parts of the program you work with. What you hide disappears from the window, with its keys and MIDI actions; nothing is deleted, and you can bring it back here at any time.</source>
         <translation>Choisissez les parties du programme dont vous vous servez. Ce que vous masquez disparaît de la fenêtre, avec ses touches et ses actions MIDI ; rien n'est supprimé et vous pouvez le rétablir ici à tout moment.</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="35"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="34"/>
         <source>Cue list</source>
         <translation>Conduite</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="35"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="34"/>
         <source>The Cues tab, the GO button, its keys and the display of the next cue</source>
         <translation>L'onglet Conduite, le bouton GO, ses touches et l'affichage du prochain repère</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="36"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="35"/>
         <source>Linked sounds</source>
         <translation>Sons liés</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="36"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="35"/>
         <source>The Groups tab and the Group menu of the buttons</source>
         <translation>L'onglet Groupes et le menu Groupe des boutons</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="37"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="36"/>
         <source>Stream</source>
         <translation>Flux</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="37"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="36"/>
         <source>Playing an internet radio stream</source>
         <translation>Lecture d'une radio sur Internet</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="38"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="37"/>
         <source>Time announce</source>
-        <translation>Annonce de l'heure</translation>
+        <translation>Top horaire</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="38"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="37"/>
         <source>The Time tab and the time signals</source>
         <translation>L'onglet Heure et les signaux horaires</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="39"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="38"/>
         <source>Hot jingles</source>
         <translation>Jingles permanents</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="39"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="38"/>
         <source>The row of jingles available whatever the palette</source>
         <translation>La rangée de jingles disponibles quelle que soit la palette</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="40"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="39"/>
         <source>Volume and effects</source>
         <translation>Volume et effets</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="40"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="39"/>
         <source>The “Volume and effects” window of a button</source>
         <translation>La fenêtre « Volume et effets » d'un bouton</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="41"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="40"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="41"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="40"/>
         <source>Control from a MIDI keyboard, pad or console</source>
         <translation>Commande depuis un clavier, un pad ou une console MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="64"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="63"/>
         <source>Show everything</source>
         <translation>Tout afficher</translation>
     </message>
@@ -1544,7 +1547,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="501"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2860"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2859"/>
         <source>Not connected</source>
         <translation>Non connecté</translation>
     </message>
@@ -2398,7 +2401,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1851"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2811"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2810"/>
         <source>End of the cue list</source>
         <translation>Fin de la conduite</translation>
     </message>
@@ -2578,6 +2581,15 @@
         <translation>Rien à coller : copiez d’abord un bouton.</translation>
     </message>
     <message>
+        <location filename="../src/ui/MainWindow.cpp" line="2533"/>
+        <source>Which parts of the program do you want to see?
+
+You can change this at any time in Settings, in the Features tab.</source>
+        <translation>Quelles parties du programme voulez-vous voir ?
+
+Vous pourrez le changer à tout moment dans les Réglages, onglet Fonctions.</translation>
+    </message>
+    <message>
         <location filename="../src/ui/MainWindow.cpp" line="2292"/>
         <location filename="../src/ui/MainWindow.cpp" line="2346"/>
         <source>Replace “%1” on this button with “%2”?</source>
@@ -2605,7 +2617,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="2439"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2852"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2851"/>
         <source>Time signal on air</source>
         <translation>Top horaire à l’antenne</translation>
     </message>
@@ -2630,15 +2642,6 @@
         <translation>Le projet contient %1 jingles permanents ; ils sont conservés.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2533"/>
-        <source>Which parts of the program do you want to see?
-
-You can change this at any time in Settings, with the Features button.</source>
-        <translation>Quelles parties du programme voulez-vous voir ?
-
-Vous pouvez le changer à tout moment dans les Réglages, avec le bouton Fonctions.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/MainWindow.cpp" line="2536"/>
         <source>Show everything</source>
         <translation>Tout afficher</translation>
@@ -2649,72 +2652,72 @@ Vous pouvez le changer à tout moment dans les Réglages, avec le bouton Fonctio
         <translation>Je choisis les fonctions</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2618"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2617"/>
         <source>The new language will be used after a restart.</source>
         <translation>La nouvelle langue sera utilisée au prochain démarrage.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2777"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2776"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2780"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2779"/>
         <source>REP</source>
         <translation>REL</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2783"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2782"/>
         <source>HOLD</source>
         <translation>MAINT</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2811"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2810"/>
         <source>GO: %1</source>
         <translation>GO : %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2843"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2842"/>
         <source>Week %1</source>
         <translation>Semaine %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2849"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2848"/>
         <source>Time signal at %1</source>
         <translation>Top horaire à %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2867"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2866"/>
         <source>Connecting…</source>
         <translation>Connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2868"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2867"/>
         <source>Stream: connecting…</source>
         <translation>Flux : connexion…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2871"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2870"/>
         <source>Playing</source>
         <translation>Lecture en cours</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2872"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2871"/>
         <source>Stream on air</source>
         <translation>Flux à l’antenne</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2875"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2874"/>
         <source>Connection failed: %1</source>
         <translation>Échec de la connexion : %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2876"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2875"/>
         <source>Stream error</source>
         <translation>Erreur de flux</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2896"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2895"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Du son est à l’antenne. Quitter quand même ?</translation>
     </message>
@@ -3090,354 +3093,353 @@ Vous pouvez le changer à tout moment dans les Réglages, avec le bouton Fonctio
 <context>
     <name>ojp::SettingsDialog</name>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="34"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="35"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="38"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="109"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="55"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="73"/>
         <source>System default</source>
         <translation>Périphérique par défaut</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="49"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="67"/>
         <source>%1 (not connected)</source>
         <translation>%1 (non connecté)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="74"/>
         <source>Output device:</source>
         <translation>Sortie audio :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="60"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="78"/>
         <source>Sends a copy of the jingles to a second device, for example a virtual cable feeding a streaming encoder. The main volume does not affect it.</source>
         <translation>Envoie une copie des jingles vers un second périphérique, par exemple un câble virtuel relié à un encodeur de diffusion. Le volume principal ne l’affecte pas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="62"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="80"/>
         <source>Auxiliary output:</source>
         <translation>Sortie auxiliaire :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="67"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="85"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="72"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="90"/>
         <source>Auxiliary level:</source>
         <translation>Niveau auxiliaire :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="77"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="95"/>
         <source> ms</source>
         <translation> ms</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="79"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="97"/>
         <source>Fade-out time used by automatic mixing.</source>
         <translation>Durée du fondu utilisé par le mixage automatique.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="80"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="98"/>
         <source>Auto mix fade:</source>
         <translation>Fondu du mixage auto :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="86"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="104"/>
         <source> LUFS</source>
         <translation> LUFS</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="88"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="106"/>
         <source>Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 broadcast standard.</source>
         <translation>Niveau sonore auquel sont amenés les boutons normalisés. -23 LUFS est la norme de diffusion EBU R128.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="90"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="108"/>
         <source>Normalisation target:</source>
         <translation>Cible de normalisation :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="113"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="136"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="210"/>
         <source>Display</source>
         <translation>Affichage</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="106"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="117"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="124"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="94"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="53"/>
+        <source>Features</source>
+        <translation>Fonctions</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="112"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="128"/>
         <source>Cue list</source>
         <translation>Conduite</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="97"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="115"/>
         <source>The key that fires the next cue (GO). It is only used when the project has cues.</source>
         <translation>La touche qui lance le repère suivant (GO). Elle n&apos;est utilisée que si le projet a des repères.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="98"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="116"/>
         <source>GO key:</source>
         <translation>Touche GO :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="100"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="118"/>
         <source>The key that takes back the last GO. It is only used when the project has cues.</source>
         <translation>La touche qui reprend le dernier GO. Elle ne sert que si le projet a des repères.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="101"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="119"/>
         <source>Undo GO key:</source>
         <translation>Touche annuler GO :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="108"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="126"/>
         <source>How long “Fade all” takes to bring everything down.</source>
         <translation>Durée de « Tout en fondu » pour tout baisser.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="109"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="127"/>
         <source>Fade all duration:</source>
         <translation>Durée de « Tout en fondu » :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="119"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="142"/>
         <source>Warn when less than this time remains. 0 disables the warning.</source>
         <translation>Avertir quand il reste moins de ce temps. 0 désactive l’avertissement.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="120"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
         <source>End warning:</source>
         <translation>Alerte de fin :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="148"/>
         <source>Warning colour</source>
         <translation>Couleur d’alerte</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="132"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="155"/>
         <source>Warning colour:</source>
         <translation>Couleur d’alerte :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="145"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="168"/>
         <source>Time format:</source>
         <translation>Format de l’heure :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="146"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="169"/>
         <source>Date format:</source>
         <translation>Format de la date :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="147"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="170"/>
         <source>Preview:</source>
         <translation>Aperçu :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="149"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="172"/>
         <source>Show the sound spectrum in the display</source>
         <translation>Afficher le spectre du son dans l&apos;afficheur</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="153"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="176"/>
         <source>Keep the window above the others</source>
         <translation>Garder la fenêtre au premier plan</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="158"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="181"/>
         <source>System language</source>
         <translation>Langue du système</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="167"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="190"/>
         <source>Language:</source>
         <translation>Langue :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="169"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
         <source>Dark</source>
         <translation>Sombre</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="170"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="193"/>
         <source>Light</source>
         <translation>Clair</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="172"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="195"/>
         <source>Colour scheme:</source>
         <translation>Thème de couleurs :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="174"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
         <source>Right</source>
         <translation>Droite</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="175"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
         <source>Left</source>
         <translation>Gauche</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="177"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="200"/>
         <source>Side of the window where the tabs (palettes, time, stream, project, groups) are</source>
         <translation>Côté de la fenêtre où se trouvent les onglets (palettes, heure, flux, projet, groupes)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="178"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
         <source>Side panel:</source>
         <translation>Panneau latéral :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="179"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
         <source>Detailed log (every press of a button)</source>
         <translation>Journal détaillé (chaque appui de bouton)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="181"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="204"/>
         <source>The log file records problems and useful events in any case. This also records every button pressed, to find a problem that happened during a show. Nothing is sent anywhere.</source>
         <translation>Le fichier journal note de toute façon les problèmes et les événements utiles. Ceci note aussi chaque bouton appuyé, pour retrouver un problème survenu pendant un spectacle. Rien n&apos;est envoyé nulle part.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="183"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
         <source>Check for a new version at startup</source>
         <translation>Rechercher une nouvelle version au démarrage</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="208"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Demande à GitHub la dernière version publiée. Rien d’autre n’est envoyé.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="191"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="214"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="265"/>
         <source>Jingle buttons</source>
         <translation>Boutons de jingles</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="217"/>
         <source>Default</source>
         <translation>Par défaut</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="203"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="226"/>
         <source>Label font:</source>
         <translation>Police des libellés :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="204"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="227"/>
         <source>Bold</source>
         <translation>Gras</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="209"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="232"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="211"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="234"/>
         <source>Labels shrink to fit small buttons but never grow beyond this size.</source>
         <translation>Les libellés rétrécissent dans les petits boutons mais ne dépassent jamais cette taille.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="212"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="235"/>
         <source>Largest label size:</source>
         <translation>Taille maximale des libellés :</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="213"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="236"/>
         <source>Show button numbers</source>
         <translation>Afficher le numéro des boutons</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="215"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="238"/>
         <source>Show the length of idle jingles</source>
         <translation>Afficher la durée des jingles à l’arrêt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="219"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="242"/>
         <source>Show the indicators of the buttons as icons</source>
         <translation>Afficher les indicateurs des boutons sous forme d&apos;icônes</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="221"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="244"/>
         <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
         <translation>Boucle, mode de lecture, point de départ, volume, normalisation, effets et « ne pas interrompre » sont montrés par de petites icônes au lieu de lettres.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="223"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="246"/>
         <source>Raised buttons (3D look)</source>
         <translation>Boutons en relief (aspect 3D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="225"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="248"/>
         <source>A gradient, a light edge and a shadow give the buttons some relief. Turn it off for flat buttons.</source>
         <translation>Un dégradé, un liseré clair et une ombre donnent du relief aux boutons. Désactivez pour des boutons plats.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="227"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="250"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Afficher le volume des boutons en % plutôt qu’en dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="229"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="252"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>100 % correspond au niveau d’origine du fichier (0 dB).</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="247"/>
-        <source>Features…</source>
-        <translation>Fonctions…</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="248"/>
-        <source>Choose the parts of the program that are shown</source>
-        <translation>Choisir les parties du programme qui sont affichées</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="59"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="236"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="77"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="259"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="231"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="254"/>
         <source>Show a volume slider on each button</source>
         <translation>Afficher un curseur de volume sur chaque bouton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="233"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="256"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>Le curseur est d&apos;abord verrouillé : clic droit dessus pour le déverrouiller, et de nouveau pour le reverrouiller.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="237"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="260"/>
         <source>One row (6 buttons)</source>
         <translation>Une rangée (6 boutons)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="238"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="261"/>
         <source>Two rows (12 buttons)</source>
         <translation>Deux rangées (12 boutons)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="240"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="263"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Les jingles permanents restent disponibles quelle que soit la palette affichée.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="241"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="264"/>
         <source>Hot jingles:</source>
         <translation>Jingles permanents :</translation>
     </message>

@@ -28,7 +28,7 @@
 
 namespace ojp {
 
-SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
+SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> &featureNotes, QWidget *parent)
     : QDialog(parent)
     , m_settings(settings)
 {
@@ -44,6 +44,13 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
         column->addStretch(1);
         tabs->addTab(page, title);
     };
+
+    // Features come first: they say what the other tabs are about.
+    QMap<QString, bool> enabled;
+    for (const QString &id : feature::all())
+        enabled.insert(id, settings.featureEnabled(id));
+    m_featuresPage = new FeaturesPage(enabled, featureNotes, this);
+    tabs->addTab(m_featuresPage, tr("Features"));
 
     // Audio
     auto *audio = new QGroupBox(tr("Audio"), this);
@@ -119,6 +126,11 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_fadeAll->setToolTip(tr("How long “Fade all” takes to bring everything down."));
     cueForm->addRow(tr("Fade all duration:"), m_fadeAll);
     addPage(cues, tr("Cue list"));
+    cues->setEnabled(enabled.value(feature::kCues, true));
+    connect(m_featuresPage, &FeaturesPage::toggled, cues, [cues](const QString &id, bool on) {
+        if (id == feature::kCues)
+            cues->setEnabled(on);
+    });
 
     // Display
     auto *display = new QGroupBox(tr("Display"), this);
@@ -251,17 +263,13 @@ SettingsDialog::SettingsDialog(Settings &settings, QWidget *parent)
     m_hotRows->setToolTip(tr("Hot jingles stay available whatever the palette shown."));
     buttonForm->addRow(tr("Hot jingles:"), m_hotRows);
     addPage(buttonGroup, tr("Jingle buttons"));
-
-    for (const QString &id : feature::all())
-        m_features.insert(id, settings.featureEnabled(id));
-    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
-    auto *featuresButton = buttons->addButton(tr("Features…"), QDialogButtonBox::ActionRole);
-    featuresButton->setToolTip(tr("Choose the parts of the program that are shown"));
-    connect(featuresButton, &QPushButton::clicked, this, [this] {
-        FeaturesDialog dialog(m_features, m_featureNotes, this);
-        if (dialog.exec() == QDialog::Accepted)
-            m_features = dialog.values();
+    m_hotRows->setEnabled(enabled.value(feature::kHot, true));
+    connect(m_featuresPage, &FeaturesPage::toggled, m_hotRows, [this](const QString &id, bool on) {
+        if (id == feature::kHot)
+            m_hotRows->setEnabled(on);
     });
+
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     layout->addWidget(buttons);
@@ -288,7 +296,8 @@ void SettingsDialog::apply()
     m_settings.setWarningColor(m_color);
     m_settings.setTimeFormat(m_timeFormat->text());
     m_settings.setDateFormat(m_dateFormat->text());
-    for (auto it = m_features.cbegin(); it != m_features.cend(); ++it)
+    const QMap<QString, bool> shown = m_featuresPage->values();
+    for (auto it = shown.cbegin(); it != shown.cend(); ++it)
         m_settings.setFeatureEnabled(it.key(), it.value());
     m_settings.setShowSpectrum(m_spectrum->isChecked());
     m_settings.setAlwaysOnTop(m_onTop->isChecked());

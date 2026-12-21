@@ -2531,7 +2531,7 @@ void MainWindow::askAboutFeatures()
         return;
     QMessageBox box(QMessageBox::Question, windowTitle(),
                     tr("Which parts of the program do you want to see?\n\nYou can change this at any time in "
-                       "Settings, with the Features button."),
+                       "Settings, in the Features tab."),
                     QMessageBox::NoButton, this);
     QPushButton *all = box.addButton(tr("Show everything"), QMessageBox::AcceptRole);
     QPushButton *choose = box.addButton(tr("I choose the features"), QMessageBox::ActionRole);
@@ -2587,8 +2587,7 @@ void MainWindow::applySidePanelPosition()
 
 void MainWindow::openSettings()
 {
-    SettingsDialog dialog(m_settings, this);
-    dialog.setFeatureNotes(featureNotes());
+    SettingsDialog dialog(m_settings, featureNotes(), this);
     const QString previousDevice = m_settings.outputDevice();
     const QString previousAux = m_settings.auxDevice();
     if (dialog.exec() != QDialog::Accepted)

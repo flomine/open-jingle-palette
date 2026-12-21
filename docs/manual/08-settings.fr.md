@@ -24,7 +24,7 @@ Cliquez sur **Réglages** en bas à droite.
 
 ## Fonctions
 
-Le bouton **Fonctions…** en bas de la fenêtre des réglages liste les parties du programme
+Le premier onglet de la fenêtre des réglages, **Fonctions**, liste les parties du programme
 que l'on peut masquer : la conduite, les sons liés, le flux, l'annonce de l'heure, les
 jingles permanents, la fenêtre de volume et d'effets d'un bouton, et le MIDI. Décochez ce
 dont vous ne vous servez pas.
@@ -35,6 +35,8 @@ dont vous ne vous servez pas.
   permanents les conserve, et la fenêtre le rappelle sous la partie décochée. Cochez-la à
   nouveau et tout revient.
 - **Tout afficher** coche toutes les cases.
+- Les options d'une partie désactivée (les touches de la conduite, les lignes de jingles
+  permanents) sont grisées dans leurs onglets.
 
 Au tout premier démarrage, le programme demande s'il faut tout afficher ou vous laisser
 choisir.

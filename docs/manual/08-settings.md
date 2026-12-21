@@ -21,7 +21,7 @@ Click **Settings** at the bottom right.
 
 ## Features
 
-The **Features…** button at the bottom of the settings window lists the parts of the program
+The first tab of the settings window, **Features**, lists the parts of the program
 that can be hidden: the cue list, linked sounds, the stream, the time announce, the hot
 jingles, the volume and effects window of a button, and MIDI. Untick what you do not use.
 
@@ -30,6 +30,8 @@ jingles, the volume and effects window of a button, and MIDI. Untick what you do
 - Nothing is deleted. A project that holds cues, groups or hot jingles keeps them, and the
   window says so under the unticked part. Tick it again and everything is back.
 - **Show everything** ticks all the boxes.
+- The options of a part that is switched off (the cue list keys, the hot jingle rows) are
+  greyed out in their tabs.
 
 On the very first start, the program asks whether to show everything or to let you choose.
 
