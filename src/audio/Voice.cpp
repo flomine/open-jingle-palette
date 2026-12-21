@@ -39,8 +39,8 @@ Voice::Voice(std::string source, int sampleRate)
 {
     const double seconds = m_isStream ? kStreamBufferSeconds : kFileBufferSeconds;
     m_ring.setCapacity(static_cast<size_t>(seconds * sampleRate) * Decoder::kChannels);
-    m_echo.prepare(sampleRate);
-    m_reverb.prepare(sampleRate);
+    // The delay lines of the echo and of the reverb are large (about 0.9 MB together) and most
+    // buttons never use them: the decoding thread allocates them when an effect asks for them.
     m_thread = std::thread(&Voice::decodeLoop, this);
 }
 
@@ -263,8 +263,11 @@ void Voice::render(float *mix, unsigned frames)
         m_compressor.configure(effects.compThreshold, effects.compRatio, effects.compAttack, effects.compRelease,
                                effects.compMakeup, m_sampleRate);
         m_limiter.configure(effects.limitCeiling, m_sampleRate);
-        m_echo.configure(effects.echoMix / 100.0, effects.echoTime / 1000.0, effects.echoRepeats / 100.0);
-        m_reverb.configure(effects.reverbMix / 100.0, effects.reverbRoom / 100.0, effects.reverbDamping / 100.0);
+        // Until their memory is there (a moment after they are asked for) they stay off.
+        if (m_echoReady.load(std::memory_order_acquire))
+            m_echo.configure(effects.echoMix / 100.0, effects.echoTime / 1000.0, effects.echoRepeats / 100.0);
+        if (m_reverbReady.load(std::memory_order_acquire))
+            m_reverb.configure(effects.reverbMix / 100.0, effects.reverbRoom / 100.0, effects.reverbDamping / 100.0);
         // Pan works like a balance control: the side away from the pan is lowered.
         const float pan = static_cast<float>(std::clamp(effects.pan / 100.0, -1.0, 1.0));
         m_panLeft = pan > 0.0f ? 1.0f - pan : 1.0f;
@@ -281,8 +284,10 @@ void Voice::render(float *mix, unsigned frames)
         m_equalizer.reset();
         m_crusher.reset();
         m_compressor.reset();
-        m_echo.reset();
-        m_reverb.reset();
+        if (m_echoReady.load(std::memory_order_acquire))
+            m_echo.reset();
+        if (m_reverbReady.load(std::memory_order_acquire))
+            m_reverb.reset();
         m_limiter.reset();
     }
 
@@ -654,6 +659,21 @@ void Voice::decodeLoop()
             if (m_isStream) {
                 effects.tempo = effects.pitch = effects.rate = 0.0;
             }
+            // The echo and the reverb get their memory here, away from the audio thread; the
+            // new version makes the audio thread configure them.
+            bool memoryAdded = false;
+            if (effects.echoMix > 0.0 && !m_echoReady.load()) {
+                m_echo.prepare(m_sampleRate);
+                m_echoReady.store(true, std::memory_order_release);
+                memoryAdded = true;
+            }
+            if (effects.reverbMix > 0.0 && !m_reverbReady.load()) {
+                m_reverb.prepare(m_sampleRate);
+                m_reverbReady.store(true, std::memory_order_release);
+                memoryAdded = true;
+            }
+            if (memoryAdded)
+                m_effectsVersion.fetch_add(1);
             if (stretcher.isActive() && !effects.hasSpeedChange())
                 stretcher.clear();
             // A sound that waits for a press was buffered at the old speed: read it again,

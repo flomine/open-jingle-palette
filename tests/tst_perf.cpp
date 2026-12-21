@@ -82,6 +82,19 @@ class TestPerf : public QObject {
     }
 
 private slots:
+    void zzMemory()
+    {
+        auto rss = [] { QFile f(QStringLiteral("/proc/self/statm")); f.open(QIODevice::ReadOnly); return f.readAll().split(' ')[1].toLong() * 4; };
+        Engine engine;
+        const long base = rss();
+        std::vector<std::shared_ptr<Voice>> voices;
+        for (int i = 0; i < 100; ++i) { auto v = std::make_shared<Voice>(soundPath().toStdString(), kRate); engine.addVoice(v); voices.push_back(v); }
+        fprintf(stderr, "PROF constructed: %ld KB per voice\n", (rss() - base) / 100);
+        for (auto &v : voices) prime(engine, v);
+        QTest::qWait(500);
+        fprintf(stderr, "PROF primed: %ld KB per voice\n", (rss() - base) / 100);
+    }
+
     void aPressReachesTheOutputInTheNextBlock()
     {
         Engine engine;
@@ -154,6 +167,32 @@ private slots:
                 QTest::qWait(1);
             }
         }
+    }
+
+    void aReadyVoiceDoesNotHoldMuchMemory()
+    {
+#ifdef Q_OS_LINUX
+        // A project keeps a voice for every filled button, a hundred or more: the echo and the
+        // reverb must only take their memory when an effect uses them.
+        auto residentKb = [] {
+            QFile f(QStringLiteral("/proc/self/statm"));
+            return f.open(QIODevice::ReadOnly) ? f.readAll().split(' ')[1].toLong() * 4 : 0L;
+        };
+        Engine engine;
+        const long before = residentKb();
+        std::vector<std::shared_ptr<Voice>> voices;
+        for (int i = 0; i < 100; ++i) {
+            voices.push_back(std::make_shared<Voice>(soundPath().toStdString(), kRate));
+            engine.addVoice(voices.back());
+        }
+        for (const auto &voice : voices)
+            prime(engine, voice);
+        const long perVoice = (residentKb() - before) / 100;
+        qInfo("a ready voice holds %ld KB", perVoice);
+        QVERIFY2(perVoice < 1100, "a ready voice holds more than 1.1 MB");
+#else
+        QSKIP("Memory is only measured on Linux");
+#endif
     }
 
     void renderingTheVoicesLeavesPlentyOfTime()

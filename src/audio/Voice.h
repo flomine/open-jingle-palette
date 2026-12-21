@@ -167,6 +167,8 @@ private:
     BitCrusher m_crusher;
     Compressor m_compressor;
     Echo m_echo;
+    std::atomic<bool> m_echoReady{false};   // its delay line is allocated
+    std::atomic<bool> m_reverbReady{false}; // the same for the reverb
     Reverb m_reverb;
     Limiter m_limiter;
     float m_currentGain = 1.0f;
