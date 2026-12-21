@@ -5,7 +5,7 @@
     python3 tools/site/build.py [output-folder]      (default: site)
 
 Needs the "markdown" Python package. Nothing is published by this script: it only writes
-files in the output folder. English pages are at the root, French pages under /fr/.
+files in the output folder. English pages are at the root, French pages under /fr/, Spanish pages under /es/.
 """
 import html
 import posixpath
@@ -21,34 +21,38 @@ REPO_URL = "https://github.com/flomine/open-jingle-palette"
 
 TEXT = {
     "en": {"home": "Home", "manual": "User guide", "features": "Features", "roadmap": "Roadmap",
-           "build": "Building", "download": "Download", "other": "Français", "lang": "en"},
+           "build": "Building", "download": "Download", "lang": "en", "name": "English"},
     "fr": {"home": "Accueil", "manual": "Mode d'emploi", "features": "Fonctions", "roadmap": "Feuille de route",
-           "build": "Compilation", "download": "Télécharger", "other": "English", "lang": "fr"},
+           "build": "Compilation", "download": "Télécharger", "lang": "fr", "name": "Français"},
+    "es": {"home": "Inicio", "manual": "Guía de uso", "features": "Funciones", "roadmap": "Hoja de ruta",
+           "build": "Compilación", "download": "Descargar", "lang": "es", "name": "Español"},
 }
+LANGS = ("en", "fr", "es")  # the order of the language links
 
 
 def destination(source: str, lang: str) -> str:
     """Where the page made from `source` (a repository path, "/" separators) goes."""
     stem = source[:-3]
-    if lang == "fr":
-        stem = stem[:-3]  # drop ".fr"
+    if lang != "en":
+        stem = stem[:-3]  # drop ".fr" or ".es"
     if stem in ("README", "docs/manual/README"):
         stem = "index" if stem == "README" else "manual/index"
     elif stem.startswith("docs/manual/"):
         stem = "manual/" + stem[len("docs/manual/"):]
     elif stem.startswith("docs/"):
         stem = stem[len("docs/"):].lower()
-    return ("fr/" if lang == "fr" else "") + stem + ".html"
+    return ("" if lang == "en" else lang + "/") + stem + ".html"
 
 
 def pages():
     """All the pages: {source path: (language, destination)}."""
     found = {}
-    sources = [ROOT / "README.md", ROOT / "README.fr.md"]
+    sources = [ROOT / "README.md"] + [ROOT / f"README.{code}.md" for code in LANGS[1:]]
     sources += sorted((ROOT / "docs").glob("*.md")) + sorted((ROOT / "docs" / "manual").glob("*.md"))
+    sources = [path for path in sources if path.exists()]
     for path in sources:
         source = path.relative_to(ROOT).as_posix()
-        lang = "fr" if source.endswith(".fr.md") else "en"
+        lang = next((code for code in LANGS[1:] if source.endswith(f".{code}.md")), "en")
         found[source] = (lang, destination(source, lang))
     return found
 
@@ -77,7 +81,7 @@ def rewrite_links(body: str, source: str, dest: str, mapping: dict, assets: dict
 def navigation(lang: str, dest: str, mapping: dict) -> str:
     t = TEXT[lang]
     prefix = "../" * dest.count("/")
-    base = "fr/" if lang == "fr" else ""
+    base = "" if lang == "en" else lang + "/"
     items = [
         (t["home"], base + "index.html"),
         (t["manual"], base + "manual/index.html"),
@@ -87,17 +91,20 @@ def navigation(lang: str, dest: str, mapping: dict) -> str:
     ]
     items.append((t["download"], base + "download.html"))
     links = "".join(f'<a href="{prefix}{href}">{html.escape(label)}</a>' for label, href in items)
-    # The same page in the other language, if there is one.
-    other_lang = "en" if lang == "fr" else "fr"
-    twin = next((d for s, (l, d) in mapping.items() if l == other_lang and counterpart(d) == counterpart(dest)), None)
-    if twin is None:
-        twin = "index.html" if other_lang == "en" else "fr/index.html"
-    links += f'<a class="lang" href="{posixpath.relpath(twin, posixpath.dirname(dest) or ".")}">{TEXT[lang]["other"]}</a>'
+    # The same page in the other languages, if there is one (the home page otherwise).
+    for other_lang in LANGS:
+        if other_lang == lang:
+            continue
+        twin = next((d for s, (l, d) in mapping.items() if l == other_lang and counterpart(d) == counterpart(dest)), None)
+        if twin is None:
+            twin = "index.html" if other_lang == "en" else other_lang + "/index.html"
+        css = "lang first" if other_lang == next(c for c in LANGS if c != lang) else "lang"
+        links += f'<a class="{css}" href="{prefix}{twin}">{TEXT[other_lang]["name"]}</a>'
     return links
 
 
 def counterpart(dest: str) -> str:
-    return dest[3:] if dest.startswith("fr/") else dest
+    return dest[3:] if dest[:3] in ("fr/", "es/") else dest
 
 
 STYLE = """
@@ -109,7 +116,8 @@ header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(
 nav{max-width:60rem;margin:0 auto;padding:.7rem 1rem;display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center}
 nav a{color:var(--fg);text-decoration:none;font-weight:600}
 nav a:hover{color:var(--accent)}
-nav .lang{margin-left:auto;color:var(--muted);font-weight:400}
+nav .lang{color:var(--muted);font-weight:400}
+nav .lang.first{margin-left:auto}
 main{max-width:60rem;margin:0 auto;padding:1rem 1rem 4rem}
 a{color:var(--accent)}
 img{max-width:100%;height:auto;border-radius:6px}
