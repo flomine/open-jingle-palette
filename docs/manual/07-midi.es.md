@@ -9,7 +9,7 @@
 Un teclado MIDI, un controlador de pads o una mesa de mezclas con MIDI pueden reproducir los botones:
 práctico en una cabina pequeña, o para no apartar la vista del escenario.
 
-![La ventana MIDI](images/en/midi.png)
+![La ventana MIDI](images/es/midi.png)
 
 ## Configurar un controlador
 

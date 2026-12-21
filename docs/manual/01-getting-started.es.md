@@ -22,7 +22,7 @@ muestra una paleta vacía llamada *Mi paleta*.
 
 ## La ventana
 
-![La ventana principal](images/en/overview.png)
+![La ventana principal](images/es/overview.png)
 
 1. **Pantalla**: la cuenta atrás del sonido en el aire en grandes dígitos de siete segmentos,
    su nombre y la paleta, una barra de progreso, las barras de espectro, la hora, la fecha y el
@@ -42,7 +42,7 @@ muestra una paleta vacía llamada *Mi paleta*.
 
 ## Leer un botón
 
-![Botones en distintos estados](images/en/buttons.png)
+![Botones en distintos estados](images/es/buttons.png)
 
 - **Gris**: hay un sonido asignado y listo.
 - **Verde**: reproduciéndose. La parte ya reproducida es más oscura y el tiempo restante se muestra

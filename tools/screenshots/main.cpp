@@ -47,10 +47,11 @@ QString g_language;
 QDir g_output;
 QDir g_sounds; // where the demonstration sounds are written
 
-// Picks the English or the French text.
-QString t(const char *english, const char *french)
+// Picks the English, French or Spanish text (English for the other languages).
+QString t(const char *english, const char *french, const char *spanish)
 {
-    return QString::fromUtf8(g_language == QLatin1String("fr") ? french : english);
+    const char *text = g_language == QLatin1String("fr") ? french : g_language == QLatin1String("es") ? spanish : english;
+    return QString::fromUtf8(text);
 }
 
 // Writes a short 16-bit mono WAV file with a soft tone.
@@ -92,10 +93,10 @@ QString makeSound(const QString &name, double seconds, double frequency)
     return path;
 }
 
-Jingle jingle(const char *english, const char *french, double seconds, double frequency)
+Jingle jingle(const char *english, const char *french, const char *spanish, double seconds, double frequency)
 {
     Jingle j;
-    QString name = t(english, french);
+    QString name = t(english, french, spanish);
     name.replace(QLatin1Char(' '), QLatin1Char('_'));
     j.path = makeSound(name, seconds, frequency);
     return j;
@@ -105,58 +106,58 @@ Jingle jingle(const char *english, const char *french, double seconds, double fr
 void writeDemoLibrary()
 {
     Library library;
-    Palette act1 = Palette::create(t("Act 1", "Acte 1"));
+    Palette act1 = Palette::create(t("Act 1", "Acte 1", "Acto 1"));
     auto &b = act1.jingles;
-    b[0] = jingle("Doorbell", "Sonnette", 4, 660);
+    b[0] = jingle("Doorbell", "Sonnette", "Timbre", 4, 660);
     b[0].color = QStringLiteral("#1565c0");
-    b[1] = jingle("Thunder", "Orage", 9, 110);
+    b[1] = jingle("Thunder", "Orage", "Trueno", 9, 110);
     b[1].color = QStringLiteral("#6a1b9a");
-    b[2] = jingle("Rain ambience", "Ambiance pluie", 60, 220);
+    b[2] = jingle("Rain ambience", "Ambiance pluie", "Ambiente lluvia", 60, 220);
     b[2].loop = true;
     b[2].color = QStringLiteral("#00838f");
-    b[3] = jingle("Phone ring", "Telephone", 12, 880);
-    b[3].label = t("Phone ring", "Téléphone");
-    b[4] = jingle("Door slam", "Porte qui claque", 3, 150);
-    b[5] = jingle("Footsteps", "Pas dans le couloir", 14, 300);
-    b[6] = jingle("Applause", "Applaudissements", 21, 500);
+    b[3] = jingle("Phone ring", "Telephone", "Teléfono", 12, 880);
+    b[3].label = t("Phone ring", "Téléphone", "Teléfono");
+    b[4] = jingle("Door slam", "Porte qui claque", "Portazo", 3, 150);
+    b[5] = jingle("Footsteps", "Pas dans le couloir", "Pasos en el pasillo", 14, 300);
+    b[6] = jingle("Applause", "Applaudissements", "Aplausos", 21, 500);
     b[6].gainDb = -4.5;
-    b[7] = jingle("Opening music", "Musique d'ouverture", 95, 440);
+    b[7] = jingle("Opening music", "Musique d'ouverture", "Música de apertura", 95, 440);
     b[7].color = QStringLiteral("#2e7d32");
     b[7].startSeconds = 2.5;
     b[7].endSeconds = 82.0;
     b[7].offsetSeconds = 1.5;
     b[7].effects.fadeIn = 4.0;
     b[7].effects.fadeOut = 6.0;
-    b[8] = jingle("Clock chime", "Carillon", 8, 523);
-    b[9] = jingle("Car passing", "Voiture qui passe", 7, 180);
-    b[10] = jingle("Birds", "Oiseaux", 45, 1200);
+    b[8] = jingle("Clock chime", "Carillon", "Carillón", 8, 523);
+    b[9] = jingle("Car passing", "Voiture qui passe", "Coche pasando", 7, 180);
+    b[10] = jingle("Birds", "Oiseaux", "Pájaros", 45, 1200);
     b[10].loop = true;
-    b[11] = jingle("Interval", "Entracte", 180, 392);
+    b[11] = jingle("Interval", "Entracte", "Intermedio", 180, 392);
     b[11].color = QStringLiteral("#ef6c00");
-    b[12] = jingle("Final bow", "Salut final", 64, 349);
+    b[12] = jingle("Final bow", "Salut final", "Saludo final", 64, 349);
     b[12].color = QStringLiteral("#c62828");
-    b[13] = jingle("Crowd", "Foule", 30, 260);
+    b[13] = jingle("Crowd", "Foule", "Multitud", 30, 260);
     b[13].effects.reverbMix = 35.0;
-    b[14] = jingle("Gunshot", "Coup de feu", 2, 90);
+    b[14] = jingle("Gunshot", "Coup de feu", "Disparo", 2, 90);
     b[14].mode = PlayMode::Touch;
     // The "file not found" button is for the manual; presentation pages do not show it.
     if (!qEnvironmentVariableIsSet("OJP_SCREENSHOT_CLEAN"))
-        b[15].path = g_sounds.filePath(t("Lost_file.wav", "Fichier_perdu.wav"));
-    b[16] = jingle("Night ambience", "Ambiance nuit", 50, 160);
+        b[15].path = g_sounds.filePath(t("Lost_file.wav", "Fichier_perdu.wav", "Archivo_perdido.wav"));
+    b[16] = jingle("Night ambience", "Ambiance nuit", "Ambiente nocturno", 50, 160);
     b[16].noStop = true;
     library.palettes.append(act1);
 
-    Palette act2 = Palette::create(t("Act 2", "Acte 2"));
-    act2.jingles[0] = jingle("Storm", "Tempete", 20, 100);
+    Palette act2 = Palette::create(t("Act 2", "Acte 2", "Acto 2"));
+    act2.jingles[0] = jingle("Storm", "Tempete", "Tormenta", 20, 100);
     library.palettes.append(act2);
-    library.palettes.append(Palette::create(t("Interval", "Entracte")));
-    library.palettes.append(Palette::create(t("Morning show", "Matinale")));
+    library.palettes.append(Palette::create(t("Interval", "Entracte", "Intermedio")));
+    library.palettes.append(Palette::create(t("Morning show", "Matinale", "Matinal")));
 
-    library.hot.jingles[0] = jingle("Station ID", "Indicatif", 6, 700);
-    library.hot.jingles[0].label = t("Station ID", "Indicatif");
+    library.hot.jingles[0] = jingle("Station ID", "Indicatif", "Sintonía", 6, 700);
+    library.hot.jingles[0].label = t("Station ID", "Indicatif", "Sintonía");
     library.hot.jingles[0].color = QStringLiteral("#c62828");
-    library.hot.jingles[1] = jingle("Laughter", "Rires", 6, 620);
-    library.hot.jingles[2] = jingle("Blackout", "Noir", 4, 80);
+    library.hot.jingles[1] = jingle("Laughter", "Rires", "Risas", 6, 620);
+    library.hot.jingles[2] = jingle("Blackout", "Noir", "Apagón", 4, 80);
 
     // A few cues for the manual.
     const QString id = library.palettes[0].id;
@@ -178,16 +179,16 @@ void writeDemoLibrary()
         c.steps = steps;
         return c;
     };
-    Cue q1 = cue(QStringLiteral("Q1"), t("Opening music", "Musique d'ouverture"), QStringLiteral("p. 1"), QString(),
+    Cue q1 = cue(QStringLiteral("Q1"), t("Opening music", "Musique d'ouverture", "Música de apertura"), QStringLiteral("p. 1"), QString(),
                  {step(7)});
-    Cue q2 = cue(QStringLiteral("Q2"), t("Rain starts", "La pluie commence"), QStringLiteral("p. 6"),
-                 t("Thunder after 3 s", "Orage après 3 s"), {step(2), step(1, GroupAction::Play, 3.0)});
-    Cue q3 = cue(QStringLiteral("Q3"), t("The postman enters", "Le facteur entre"), t("page 14, line 3", "page 14, ligne 3"),
-                 t("Wait for the knock", "Attendre qu'on frappe"), {step(0)});
-    Cue q4 = cue(QStringLiteral("Q4"), t("Phone rings", "Le téléphone sonne"), QStringLiteral("p. 15"), QString(), {step(3)});
+    Cue q2 = cue(QStringLiteral("Q2"), t("Rain starts", "La pluie commence", "Empieza la lluvia"), QStringLiteral("p. 6"),
+                 t("Thunder after 3 s", "Orage après 3 s", "Trueno a los 3 s"), {step(2), step(1, GroupAction::Play, 3.0)});
+    Cue q3 = cue(QStringLiteral("Q3"), t("The postman enters", "Le facteur entre", "Entra el cartero"), t("page 14, line 3", "page 14, ligne 3", "página 14, línea 3"),
+                 t("Wait for the knock", "Attendre qu'on frappe", "Esperar a que llamen"), {step(0)});
+    Cue q4 = cue(QStringLiteral("Q4"), t("Phone rings", "Le téléphone sonne", "Suena el teléfono"), QStringLiteral("p. 15"), QString(), {step(3)});
     q4.follow = CueFollow::AfterEnd;
     q4.followDelay = 2.0;
-    Cue q5 = cue(QStringLiteral("Q5"), t("Interval", "Entracte"), QString(), t("Rain fades out", "La pluie s'éteint"),
+    Cue q5 = cue(QStringLiteral("Q5"), t("Interval", "Entracte", "Intermedio"), QString(), t("Rain fades out", "La pluie s'éteint", "La lluvia se apaga"),
                  {step(2, GroupAction::FadeOut, 0.0, 3.0), step(11)});
     library.cues = {q1, q2, q3, q4, q5};
     library.save(Settings::libraryFile());
@@ -295,7 +296,7 @@ QString tr(const char *context, const char *text)
 
 int main(int argc, char *argv[])
 {
-    // The manual only has English and French pictures; the other languages are for checking
+    // The manual has English, French and Spanish pictures; the other languages are for checking
     // that the translated texts fit (the demo sounds keep their English names).
     const QStringList languages{QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it"),
                                 QStringLiteral("es"), QStringLiteral("de"), QStringLiteral("el"),
@@ -319,7 +320,7 @@ int main(int argc, char *argv[])
     g_output = QDir(QString::fromLocal8Bit(argv[2]));
     g_output.mkpath(QStringLiteral("."));
     // A readable folder name, since paths appear in some menus.
-    g_sounds = QDir(QDir::temp().filePath(t("Show sounds", "Sons du spectacle")));
+    g_sounds = QDir(QDir::temp().filePath(t("Show sounds", "Sons du spectacle", "Sonidos del espectáculo")));
     g_sounds.removeRecursively();
     g_sounds.mkpath(QStringLiteral("."));
 
@@ -578,7 +579,7 @@ int main(int argc, char *argv[])
     wait(200);
     save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-stream"));
     for (int i = 0; i < tabs->count(); ++i) {
-        if (tabs->tabText(i) == t("Cues", "Conduite")) {
+        if (tabs->tabText(i) == t("Cues", "Conduite", "Cues")) {
             tabs->setCurrentIndex(i);
             window.player().setCueCursor(2);
             wait(300);

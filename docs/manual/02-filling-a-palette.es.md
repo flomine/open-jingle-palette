@@ -13,7 +13,7 @@ Hay tres formas de poner un sonido en un botón:
 - **Modo de asignación**: haga clic en **Asignar** (tecla **A**). Todos los botones se rodean de un contorno
   morado; haga clic en uno y elija su archivo.
 
-  ![Modo de asignación](images/en/assign-mode.png)
+  ![Modo de asignación](images/es/assign-mode.png)
 
 - **Menú del botón**: haga clic derecho en un botón y elija **Asignar un archivo…**.
 
@@ -24,7 +24,7 @@ Un botón que está sonando no se puede modificar: párelo antes.
 
 Haga clic derecho en un botón (o pulse la tecla **Menú** cuando tiene el foco) para abrir su menú:
 
-![El menú de un botón](images/en/button-menu.png)
+![El menú de un botón](images/es/button-menu.png)
 
 - **Reproducir** / **Parar** y **Pausar** / **Reanudar**
 - **Asignar un archivo…**

@@ -7,7 +7,7 @@
 Haga clic en **Ajustes**, abajo a la derecha. La ventana tiene cinco pestañas: **Funciones**, **Audio**,
 **Lista de cues**, **Pantalla** y **Botones de jingle**.
 
-![La ventana de ajustes](images/en/settings.png)
+![La ventana de ajustes](images/es/settings.png)
 
 ## Funciones
 
@@ -67,7 +67,7 @@ Estas opciones aparecen atenuadas cuando la lista de cues está desactivada en *
 - **Panel lateral**: a la derecha (el predeterminado) o a la izquierda. El panel de pestañas (paletas, hora, stream,
   proyecto, grupos) cambia de lado al instante, por ejemplo para adaptarse a un operador zurdo o
   a la disposición de la mesa.
-![Ajustes, esquema claro](images/en/settings-light.png)
+![Ajustes, esquema claro](images/es/settings-light.png)
 - **Buscar una nueva versión al iniciar**: pregunta a GitHub por la última versión y muestra un
   enlace cuando hay una más reciente. No se envía nada más. La misma comprobación está disponible en cualquier
   momento en **Acerca de**.

@@ -11,7 +11,7 @@ En el teatro, el sonido sigue el guion. La pestaña **Cues** del panel lateral c
 tras otra con un único y gran botón **GO**. La lista de cues se guarda con las paletas
 y con el proyecto cuando hay uno.
 
-![La pestaña Cues](images/en/tab-cues.png)
+![La pestaña Cues](images/es/tab-cues.png)
 
 ## Escribir la lista
 

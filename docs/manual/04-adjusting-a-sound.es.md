@@ -10,7 +10,7 @@ Todos estos ajustes pertenecen a un botón y se guardan con la paleta.
 
 Haga clic derecho en un botón y elija **Volumen y efectos…**:
 
-![La ventana de volumen y efectos](images/en/effects.png)
+![La ventana de volumen y efectos](images/es/effects.png)
 
 El volumen está en la parte superior de la ventana; los efectos están en pestañas (*Tono*, *Espacio*, *Dinámica*, *Distorsión*, *Panorama y
 fundidos*, *Velocidad*, *Reproducción*).
@@ -82,7 +82,7 @@ Los botones con un volumen muestran **dB** (o **%**), y los botones con efectos 
 
 ## El editor de forma de onda
 
-![El editor de forma de onda](images/en/waveform.png)
+![El editor de forma de onda](images/es/waveform.png)
 
 **Forma de onda…** en el menú del botón muestra la forma del sonido y permite fijar
 todo a ojo en lugar de teclear segundos:
@@ -157,7 +157,7 @@ ambientes y fondos musicales. El botón muestra **⟳** y la pantalla muestra *L
 
 **Modo de reproducción** da al botón su propio comportamiento, digan lo que digan los botones de modo principales:
 
-![El menú del modo de reproducción](images/en/play-mode-menu.png)
+![El menú del modo de reproducción](images/es/play-mode-menu.png)
 
 - **Seguir los botones principales** (por defecto): deciden la repetición auto y la reproducción al pulsar.
 - **Pulsar de nuevo para parar** (insignia **STOP**).

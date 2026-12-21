@@ -11,7 +11,7 @@
 La señal horaria reproduce una señal de la hora en un momento preciso, por ejemplo los seis pitidos
 antes de las noticias a la hora en punto, seguida opcionalmente de un jingle.
 
-![La pestaña Hora](images/en/tab-time.png)
+![La pestaña Hora](images/es/tab-time.png)
 
 En la pestaña **Hora**:
 
@@ -35,7 +35,7 @@ programa espera a la hora siguiente.
 La pestaña **Stream** reproduce una radio por Internet o cualquier flujo de audio (HTTP, HTTPS, Icecast,
 Shoutcast…).
 
-![La pestaña Stream](images/en/tab-stream.png)
+![La pestaña Stream](images/es/tab-stream.png)
 
 Escriba o pegue la dirección (la tecla **L** lleva al campo) y haga clic en **Reproducir el stream**.
 El estado de debajo muestra *Conectando…*, *Reproduciendo* o el motivo de un fallo. Las últimas

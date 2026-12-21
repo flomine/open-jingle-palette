@@ -9,7 +9,7 @@
 Una paleta es una página de botones, 5 filas de 6 por defecto. Use tantas como necesite: una por programa, por
 espectáculo, por acto o por escena.
 
-![La pestaña Paletas](images/en/tab-palettes.png)
+![La pestaña Paletas](images/es/tab-palettes.png)
 
 La pestaña **Paletas** del panel lateral las lista:
 
@@ -33,7 +33,7 @@ Para trabajar en medio de la paleta, haga clic derecho en un botón y use su sub
 **Columna**: insertar antes o después de él, o eliminarlo. Las filas o columnas siguientes
 se desplazan con él, y los botones conservan sus ajustes.
 
-![Los submenús Fila y Columna de un botón](images/en/row-menu.png)
+![Los submenús Fila y Columna de un botón](images/es/row-menu.png)
 
 Una fila o columna que contiene sonidos nunca se elimina con sus sonidos. El programa nombra
 los botones que estorban (por ejemplo «La fila 4 contiene 2 sonidos (botones 19, 22)») y ofrece

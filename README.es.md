@@ -19,7 +19,7 @@ musicales, efectos de sonido y música, cada uno lanzado con una sola pulsación
 Los sonidos se organizan en paletas de botones grandes que funcionan igual de bien con un ratón,
 un teclado, una pantalla táctil o un controlador MIDI.
 
-![Open Jingle Palette](docs/images/screenshot-dark.png)
+![Open Jingle Palette](docs/images/screenshot-dark.es.png)
 
 ## ¿Para quién es?
 
@@ -49,7 +49,7 @@ Las paletas creadas con Jingle Palette se pueden importar tal cual.
 
 También hay un esquema de colores claro:
 
-![Open Jingle Palette, esquema de colores claro](docs/images/screenshot-light.png)
+![Open Jingle Palette, esquema de colores claro](docs/images/screenshot-light.es.png)
 
 Aprenda a usarlo con el [manual de usuario ilustrado](docs/manual/README.es.md), consulte la
 [lista completa de funciones y atajos de teclado](docs/FEATURES.es.md) y lo que viene después en

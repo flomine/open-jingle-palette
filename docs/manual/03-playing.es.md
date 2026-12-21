@@ -22,7 +22,7 @@ elija **Reanudar**) para continuar donde se detuvo.
 
 ## La pantalla
 
-![La pantalla](images/en/display.png)
+![La pantalla](images/es/display.png)
 
 La gran cuenta atrás muestra el tiempo restante del último sonido iniciado. Cuando ese sonido
 termina, muestra el anterior que sigue sonando. Un bucle muestra *LOOP* en lugar de un tiempo.

@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Builds the presentation pictures (README, website, GitHub social preview).
 
-Usage: promo.py DARK_CLEAN.png LIGHT_CLEAN.png OUTPUT_DIR [fr]
+Usage: promo.py DARK_CLEAN.png LIGHT_CLEAN.png OUTPUT_DIR [fr|es]
 
 The two inputs are the "overview-clean.png" pictures that openjp_screenshots writes when
 OJP_SCREENSHOT_CLEAN=1 is set, rendered at twice the size (QT_SCALE_FACTOR=2), one with
-OJP_SCREENSHOT_SCHEME=light. With "fr" the tagline is in French and the files end with .fr.png
+OJP_SCREENSHOT_SCHEME=light. With "fr" or "es" the tagline is in French or Spanish and the files end with .fr.png or .es.png
 (no social preview then). Needs Pillow.
 """
 import sys
@@ -17,7 +17,8 @@ THEMES = {
     "dark": ((13, 20, 32), (32, 62, 104), (242, 245, 249), (157, 180, 211)),
     "light": ((226, 235, 247), (176, 203, 238), (20, 32, 47), (59, 83, 111)),
 }
-TAGLINES = {"en": "Every sound, one touch away", "fr": "Chaque son à portée de doigt"}
+TAGLINES = {"en": "Every sound, one touch away", "fr": "Chaque son à portée de doigt",
+            "es": "Cada sonido, a un toque"}
 
 
 def background(size, c1, c2):
@@ -55,7 +56,7 @@ def place(canvas, app, mask, x, y, radius, strength, blur):
 def main():
     dark, light, out = sys.argv[1:4]
     lang = sys.argv[4] if len(sys.argv) > 4 else "en"
-    suffix = ".fr" if lang == "fr" else ""
+    suffix = "" if lang == "en" else "." + lang
     for name, source in (("dark", dark), ("light", light)):
         c1, c2, text, sub = THEMES[name]
         # The wide picture: title above the window.
@@ -68,7 +69,7 @@ def main():
             draw.text(((2560 - draw.textlength(line, font=font)) / 2, y), line, font=font, fill=fill)
         canvas.save(f"{out}/screenshot-{name}{suffix}.png", optimize=True)
 
-    if lang == "fr":
+    if lang != "en":
         return
     # The social preview of the repository (1280 x 640): the dark picture, text on the left.
     c1, c2, text, sub = THEMES["dark"]
