@@ -222,7 +222,7 @@ Les radios et les théâtres n'utilisent pas les mêmes parties du programme. Un
 radio n'a pas besoin de la conduite, un régisseur n'a pas besoin de l'annonce de l'heure.
 Chacun devrait ne voir que les fonctions dont il se sert.
 
-- [x] Fenêtre **Fonctions** dans les réglages : un interrupteur par partie (conduite,
+- [x] Onglet **Fonctions** dans les réglages : un interrupteur par partie (conduite,
       sons liés, flux, annonce de l'heure, jingles permanents, volume et effets, MIDI) ;
       une partie masquée disparaît de la fenêtre et rien n'est perdu, les données restent
       dans le fichier
@@ -231,6 +231,8 @@ Chacun devrait ne voir que les fonctions dont il se sert.
       qu'une touche ne déclenche jamais quelque chose qu'on ne voit pas
 - [x] Une partie masquée qui contient encore des données (repères, groupes, jingles
       permanents) le signale dans la fenêtre
+- [x] La fenêtre des réglages est répartie en onglets (Fonctions, Audio, Conduite, Affichage,
+      Boutons de jingles), et les options d'une partie masquée sont grisées
 - [x] Un **afficheur** plus vivant : compte à rebours et heure à sept segments, barre
       d'avancement, temps écoulé et durée totale, nombre de sons à l'antenne, repère que
       GO lancerait ensuite, et des barres de spectre animées

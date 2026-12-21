@@ -208,7 +208,7 @@ Radio studios and theatres use different parts of the program. A radio host has 
 use for the cue list, a stage manager none for the time announcement. Each person
 should see only the features they work with.
 
-- [x] **Features** window in the settings: one switch per part (cue list, linked
+- [x] **Features** tab in the settings: one switch per part (cue list, linked
       sounds, stream, time announce, hot jingles, volume and effects, MIDI); a hidden
       part disappears from the window and nothing is lost, the data stays in the file
 - [x] A first-start question: show everything, or choose the features
@@ -216,6 +216,8 @@ should see only the features they work with.
       a key never fires something that cannot be seen
 - [x] A hidden part that still holds data (cues, groups, hot jingles) says so in the
       window
+- [x] The settings window is split into tabs (Features, Audio, Cue list, Display, Jingle
+      buttons), and the options of a hidden part are greyed out
 - [x] A livelier **display**: seven-segment countdown and clock, progress bar, elapsed and
       total time, number of sounds on air, the cue GO would start next, and animated
       spectrum bars

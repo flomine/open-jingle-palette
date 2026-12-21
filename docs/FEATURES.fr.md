@@ -94,7 +94,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 ## Fonctions
 
-- Chaque partie du programme peut être masquée dans les réglages (conduite, sons liés, flux, annonce de l'heure, jingles permanents, fenêtre de volume et d'effets, MIDI), avec ses touches et ses actions MIDI ; rien n'est supprimé et ce qu'une partie masquée contient est conservé
+- Chaque partie du programme peut être masquée dans l'onglet Fonctions des réglages (conduite, sons liés, flux, annonce de l'heure, jingles permanents, fenêtre de volume et d'effets, MIDI), avec ses touches et ses actions MIDI ; rien n'est supprimé et ce qu'une partie masquée contient est conservé ; ses options sont grisées
 - Au premier démarrage, une question : tout afficher, ou choisir les fonctions
 
 ## Affichage
