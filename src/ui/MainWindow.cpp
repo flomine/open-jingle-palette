@@ -212,6 +212,7 @@ MainWindow::~MainWindow()
 {
     if (m_saveTimer.isActive())
         saveLibrary();
+    Session::end(); // a window that is destroyed was not killed by a crash
 }
 
 // ---------------------------------------------------------------------------
