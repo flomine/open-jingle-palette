@@ -147,6 +147,8 @@ add_library(ojp_ui STATIC
     src/ui/Settings.cpp
     src/ui/Settings.h
     src/ui/SettingsDialog.cpp
+    src/ui/ShowModeButton.cpp
+    src/ui/ShowModeButton.h
     src/ui/SettingsDialog.h
     src/ui/Theme.cpp
     src/ui/Theme.h

@@ -652,15 +652,10 @@ QWidget *MainWindow::buildControlBar()
     about->setObjectName(QStringLiteral("about"));
     about->setFocusPolicy(Qt::NoFocus);
     connect(about, &QPushButton::clicked, this, &MainWindow::showAbout);
-    m_showModeButton = new QPushButton(tr("Show mode"), bar);
-    m_showModeButton->setObjectName(QStringLiteral("showmode"));
-    m_showModeButton->setFocusPolicy(Qt::NoFocus);
-    m_showModeButton->setMinimumHeight(38);
-    m_showModeButton->setToolTip(tr("Lock every editing action: only playing remains possible"));
-    m_unlockTimer.setSingleShot(true);
-    connect(&m_unlockTimer, &QTimer::timeout, this, [this] { setShowMode(false); });
-    connect(m_showModeButton, &QPushButton::pressed, this, &MainWindow::showModeButtonPressed);
-    connect(m_showModeButton, &QPushButton::released, this, &MainWindow::showModeButtonReleased);
+    m_showModeButton = new ShowModeButton(m_settings, bar);
+    connect(m_showModeButton, &ShowModeButton::lockRequested, this, [this] { setShowMode(true); });
+    connect(m_showModeButton, &ShowModeButton::unlockRequested, this, [this] { setShowMode(false); });
+    connect(m_showModeButton, &ShowModeButton::message, this, &MainWindow::showMessage);
     layout->addWidget(m_showModeButton);
     layout->addWidget(stop);
 #ifdef OJP_HAVE_MIDI
@@ -3138,43 +3133,8 @@ void MainWindow::setShowMode(bool on)
         button->setEditingLocked(on);
     for (JingleButton *button : m_hotButtons)
         button->setEditingLocked(on);
-    m_showModeButton->setText(on ? tr("Show mode: ON") : tr("Show mode"));
-    m_showModeButton->setStyleSheet(on ? QStringLiteral("QPushButton { background: #b3261e; color: white; "
-                                                         "font-weight: bold; }")
-                                       : QString());
-    m_showModeButton->setToolTip(on ? (m_settings.showCodeHash().isEmpty()
-                                           ? tr("Editing is locked. Hold this button for two seconds to unlock.")
-                                           : tr("Editing is locked. Click to enter the code and unlock."))
-                                    : tr("Lock every editing action: only playing remains possible"));
+    m_showModeButton->setLocked(on);
     showMessage(on ? tr("Show mode: editing is locked.") : tr("Editing unlocked."), 4000);
-}
-
-void MainWindow::showModeButtonPressed()
-{
-    if (!m_showMode) {
-        setShowMode(true);
-        return;
-    }
-    if (m_settings.showCodeHash().isEmpty())
-        m_unlockTimer.start(2000); // a long press unlocks
-}
-
-void MainWindow::showModeButtonReleased()
-{
-    const bool wasTiming = m_unlockTimer.isActive();
-    m_unlockTimer.stop();
-    if (!m_showMode || m_settings.showCodeHash().isEmpty()) {
-        if (wasTiming)
-            showMessage(tr("Hold the button for two seconds to unlock."), 4000);
-        return;
-    }
-    bool ok = false;
-    const QString code = QInputDialog::getText(this, tr("Show mode"), tr("Code to unlock editing:"),
-                                               QLineEdit::Password, QString(), &ok);
-    if (ok && Settings::hashCode(code) == m_settings.showCodeHash())
-        setShowMode(false);
-    else if (ok)
-        showMessage(tr("Wrong code."), 4000);
 }
 
 void MainWindow::showAbout()

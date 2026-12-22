@@ -14,6 +14,7 @@
 #include "model/Project.h"
 #include "ui/DisplayPanel.h"
 #include "ui/JingleButton.h"
+#include "ui/ShowModeButton.h"
 
 #include <QDateTime>
 #include <QElapsedTimer>
@@ -153,8 +154,6 @@ private:
     bool editingLocked() const { return m_showMode; }
     bool refuseIfLocked();
     void setShowMode(bool on);
-    void showModeButtonPressed();
-    void showModeButtonReleased();
     // Cue list
     QWidget *buildCuesTab();
     void refreshCues();
@@ -295,8 +294,7 @@ private:
     QLabel *m_cueCurrent = nullptr;
     QLabel *m_cueNext = nullptr;
     QPushButton *m_goButton = nullptr;
-    QPushButton *m_showModeButton = nullptr;
-    QTimer m_unlockTimer;
+    ShowModeButton *m_showModeButton = nullptr;
     bool m_showMode = false;
     History m_history;
     bool m_restoring = false;
