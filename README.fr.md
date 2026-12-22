@@ -145,6 +145,9 @@ en français ou en anglais :
 Avant d'ouvrir un nouveau ticket, vérifiez qu'il n'existe pas déjà ou que la fonction
 n'est pas déjà prévue dans la [feuille de route](docs/ROADMAP.fr.md).
 
+Pour une question, pour montrer comment vous utilisez le programme, ou pour parler d'une idée
+avant d'en faire une demande de fonction, utilisez les [Discussions](https://github.com/flomine/open-jingle-palette/discussions).
+
 ## Contribuer
 
 Les contributions sont les bienvenues : code, traductions, documentation et tests sur

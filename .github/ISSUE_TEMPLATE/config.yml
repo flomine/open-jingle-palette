@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Question or idea / Question ou idée
+    url: https://github.com/flomine/open-jingle-palette/discussions
+    about: Ask how to do something, show your use, or talk about an idea. / Poser une question, montrer votre usage, ou parler d'une idée.
   - name: Roadmap / Feuille de route
     url: https://github.com/flomine/open-jingle-palette/blob/main/docs/ROADMAP.md
     about: What is already planned. / Ce qui est déjà prévu.

@@ -140,6 +140,9 @@ francês:
 Antes de abrir uma nova issue, veja se ela já consta ou está prevista no
 [roteiro](docs/ROADMAP.pt.md).
 
+Para uma pergunta, para mostrar como você usa o programa ou para conversar sobre uma ideia antes
+de ela virar um pedido de recurso, use as [Discussões](https://github.com/flomine/open-jingle-palette/discussions).
+
 ## Como contribuir
 
 Contribuições são bem-vindas: código, traduções, documentação e testes no seu próprio
