@@ -2,7 +2,7 @@
 
 # 14. La conduite
 
-[English](14-cue-list.md) | Français | [Español](14-cue-list.es.md) · [Sommaire](README.fr.md) · Précédent : [Les sons liés](13-linked-sounds.fr.md)
+[English](14-cue-list.md) | Français | [Español](14-cue-list.es.md) | [Português (Brasil)](14-cue-list.pt.md) · [Sommaire](README.fr.md) · Précédent : [Les sons liés](13-linked-sounds.fr.md)
 
 > L'onglet **Conduite**, le bouton GO et ses touches peuvent être masqués : s'ils manquent, recochez *Conduite* dans **Réglages → Fonctions** (voir le [chapitre 8](08-settings.fr.md)). Les repères restent dans le projet.
 

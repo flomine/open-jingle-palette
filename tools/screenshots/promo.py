@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Builds the presentation pictures (README, website, GitHub social preview).
 
-Usage: promo.py DARK_CLEAN.png LIGHT_CLEAN.png OUTPUT_DIR [fr|es]
+Usage: promo.py DARK_CLEAN.png LIGHT_CLEAN.png OUTPUT_DIR [fr|es|pt]
 
 The two inputs are the "overview-clean.png" pictures that openjp_screenshots writes when
 OJP_SCREENSHOT_CLEAN=1 is set, rendered at twice the size (QT_SCALE_FACTOR=2), one with
-OJP_SCREENSHOT_SCHEME=light. With "fr" or "es" the tagline is in French or Spanish and the files end with .fr.png or .es.png
+OJP_SCREENSHOT_SCHEME=light. With "fr", "es" or "pt" the tagline is in French, Spanish or Portuguese and the files end with .fr.png, .es.png or .pt.png
 (no social preview then). Needs Pillow.
 """
 import sys
@@ -18,7 +18,8 @@ THEMES = {
     "light": ((226, 235, 247), (176, 203, 238), (20, 32, 47), (59, 83, 111)),
 }
 TAGLINES = {"en": "Every sound, one touch away", "fr": "Chaque son à portée de doigt",
-            "es": "Cada sonido, a un toque"}
+            "es": "Cada sonido, a un toque",
+            "pt": "Cada som a um toque de distância"}
 
 
 def background(size, c1, c2):

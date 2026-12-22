@@ -1,6 +1,6 @@
 # 1. Getting started
 
-English | [Français](01-getting-started.fr.md) | [Español](01-getting-started.es.md) · [Contents](README.md) · Next: [Filling a palette](02-filling-a-palette.md)
+English | [Français](01-getting-started.fr.md) | [Español](01-getting-started.es.md) | [Português (Brasil)](01-getting-started.pt.md) · [Contents](README.md) · Next: [Filling a palette](02-filling-a-palette.md)
 
 ## Install and start
 

@@ -5,7 +5,8 @@
     python3 tools/site/build.py [output-folder]      (default: site)
 
 Needs the "markdown" Python package. Nothing is published by this script: it only writes
-files in the output folder. English pages are at the root, French pages under /fr/, Spanish pages under /es/.
+files in the output folder. English pages are at the root, French pages under /fr/, Spanish pages under /es/ and
+Brazilian Portuguese pages under /pt/.
 """
 import html
 import posixpath
@@ -26,15 +27,17 @@ TEXT = {
            "build": "Compilation", "download": "Télécharger", "lang": "fr", "name": "Français"},
     "es": {"home": "Inicio", "manual": "Guía de uso", "features": "Funciones", "roadmap": "Hoja de ruta",
            "build": "Compilación", "download": "Descargar", "lang": "es", "name": "Español"},
+    "pt": {"home": "Início", "manual": "Guia de uso", "features": "Funções", "roadmap": "Roteiro",
+           "build": "Compilação", "download": "Baixar", "lang": "pt-BR", "name": "Português (Brasil)"},
 }
-LANGS = ("en", "fr", "es")  # the order of the language links
+LANGS = ("en", "fr", "es", "pt")  # the order of the language links
 
 
 def destination(source: str, lang: str) -> str:
     """Where the page made from `source` (a repository path, "/" separators) goes."""
     stem = source[:-3]
     if lang != "en":
-        stem = stem[:-3]  # drop ".fr" or ".es"
+        stem = stem[:-3]  # drop ".fr", ".es" or ".pt"
     if stem in ("README", "docs/manual/README"):
         stem = "index" if stem == "README" else "manual/index"
     elif stem.startswith("docs/manual/"):
@@ -104,7 +107,7 @@ def navigation(lang: str, dest: str, mapping: dict) -> str:
 
 
 def counterpart(dest: str) -> str:
-    return dest[3:] if dest[:3] in ("fr/", "es/") else dest
+    return dest[3:] if dest[:3] in ("fr/", "es/", "pt/") else dest
 
 
 STYLE = """

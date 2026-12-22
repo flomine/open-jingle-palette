@@ -2,7 +2,7 @@
 
 # 10. Au théâtre
 
-[English](10-theatre.md) | Français | [Español](10-theatre.es.md) · [Sommaire](README.fr.md) · Précédent : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md) · Suivant : [Dépannage](11-troubleshooting.fr.md)
+[English](10-theatre.md) | Français | [Español](10-theatre.es.md) | [Português (Brasil)](10-theatre.pt.md) · [Sommaire](README.fr.md) · Précédent : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md) · Suivant : [Dépannage](11-troubleshooting.fr.md)
 
 Open Jingle Palette est né pour la radio, mais son démarrage instantané, ses grands
 boutons et ses réglages par son en font un bon compagnon pour la régie d'un spectacle.

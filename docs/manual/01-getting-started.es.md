@@ -2,7 +2,7 @@
 
 # 1. Primeros pasos
 
-[English](01-getting-started.md) | [Français](01-getting-started.fr.md) | Español · [Contenido](README.es.md) · Siguiente: [Llenar una paleta](02-filling-a-palette.es.md)
+[English](01-getting-started.md) | [Français](01-getting-started.fr.md) | Español | [Português (Brasil)](01-getting-started.pt.md) · [Contenido](README.es.md) · Siguiente: [Llenar una paleta](02-filling-a-palette.es.md)
 
 ## Instalar y arrancar
 

@@ -2,7 +2,7 @@
 
 # 8. Ajustes
 
-[English](08-settings.md) | [Français](08-settings.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Control MIDI](07-midi.es.md) · Siguiente: [Si viene de Jingle Palette](09-coming-from-jingle-palette.es.md)
+[English](08-settings.md) | [Français](08-settings.fr.md) | Español | [Português (Brasil)](08-settings.pt.md) · [Contenido](README.es.md) · Anterior: [Control MIDI](07-midi.es.md) · Siguiente: [Si viene de Jingle Palette](09-coming-from-jingle-palette.es.md)
 
 Haga clic en **Ajustes**, abajo a la derecha. La ventana tiene cinco pestañas: **Funciones**, **Audio**,
 **Lista de cues**, **Pantalla** y **Botones de jingle**.

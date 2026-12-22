@@ -2,7 +2,7 @@
 
 # 9. Venir de Jingle Palette
 
-[English](09-coming-from-jingle-palette.md) | Français | [Español](09-coming-from-jingle-palette.es.md) · [Sommaire](README.fr.md) · Précédent : [Réglages](08-settings.fr.md) · Suivant : [Au théâtre](10-theatre.fr.md)
+[English](09-coming-from-jingle-palette.md) | Français | [Español](09-coming-from-jingle-palette.es.md) | [Português (Brasil)](09-coming-from-jingle-palette.pt.md) · [Sommaire](README.fr.md) · Précédent : [Réglages](08-settings.fr.md) · Suivant : [Au théâtre](10-theatre.fr.md)
 
 Open Jingle Palette lit les palettes de Jingle Palette 4.x pour Windows.
 

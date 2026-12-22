@@ -1,6 +1,6 @@
 # User manual
 
-English | [Français](README.fr.md) | [Español](README.es.md)
+English | [Français](README.fr.md) | [Español](README.es.md) | [Português (Brasil)](README.pt.md)
 
 A short, illustrated guide to Open Jingle Palette, organised by task.
 

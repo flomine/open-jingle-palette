@@ -2,7 +2,7 @@
 
 # 5. Paletas y jingles fijos
 
-[English](05-palettes-and-hot-jingles.md) | [Français](05-palettes-and-hot-jingles.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Ajustar un sonido](04-adjusting-a-sound.es.md) · Siguiente: [Señal horaria y streams](06-time-announce-and-streams.es.md)
+[English](05-palettes-and-hot-jingles.md) | [Français](05-palettes-and-hot-jingles.fr.md) | Español | [Português (Brasil)](05-palettes-and-hot-jingles.pt.md) · [Contenido](README.es.md) · Anterior: [Ajustar un sonido](04-adjusting-a-sound.es.md) · Siguiente: [Señal horaria y streams](06-time-announce-and-streams.es.md)
 
 ## Paletas
 

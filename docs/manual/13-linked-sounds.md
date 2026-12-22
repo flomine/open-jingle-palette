@@ -1,6 +1,6 @@
 # 13. Linked sounds
 
-English | [Français](13-linked-sounds.fr.md) | [Español](13-linked-sounds.es.md) · [Contents](README.md) · Previous: [Projects](12-projects.md) · Next: [The cue list](14-cue-list.md)
+English | [Français](13-linked-sounds.fr.md) | [Español](13-linked-sounds.es.md) | [Português (Brasil)](13-linked-sounds.pt.md) · [Contents](README.md) · Previous: [Projects](12-projects.md) · Next: [The cue list](14-cue-list.md)
 
 > The **Groups** tab and the *Group* menu of the buttons can be hidden: if they are missing, tick *Linked sounds* again in **Settings → Features** (see [chapter 8](08-settings.md)). Groups already in the project keep working.
 

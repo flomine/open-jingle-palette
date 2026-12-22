@@ -1,0 +1,330 @@
+<!-- Tradução de ROADMAP.md: manter os arquivos atualizados no mesmo commit. -->
+
+# Roteiro
+
+[English](ROADMAP.md) | [Français](ROADMAP.fr.md) | [Español](ROADMAP.es.md) | Português (Brasil)
+
+Este roteiro descreve para onde o Open Jingle Palette está indo. Ele se destina tanto a
+estúdios de rádio quanto a companhias de teatro, que precisam conduzir o som de um espetáculo a partir de
+uma lista de cues, sem margem para erros.
+
+As versões seguem o [versionamento semântico](https://semver.org): uma versão menor (1.x)
+adiciona recursos e sempre abre arquivos criados por versões 1.x anteriores; uma versão de correção
+(1.x.y) só corrige erros; a 2.0 só virá se uma mudança quebrar a compatibilidade.
+
+Situação: ✅ concluído · 🚧 em andamento · ⬜ planejado
+
+---
+
+## 1.0 — Primeira versão pública
+
+O conjunto completo de recursos do Jingle Palette 4.4.5, mais as adições abaixo, testado em
+equipamento real. As pré-versões são publicadas como `1.0.0-beta.N`.
+
+### Já no código ✅
+
+- Paletas de 30 botões, lista de paletas, importação de arquivos `palette.ini` do Jingle Palette
+- Mixagem automática, repetição automática, toque para tocar; loop, pausar e retomar
+- Modo de reprodução por botão e proteção contra parada
+- Posição inicial por botão
+- Efeitos por botão: volume, equalizador de 7 bandas, reverberação, tempo, tom e velocidade
+- Cores e rótulos personalizados, configurações de fonte e tamanho do rótulo
+- Jingles fixos (uma ou duas fileiras sempre visíveis)
+- Hora certa, streams de rede
+- Tela com contagem regressiva e aviso de fim, relógio, data, semana; medidor de picos estéreo
+- Saída auxiliar para um encoder de streaming
+- Controle MIDI com aprendizado
+- Verificação de atualização, interface em inglês e francês
+- Versões para Linux (AppImage) e Windows, publicadas a cada tag `v*`
+
+---
+
+## 1.1 — Grade flexível e edição de botões
+
+As paletas deixam de ser limitadas a 30 botões, e os botões podem ser reorganizados livremente.
+
+### Grade variável
+
+- [x] Número de linhas por paleta, de 1 a 12, com botões **+ linha** e **− linha**
+      e os mesmos comandos no menu de clique direito da grade
+- [x] Inserir ou excluir uma linha em qualquer posição; as linhas seguintes se movem com ela
+- [x] Número de colunas por paleta (por exemplo 4, 6 ou 8), para telas sensíveis ao toque e
+      notebooks pequenos
+- [x] **Segurança:** uma linha ou coluna com pelo menos um som atribuído não pode ser
+      excluída. O programa cita os botões no caminho («Linha 4: os botões 19 e 22
+      estão atribuídos») e propõe movê-los antes para botões livres
+- [x] As paletas antigas abrem como 5 linhas de 6 botões; o arquivo de paletas guarda uma versão
+      de formato, de modo que arquivos mais antigos sempre possam ser lidos
+- [x] O aprendizado MIDI e os atalhos de teclado cobrem os botões adicionais
+
+### Copiar, colar e mover
+
+- [x] Copiar e colar um botão com todas as suas configurações (som, rótulo, cor, volume,
+      efeitos, início, modo de reprodução): menu de clique direito e Ctrl+C / Ctrl+V
+- [x] Colar em outra paleta ou nos jingles fixos
+- [x] Arrastar e soltar para mover um botão (troca de lugar com o destino), Ctrl+arrastar para copiar. Um simples
+      toque toca na hora, então o arrasto começa com **Shift** (mover) ou **Ctrl** (copiar) pressionado
+- [x] **Colar só as configurações:** aplicar volume, efeitos e cor de um botão a
+      outros sem mudar os seus sons
+- [ ] **Segurança:** colar sobre um botão atribuído pede confirmação; nada pode
+      ser alterado enquanto o botão está no ar ou enquanto o modo de espetáculo está ligado (veja a 1.8)
+- [ ] Desfazer para essas operações (veja a 1.8)
+
+### Interface
+
+- [x] **Esquema de cores claro** ao lado do escuro, escolhido nas configurações e aplicado
+      na hora
+- [x] **Indicadores dos cantos como ícones** em vez de letras, sobre discos escuros, e tinta escolhida pelo
+      contraste com a cor de cada botão
+- [x] **Painel lateral à esquerda ou à direita**, escolhido nas configurações
+- [x] Uma interface mais refinada: títulos de seção, campos, controles, menus, dicas e
+      barras de rolagem
+
+---
+
+## 1.2 — Projetos
+
+Um show se torna um projeto autônomo que pode ser levado a outro computador.
+
+- [x] **Arquivo de projeto** por show, com as suas paletas, jingles fixos, listas de cues e
+      configurações
+- [x] **Pasta raiz de sons** por projeto: os sons dentro dela são guardados com caminhos
+      relativos a ela, de modo que o projeto inteiro possa se mudar (pen drive, outro PC, outro
+      sistema operacional)
+- [x] Lista de projetos recentes; abrir o último projeto ao iniciar
+- [x] **Revincular arquivos ausentes:** uma janela lista os sons que não foram encontrados e
+      os procura em uma pasta escolhida, pelo nome e depois pelo tamanho e pela
+      impressão digital do conteúdo para distinguir arquivos com o mesmo nome; uma escolha pode revincular todos
+      os arquivos de uma pasta que mudou de lugar de uma só vez
+- [x] **Reunir o projeto:** copiar todos os sons usados pelo projeto para a sua pasta, para
+      levar um show completo em uma pasta
+- [x] Importar as paletas atuais para um primeiro projeto (migração a partir da 1.1)
+
+---
+
+## 1.3 — Edição de som
+
+Controle preciso de como cada som começa e termina.
+
+- [x] **Editor de forma de onda** para cada botão, com zoom e cursor de reprodução
+- [x] **Corte:** pontos de entrada e de saída (cortar o começo e/ou o fim)
+- [x] **Deslocamento:** começar um pouco depois do ponto de entrada, separado do
+      corte para que os loops continuem usando a região cortada
+- [x] **Fade in e fade out** por botão, com escolha da curva (linear,
+      logarítmica, em S)
+- [x] **Controle de volume em cada botão**, travado por padrão; o clique direito o trava ou
+      destrava, e um cadeado mostra o seu estado; um controle travado ignora o mouse
+      e a roda
+- [x] **Normalização de volume** (EBU R128) por botão ou para uma paleta inteira, de modo
+      que todos os sons comecem no mesmo nível
+- [x] Pan (esquerda / direita)
+- [x] Interface em **italiano, espanhol, alemão, grego e húngaro**, além de inglês e francês
+- [ ] Pré-escuta dentro do editor na saída de pré-escuta (veja a 1.9; até lá o editor
+      toca na saída principal)
+
+---
+
+## 1.4 — Sons vinculados
+
+Um toque inicia uma sequência inteira de sons.
+
+- [x] **Grupos:** vincular dois ou mais botões; apertar qualquer um deles (ou um botão do grupo)
+      inicia todos
+- [x] Cada membro tem o seu próprio **atraso**, volume e efeitos (por exemplo: trovão,
+      chuva 2 s depois, uma porta batendo aos 5 s)
+- [x] **Ações sobre outros sons:** uma etapa de grupo pode parar um som, fazer fade dele até um nível
+      dado (um ambiente descendo a −12 dB), fazer fade out ou reiniciá-lo
+- [x] Parar um grupo para todos os seus membros pendentes e em reprodução
+- [x] Os botões vinculados mostram um selo com o nome do grupo
+- [x] Os grupos podem incluir jingles fixos e sons de outras paletas do projeto
+- [x] **Ducking:** enquanto este som toca, os outros sons (todos, os da sua paleta ou
+      os membros de um grupo escolhido) são abaixados de uma quantidade definida e voltam depois
+      (uma voz sobre uma trilha musical)
+
+### Diagnóstico
+
+Para facilitar o relato e a correção dos problemas.
+
+- [x] **Arquivo de registro** (`openjp.log`) na pasta de dados do programa, renovado a cada início
+      com as últimas execuções guardadas: versão, sistema, versões do Qt e do FFmpeg, dispositivos de áudio e
+      MIDI, depois os eventos úteis (arquivos ausentes ou ilegíveis, dispositivo de áudio aberto
+      ou recusado, projetos abertos e salvos, medições que falharam, desconexões de stream) e as
+      mensagens de erro do Qt e do FFmpeg
+- [x] Opção de **registro detalhado** nas configurações, desligada por padrão: cada toque em um botão e cada
+      início e parada de um som, para reproduzir um problema ocorrido durante um show
+- [x] Na janela Sobre: **Abrir a pasta do registro** e **Copiar as informações de diagnóstico**
+      para colar em um relatório de erro
+- [x] Nada pessoal no registro (a pasta pessoal é trocada por `~`) e nada é enviado
+      automaticamente: o usuário escolhe compartilhá-lo
+- [x] Uma seção «Relatar um problema» no capítulo de solução de problemas do manual
+
+---
+
+## 1.5 — Mais efeitos
+
+Mais maneiras de modelar o som de cada botão, para rádio e teatro. Todos os efeitos são por
+botão e usam a cadeia de efeitos e a janela de efeitos já existentes.
+
+- [x] **Predefinições de efeitos:** um clique para «telefone», «atrás de uma porta», «megafone»,
+      «catedral», «sala pequena»; feitas com o equalizador e a reverberação que já existem,
+      depois ajustáveis
+- [x] **Filtros passa-altas e passa-baixas** com frequência ajustável (som abafado vindo do
+      cômodo ao lado, voz de telefone ou de rádio comunicador)
+- [x] **Eco / delay:** tempo, repetições e mistura
+- [x] **Compressor / limitador** para nivelar o volume de jingles falados e ambientes
+- [x] **Variação aleatória:** um tom ou volume um pouco diferente a cada reprodução, para
+      sons repetidos como passos, aplausos ou portas
+- [x] **Reprodução reversa**
+- [x] **Distorção / bit crusher** (rádio antigo, alto-falante danificado, voz de robô)
+- [x] **Mono e largura estéreo**, para verificar uma mixagem em um sistema mono
+- [x] **Loop contínuo:** crossfade entre o fim e o início de um som em loop
+
+---
+
+## 1.6 — Lista de cues
+
+Conduzir um show a partir de uma lista numerada que segue o roteiro, com um botão **GO**.
+É assim que o som de teatro costuma ser operado.
+
+- [x] **Lista de cues** por projeto: cues numerados («Q12 — o carteiro entra») com uma
+      nota para o operador e a página ou a linha do roteiro
+- [x] Um cue é um botão, um grupo (1.4) ou uma lista de ações (tocar, parar, fade,
+      definir volume)
+- [x] Grande botão **GO** e tecla (Espaço por padrão); mostra o cue atual e o
+      próximo
+- [x] **Encadeamento automático:** um cue pode começar sozinho quando o anterior termina, ou depois de
+      um atraso
+- [x] Mover o cursor para trás ou para a frente sem tocar; ir a um cue nos ensaios
+- [x] **Fade geral:** abaixar tudo em um tempo escolhido, para um blackout ou um
+      intervalo
+- [x] Imprimir ou exportar a lista de cues (PDF) para o contrarregra
+- [x] **Planilha:** importar e exportar a lista de cues como CSV
+- [x] **Desfazer GO:** desfazer um GO disparado por engano
+- [x] Controle MIDI e remoto de GO, voltar e fade geral
+
+---
+
+## 1.7 — Funções: só o que você precisa
+
+Os estúdios de rádio e os teatros usam partes diferentes do programa. Um apresentador de rádio não tem
+uso para a lista de cues, um contrarregra nenhum para a hora certa. Cada pessoa
+deve ver só as funções com que trabalha.
+
+- [x] Aba **Funções** nas configurações: um interruptor por parte (lista de cues, sons
+      vinculados, stream, hora certa, jingles fixos, volume e efeitos, MIDI); uma parte oculta
+      some da janela e nada se perde, os dados ficam no arquivo
+- [x] Uma pergunta na primeira inicialização: mostrar tudo ou escolher as funções
+- [x] Uma parte oculta também desativa os seus atalhos de teclado e ações MIDI, para que
+      uma tecla nunca dispare algo que não pode ser visto
+- [x] Uma parte oculta que ainda guarda dados (cues, grupos, jingles fixos) avisa na
+      janela
+- [x] A janela de configurações é dividida em abas (Funções, Áudio, Lista de cues, Exibição, Botões
+      de jingle), e as opções de uma parte oculta ficam esmaecidas
+- [x] Uma **tela** mais viva: contagem regressiva e relógio de sete segmentos, barra de progresso, tempo decorrido e
+      total, número de sons no ar, o cue que o GO iniciaria em seguida e barras de
+      espectro animadas
+- [ ] Perfis prontos (rádio, teatro…), quando as pessoas que trabalham nesses meios tiverem dito o que
+      ocultam; por enquanto cada um marca o que usa
+
+---
+
+## 1.8 — Segurança no espetáculo
+
+Nada deve dar errado durante uma apresentação.
+
+- [ ] **Modo de espetáculo:** trava toda ação de edição (atribuir, excluir, mover, colar,
+      configurações); só tocar continua possível; destravado por um toque longo ou um código
+- [ ] **Salvamento automático** após cada alteração, com histórico: desfazer / refazer
+- [ ] **Recuperação após falha:** reabrir o projeto como estava, com um relatório do que
+      aconteceu
+- [ ] **Verificação pré-espetáculo:** um botão verifica se todos os sons do projeto existem
+      e são decodificados, e se as saídas de áudio respondem
+- [ ] **Reconexão do dispositivo de áudio:** se uma placa de som USB desaparece e volta,
+      a reprodução é retomada nela sem reiniciar o programa
+- [ ] **Pré-carregamento:** carregar um projeto inteiro na memória (um show costuma usar algumas
+      dezenas de sons) para que nenhum acesso ao disco ocorra durante a reprodução
+- [ ] Aviso claro quando um som não pode tocar, sem parar os outros
+
+---
+
+## 1.9 — Escuta e saídas
+
+- [ ] **Pré-escuta** em fones por uma segunda saída, sem enviar nada
+      à plateia
+- [ ] **Várias saídas:** enviar cada botão, grupo ou cue a saídas ou canais escolhidos
+      (casa, retornos, um alto-falante na coxia para um toque de telefone «de verdade»)
+- [ ] Medidor de nível por saída
+- [ ] **Biblioteca de sons:** navegar pelas pastas de efeitos sonoros e ambientes, com
+      etiquetas, favoritos e busca instantânea; arrastar um som para um botão; pré-escuta na
+      saída de pré-escuta
+
+---
+
+## 1.10 — Controle remoto
+
+Os sons podem ser disparados longe do computador: pelo operador, da coxia,
+ou por um ator no palco (um toque de telefone, uma campainha, um tiro que deve coincidir
+exatamente com o gesto).
+
+### Controle remoto do operador
+
+- [ ] **Controle remoto web:** uma página servida na rede local para conduzir o GO, os botões e
+      o fade geral a partir de um celular ou tablet na coxia
+
+### Disparos por atores
+
+- [ ] **Página do ator:** uma página web de celular com um a quatro botões muito grandes, cada um
+      vinculado a um som, grupo ou cue escolhido; utilizável sem olhar para a tela,
+      com uma vibração quando o som começa
+- [ ] **Controles remotos sem fio:** apresentadores Bluetooth e disparadores de câmera
+      enviam toques de tecla; qualquer tecla que enviem pode ser vinculada a um som
+      (veja os atalhos de teclado abaixo), de modo que um controle escondido no bolso ou em um
+      adereço vire um gatilho
+- [ ] **Botões feitos em casa:** uma simples mensagem HTTP ou OSC (por exemplo de um botão Wi-Fi
+      ESP32 embutido em um adereço) pode disparar um som
+- [ ] **Segurança dos disparos por atores:**
+  - cada gatilho só alcança os sons a que está vinculado, nunca o resto do show
+  - o operador **arma** cada gatilho para a cena em que ele é necessário e vê
+    quando ele dispara; um gatilho desarmado não faz nada
+  - proteção contra toques duplos (tempo morto configurável)
+  - os gatilhos continuam funcionando no modo de espetáculo, que só trava a edição
+  - o acesso às páginas web é protegido por um código exibido na tela do operador
+
+### Outros controles
+
+- [ ] Controle **OSC**, para mesas de luz e controladores de show
+- [ ] **Atalho de teclado por botão**
+- [ ] Suporte a pedal USB (como teclado ou dispositivo MIDI)
+- [ ] Retorno MIDI opcional para acender os pads de um controlador
+
+---
+
+## Em paralelo: desempenho e estabilidade
+
+Estes itens são trabalhados junto com as versões acima.
+
+- [ ] Prioridade de tempo real para a thread de áudio onde o sistema permitir
+- [ ] Registro de eventos e de quedas de áudio, fácil de anexar a um relatório de erro
+- [ ] Testes automatizados estendidos aos novos recursos; testes executados em Linux e Windows
+      a cada alteração
+- [ ] Medir e reduzir a latência de início e o uso de memória com paletas grandes
+- [ ] Pacotes: AUR, Flathub, instalador para Windows
+- [ ] macOS: testar em Macs de verdade e sair do beta, versão para Intel, assinatura pela Apple
+      (a imagem de disco para Apple silicon já é gerada a cada versão, em beta)
+
+---
+
+## Ideias para depois
+
+Ainda não agendadas; sugestões são bem-vindas.
+
+- Timecode (LTC / MIDI timecode) para acompanhar um vídeo ou um show de luz
+- Cues de reprodução de vídeo
+- Vários operadores em um show (projeto compartilhado pela rede)
+- Gravação da saída do programa
+- **Pan e tom animados ao longo do tempo** (um carro passando, um avião, o efeito Doppler). Isso
+  exige um editor de curvas ao longo do tempo, que ainda não existe
+- **Painel lateral móvel**: um dock que também possa ficar no alto ou embaixo da janela
+  (com um layout largo e baixo das suas abas) ou flutuar como uma janela própria, por exemplo em uma
+  segunda tela. Seria preciso um jeito de achá-lo de novo e recolocá-lo, e a posição
+  seria lembrada entre as execuções

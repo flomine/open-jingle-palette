@@ -2,7 +2,7 @@
 
 # 5. Palettes et jingles permanents
 
-[English](05-palettes-and-hot-jingles.md) | Français | [Español](05-palettes-and-hot-jingles.es.md) · [Sommaire](README.fr.md) · Précédent : [Régler un son](04-adjusting-a-sound.fr.md) · Suivant : [Top horaire et flux](06-time-announce-and-streams.fr.md)
+[English](05-palettes-and-hot-jingles.md) | Français | [Español](05-palettes-and-hot-jingles.es.md) | [Português (Brasil)](05-palettes-and-hot-jingles.pt.md) · [Sommaire](README.fr.md) · Précédent : [Régler un son](04-adjusting-a-sound.fr.md) · Suivant : [Top horaire et flux](06-time-announce-and-streams.fr.md)
 
 ## Les palettes
 

@@ -2,7 +2,7 @@
 
 # 8. Réglages
 
-[English](08-settings.md) | Français | [Español](08-settings.es.md) · [Sommaire](README.fr.md) · Précédent : [Pilotage MIDI](07-midi.fr.md) · Suivant : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md)
+[English](08-settings.md) | Français | [Español](08-settings.es.md) | [Português (Brasil)](08-settings.pt.md) · [Sommaire](README.fr.md) · Précédent : [Pilotage MIDI](07-midi.fr.md) · Suivant : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md)
 
 Cliquez sur **Réglages** en bas à droite. La fenêtre a cinq onglets : **Fonctions**, **Audio**,
 **Conduite**, **Affichage** et **Boutons de jingles**.

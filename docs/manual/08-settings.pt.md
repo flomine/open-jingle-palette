@@ -1,0 +1,89 @@
+<!-- Tradução de 08-settings.md: manter os arquivos atualizados no mesmo commit. -->
+
+# 8. Configurações
+
+[English](08-settings.md) | [Français](08-settings.fr.md) | [Español](08-settings.es.md) | Português (Brasil) · [Sumário](README.pt.md) · Anterior: [Controle MIDI](07-midi.pt.md) · Próximo: [Vindo do Jingle Palette](09-coming-from-jingle-palette.pt.md)
+
+Clique em **Configurações** no canto inferior direito. A janela tem cinco abas: **Funções**, **Áudio**,
+**Lista de cues**, **Exibição** e **Botões de jingle**.
+
+![A janela de configurações](images/pt/settings.png)
+
+## Funções
+
+A primeira aba da janela de configurações, **Funções**, lista as partes do programa
+que podem ser ocultadas: a lista de cues, os sons vinculados, o stream, a hora certa, os
+jingles fixos, a janela de volume e efeitos de um botão e o MIDI. Desmarque o que você não usa.
+
+- Uma parte oculta some da janela, e suas teclas e ações MIDI deixam de funcionar, de modo
+  que uma tecla nunca inicie algo que você não vê.
+- Nada é apagado. Um projeto que contém cues, grupos ou jingles fixos os mantém, e a
+  janela avisa isso sob a parte desmarcada. Marque-a de novo e tudo volta.
+- **Mostrar tudo** marca todas as caixas.
+- As opções de uma parte desligada (as teclas da lista de cues, as fileiras de jingles fixos) ficam
+  esmaecidas nas suas abas.
+
+Na primeiríssima inicialização, o programa pergunta se deve mostrar tudo ou deixar você escolher.
+
+## Áudio
+
+- **Dispositivo de saída**: a placa de som ou a saída usada. *Padrão do sistema* segue as
+  configurações do sistema. Se o dispositivo escolhido estiver ausente, o programa usa o padrão e avisa;
+  sem nenhum dispositivo, ele continua funcionando em silêncio.
+- **Saída auxiliar**: um segundo dispositivo que recebe uma cópia dos sons, por exemplo
+  um cabo de áudio virtual que alimenta um encoder de streaming, ou um gravador. O controle de
+  **Volume** principal não a afeta, de modo que abaixar os alto-falantes do estúdio nunca muda o que é
+  enviado. **Nível auxiliar** define o seu próprio nível.
+- **Fade da mixagem automática**: quanto tempo a mixagem automática leva para fazer fade out dos outros sons.
+- **Meta de normalização**: o volume, em LUFS, ao qual os botões normalizados são levados
+  (−23 por padrão).
+
+## Lista de cues
+
+- **Tecla GO**: a tecla que dispara o próximo cue (Espaço por padrão).
+- **Tecla Desfazer GO**: a tecla que desfaz o último GO (Backspace por padrão).
+- **Duração do fade geral**: quanto tempo o **Fade geral** leva para abaixar tudo.
+
+Estas opções ficam esmaecidas quando a lista de cues está desligada em **Funções**.
+
+## Exibição
+
+- **Aviso de fim**: quantos segundos antes do fim a tela e o botão ficam vermelhos;
+  0 desliga o aviso. **Cor do aviso** escolhe a sua cor.
+- **Formato da hora** e **Formato da data**: por exemplo `HH:mm:ss` e `dddd d MMMM yyyy`; a
+  **Pré-visualização** mostra o resultado.
+- **Mostrar o espectro do som na tela**: as barras entre o texto e a contagem regressiva
+  (ligado por padrão). Elas são omitidas quando a janela é estreita demais.
+- **Manter a janela acima das outras**: útil quando outro programa roda na mesma
+  tela.
+- **Idioma**: inglês, francês, italiano, espanhol, alemão, grego, húngaro, português do Brasil ou o idioma do sistema. A mudança vale na próxima
+  inicialização.
+- **Esquema de cores**: escuro (o padrão, confortável para os olhos em um estúdio com pouca luz) ou claro
+  (para uma sala iluminada). Muda na hora, sem reiniciar. O relógio e o medidor
+  de nível ficam sobre uma tela escura nos dois.
+- **Registro detalhado (cada toque em um botão)**: o arquivo de registro sempre guarda problemas e
+  eventos úteis; isto também grava cada botão apertado, para achar um problema ocorrido
+  durante um show (veja [Solução de problemas](11-troubleshooting.pt.md)).
+- **Painel lateral**: à direita (o padrão) ou à esquerda. O painel de abas (paletas, hora, stream,
+  projeto, grupos) troca de lado na hora, por exemplo para atender um operador canhoto ou
+  a disposição da mesa.
+![Configurações, esquema claro](images/pt/settings-light.png)
+- **Verificar uma nova versão ao iniciar**: pergunta ao GitHub qual é a versão mais recente e mostra um
+  link quando há uma mais nova. Nada mais é enviado. A mesma verificação está disponível a qualquer
+  momento em **Sobre**.
+
+## Botões de jingle
+
+- **Fonte do rótulo**, **Negrito** e **Maior tamanho do rótulo**: os rótulos diminuem para caber em botões
+  pequenos, mas nunca passam deste tamanho.
+- **Mostrar os números dos botões** e **Mostrar a duração dos jingles parados**: os pequenos textos nos
+  cantos.
+- **Mostrar o volume de cada botão em % em vez de dB**: o controle de volume e o selo
+  usam a porcentagem do nível original (100 % é 0 dB). Os arquivos não são afetados.
+- **Mostrar um controle de volume em cada botão**: o controle travável ao longo da borda direita.
+- **Mostrar os indicadores dos botões como ícones**: loop, modo de reprodução, posição inicial,
+  volume, normalização, efeitos e continuar tocando aparecem como pequenos ícones em discos escuros
+  em vez de letras (veja [Primeiros passos](01-getting-started.pt.md)).
+- **Botões em relevo (aspecto 3D)**: um degradê, uma borda clara e uma sombra dão um pouco de
+  relevo aos botões; um botão pressionado ou tocando afunda. Desmarque para botões planos.
+- **Jingles fixos**: nenhum, uma fileira (6 botões) ou duas fileiras (12 botões).

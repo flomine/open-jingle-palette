@@ -2,7 +2,7 @@
 
 # Hoja de ruta
 
-[English](ROADMAP.md) | [Français](ROADMAP.fr.md) | Español
+[English](ROADMAP.md) | [Français](ROADMAP.fr.md) | Español | [Português (Brasil)](ROADMAP.pt.md)
 
 Esta hoja de ruta describe hacia dónde va Open Jingle Palette. Está pensada tanto para
 los estudios de radio como para las compañías de teatro, que necesitan llevar el sonido de un espectáculo

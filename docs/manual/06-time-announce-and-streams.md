@@ -1,6 +1,6 @@
 # 6. Time announce and streams
 
-English | [Français](06-time-announce-and-streams.fr.md) | [Español](06-time-announce-and-streams.es.md) · [Contents](README.md) · Previous: [Palettes and hot jingles](05-palettes-and-hot-jingles.md) · Next: [MIDI control](07-midi.md)
+English | [Français](06-time-announce-and-streams.fr.md) | [Español](06-time-announce-and-streams.es.md) | [Português (Brasil)](06-time-announce-and-streams.pt.md) · [Contents](README.md) · Previous: [Palettes and hot jingles](05-palettes-and-hot-jingles.md) · Next: [MIDI control](07-midi.md)
 
 > The **Time** and **Stream** tabs can be hidden: if one is missing, tick it again in **Settings → Features** (see [chapter 8](08-settings.md)).
 

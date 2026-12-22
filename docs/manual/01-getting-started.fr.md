@@ -2,7 +2,7 @@
 
 # 1. Premiers pas
 
-[English](01-getting-started.md) | Français | [Español](01-getting-started.es.md) · [Sommaire](README.fr.md) · Suivant : [Remplir une palette](02-filling-a-palette.fr.md)
+[English](01-getting-started.md) | Français | [Español](01-getting-started.es.md) | [Português (Brasil)](01-getting-started.pt.md) · [Sommaire](README.fr.md) · Suivant : [Remplir une palette](02-filling-a-palette.fr.md)
 
 ## Installer et lancer
 

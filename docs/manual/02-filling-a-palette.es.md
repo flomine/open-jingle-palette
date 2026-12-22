@@ -2,7 +2,7 @@
 
 # 2. Llenar una paleta
 
-[English](02-filling-a-palette.md) | [Français](02-filling-a-palette.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Primeros pasos](01-getting-started.es.md) · Siguiente: [Reproducir](03-playing.es.md)
+[English](02-filling-a-palette.md) | [Français](02-filling-a-palette.fr.md) | Español | [Português (Brasil)](02-filling-a-palette.pt.md) · [Contenido](README.es.md) · Anterior: [Primeros pasos](01-getting-started.es.md) · Siguiente: [Reproducir](03-playing.es.md)
 
 ## Asignar sonidos
 

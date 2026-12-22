@@ -2,7 +2,7 @@
 
 # 13. Sonidos enlazados
 
-[English](13-linked-sounds.md) | [Français](13-linked-sounds.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Proyectos](12-projects.es.md) · Siguiente: [La lista de cues](14-cue-list.es.md)
+[English](13-linked-sounds.md) | [Français](13-linked-sounds.fr.md) | Español | [Português (Brasil)](13-linked-sounds.pt.md) · [Contenido](README.es.md) · Anterior: [Proyectos](12-projects.es.md) · Siguiente: [La lista de cues](14-cue-list.es.md)
 
 > La pestaña **Grupos** y el menú *Grupo* de los botones se pueden ocultar: si faltan, vuelva a marcar *Sonidos enlazados* en **Ajustes → Funciones** (vea el [capítulo 8](08-settings.es.md)). Los grupos que ya están en el proyecto siguen funcionando.
 

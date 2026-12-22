@@ -2,7 +2,7 @@
 
 # Funciones
 
-[English](FEATURES.md) | [Français](FEATURES.fr.md) | Español
+[English](FEATURES.md) | [Français](FEATURES.fr.md) | Español | [Português (Brasil)](FEATURES.pt.md)
 
 Una lista completa de lo que puede hacer Open Jingle Palette. Para lo que está previsto, consulte la
 [hoja de ruta](ROADMAP.es.md).

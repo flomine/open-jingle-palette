@@ -2,7 +2,7 @@
 
 # 6. Top horaire et flux
 
-[English](06-time-announce-and-streams.md) | Français | [Español](06-time-announce-and-streams.es.md) · [Sommaire](README.fr.md) · Précédent : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md) · Suivant : [Pilotage MIDI](07-midi.fr.md)
+[English](06-time-announce-and-streams.md) | Français | [Español](06-time-announce-and-streams.es.md) | [Português (Brasil)](06-time-announce-and-streams.pt.md) · [Sommaire](README.fr.md) · Précédent : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md) · Suivant : [Pilotage MIDI](07-midi.fr.md)
 
 > Les onglets **Heure** et **Flux** peuvent être masqués : s'il en manque un, recochez-le dans **Réglages → Fonctions** (voir le [chapitre 8](08-settings.fr.md)).
 

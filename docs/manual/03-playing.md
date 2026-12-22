@@ -1,6 +1,6 @@
 # 3. Playing
 
-English | [Français](03-playing.fr.md) | [Español](03-playing.es.md) · [Contents](README.md) · Previous: [Filling a palette](02-filling-a-palette.md) · Next: [Adjusting a sound](04-adjusting-a-sound.md)
+English | [Français](03-playing.fr.md) | [Español](03-playing.es.md) | [Português (Brasil)](03-playing.pt.md) · [Contents](README.md) · Previous: [Filling a palette](02-filling-a-palette.md) · Next: [Adjusting a sound](04-adjusting-a-sound.md)
 
 ## Play and stop
 

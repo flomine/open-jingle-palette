@@ -1,6 +1,6 @@
 # Building from source
 
-English | [Français](BUILDING.fr.md) | [Español](BUILDING.es.md)
+English | [Français](BUILDING.fr.md) | [Español](BUILDING.es.md) | [Português (Brasil)](BUILDING.pt.md)
 
 Most users do not need this page: ready-made versions are available on the
 [releases page](https://github.com/flomine/open-jingle-palette/releases). These
@@ -98,6 +98,6 @@ file to the `qt_add_translations` call in `CMakeLists.txt`, run
 `cmake --build build --target openjp_lupdate` and translate the file with Qt Linguist. Then add the language to the list in
 `src/ui/SettingsDialog.cpp` and to the documentation of the settings.
 
-The documentation exists in English, French and Spanish. English is the reference: a file
-`NAME.md` has its translations in `NAME.fr.md` and `NAME.es.md`, and all are updated in the same
+The documentation exists in English, French, Spanish and Brazilian Portuguese. English is the reference: a file
+`NAME.md` has its translations in `NAME.fr.md`, `NAME.es.md` and `NAME.pt.md`, and all are updated in the same
 commit.

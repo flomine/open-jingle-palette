@@ -2,7 +2,7 @@
 
 # 14. La lista de cues
 
-[English](14-cue-list.md) | [Français](14-cue-list.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Sonidos enlazados](13-linked-sounds.es.md)
+[English](14-cue-list.md) | [Français](14-cue-list.fr.md) | Español | [Português (Brasil)](14-cue-list.pt.md) · [Contenido](README.es.md) · Anterior: [Sonidos enlazados](13-linked-sounds.es.md)
 
 > La pestaña **Cues**, el botón GO y sus teclas se pueden ocultar: si faltan, vuelva a marcar *Lista de cues* en **Ajustes → Funciones** (vea el [capítulo 8](08-settings.es.md)). Los cues siguen en el proyecto.
 

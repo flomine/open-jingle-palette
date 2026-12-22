@@ -2,7 +2,7 @@
 
 # 3. Reproducir
 
-[English](03-playing.md) | [Français](03-playing.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Llenar una paleta](02-filling-a-palette.es.md) · Siguiente: [Ajustar un sonido](04-adjusting-a-sound.es.md)
+[English](03-playing.md) | [Français](03-playing.fr.md) | Español | [Português (Brasil)](03-playing.pt.md) · [Contenido](README.es.md) · Anterior: [Llenar una paleta](02-filling-a-palette.es.md) · Siguiente: [Ajustar un sonido](04-adjusting-a-sound.es.md)
 
 ## Reproducir y parar
 

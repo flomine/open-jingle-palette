@@ -2,7 +2,7 @@
 
 # Manual de usuario
 
-[English](README.md) | [Français](README.fr.md) | Español
+[English](README.md) | [Français](README.fr.md) | Español | [Português (Brasil)](README.pt.md)
 
 Una guía breve e ilustrada de Open Jingle Palette, organizada por tareas.
 

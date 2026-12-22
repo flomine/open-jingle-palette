@@ -2,13 +2,13 @@
 
 # Open Jingle Palette
 
-[English](README.md) | [Français](README.fr.md) | Español
+[English](README.md) | [Français](README.fr.md) | Español | [Português (Brasil)](README.pt.md)
 
 [![Build](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml/badge.svg)](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/flomine/open-jingle-palette)](https://github.com/flomine/open-jingle-palette/releases/latest)
 [![License: GPL v2](https://img.shields.io/badge/license-GPL%20v2-blue)](LICENSE)
 ![Platforms: Linux, Windows and macOS (beta)](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS%20(beta)-lightgrey)
-![7 languages](https://img.shields.io/badge/languages-7-green)
+![8 languages](https://img.shields.io/badge/languages-8-green)
 [![Website](https://img.shields.io/badge/website-manual%20and%20downloads-orange)](https://flomine.github.io/open-jingle-palette/)
 
 **Sitio web y manual de usuario: <https://flomine.github.io/open-jingle-palette/>**

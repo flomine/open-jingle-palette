@@ -1,6 +1,6 @@
 # 12. Projects
 
-English | [Français](12-projects.fr.md) | [Español](12-projects.es.md) · [Contents](README.md) · Previous: [Troubleshooting](11-troubleshooting.md) · Next: [Linked sounds](13-linked-sounds.md)
+English | [Français](12-projects.fr.md) | [Español](12-projects.es.md) | [Português (Brasil)](12-projects.pt.md) · [Contents](README.md) · Previous: [Troubleshooting](11-troubleshooting.md) · Next: [Linked sounds](13-linked-sounds.md)
 
 A project keeps a whole show in one file: its palettes, its hot jingles, the folder of
 its sounds and a few settings. You can have one project per programme, play or tour, and

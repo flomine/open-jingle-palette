@@ -2,7 +2,7 @@
 
 # Descargar
 
-[English](DOWNLOAD.md) | [Français](DOWNLOAD.fr.md) | Español
+[English](DOWNLOAD.md) | [Français](DOWNLOAD.fr.md) | Español | [Português (Brasil)](DOWNLOAD.pt.md)
 
 Open Jingle Palette es software libre (GNU GPL). Descargue la última versión desde la
 **[página de versiones](https://github.com/flomine/open-jingle-palette/releases/latest)**.

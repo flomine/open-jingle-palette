@@ -1,6 +1,6 @@
 # 2. Filling a palette
 
-English | [Français](02-filling-a-palette.fr.md) | [Español](02-filling-a-palette.es.md) · [Contents](README.md) · Previous: [Getting started](01-getting-started.md) · Next: [Playing](03-playing.md)
+English | [Français](02-filling-a-palette.fr.md) | [Español](02-filling-a-palette.es.md) | [Português (Brasil)](02-filling-a-palette.pt.md) · [Contents](README.md) · Previous: [Getting started](01-getting-started.md) · Next: [Playing](03-playing.md)
 
 ## Assign sounds
 

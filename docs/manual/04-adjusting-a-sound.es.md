@@ -2,7 +2,7 @@
 
 # 4. Ajustar un sonido
 
-[English](04-adjusting-a-sound.md) | [Français](04-adjusting-a-sound.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Reproducir](03-playing.es.md) · Siguiente: [Paletas y jingles fijos](05-palettes-and-hot-jingles.es.md)
+[English](04-adjusting-a-sound.md) | [Français](04-adjusting-a-sound.fr.md) | Español | [Português (Brasil)](04-adjusting-a-sound.pt.md) · [Contenido](README.es.md) · Anterior: [Reproducir](03-playing.es.md) · Siguiente: [Paletas y jingles fijos](05-palettes-and-hot-jingles.es.md)
 
 Todos estos ajustes pertenecen a un botón y se guardan con la paleta.
 

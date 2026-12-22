@@ -2,7 +2,7 @@
 
 # 12. Proyectos
 
-[English](12-projects.md) | [Français](12-projects.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Resolución de problemas](11-troubleshooting.es.md) · Siguiente: [Sonidos enlazados](13-linked-sounds.es.md)
+[English](12-projects.md) | [Français](12-projects.fr.md) | Español | [Português (Brasil)](12-projects.pt.md) · [Contenido](README.es.md) · Anterior: [Resolución de problemas](11-troubleshooting.es.md) · Siguiente: [Sonidos enlazados](13-linked-sounds.es.md)
 
 Un proyecto guarda todo un espectáculo en un archivo: sus paletas, sus jingles fijos, la carpeta de
 sus sonidos y unos pocos ajustes. Puede tener un proyecto por programa, obra o gira, y

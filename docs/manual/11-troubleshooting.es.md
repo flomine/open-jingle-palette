@@ -2,7 +2,7 @@
 
 # 11. Resolución de problemas
 
-[English](11-troubleshooting.md) | [Français](11-troubleshooting.fr.md) | Español · [Contenido](README.es.md) · Anterior: [Usarlo en el teatro](10-theatre.es.md) · Siguiente: [Proyectos](12-projects.es.md)
+[English](11-troubleshooting.md) | [Français](11-troubleshooting.fr.md) | Español | [Português (Brasil)](11-troubleshooting.pt.md) · [Contenido](README.es.md) · Anterior: [Usarlo en el teatro](10-theatre.es.md) · Siguiente: [Proyectos](12-projects.es.md)
 
 ## No hay sonido
 

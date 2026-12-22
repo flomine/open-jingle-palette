@@ -16,8 +16,9 @@ BUILD_DIR=${1:-$SOURCE_DIR/build-screenshots}
 cmake -S "$SOURCE_DIR" -B "$BUILD_DIR" -G Ninja -DOJP_BUILD_SCREENSHOTS=ON -DOJP_BUILD_TESTS=OFF
 cmake --build "$BUILD_DIR" --target openjp_screenshots
 
-for lang in en fr es; do
-    out="$SOURCE_DIR/docs/manual/images/$lang"
+for lang in en fr es pt_BR; do
+    folder=${lang%%_*}
+    out="$SOURCE_DIR/docs/manual/images/$folder"
     rm -rf "$out"
     QT_QPA_PLATFORM=xcb xvfb-run -a -s "-screen 0 1920x1080x24" \
         "$BUILD_DIR/openjp_screenshots" "$lang" "$out"

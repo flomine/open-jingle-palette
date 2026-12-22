@@ -2,7 +2,7 @@
 
 # 4. Régler un son
 
-[English](04-adjusting-a-sound.md) | Français | [Español](04-adjusting-a-sound.es.md) · [Sommaire](README.fr.md) · Précédent : [Jouer](03-playing.fr.md) · Suivant : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md)
+[English](04-adjusting-a-sound.md) | Français | [Español](04-adjusting-a-sound.es.md) | [Português (Brasil)](04-adjusting-a-sound.pt.md) · [Sommaire](README.fr.md) · Précédent : [Jouer](03-playing.fr.md) · Suivant : [Palettes et jingles permanents](05-palettes-and-hot-jingles.fr.md)
 
 Tous ces réglages appartiennent à un bouton et sont enregistrés avec la palette.
 

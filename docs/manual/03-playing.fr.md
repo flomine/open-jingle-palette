@@ -2,7 +2,7 @@
 
 # 3. Jouer
 
-[English](03-playing.md) | Français | [Español](03-playing.es.md) · [Sommaire](README.fr.md) · Précédent : [Remplir une palette](02-filling-a-palette.fr.md) · Suivant : [Régler un son](04-adjusting-a-sound.fr.md)
+[English](03-playing.md) | Français | [Español](03-playing.es.md) | [Português (Brasil)](03-playing.pt.md) · [Sommaire](README.fr.md) · Précédent : [Remplir une palette](02-filling-a-palette.fr.md) · Suivant : [Régler un son](04-adjusting-a-sound.fr.md)
 
 ## Lancer et arrêter
 
