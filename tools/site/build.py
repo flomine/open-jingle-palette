@@ -351,8 +351,12 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
     roadmap = link_to(lang, dest, "roadmap.html")
     guide_note = f"<small>{html.escape(t['guide_note'])}</small>\n" if t.get("partial") else ""
     chips = "".join(f"<li>{html.escape(name)}</li>" for name in UI_LANGUAGES)
+    effects = "".join(f"<li>{html.escape(name)}</li>" for name in t["effects"]) + f"<li>… {html.escape(t['effects_more'])}</li>"
+    more = html.escape(t["languages_more"]).format(
+        issue=f'<a href="{REPO_URL}/issues/new/choose">{html.escape(t["issue_link"])}</a>',
+        translate=f'<a href="{REPO_URL}/tree/main/translations">{html.escape(t["translate_link"])}</a>')
     cards = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["cards"])
-    points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["points"])
+    points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["points"] + t["extra_points"])
     if release:
         note = html.escape(t["version_line"].format(version=release["version"], date=release["date"]))
         notes = f' · <a href="{release["url"]}">{html.escape(t["release_notes"])}</a>'
@@ -378,6 +382,10 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <h2>{html.escape(t['highlights'])}</h2>
 <div class="cards">{points}</div>
 <p><a href="{guide}">{html.escape(t['manual'])}</a> · <a href="{features}">{html.escape(t['features'])}</a> · <a href="{roadmap}">{html.escape(t['roadmap'])}</a></p>
+<h2>{html.escape(t['effects_title'])}</h2>
+<p>{html.escape(t['effects_text'])}</p>
+<ul class="chips">{effects}</ul>
+<p>{html.escape(t['ask_feature'])} <a class="button" href="{REPO_URL}/issues/new?template=feature_request.yml">{html.escape(t['ask_button'])}</a></p>
 <h2>{html.escape(t['screens'])}</h2>
 <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
 <div class="shot"><img src="{pictures}screenshot-dark{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
@@ -386,6 +394,7 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <h2>{html.escape(t['languages'])}</h2>
 <p>{html.escape(t['languages_text'])}</p>
 <ul class="chips">{chips}</ul>
+<p>{more}</p>
 <h2>{html.escape(t['free'])}</h2>
 <p>{html.escape(t['free_text'])}</p>
 <p><a class="button" href="{REPO_URL}">{html.escape(t['source'])}</a></p>
