@@ -5,6 +5,7 @@ LANGS = ("en", "fr", "es", "pt", "hu")  # the order of the language links
 
 TEXT = {
     "en": {
+        "more_card": ("And much more", "Fades and loops, pan, linked sounds, PDF export of the cue list, CSV import…", "See the full list of features"),
         "rm_released": "Released", "rm_progress": "In progress", "rm_planned": "Planned", "rm_details": "Details",
         "rm_done": "done", "rm_todo": "planned",
         "effects_title": "Effects",
@@ -19,7 +20,6 @@ TEXT = {
         "extra_points": [
             ('Waveform editor', 'Zoom in, drag the start, end and fade markers, and hear the result.'),
             ('Automatic ducking', 'A voice lowers the music under it, then lets it back up.'),
-            ('Same loudness for all', 'Normalise the sounds (EBU R128) so that none is louder than the others.'),
             ('Time, streams and output', 'Time signal at the minute you choose, internet radio, and a second output for your encoder.'),
             ('MIDI control', 'Play from a keyboard, a pad controller or a mixing console, set up by learning.'),
             ('A clear display', 'Big countdown with an end warning, spectrum bars and level meters.'),
@@ -78,6 +78,7 @@ TEXT = {
         "not_found": "Page not found", "not_found_text": "This page does not exist. Go back to the home page.",
     },
     "fr": {
+        "more_card": ("Et bien d'autres encore", "Fondus et boucles, panoramique, sons liés, export PDF de la conduite, import CSV…", "Voir la liste complète des fonctions"),
         "rm_released": "Publiée", "rm_progress": "En cours", "rm_planned": "Prévue", "rm_details": "Détails",
         "rm_done": "fait", "rm_todo": "prévu",
         "effects_title": "Effets",
@@ -92,7 +93,6 @@ TEXT = {
         "extra_points": [
             ("Éditeur de forme d'onde", 'Zoomez, faites glisser les repères de début, de fin et de fondu, et écoutez le résultat.'),
             ('Atténuation automatique', 'Une voix baisse la musique en dessous, puis la laisse remonter.'),
-            ('Même volume pour tous', "Normalisez les sons (EBU R128) pour qu'aucun ne soit plus fort que les autres."),
             ('Heure, flux et sortie', 'Signal horaire à la minute voulue, webradios, et une seconde sortie pour votre encodeur.'),
             ('Contrôle MIDI', 'Jouez depuis un clavier, des pads ou une console de mixage, réglés par apprentissage.'),
             ('Un afficheur lisible', 'Grand compte à rebours avec alerte de fin, barres de spectre et vumètres.'),
@@ -153,6 +153,7 @@ TEXT = {
         "not_found": "Page introuvable", "not_found_text": "Cette page n'existe pas. Retournez à l'accueil.",
     },
     "es": {
+        "more_card": ("Y mucho más", "Fundidos y bucles, panorama, sonidos enlazados, exportación a PDF de la lista de cues, importación CSV…", "Ver la lista completa de funciones"),
         "rm_released": "Publicada", "rm_progress": "En curso", "rm_planned": "Prevista", "rm_details": "Detalles",
         "rm_done": "hecho", "rm_todo": "previsto",
         "effects_title": "Efectos",
@@ -167,7 +168,6 @@ TEXT = {
         "extra_points": [
             ('Editor de forma de onda', 'Amplíe, arrastre los marcadores de inicio, fin y fundido, y escuche el resultado.'),
             ('Atenuación automática', 'Una voz baja la música que hay debajo y luego la deja volver.'),
-            ('Mismo volumen para todos', 'Normalice los sonidos (EBU R128) para que ninguno suene más fuerte que los demás.'),
             ('Hora, streams y salida', 'Señal horaria en el minuto que elija, radio por internet y una segunda salida para su codificador.'),
             ('Control MIDI', 'Toque desde un teclado, unos pads o una mesa de mezclas, configurado por aprendizaje.'),
             ('Una pantalla clara', 'Gran cuenta atrás con aviso de final, barras de espectro y medidores de nivel.'),
@@ -227,6 +227,7 @@ TEXT = {
         "not_found": "Página no encontrada", "not_found_text": "Esta página no existe. Vuelva al inicio.",
     },
     "pt": {
+        "more_card": ("E muito mais", "Fades e loops, panorama, sons vinculados, exportação em PDF da lista de cues, importação CSV…", "Ver a lista completa de funções"),
         "rm_released": "Publicada", "rm_progress": "Em andamento", "rm_planned": "Prevista", "rm_details": "Detalhes",
         "rm_done": "concluído", "rm_todo": "planejado",
         "effects_title": "Efeitos",
@@ -241,7 +242,6 @@ TEXT = {
         "extra_points": [
             ('Editor de forma de onda', 'Amplie, arraste os marcadores de início, fim e fade, e ouça o resultado.'),
             ('Redução automática', 'Uma voz abaixa a música por baixo e depois a deixa voltar.'),
-            ('Mesmo volume para todos', 'Normalize os sons (EBU R128) para que nenhum soe mais alto que os outros.'),
             ('Hora, streams e saída', 'Hora certa no minuto que você escolher, rádio na internet e uma segunda saída para o seu codificador.'),
             ('Controle MIDI', 'Toque de um teclado, de pads ou de uma mesa de som, configurado por aprendizado.'),
             ('Um visor claro', 'Grande contagem regressiva com aviso de fim, barras de espectro e medidores de nível.'),
@@ -301,6 +301,7 @@ TEXT = {
         "not_found": "Página não encontrada", "not_found_text": "Esta página não existe. Volte ao início.",
     },
     "hu": {
+        "more_card": ("És még sok más", "Ki- és beúsztatás, ismétlés, panoráma, kapcsolt hangok, a műsorlista PDF-exportja, CSV-import…", "A funkciók teljes listája"),
         "rm_released": "Kiadva", "rm_progress": "Folyamatban", "rm_planned": "Tervezett", "rm_details": "Részletek",
         "rm_done": "kész", "rm_todo": "tervezett",
         "effects_title": "Effektek",
@@ -315,7 +316,6 @@ TEXT = {
         "extra_points": [
             ('Hullámforma-szerkesztő', 'Nagyítson, húzza a kezdő-, záró- és áttűnésjelzőket, és hallgassa meg az eredményt.'),
             ('Automatikus halkítás', 'Egy hang lehalkítja alatta a zenét, majd visszaengedi.'),
-            ('Egyforma hangerő', 'Normalizálja a hangokat (EBU R128), hogy egyik se szóljon hangosabban a többinél.'),
             ('Pontos idő, stream és kimenet', 'Pontos idő jelzése a választott percben, internetrádió és második kimenet a kódolójának.'),
             ('MIDI-vezérlés', 'Játsszon billentyűzetről, padekről vagy keverőpultról, tanítással beállítva.'),
             ('Áttekinthető kijelző', 'Nagy visszaszámláló záró figyelmeztetéssel, spektrumsávok és szintmérők.'),

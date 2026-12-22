@@ -358,6 +358,9 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
         translate=f'<a href="{REPO_URL}/tree/main/translations">{html.escape(t["translate_link"])}</a>')
     cards = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["cards"])
     points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["points"] + t["extra_points"])
+    title, text, link = t["more_card"]
+    points += (f'<div class="card"><h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>'
+               f'<p><a href="{link_to(lang, dest, "features.html")}">{html.escape(link)} →</a></p></div>')
     if release:
         note = html.escape(t["version_line"].format(version=release["version"], date=release["date"]))
         notes = f' · <a href="{release["url"]}">{html.escape(t["release_notes"])}</a>'
