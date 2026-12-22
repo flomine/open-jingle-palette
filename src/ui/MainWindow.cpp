@@ -2872,6 +2872,9 @@ void MainWindow::applyFeatures()
         m_undoShortcut->setEnabled(cuesAvailable());
     if (m_midiButton)
         m_midiButton->setVisible(featureOn(feature::kMidi));
+    if (!featureOn(feature::kShow) && m_showMode)
+        setShowMode(false); // never leave the editing locked with no way to unlock it
+    m_showModeButton->setVisible(featureOn(feature::kShow));
 #ifdef OJP_HAVE_MIDI
     if (m_midi) {
         if (!featureOn(feature::kMidi))
@@ -3094,6 +3097,7 @@ bool MainWindow::refuseIfLocked()
 
 void MainWindow::setShowMode(bool on)
 {
+    on = on && featureOn(feature::kShow);
     m_showMode = on;
     m_settings.setShowMode(on);
     if (on)

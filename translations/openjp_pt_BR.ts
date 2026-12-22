@@ -1040,7 +1040,7 @@
 <context>
     <name>ojp::FeaturesDialog</name>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="86"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="87"/>
         <source>Features</source>
         <translation>Funções</translation>
     </message>
@@ -1123,7 +1123,17 @@
         <translation>Controle por teclado, pad ou mesa MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/FeaturesDialog.cpp" line="63"/>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="41"/>
+        <source>Show mode</source>
+        <translation>Modo show</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="41"/>
+        <source>The button that locks every editing action during a performance</source>
+        <translation>O botão que bloqueia toda ação de edição durante uma apresentação</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/FeaturesDialog.cpp" line="64"/>
         <source>Show everything</source>
         <translation>Mostrar tudo</translation>
     </message>
@@ -1674,7 +1684,7 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="565"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3285"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3289"/>
         <source>Not connected</source>
         <translation>Desconectado</translation>
     </message>
@@ -1755,14 +1765,14 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="655"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3107"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3138"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3111"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3142"/>
         <source>Show mode</source>
         <translation>Modo show</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="659"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3114"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3118"/>
         <source>Lock every editing action: only playing remains possible</source>
         <translation>Bloqueia toda ação de edição: só a reprodução continua possível</translation>
     </message>
@@ -2653,7 +2663,7 @@ Seu show foi reaberto como estava: cada alteração é salva na hora%2.</transla
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="2168"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3236"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3240"/>
         <source>End of the cue list</source>
         <translation>Fim da lista de cues</translation>
     </message>
@@ -2875,7 +2885,7 @@ Seu show foi reaberto como estava: cada alteração é salva na hora%2.</transla
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="2800"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3277"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3281"/>
         <source>Time signal on air</source>
         <translation>Sinal horário no ar</translation>
     </message>
@@ -2900,7 +2910,7 @@ Seu show foi reaberto como estava: cada alteração é salva na hora%2.</transla
         <translation>O projeto contém %1 jingles fixos; eles são mantidos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2894"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2897"/>
         <source>Which parts of the program do you want to see?
 
 You can change this at any time in Settings, in the Features tab.</source>
@@ -2909,123 +2919,123 @@ You can change this at any time in Settings, in the Features tab.</source>
 Você pode mudar isso a qualquer momento em Configurações, na aba Funções.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2897"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2900"/>
         <source>Show everything</source>
         <translation>Mostrar tudo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2898"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2901"/>
         <source>I choose the features</source>
         <translation>Eu escolho as funções</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2982"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2985"/>
         <source>The new language will be used after a restart.</source>
         <translation>O novo idioma será usado após reiniciar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3091"/>
-        <location filename="../src/ui/MainWindow.cpp" line="3115"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3094"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3119"/>
         <source>Show mode: editing is locked.</source>
         <translation>Modo show: a edição está bloqueada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3107"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3111"/>
         <source>Show mode: ON</source>
         <translation>Modo show: ATIVADO</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3112"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3116"/>
         <source>Editing is locked. Hold this button for two seconds to unlock.</source>
         <translation>A edição está bloqueada. Mantenha este botão pressionado por dois segundos para desbloquear.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3113"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3117"/>
         <source>Editing is locked. Click to enter the code and unlock.</source>
         <translation>A edição está bloqueada. Clique para digitar o código e desbloquear.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3115"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3119"/>
         <source>Editing unlocked.</source>
         <translation>Edição desbloqueada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3134"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3138"/>
         <source>Hold the button for two seconds to unlock.</source>
         <translation>Mantenha o botão pressionado por dois segundos para desbloquear.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3138"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3142"/>
         <source>Code to unlock editing:</source>
         <translation>Código para desbloquear a edição:</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3143"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3147"/>
         <source>Wrong code.</source>
         <translation>Código incorreto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3202"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3206"/>
         <source>STOP</source>
         <translation>PARAR</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3205"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3209"/>
         <source>REP</source>
         <translation>REP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3208"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3212"/>
         <source>HOLD</source>
         <translation>SEGURAR</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3236"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3240"/>
         <source>GO: %1</source>
         <translation>GO: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3268"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3272"/>
         <source>Week %1</source>
         <translation>Semana %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3274"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3278"/>
         <source>Time signal at %1</source>
         <translation>Sinal horário às %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3292"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3296"/>
         <source>Connecting…</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3293"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3297"/>
         <source>Stream: connecting…</source>
         <translation>Stream: conectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3296"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3300"/>
         <source>Playing</source>
         <translation>Tocando</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3297"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3301"/>
         <source>Stream on air</source>
         <translation>Stream no ar</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3300"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3304"/>
         <source>Connection failed: %1</source>
         <translation>Falha na conexão: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3301"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3305"/>
         <source>Stream error</source>
         <translation>Erro no stream</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="3321"/>
+        <location filename="../src/ui/MainWindow.cpp" line="3325"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Há som no ar. Sair mesmo assim?</translation>
     </message>
@@ -3396,7 +3406,7 @@ Você pode mudar isso a qualquer momento em Configurações, na aba Funções.</
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="77"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="285"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="290"/>
         <source>None</source>
         <translation>Nenhuma</translation>
     </message>
@@ -3503,7 +3513,7 @@ Você pode mudar isso a qualquer momento em Configurações, na aba Funções.</
     </message>
     <message>
         <location filename="../src/ui/SettingsDialog.cpp" line="138"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="165"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="170"/>
         <source> s</source>
         <translation> s</translation>
     </message>
@@ -3544,224 +3554,224 @@ Você pode mudar isso a qualquer momento em Configurações, na aba Funções.</
         <translation>Código de desbloqueio:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="161"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="236"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="166"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="241"/>
         <source>Display</source>
         <translation>Exibição</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="167"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="172"/>
         <source>Warn when less than this time remains. 0 disables the warning.</source>
         <translation>Avisar quando restar menos que este tempo. 0 desativa o aviso.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="168"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="173"/>
         <source>End warning:</source>
         <translation>Aviso de fim:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="173"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="178"/>
         <source>Warning colour</source>
         <translation>Cor do aviso</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="180"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
         <source>Warning colour:</source>
         <translation>Cor do aviso:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="193"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="198"/>
         <source>Time format:</source>
         <translation>Formato da hora:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="199"/>
         <source>Date format:</source>
         <translation>Formato da data:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="195"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="200"/>
         <source>Preview:</source>
         <translation>Pré-visualização:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
         <source>Show the sound spectrum in the display</source>
         <translation>Mostrar o espectro do som na tela</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
         <source>Keep the window above the others</source>
         <translation>Manter a janela acima das outras</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="206"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="211"/>
         <source>System language</source>
         <translation>Idioma do sistema</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="216"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="221"/>
         <source>Language:</source>
         <translation>Idioma:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="218"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="223"/>
         <source>Dark</source>
         <translation>Escuro</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="219"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="224"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="221"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="226"/>
         <source>Colour scheme:</source>
         <translation>Esquema de cores:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="223"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="228"/>
         <source>Right</source>
         <translation>Direita</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="224"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="229"/>
         <source>Left</source>
         <translation>Esquerda</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="226"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="231"/>
         <source>Side of the window where the tabs (palettes, time, stream, project, groups) are</source>
         <translation>Lado da janela onde ficam as abas (paletas, hora, stream, projeto, grupos)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="227"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="232"/>
         <source>Side panel:</source>
         <translation>Painel lateral:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="228"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="233"/>
         <source>Detailed log (every press of a button)</source>
         <translation>Registro detalhado (cada toque em um botão)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="230"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="235"/>
         <source>The log file records problems and useful events in any case. This also records every button pressed, to find a problem that happened during a show. Nothing is sent anywhere.</source>
         <translation>O arquivo de registro guarda problemas e eventos úteis de qualquer maneira. Isto também registra cada botão apertado, para achar um problema ocorrido durante um show. Nada é enviado para lugar nenhum.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="232"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="237"/>
         <source>Check for a new version at startup</source>
         <translation>Verificar uma nova versão ao iniciar</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="234"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="239"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Pergunta ao GitHub qual é a última versão. Nada mais é enviado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="240"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="291"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="245"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="296"/>
         <source>Jingle buttons</source>
         <translation>Botões de jingle</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="243"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="248"/>
         <source>Default</source>
         <translation>Padrão</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="252"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="257"/>
         <source>Label font:</source>
         <translation>Fonte do rótulo:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="253"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="258"/>
         <source>Bold</source>
         <translation>Negrito</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="258"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="263"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="260"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="265"/>
         <source>Labels shrink to fit small buttons but never grow beyond this size.</source>
         <translation>Os rótulos diminuem para caber em botões pequenos, mas nunca passam deste tamanho.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="261"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="266"/>
         <source>Largest label size:</source>
         <translation>Maior tamanho do rótulo:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="262"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="267"/>
         <source>Show button numbers</source>
         <translation>Mostrar os números dos botões</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="264"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="269"/>
         <source>Show the length of idle jingles</source>
         <translation>Mostrar a duração dos jingles parados</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="268"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="273"/>
         <source>Show the indicators of the buttons as icons</source>
         <translation>Mostrar os indicadores dos botões como ícones</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="270"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="275"/>
         <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
         <translation>Loop, modo de reprodução, posição inicial, volume, normalização, efeitos e continuar tocando aparecem como pequenos ícones em vez de letras.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="272"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="277"/>
         <source>Raised buttons (3D look)</source>
         <translation>Botões em relevo (aspecto 3D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="274"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="279"/>
         <source>A gradient, a light edge and a shadow give the buttons some relief. Turn it off for flat buttons.</source>
         <translation>Um degradê, uma borda clara e uma sombra dão um pouco de relevo aos botões. Desligue para botões planos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="276"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="281"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Mostrar o volume de cada botão em % em vez de dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="278"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="283"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>100 % é o nível original do arquivo (0 dB).</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="280"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="285"/>
         <source>Show a volume slider on each button</source>
         <translation>Mostrar um controle de volume em cada botão</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="282"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="287"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>O controle fica travado no início: clique com o botão direito para destravá-lo, e de novo para travá-lo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="286"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="291"/>
         <source>One row (6 buttons)</source>
         <translation>Uma fileira (6 botões)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="287"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="292"/>
         <source>Two rows (12 buttons)</source>
         <translation>Duas fileiras (12 botões)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="289"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="294"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Os jingles fixos continuam disponíveis em qualquer paleta exibida.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="290"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="295"/>
         <source>Hot jingles:</source>
         <translation>Jingles fixos:</translation>
     </message>

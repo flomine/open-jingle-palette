@@ -93,7 +93,7 @@ Set for each button and heard live while adjusting them:
 
 ## Features
 
-- Every part of the program can be hidden in the Features tab of the settings (cue list, linked sounds, stream, time announce, hot jingles, volume and effects window, MIDI), with its keys and MIDI actions; nothing is deleted and what a hidden part holds is kept; the options of a hidden part are greyed out
+- Every part of the program can be hidden in the Features tab of the settings (cue list, linked sounds, stream, time announce, hot jingles, volume and effects window, MIDI, show mode), with its keys and MIDI actions; nothing is deleted and what a hidden part holds is kept; the options of a hidden part are greyed out
 - On the first start, a question: show everything, or choose the features
 
 ## Display

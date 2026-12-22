@@ -4,8 +4,8 @@
 
 [English](08-settings.md) | [Français](08-settings.fr.md) | [Español](08-settings.es.md) | Português (Brasil) · [Sumário](README.pt.md) · Anterior: [Controle MIDI](07-midi.pt.md) · Próximo: [Vindo do Jingle Palette](09-coming-from-jingle-palette.pt.md)
 
-Clique em **Configurações** no canto inferior direito. A janela tem cinco abas: **Funções**, **Áudio**,
-**Lista de cues**, **Exibição** e **Botões de jingle**.
+Clique em **Configurações** no canto inferior direito. A janela tem seis abas: **Funções**, **Áudio**,
+**Lista de cues**, **Modo show**, **Exibição** e **Botões de jingle**.
 
 ![A janela de configurações](images/pt/settings.png)
 
@@ -13,7 +13,7 @@ Clique em **Configurações** no canto inferior direito. A janela tem cinco abas
 
 A primeira aba da janela de configurações, **Funções**, lista as partes do programa
 que podem ser ocultadas: a lista de cues, os sons vinculados, o stream, a hora certa, os
-jingles fixos, a janela de volume e efeitos de um botão e o MIDI. Desmarque o que você não usa.
+jingles fixos, a janela de volume e efeitos de um botão o MIDI e o modo show. Desmarque o que você não usa.
 
 - Uma parte oculta some da janela, e suas teclas e ações MIDI deixam de funcionar, de modo
   que uma tecla nunca inicie algo que você não vê.

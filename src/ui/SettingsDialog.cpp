@@ -156,6 +156,11 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
     m_showCode->setToolTip(tr("Code asked to unlock editing. Leave empty to unlock with a long press instead."));
     showForm->addRow(tr("Unlock code:"), m_showCode);
     addPage(showGroup, tr("Show mode"));
+    showGroup->setEnabled(enabled.value(feature::kShow, true));
+    connect(m_featuresPage, &FeaturesPage::toggled, showGroup, [showGroup](const QString &id, bool on) {
+        if (id == feature::kShow)
+            showGroup->setEnabled(on);
+    });
 
     // Display
     auto *display = new QGroupBox(tr("Display"), this);

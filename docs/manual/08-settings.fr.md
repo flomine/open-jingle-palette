@@ -4,8 +4,8 @@
 
 [English](08-settings.md) | Français | [Español](08-settings.es.md) | [Português (Brasil)](08-settings.pt.md) · [Sommaire](README.fr.md) · Précédent : [Pilotage MIDI](07-midi.fr.md) · Suivant : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md)
 
-Cliquez sur **Réglages** en bas à droite. La fenêtre a cinq onglets : **Fonctions**, **Audio**,
-**Conduite**, **Affichage** et **Boutons de jingles**.
+Cliquez sur **Réglages** en bas à droite. La fenêtre a six onglets : **Fonctions**, **Audio**,
+**Conduite**, **Mode spectacle**, **Affichage** et **Boutons de jingles**.
 
 ![La fenêtre Réglages](images/fr/settings.png)
 
@@ -13,7 +13,7 @@ Cliquez sur **Réglages** en bas à droite. La fenêtre a cinq onglets : **Fonct
 
 Le premier onglet de la fenêtre des réglages, **Fonctions**, liste les parties du programme
 que l'on peut masquer : la conduite, les sons liés, le flux, l'annonce de l'heure, les
-jingles permanents, la fenêtre de volume et d'effets d'un bouton, et le MIDI. Décochez ce
+jingles permanents, la fenêtre de volume et d'effets d'un bouton, le MIDI et le mode spectacle. Décochez ce
 dont vous ne vous servez pas.
 
 - Une partie masquée disparaît de la fenêtre, et ses touches et ses actions MIDI cessent de

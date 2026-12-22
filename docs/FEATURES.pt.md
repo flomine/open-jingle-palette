@@ -95,7 +95,7 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 
 ## Funções
 
-- Cada parte do programa pode ser ocultada na aba Funções das configurações (lista de cues, sons vinculados, stream, hora certa, jingles fixos, janela de volume e efeitos, MIDI), com suas teclas e ações MIDI; nada é apagado e o que uma parte oculta contém é mantido; as opções de uma parte oculta ficam esmaecidas
+- Cada parte do programa pode ser ocultada na aba Funções das configurações (lista de cues, sons vinculados, stream, hora certa, jingles fixos, janela de volume e efeitos, MIDI, modo show), com suas teclas e ações MIDI; nada é apagado e o que uma parte oculta contém é mantido; as opções de uma parte oculta ficam esmaecidas
 - Na primeira inicialização, uma pergunta: mostrar tudo ou escolher as funções
 
 ## Exibição

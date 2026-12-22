@@ -95,7 +95,7 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 
 ## Funciones
 
-- Cada parte del programa se puede ocultar en la pestaña Funciones de los ajustes (lista de cues, sonidos enlazados, stream, señal horaria, jingles fijos, ventana de volumen y efectos, MIDI), con sus teclas y acciones MIDI; no se elimina nada y lo que contiene una parte oculta se conserva; las opciones de una parte oculta aparecen atenuadas
+- Cada parte del programa se puede ocultar en la pestaña Funciones de los ajustes (lista de cues, sonidos enlazados, stream, señal horaria, jingles fijos, ventana de volumen y efectos, MIDI, modo show), con sus teclas y acciones MIDI; no se elimina nada y lo que contiene una parte oculta se conserva; las opciones de una parte oculta aparecen atenuadas
 - En el primer arranque, una pregunta: mostrar todo o elegir las funciones
 
 ## Pantalla

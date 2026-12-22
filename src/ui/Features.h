@@ -18,10 +18,11 @@ inline const QString kTime = QStringLiteral("time");
 inline const QString kHot = QStringLiteral("hot");
 inline const QString kEffects = QStringLiteral("effects");
 inline const QString kMidi = QStringLiteral("midi");
+inline const QString kShow = QStringLiteral("show");
 
 inline QStringList all()
 {
-    return {kCues, kGroups, kStream, kTime, kHot, kEffects, kMidi};
+    return {kCues, kGroups, kStream, kTime, kHot, kEffects, kMidi, kShow};
 }
 
 } // namespace ojp::feature

@@ -2,8 +2,8 @@
 
 English | [Français](08-settings.fr.md) | [Español](08-settings.es.md) | [Português (Brasil)](08-settings.pt.md) · [Contents](README.md) · Previous: [MIDI control](07-midi.md) · Next: [Coming from Jingle Palette](09-coming-from-jingle-palette.md)
 
-Click **Settings** at the bottom right. The window has five tabs: **Features**, **Audio**,
-**Cue list**, **Display** and **Jingle buttons**.
+Click **Settings** at the bottom right. The window has six tabs: **Features**, **Audio**,
+**Cue list**, **Show mode**, **Display** and **Jingle buttons**.
 
 ![The settings window](images/en/settings.png)
 
@@ -11,7 +11,7 @@ Click **Settings** at the bottom right. The window has five tabs: **Features**, 
 
 The first tab of the settings window, **Features**, lists the parts of the program
 that can be hidden: the cue list, linked sounds, the stream, the time announce, the hot
-jingles, the volume and effects window of a button, and MIDI. Untick what you do not use.
+jingles, the volume and effects window of a button, MIDI, and show mode. Untick what you do not use.
 
 - A hidden part disappears from the window, and its keys and MIDI actions stop working, so
   that a key never starts something you cannot see.

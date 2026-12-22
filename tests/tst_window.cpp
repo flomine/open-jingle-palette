@@ -563,6 +563,28 @@ private slots:
         waitForSave();
     }
 
+    void hidingShowModeUnlocksTheEditing()
+    {
+        Settings settings;
+        auto restore = qScopeGuard([&] {
+            settings.setFeatureEnabled(feature::kShow, true);
+            settings.setShowMode(false);
+        });
+        settings.setShowMode(true); // the last session ended locked
+        {
+            auto window = std::make_unique<MainWindow>(settings);
+            show(window.get());
+            QVERIFY(settings.showMode());
+            QVERIFY(window->findChild<QPushButton *>(QStringLiteral("showmode"))->isVisible());
+        }
+        settings.setFeatureEnabled(feature::kShow, false);
+        auto window = std::make_unique<MainWindow>(settings);
+        show(window.get());
+        QVERIFY(!settings.showMode());
+        QVERIFY(!window->findChild<QPushButton *>(QStringLiteral("showmode"))->isVisible());
+        waitForSave();
+    }
+
     void theFeaturesWindowShowsEverythingAndNotesWhatIsKept()
     {
         QMap<QString, bool> off;

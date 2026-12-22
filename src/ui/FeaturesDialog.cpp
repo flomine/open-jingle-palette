@@ -38,6 +38,7 @@ FeaturesPage::FeaturesPage(const QMap<QString, bool> &enabled, const QMap<QStrin
         {feature::kHot, tr("Hot jingles"), tr("The row of jingles available whatever the palette")},
         {feature::kEffects, tr("Volume and effects"), tr("The “Volume and effects” window of a button")},
         {feature::kMidi, tr("MIDI"), tr("Control from a MIDI keyboard, pad or console")},
+        {feature::kShow, tr("Show mode"), tr("The button that locks every editing action during a performance")},
     };
     for (const Entry &entry : entries) {
         auto *box = new QCheckBox(entry.title, this);
