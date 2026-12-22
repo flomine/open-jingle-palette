@@ -5,6 +5,8 @@ LANGS = ("en", "fr", "es", "pt", "hu")  # the order of the language links
 
 TEXT = {
     "en": {
+        "rm_released": "Released", "rm_progress": "In progress", "rm_planned": "Planned", "rm_details": "Details",
+        "rm_done": "done", "rm_todo": "planned",
         "effects_title": "Effects",
         "effects_text": "Each button has its own effects, heard live while you tune them. There are more than you would expect: try them.",
         "effects_more": "and more",
@@ -76,6 +78,8 @@ TEXT = {
         "not_found": "Page not found", "not_found_text": "This page does not exist. Go back to the home page.",
     },
     "fr": {
+        "rm_released": "Publiée", "rm_progress": "En cours", "rm_planned": "Prévue", "rm_details": "Détails",
+        "rm_done": "fait", "rm_todo": "prévu",
         "effects_title": "Effets",
         "effects_text": "Chaque bouton a ses propres effets, entendus en direct pendant le réglage. Il y en a plus qu'on ne croit : essayez-les.",
         "effects_more": "et d'autres",
@@ -149,6 +153,8 @@ TEXT = {
         "not_found": "Page introuvable", "not_found_text": "Cette page n'existe pas. Retournez à l'accueil.",
     },
     "es": {
+        "rm_released": "Publicada", "rm_progress": "En curso", "rm_planned": "Prevista", "rm_details": "Detalles",
+        "rm_done": "hecho", "rm_todo": "previsto",
         "effects_title": "Efectos",
         "effects_text": "Cada botón tiene sus propios efectos, que se oyen en directo mientras los ajusta. Hay más de los que imagina: pruébelos.",
         "effects_more": "y más",
@@ -221,6 +227,8 @@ TEXT = {
         "not_found": "Página no encontrada", "not_found_text": "Esta página no existe. Vuelva al inicio.",
     },
     "pt": {
+        "rm_released": "Publicada", "rm_progress": "Em andamento", "rm_planned": "Prevista", "rm_details": "Detalhes",
+        "rm_done": "concluído", "rm_todo": "planejado",
         "effects_title": "Efeitos",
         "effects_text": "Cada botão tem seus próprios efeitos, ouvidos ao vivo enquanto você os ajusta. Há mais do que você imagina: experimente.",
         "effects_more": "e mais",
@@ -293,6 +301,8 @@ TEXT = {
         "not_found": "Página não encontrada", "not_found_text": "Esta página não existe. Volte ao início.",
     },
     "hu": {
+        "rm_released": "Kiadva", "rm_progress": "Folyamatban", "rm_planned": "Tervezett", "rm_details": "Részletek",
+        "rm_done": "kész", "rm_todo": "tervezett",
         "effects_title": "Effektek",
         "effects_text": "Minden gombnak megvannak a saját effektjei, amelyeket beállítás közben élőben hall. Többet tud, mint gondolná: próbálja ki.",
         "effects_more": "és még több",

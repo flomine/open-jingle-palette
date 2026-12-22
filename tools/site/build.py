@@ -22,6 +22,7 @@ import markdown
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import releases  # noqa: E402
+import roadmap  # noqa: E402
 from strings import LANGS, OS_NAMES, TEXT, UI_LANGUAGES  # noqa: E402
 
 try:
@@ -432,6 +433,12 @@ def render_page(source: str, lang: str, dest: str, mapping: dict, assets: dict, 
     heading = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     page_title = plain(heading.group(1)) if heading else "Open Jingle Palette"
     title = page_title if page_title == "Open Jingle Palette" else page_title + " – Open Jingle Palette"
+    if destination_is(dest, "roadmap.html"):
+        newest = tuple(int(n) for n in release["version"].split(".")[:2]) if release else None
+        t = TEXT[lang]
+        body = roadmap.transform(body, t, newest)
+        body += (f'<p>{html.escape(t["ask_feature"])} <a class="button" '
+                 f'href="{REPO_URL}/issues/new?template=feature_request.yml">{html.escape(t["ask_button"])}</a></p>')
     if destination_is(dest, "download.html"):
         body = re.sub(r"(</h1>.*?</p>)", lambda m: m.group(1) + download_box(lang, release), body, count=1, flags=re.S)
     index.extend(search_entries(body, dest, page_title))
