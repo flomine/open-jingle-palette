@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Writes the manifest to submit to Flathub for a release: the same file with the
 # tag and the commit of the release filled in.

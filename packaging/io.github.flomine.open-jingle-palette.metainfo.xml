@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>io.github.flomine.open-jingle-palette</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-2.0-or-later</project_license>
+  <project_license>GPL-3.0-or-later</project_license>
   <name>Open Jingle Palette</name>
   <developer id="io.github.flomine">
     <name>flomine</name>

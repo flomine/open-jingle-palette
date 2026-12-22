@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "AboutDialog.h"
@@ -44,7 +44,7 @@ AboutDialog::AboutDialog(QWidget *parent)
            "<p>A free rewrite of <a href=\"https://github.com/nagyrobi/Jingle_Palette\">Jingle Palette</a> "
            "4.4.5, whose source code was published under the GNU General Public License.</p>"
            "<p>This program is free software: you can redistribute it and/or modify it under the terms of the "
-           "GNU General Public License as published by the Free Software Foundation, either version 2 of the "
+           "GNU General Public License as published by the Free Software Foundation, either version 3 of the "
            "License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.</p>"
            "<p>Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.</p>"
            "<p>Website and manual: <a href=\"https://flomine.github.io/open-jingle-palette/\">"

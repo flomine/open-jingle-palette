@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Builds the project website (static HTML) from the Markdown documentation.
 
     python3 tools/site/build.py [output-folder]      (default: site)
@@ -156,7 +156,7 @@ def render(source: str, lang: str, dest: str, mapping: dict, assets: dict) -> st
 <main>
 {body}
 </main>
-<footer>Open Jingle Palette · GPL-2.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a></footer>
+<footer>Open Jingle Palette · GPL-3.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a></footer>
 </body></html>
 """
 

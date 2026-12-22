@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
 // Projects, driven from the outside through the Project tab of the main window: create, save,

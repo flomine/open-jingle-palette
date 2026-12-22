@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Windows resources: application icon and version information.
 // Configured by CMake; edit openjp.rc.in, not the generated file.
 
@@ -16,7 +16,7 @@ BEGIN
             VALUE "FileDescription", "Open Jingle Palette"
             VALUE "FileVersion", "@PROJECT_VERSION@"
             VALUE "InternalName", "openjp"
-            VALUE "LegalCopyright", "GNU General Public License, version 2 or later"
+            VALUE "LegalCopyright", "GNU General Public License, version 3 or later"
             VALUE "OriginalFilename", "openjp.exe"
             VALUE "ProductName", "Open Jingle Palette"
             VALUE "ProductVersion", "@PROJECT_VERSION@"

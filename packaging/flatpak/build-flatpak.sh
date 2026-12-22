@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Builds the Flatpak of Open Jingle Palette from the working tree, installs it for
 # the current user and checks the manifest and the appstream file with the linter

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Builds the presentation pictures (README, website, GitHub social preview).
 
 Usage: promo.py DARK_CLEAN.png LIGHT_CLEAN.png OUTPUT_DIR [fr|es|pt]

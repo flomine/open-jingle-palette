@@ -6,7 +6,7 @@
 
 [![Build](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml/badge.svg)](https://github.com/flomine/open-jingle-palette/actions/workflows/build.yml)
 [![Dernière version](https://img.shields.io/github/v/release/flomine/open-jingle-palette)](https://github.com/flomine/open-jingle-palette/releases/latest)
-[![Licence : GPL v2](https://img.shields.io/badge/licence-GPL%20v2-blue)](LICENSE)
+[![Licence : GPL v3](https://img.shields.io/badge/licence-GPL%20v3-blue)](LICENSE)
 ![Plateformes : Linux, Windows et macOS (bêta)](https://img.shields.io/badge/plateformes-Linux%20%7C%20Windows%20%7C%20macOS%20(b%C3%AAta)-lightgrey)
 ![8 langues](https://img.shields.io/badge/langues-8-green)
 [![Site web](https://img.shields.io/badge/site%20web-mode%20d'emploi-orange)](https://flomine.github.io/open-jingle-palette/fr/)
@@ -155,7 +155,7 @@ commencer.
 
 Open Jingle Palette est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
 selon les termes de la licence publique générale GNU publiée par la Free Software
-Foundation, soit la version 2 de la licence, soit (à votre choix) toute version
+Foundation, soit la version 3 de la licence, soit (à votre choix) toute version
 ultérieure. Voir [LICENSE](LICENSE).
 
 miniaudio est sous double licence : domaine public (Unlicense) et MIT-0.

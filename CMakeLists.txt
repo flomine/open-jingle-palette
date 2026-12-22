@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.21)
 
 project(OpenJinglePalette
@@ -191,7 +191,7 @@ if(APPLE)
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
         MACOSX_BUNDLE_ICON_FILE "openjp.icns"
-        MACOSX_BUNDLE_COPYRIGHT "GNU GPL v2 or later")
+        MACOSX_BUNDLE_COPYRIGHT "GNU GPL v3 or later")
 endif()
 if(NOT MSVC)
     target_compile_options(openjp PRIVATE -Wall -Wextra)

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Builds a single-file Flatpak (.flatpak) of Open Jingle Palette from the working tree, to
 # attach to a release. Unlike build-flatpak.sh it needs only flatpak and flatpak-builder
