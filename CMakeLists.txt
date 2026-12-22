@@ -141,6 +141,17 @@ add_library(ojp_ui STATIC
     src/ui/JingleButton.cpp
     src/ui/JingleButton.h
     src/ui/MainWindow.cpp
+    src/ui/MainWindowAnnounce.cpp
+    src/ui/MainWindowButtons.cpp
+    src/ui/MainWindowCues.cpp
+    src/ui/MainWindowDisplay.cpp
+    src/ui/MainWindowGroups.cpp
+    src/ui/MainWindowMidi.cpp
+    src/ui/MainWindowPalettes.cpp
+    src/ui/MainWindowProject.cpp
+    src/ui/MainWindowSafety.cpp
+    src/ui/MainWindowSettings.cpp
+    src/ui/MainWindowSupport.h
     src/ui/MainWindow.h
     src/ui/RelinkDialog.cpp
     src/ui/RelinkDialog.h
