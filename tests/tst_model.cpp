@@ -2,7 +2,10 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "TestUtils.h"
+#include "app/Backups.h"
+#include "app/EventLog.h"
 #include "app/Log.h"
+#include "app/Preloader.h"
 #include "app/UpdateChecker.h"
 #include "model/Collect.h"
 #include "model/CueCsv.h"
@@ -1020,6 +1023,61 @@ private slots:
         QCOMPARE(result.jingleCount, 4);
         QCOMPARE(result.missingCount, 1);
         QCOMPARE(result.palettes[1].jingles[29].path, QStringLiteral("http://example.org/stream"));
+    }
+
+    void backupsAreThrottledAndOnlyTheNewestAreKept()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        Backups backups(dir.filePath(QStringLiteral("backups")));
+        const QDateTime start(QDate(2026, 1, 1), QTime(10, 0, 0));
+        QVERIFY(backups.saveIfDue("first", start));
+        QVERIFY(!backups.saveIfDue("too soon", start.addSecs(Backups::kIntervalSeconds - 1)));
+        QDir folder(backups.folder());
+        QCOMPARE(folder.entryList({QStringLiteral("autosave-*.json")}, QDir::Files).size(), 1);
+        for (int i = 1; i <= Backups::kKeep + 5; ++i)
+            QVERIFY(backups.saveIfDue("copy", start.addSecs(i * Backups::kIntervalSeconds)));
+        const QStringList kept = folder.entryList({QStringLiteral("autosave-*.json")}, QDir::Files, QDir::Name);
+        QCOMPARE(kept.size(), Backups::kKeep);
+        // The oldest copies went first.
+        QVERIFY(!kept.contains(QStringLiteral("autosave-20260101-100000.json")));
+    }
+
+    void crashCopiesKeepTheFilesAsTheyWere()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString source = dir.filePath(QStringLiteral("show.ojp"));
+        QFile file(source);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("content");
+        file.close();
+        const QString target = dir.filePath(QStringLiteral("kept"));
+        const QStringList copies = Session::keepCopies({source, QString(), dir.filePath(QStringLiteral("missing"))}, target);
+        QCOMPARE(copies.size(), 1);
+        QVERIFY(QFileInfo(copies.first()).fileName().startsWith(QStringLiteral("after-crash-")));
+        QVERIFY(copies.first().endsWith(QStringLiteral("show.ojp")));
+        QFile copy(copies.first());
+        QVERIFY(copy.open(QIODevice::ReadOnly));
+        QCOMPARE(copy.readAll(), QByteArray("content"));
+    }
+
+    void preloadListsLocalSoundsOnceAndTheShownPaletteFirst()
+    {
+        Library library;
+        Palette first = Palette::create(QStringLiteral("A"));
+        Palette second = Palette::create(QStringLiteral("B"));
+        first.jingles[0].path = QStringLiteral("/s/a.wav");
+        first.jingles[1].path = QStringLiteral("http://radio.example.org/live");
+        second.jingles[0].path = QStringLiteral("/s/b.wav");
+        second.jingles[1].path = QStringLiteral("/s/a.wav"); // twice in the project
+        library.palettes = {first, second};
+        library.hot.jingles[0].path = QStringLiteral("/s/hot.wav");
+        const QStringList paths = preloadPaths(library);
+        QCOMPARE(paths, (QStringList{QStringLiteral("/s/a.wav"), QStringLiteral("/s/b.wav"), QStringLiteral("/s/hot.wav")}));
+        // The palette being played goes first, the rest keeps its order.
+        QCOMPARE(preloadOrder(paths, second),
+                 (QStringList{QStringLiteral("/s/b.wav"), QStringLiteral("/s/a.wav"), QStringLiteral("/s/hot.wav")}));
     }
 };
 

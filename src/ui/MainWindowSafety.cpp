@@ -52,17 +52,7 @@ void MainWindow::scheduleSave()
 void MainWindow::reportPreviousCrash(const Session::Previous &previous)
 {
     // Keep the files as the crash left them, apart from the ones we keep saving.
-    QDir().mkpath(Settings::backupFolder());
-    const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"));
-    QStringList kept;
-    for (const QString &source : {Settings::libraryFile(), previous.project}) {
-        if (source.isEmpty() || !QFileInfo::exists(source))
-            continue;
-        const QString target = QDir(Settings::backupFolder())
-                                   .filePath(QStringLiteral("after-crash-%1-%2").arg(stamp, QFileInfo(source).fileName()));
-        if (QFile::copy(source, target))
-            kept << QDir::toNativeSeparators(target);
-    }
+    const QStringList kept = Session::keepCopies({Settings::libraryFile(), previous.project}, Settings::backupFolder());
     QMessageBox box(QMessageBox::Warning, windowTitle(),
                     tr("The program did not close properly last time (it had started on %1).\n\nYour show was "
                        "reopened as it was: every change is saved at once%2.")
@@ -86,31 +76,12 @@ void MainWindow::startPreload()
         return;
     }
     PcmCache::instance().setBudget(static_cast<size_t>(m_settings.preloadMegabytes()) * 1024 * 1024);
-    QStringList paths;
-    auto scan = [&](const Palette &palette) {
-        for (const Jingle &jingle : palette.jingles) {
-            if (!jingle.path.isEmpty() && !Decoder::isUrl(jingle.path.toStdString()))
-                paths << jingle.path;
-        }
-    };
-    for (const Palette &palette : std::as_const(m_library.palettes))
-        scan(palette);
-    scan(m_library.hot);
-    paths.removeDuplicates();
-    paths.sort();
+    const QStringList paths = preloadPaths(m_library);
     if (paths == m_preloadPaths)
         return;
     m_preloadPaths = paths;
     // The current palette goes first, since it is the one about to be played.
-    QStringList ordered;
-    for (const Jingle &jingle : currentPalette().jingles) {
-        if (paths.contains(jingle.path) && !ordered.contains(jingle.path))
-            ordered << jingle.path;
-    }
-    for (const QString &path : std::as_const(paths)) {
-        if (!ordered.contains(path))
-            ordered << path;
-    }
+    const QStringList ordered = preloadOrder(paths, currentPalette());
     m_preloader.start(ordered, Engine::kSampleRate);
 }
 
@@ -171,24 +142,6 @@ void MainWindow::restoreState(const QByteArray &state)
     updateUndoButtons();
 }
 
-void MainWindow::rotateBackup()
-{
-    const QDateTime now = QDateTime::currentDateTime();
-    if (m_lastBackup.isValid() && m_lastBackup.secsTo(now) < 300)
-        return;
-    m_lastBackup = now;
-    QDir dir(Settings::backupFolder());
-    if (!dir.mkpath(QStringLiteral(".")))
-        return;
-    QFile file(dir.filePath(QStringLiteral("autosave-%1.json").arg(now.toString(QStringLiteral("yyyyMMdd-HHmmss")))));
-    if (file.open(QIODevice::WriteOnly))
-        file.write(m_library.toJson());
-    // Keep the newest ones.
-    const QStringList old = dir.entryList({QStringLiteral("autosave-*.json")}, QDir::Files, QDir::Name);
-    for (int i = 0; i < old.size() - 40; ++i)
-        dir.remove(old[i]);
-}
-
 void MainWindow::preShowCheck()
 {
     QProgressDialog progress(tr("Checking the sounds…"), tr("Cancel"), 0, 100, this);
@@ -227,8 +180,8 @@ void MainWindow::preShowCheck()
 
 void MainWindow::openBackups()
 {
-    QDir().mkpath(Settings::backupFolder());
-    QDesktopServices::openUrl(QUrl::fromLocalFile(Settings::backupFolder()));
+    QDir().mkpath(m_backups.folder());
+    QDesktopServices::openUrl(QUrl::fromLocalFile(m_backups.folder()));
 }
 
 void MainWindow::saveLibrary()
@@ -246,7 +199,7 @@ void MainWindow::saveLibrary()
         log::warning(QStringLiteral("The palettes could not be saved: %1").arg(error));
         showMessage(tr("The palettes could not be saved: %1").arg(error), 15000);
     } else {
-        rotateBackup();
+        m_backups.saveIfDue(m_library.toJson());
     }
 }
 

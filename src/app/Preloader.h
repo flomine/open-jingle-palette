@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #pragma once
@@ -11,6 +11,15 @@
 #include <memory>
 
 namespace ojp {
+
+class Library;
+struct Palette;
+
+// The local sound files of a library (palettes and hot jingles), without duplicates, sorted.
+// Streams are left out: they cannot be loaded in advance.
+QStringList preloadPaths(const Library &library);
+// The same files, with those of `first` (the palette about to be played) at the head.
+QStringList preloadOrder(const QStringList &paths, const Palette &first);
 
 // Loads sounds into the memory cache (PcmCache) on a background thread, so that
 // playing them later touches neither the disk nor the decoder.

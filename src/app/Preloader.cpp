@@ -1,14 +1,47 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "Preloader.h"
 
+#include "audio/Decoder.h"
 #include "audio/PcmCache.h"
+#include "model/Palette.h"
 
 #include <QPointer>
 #include <QThreadPool>
 
 namespace ojp {
+
+QStringList preloadPaths(const Library &library)
+{
+    QStringList paths;
+    auto scan = [&](const Palette &palette) {
+        for (const Jingle &jingle : palette.jingles) {
+            if (!jingle.path.isEmpty() && !Decoder::isUrl(jingle.path.toStdString()))
+                paths << jingle.path;
+        }
+    };
+    for (const Palette &palette : library.palettes)
+        scan(palette);
+    scan(library.hot);
+    paths.removeDuplicates();
+    paths.sort();
+    return paths;
+}
+
+QStringList preloadOrder(const QStringList &paths, const Palette &first)
+{
+    QStringList ordered;
+    for (const Jingle &jingle : first.jingles) {
+        if (paths.contains(jingle.path) && !ordered.contains(jingle.path))
+            ordered << jingle.path;
+    }
+    for (const QString &path : paths) {
+        if (!ordered.contains(path))
+            ordered << path;
+    }
+    return ordered;
+}
 
 Preloader::Preloader(QObject *parent)
     : QObject(parent)

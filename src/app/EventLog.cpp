@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #include "EventLog.h"
@@ -140,6 +140,22 @@ void Session::end()
     }
     if (!name.isEmpty())
         QFile::remove(name);
+}
+
+QStringList Session::keepCopies(const QStringList &sources, const QString &folder)
+{
+    QDir().mkpath(folder);
+    const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"));
+    QStringList kept;
+    for (const QString &source : sources) {
+        if (source.isEmpty() || !QFileInfo::exists(source))
+            continue;
+        const QString target = QDir(folder).filePath(
+            QStringLiteral("after-crash-%1-%2").arg(stamp, QFileInfo(source).fileName()));
+        if (QFile::copy(source, target))
+            kept << QDir::toNativeSeparators(target);
+    }
+    return kept;
 }
 
 } // namespace ojp

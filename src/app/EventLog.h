@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
 #pragma once
@@ -37,6 +37,9 @@ public:
     static void update(const QString &project);
     // Normal end of the session.
     static void end();
+    // Copies the files that exist among `sources` into `folder` as "after-crash-<time>-<name>", so that
+    // they are kept as the crash left them. Returns the paths of the copies.
+    static QStringList keepCopies(const QStringList &sources, const QString &folder);
 };
 
 } // namespace ojp

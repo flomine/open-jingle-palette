@@ -97,6 +97,8 @@ add_library(ojp_core STATIC
     src/app/ShowCheck.cpp
     src/app/ShowCheck.h
     src/app/Preloader.h
+    src/app/Backups.cpp
+    src/app/Backups.h
     src/app/EventLog.cpp
     src/app/EventLog.h
     src/app/AnalysisQueue.h

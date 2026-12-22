@@ -51,6 +51,7 @@ using namespace window_support;
 MainWindow::MainWindow(Settings &settings, QWidget *parent)
     : QMainWindow(parent)
     , m_settings(settings)
+    , m_backups(Settings::backupFolder())
 {
     m_appliedScheme = theme::schemeName(theme::schemeFromName(m_settings.colourScheme()));
     setWindowTitle(tr("Open Jingle Palette"));

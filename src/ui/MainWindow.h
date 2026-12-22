@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/AnalysisQueue.h"
+#include "app/Backups.h"
 #include "app/EventLog.h"
 #include "app/Player.h"
 #include "app/Preloader.h"
@@ -145,7 +146,6 @@ private:
     void restoreState(const QByteArray &state);
     void updateUndoButtons();
     // Keeps a dated copy of the library now and then, and the last few dozen.
-    void rotateBackup();
     void openBackups();
     void preShowCheck();
     // Loads the sounds of the library into memory, in the background.
@@ -299,7 +299,7 @@ private:
     History m_history;
     bool m_restoring = false;
     QElapsedTimer m_historyClock;
-    QDateTime m_lastBackup;
+    Backups m_backups;
     QPushButton *m_undoButton = nullptr;
     QPushButton *m_redoButton = nullptr;
     QShortcut *m_goShortcut = nullptr;
