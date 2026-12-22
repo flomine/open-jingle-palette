@@ -1613,47 +1613,13 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
     const Player::SlotInfo info = m_player.slotInfo(slot);
     const bool active = m_player.isSlotActive(slot);
     QMenu menu(this);
-    if (!jingle.isEmpty()) {
-        menu.addSection(jingle.caption());
-        if (active) {
-            menu.addAction(tr("Stop"), this, [this, slot] { m_player.stopSlot(slot); });
-            menu.addAction(info.state == Player::SlotState::Paused ? tr("Resume") : tr("Pause"), this,
-                           [this, slot] { m_player.togglePause(slot); });
-        } else {
-            menu.addAction(tr("Play"), this, [this, slot] { m_player.press(slot); });
-        }
-        menu.addSeparator();
-    }
+    if (!jingle.isEmpty())
+        addPlaybackActions(menu, slot, jingle, info, active);
     QAction *assign = menu.addAction(tr("Assign a file…"), this, [this, slot] { assignFile(slot); });
     assign->setEnabled(!active);
     if (!jingle.isEmpty()) {
         menu.addAction(tr("Label…"), this, [this, slot] { editLabel(slot); });
-        QMenu *colors = menu.addMenu(tr("Colour"));
-        const std::pair<QString, QString> swatches[] = {
-            {QStringLiteral("#c62828"), tr("Red")},    {QStringLiteral("#ef6c00"), tr("Orange")},
-            {QStringLiteral("#f9a825"), tr("Yellow")}, {QStringLiteral("#2e7d32"), tr("Green")},
-            {QStringLiteral("#00838f"), tr("Teal")},   {QStringLiteral("#1565c0"), tr("Blue")},
-            {QStringLiteral("#6a1b9a"), tr("Purple")}, {QStringLiteral("#ad1457"), tr("Pink")},
-            {QStringLiteral("#6d4c41"), tr("Brown")},  {QStringLiteral("#cfd8dc"), tr("White")},
-        };
-        for (const auto &[code, name] : swatches) {
-            QPixmap swatch(16, 16);
-            swatch.fill(QColor(code));
-            QAction *action = colors->addAction(QIcon(swatch), name, this,
-                                                [this, slot, code = code] { setColor(slot, code); });
-            action->setCheckable(true);
-            action->setChecked(jingle.color.compare(code, Qt::CaseInsensitive) == 0);
-        }
-        colors->addSeparator();
-        colors->addAction(tr("Other…"), this, [this, slot] {
-            const QColor initial(jingleAt(slot).color);
-            const QColor chosen = QColorDialog::getColor(initial.isValid() ? initial : theme::kButtonReady, this,
-                                                         tr("Button colour"));
-            if (chosen.isValid())
-                setColor(slot, chosen.name());
-        });
-        colors->addAction(tr("No colour"), this, [this, slot] { setColor(slot, QString()); })
-            ->setEnabled(!jingle.color.isEmpty());
+        addColorMenu(menu, slot, jingle);
         if (featureOn(feature::kEffects))
             menu.addAction(tr("Volume and effects…"), this, [this, slot] { editEffects(slot); });
         menu.addAction(tr("Waveform…"), this, [this, slot] { editWaveform(slot); })
@@ -1665,57 +1631,19 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         normalize->setCheckable(true);
         normalize->setChecked(jingle.normalize);
         normalize->setToolTip(tr("Bring the sound to the loudness set in the settings (EBU R128)"));
-        if (active && info.duration > 0.0) {
-            const double here = info.position;
-            menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
-                jingleAt(slot).startSeconds = std::floor(here * 10.0) / 10.0;
-                paletteChanged();
-            });
-            menu.addAction(tr("Stop here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
-                jingleAt(slot).endSeconds = std::ceil(here * 10.0) / 10.0;
-                paletteChanged();
-            });
-        }
+        if (active && info.duration > 0.0)
+            addCutHereActions(menu, slot, info.position);
         QAction *loop = menu.addAction(tr("Loop"), this, [this, slot] { toggleLoop(slot); });
         loop->setCheckable(true);
         loop->setChecked(jingle.loop);
         loop->setEnabled(!active);
-        if (featureOn(feature::kGroups)) {
-            QMenu *groups = menu.addMenu(tr("Group"));
-            for (const Group &group : std::as_const(m_library.groups)) {
-                QAction *action = groups->addAction(group.name, this, [this, slot, id = group.id] { setGroup(slot, id); });
-                action->setCheckable(true);
-                action->setChecked(jingle.groupId == group.id);
-            }
-            if (!m_library.groups.isEmpty())
-                groups->addSeparator();
-            groups->addAction(tr("New group…"), this, [this, slot] { newGroupFor(slot); });
-            groups->addAction(tr("Role in the group…"), this, [this, slot] { editGroupRole(slot); })
-                ->setEnabled(!jingle.groupId.isEmpty());
-            groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
-                ->setEnabled(!jingle.groupId.isEmpty());
-        }
+        if (featureOn(feature::kGroups))
+            addGroupMenu(menu, slot, jingle);
         QAction *ducking = menu.addAction(tr("Ducking…"), this, [this, slot] { editDucking(slot); });
         ducking->setCheckable(true);
         ducking->setChecked(jingle.duck);
         ducking->setToolTip(tr("Lower the other sounds while this one plays"));
-        QMenu *modes = menu.addMenu(tr("Play mode"));
-        const std::pair<PlayMode, QString> choices[] = {
-            {PlayMode::Global, tr("Follow the main buttons")},
-            {PlayMode::Normal, tr("Press again to stop")},
-            {PlayMode::AutoRepeat, tr("Press again to restart")},
-            {PlayMode::Touch, tr("Play while held down")},
-        };
-        for (const auto &[mode, label] : choices) {
-            QAction *action = modes->addAction(label, this, [this, slot, mode = mode] { setPlayMode(slot, mode); });
-            action->setCheckable(true);
-            action->setChecked(jingle.mode == mode);
-        }
-        modes->addSeparator();
-        QAction *noStop = modes->addAction(tr("Keep playing (ignore presses and auto mix)"), this,
-                                           [this, slot] { toggleNoStop(slot); });
-        noStop->setCheckable(true);
-        noStop->setChecked(jingle.noStop);
+        addPlayModeMenu(menu, slot, jingle);
         menu.addAction(tr("Play after the time signal"), this, [this, slot] { useForAnnounce(slot); });
         menu.addSeparator();
         QAction *clear = menu.addAction(tr("Clear"), this, [this, slot] { clearSlot(slot); });
@@ -1727,6 +1655,107 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         }
     }
     menu.addSeparator();
+    addClipboardActions(menu, slot, jingle, active);
+    if (!Player::isHotSlot(slot))
+        addGridMenus(menu, slot);
+    menu.exec(globalPos);
+}
+
+void MainWindow::addPlaybackActions(QMenu &menu, int slot, const Jingle &jingle, const Player::SlotInfo &info, bool active)
+{
+    menu.addSection(jingle.caption());
+    if (active) {
+        menu.addAction(tr("Stop"), this, [this, slot] { m_player.stopSlot(slot); });
+        menu.addAction(info.state == Player::SlotState::Paused ? tr("Resume") : tr("Pause"), this,
+                       [this, slot] { m_player.togglePause(slot); });
+    } else {
+        menu.addAction(tr("Play"), this, [this, slot] { m_player.press(slot); });
+    }
+    menu.addSeparator();
+}
+
+void MainWindow::addColorMenu(QMenu &menu, int slot, const Jingle &jingle)
+{
+    QMenu *colors = menu.addMenu(tr("Colour"));
+    const std::pair<QString, QString> swatches[] = {
+        {QStringLiteral("#c62828"), tr("Red")},    {QStringLiteral("#ef6c00"), tr("Orange")},
+        {QStringLiteral("#f9a825"), tr("Yellow")}, {QStringLiteral("#2e7d32"), tr("Green")},
+        {QStringLiteral("#00838f"), tr("Teal")},   {QStringLiteral("#1565c0"), tr("Blue")},
+        {QStringLiteral("#6a1b9a"), tr("Purple")}, {QStringLiteral("#ad1457"), tr("Pink")},
+        {QStringLiteral("#6d4c41"), tr("Brown")},  {QStringLiteral("#cfd8dc"), tr("White")},
+    };
+    for (const auto &[code, name] : swatches) {
+        QPixmap swatch(16, 16);
+        swatch.fill(QColor(code));
+        QAction *action = colors->addAction(QIcon(swatch), name, this,
+                                            [this, slot, code = code] { setColor(slot, code); });
+        action->setCheckable(true);
+        action->setChecked(jingle.color.compare(code, Qt::CaseInsensitive) == 0);
+    }
+    colors->addSeparator();
+    colors->addAction(tr("Other…"), this, [this, slot] {
+        const QColor initial(jingleAt(slot).color);
+        const QColor chosen = QColorDialog::getColor(initial.isValid() ? initial : theme::kButtonReady, this,
+                                                     tr("Button colour"));
+        if (chosen.isValid())
+            setColor(slot, chosen.name());
+    });
+    colors->addAction(tr("No colour"), this, [this, slot] { setColor(slot, QString()); })
+        ->setEnabled(!jingle.color.isEmpty());
+}
+
+void MainWindow::addCutHereActions(QMenu &menu, int slot, double here)
+{
+    menu.addAction(tr("Start here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
+        jingleAt(slot).startSeconds = std::floor(here * 10.0) / 10.0;
+        paletteChanged();
+    });
+    menu.addAction(tr("Stop here (%1)").arg(QString::number(here, 'f', 1)), this, [this, slot, here] {
+        jingleAt(slot).endSeconds = std::ceil(here * 10.0) / 10.0;
+        paletteChanged();
+    });
+}
+
+void MainWindow::addGroupMenu(QMenu &menu, int slot, const Jingle &jingle)
+{
+    QMenu *groups = menu.addMenu(tr("Group"));
+    for (const Group &group : std::as_const(m_library.groups)) {
+        QAction *action = groups->addAction(group.name, this, [this, slot, id = group.id] { setGroup(slot, id); });
+        action->setCheckable(true);
+        action->setChecked(jingle.groupId == group.id);
+    }
+    if (!m_library.groups.isEmpty())
+        groups->addSeparator();
+    groups->addAction(tr("New group…"), this, [this, slot] { newGroupFor(slot); });
+    groups->addAction(tr("Role in the group…"), this, [this, slot] { editGroupRole(slot); })
+        ->setEnabled(!jingle.groupId.isEmpty());
+    groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
+        ->setEnabled(!jingle.groupId.isEmpty());
+}
+
+void MainWindow::addPlayModeMenu(QMenu &menu, int slot, const Jingle &jingle)
+{
+    QMenu *modes = menu.addMenu(tr("Play mode"));
+    const std::pair<PlayMode, QString> choices[] = {
+        {PlayMode::Global, tr("Follow the main buttons")},
+        {PlayMode::Normal, tr("Press again to stop")},
+        {PlayMode::AutoRepeat, tr("Press again to restart")},
+        {PlayMode::Touch, tr("Play while held down")},
+    };
+    for (const auto &[mode, label] : choices) {
+        QAction *action = modes->addAction(label, this, [this, slot, mode = mode] { setPlayMode(slot, mode); });
+        action->setCheckable(true);
+        action->setChecked(jingle.mode == mode);
+    }
+    modes->addSeparator();
+    QAction *noStop = modes->addAction(tr("Keep playing (ignore presses and auto mix)"), this,
+                                       [this, slot] { toggleNoStop(slot); });
+    noStop->setCheckable(true);
+    noStop->setChecked(jingle.noStop);
+}
+
+void MainWindow::addClipboardActions(QMenu &menu, int slot, const Jingle &jingle, bool active)
+{
     QAction *copy = menu.addAction(tr("Copy\tCtrl+C"), this, [this, slot] { copySlot(slot); });
     copy->setEnabled(!jingle.isEmpty());
     QAction *paste = menu.addAction(tr("Paste\tCtrl+V"), this, [this, slot] { pasteSlot(slot); });
@@ -1735,21 +1764,22 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
                                                   [this, slot] { pasteSettings(slot); });
     pasteSettingsAction->setToolTip(tr("Volume, effects and colour only; the sound stays the same"));
     pasteSettingsAction->setEnabled(!m_clipboard.isEmpty() && !jingle.isEmpty() && !active);
-    if (!Player::isHotSlot(slot)) {
-        const int row = slot / currentPalette().columns;
-        menu.addSeparator();
-        QMenu *grid = menu.addMenu(tr("Row %1").arg(row + 1));
-        grid->addAction(tr("Insert a row above"), this, [this, row] { insertRow(row); });
-        grid->addAction(tr("Insert a row below"), this, [this, row] { insertRow(row + 1); });
-        grid->addAction(tr("Delete this row"), this, [this, row] { deleteRow(row); });
-        const int column = slot % currentPalette().columns;
-        QMenu *columnMenu = menu.addMenu(tr("Column %1").arg(column + 1));
-        columnMenu->addAction(tr("Insert a column on the left"), this, [this, column] { insertColumn(column); });
-        columnMenu->addAction(tr("Insert a column on the right"), this,
-                              [this, column] { insertColumn(column + 1); });
-        columnMenu->addAction(tr("Delete this column"), this, [this, column] { deleteColumn(column); });
-    }
-    menu.exec(globalPos);
+}
+
+void MainWindow::addGridMenus(QMenu &menu, int slot)
+{
+    const int row = slot / currentPalette().columns;
+    menu.addSeparator();
+    QMenu *grid = menu.addMenu(tr("Row %1").arg(row + 1));
+    grid->addAction(tr("Insert a row above"), this, [this, row] { insertRow(row); });
+    grid->addAction(tr("Insert a row below"), this, [this, row] { insertRow(row + 1); });
+    grid->addAction(tr("Delete this row"), this, [this, row] { deleteRow(row); });
+    const int column = slot % currentPalette().columns;
+    QMenu *columnMenu = menu.addMenu(tr("Column %1").arg(column + 1));
+    columnMenu->addAction(tr("Insert a column on the left"), this, [this, column] { insertColumn(column); });
+    columnMenu->addAction(tr("Insert a column on the right"), this,
+                          [this, column] { insertColumn(column + 1); });
+    columnMenu->addAction(tr("Delete this column"), this, [this, column] { deleteColumn(column); });
 }
 
 bool MainWindow::gridChangeAllowed()
@@ -3165,6 +3195,17 @@ void MainWindow::onTick()
     if (m_current < 0)
         return;
     const bool blink = (QTime::currentTime().msec() / 250) % 2 == 0;
+    updateButtons(blink);
+    updateDisplay(blink);
+
+    float left = 0.0f;
+    float right = 0.0f;
+    m_player.takeMasterPeak(left, right);
+    m_vu->addPeaks(left, right);
+}
+
+void MainWindow::updateButtons(bool blink)
+{
     QColor modeColor;
     if (m_mode == Mode::Assign)
         modeColor = theme::kModeAssign;
@@ -3174,61 +3215,69 @@ void MainWindow::onTick()
     const Palette &palette = currentPalette();
     for (int index = 0; index < palette.size() + visibleHotSlots(); ++index) {
         const int slot = index < palette.size() ? index : Player::kFirstHotSlot + index - palette.size();
-        const Jingle &jingle = jingleAt(slot);
-        const Player::SlotInfo info = m_player.slotInfo(slot);
-        JingleButton::View view;
-        view.caption = jingle.caption();
-        view.color = jingle.color.isEmpty() ? QColor() : QColor(jingle.color);
-        view.state = info.state;
-        view.position = info.position;
-        view.duration = info.duration;
-        view.start = info.start;
-        view.end = info.end;
-        view.remaining = info.remaining;
-        view.length = info.length;
-        view.fadingOut = info.fadingOut;
-        view.loop = jingle.loop;
-        view.customGain = jingle.gainDb != 0.0;
-        view.gainDb = jingle.gainDb;
-        view.effects = !jingle.effects.isNeutral();
-        view.duck = jingle.duck;
-        view.normalized = jingle.normalize;
-        if (!jingle.groupId.isEmpty()) {
-            if (const Group *group = m_library.findGroup(jingle.groupId))
-                view.groupName = group->name;
-        }
-        view.noStop = jingle.noStop;
-        view.mode = jingle.mode;
-        switch (jingle.mode) {
-        case PlayMode::Global:
-            break;
-        case PlayMode::Normal:
-            view.modeBadge = tr("STOP");
-            break;
-        case PlayMode::AutoRepeat:
-            view.modeBadge = tr("REP");
-            break;
-        case PlayMode::Touch:
-            view.modeBadge = tr("HOLD");
-            break;
-        }
-        view.blinkOn = blink && info.state == Player::SlotState::Paused; // only a paused button blinks
-        view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
-                       && info.duration > 0.0 && info.remaining < m_warningSeconds && !info.fadingOut;
-        if (m_mode == Mode::Assign || (m_mode == Mode::PickAnnounceJingle && !jingle.isEmpty()))
-            view.modeColor = modeColor;
-        if (!jingle.isEmpty()) {
-            view.toolTip = QDir::toNativeSeparators(jingle.path);
-            if (!info.error.isEmpty())
-                view.toolTip += QLatin1Char('\n') + info.error;
-        }
-        buttonAt(slot)->setView(view);
+        buttonAt(slot)->setView(buttonView(slot, blink, modeColor));
     }
+}
 
+JingleButton::View MainWindow::buttonView(int slot, bool blink, const QColor &modeColor)
+{
+    const Jingle &jingle = jingleAt(slot);
+    const Player::SlotInfo info = m_player.slotInfo(slot);
+    JingleButton::View view;
+    view.caption = jingle.caption();
+    view.color = jingle.color.isEmpty() ? QColor() : QColor(jingle.color);
+    view.state = info.state;
+    view.position = info.position;
+    view.duration = info.duration;
+    view.start = info.start;
+    view.end = info.end;
+    view.remaining = info.remaining;
+    view.length = info.length;
+    view.fadingOut = info.fadingOut;
+    view.loop = jingle.loop;
+    view.customGain = jingle.gainDb != 0.0;
+    view.gainDb = jingle.gainDb;
+    view.effects = !jingle.effects.isNeutral();
+    view.duck = jingle.duck;
+    view.normalized = jingle.normalize;
+    if (!jingle.groupId.isEmpty()) {
+        if (const Group *group = m_library.findGroup(jingle.groupId))
+            view.groupName = group->name;
+    }
+    view.noStop = jingle.noStop;
+    view.mode = jingle.mode;
+    switch (jingle.mode) {
+    case PlayMode::Global:
+        break;
+    case PlayMode::Normal:
+        view.modeBadge = tr("STOP");
+        break;
+    case PlayMode::AutoRepeat:
+        view.modeBadge = tr("REP");
+        break;
+    case PlayMode::Touch:
+        view.modeBadge = tr("HOLD");
+        break;
+    }
+    view.blinkOn = blink && info.state == Player::SlotState::Paused; // only a paused button blinks
+    view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
+                   && info.duration > 0.0 && info.remaining < m_warningSeconds && !info.fadingOut;
+    if (m_mode == Mode::Assign || (m_mode == Mode::PickAnnounceJingle && !jingle.isEmpty()))
+        view.modeColor = modeColor;
+    if (!jingle.isEmpty()) {
+        view.toolTip = QDir::toNativeSeparators(jingle.path);
+        if (!info.error.isEmpty())
+            view.toolTip += QLatin1Char('\n') + info.error;
+    }
+    return view;
+}
+
+void MainWindow::updateDisplay(bool blink)
+{
     const QDateTime now = QDateTime::currentDateTime();
     const Player::DisplayInfo info = m_player.displayInfo();
     DisplayPanel::View view;
-    view.palette = palette.name;
+    view.palette = currentPalette().name;
     view.title = info.title;
     view.active = info.active;
     view.looping = info.looping;
@@ -3239,31 +3288,8 @@ void MainWindow::onTick()
         const int cursor = m_player.cueCursor();
         view.nextCue = cursor >= 0 && cursor < cues.size() ? tr("GO: %1").arg(cues.at(cursor).label()) : tr("End of the cue list");
     }
-    if (m_settings.showSpectrum()) {
-        std::array<float, Spectrum::kSize> recent;
-        m_player.recentOutput(recent.data(), Spectrum::kSize);
-        m_spectrum.analyse(recent.data(), m_spectrumLevels);
-        const int bands = m_spectrum.bands();
-        if (m_bandShown.size() != bands) {
-            m_bandShown.fill(0.0f, bands);
-            m_bandPeaks.fill(0.0f, bands);
-        }
-        for (int b = 0; b < bands; ++b) {
-            // Quick to rise, slower to fall; the peak mark falls slowest. Rounded to 1/48 (one block
-            // of the display) so that the panel is only redrawn when a bar really moves.
-            const float level = m_spectrumLevels[static_cast<size_t>(b)];
-            float &shown = m_bandShown[b];
-            shown = level > shown ? level : std::max(level, shown * 0.84f - 0.004f);
-            float &peak = m_bandPeaks[b];
-            peak = shown > peak ? shown : std::max(shown, peak - 0.014f);
-        }
-        view.bands.resize(bands);
-        view.peaks.resize(bands);
-        for (int b = 0; b < bands; ++b) {
-            view.bands[b] = std::round(m_bandShown[b] * 48.0f) / 48.0f;
-            view.peaks[b] = std::round(m_bandPeaks[b] * 48.0f) / 48.0f;
-        }
-    }
+    if (m_settings.showSpectrum())
+        updateSpectrum(view);
     view.warning = info.active && !info.looping && info.duration > 0.0 && m_warningSeconds > 0
                    && info.remaining < m_warningSeconds && blink;
     view.warningColor = m_warningColor;
@@ -3282,9 +3308,41 @@ void MainWindow::onTick()
         break;
     }
 
-    const Player::StreamState stream = m_player.streamState();
+    updateStream(view);
+    m_display->setView(view);
+}
+
+void MainWindow::updateSpectrum(DisplayPanel::View &view)
+{
+    std::array<float, Spectrum::kSize> recent;
+    m_player.recentOutput(recent.data(), Spectrum::kSize);
+    m_spectrum.analyse(recent.data(), m_spectrumLevels);
+    const int bands = m_spectrum.bands();
+    if (m_bandShown.size() != bands) {
+        m_bandShown.fill(0.0f, bands);
+        m_bandPeaks.fill(0.0f, bands);
+    }
+    for (int b = 0; b < bands; ++b) {
+        // Quick to rise, slower to fall; the peak mark falls slowest. Rounded to 1/48 (one block
+        // of the display) so that the panel is only redrawn when a bar really moves.
+        const float level = m_spectrumLevels[static_cast<size_t>(b)];
+        float &shown = m_bandShown[b];
+        shown = level > shown ? level : std::max(level, shown * 0.84f - 0.004f);
+        float &peak = m_bandPeaks[b];
+        peak = shown > peak ? shown : std::max(shown, peak - 0.014f);
+    }
+    view.bands.resize(bands);
+    view.peaks.resize(bands);
+    for (int b = 0; b < bands; ++b) {
+        view.bands[b] = std::round(m_bandShown[b] * 48.0f) / 48.0f;
+        view.peaks[b] = std::round(m_bandPeaks[b] * 48.0f) / 48.0f;
+    }
+}
+
+void MainWindow::updateStream(DisplayPanel::View &view)
+{
     QString streamText;
-    switch (stream) {
+    switch (m_player.streamState()) {
     case Player::StreamState::Stopped:
         streamText = m_player.streamError().isEmpty() ? tr("Not connected") : m_player.streamError();
         if (m_streamPlay->isChecked()) {
@@ -3307,12 +3365,6 @@ void MainWindow::onTick()
     }
     if (m_streamStatus->text() != streamText)
         m_streamStatus->setText(streamText);
-    m_display->setView(view);
-
-    float left = 0.0f;
-    float right = 0.0f;
-    m_player.takeMasterPeak(left, right);
-    m_vu->addPeaks(left, right);
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)

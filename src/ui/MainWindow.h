@@ -12,6 +12,8 @@
 #include "model/Palette.h"
 #include "audio/Spectrum.h"
 #include "model/Project.h"
+#include "ui/DisplayPanel.h"
+#include "ui/JingleButton.h"
 
 #include <QDateTime>
 #include <QElapsedTimer>
@@ -37,9 +39,7 @@ class QVBoxLayout;
 
 namespace ojp {
 
-class DisplayPanel;
 class MidiInput;
-class JingleButton;
 class Settings;
 class VuMeter;
 
@@ -121,6 +121,13 @@ private:
     void onButtonPressed(int slot);
     void onButtonReleased(int slot);
     void showButtonMenu(int slot, const QPoint &globalPos);
+    void addPlaybackActions(QMenu &menu, int slot, const Jingle &jingle, const Player::SlotInfo &info, bool active);
+    void addColorMenu(QMenu &menu, int slot, const Jingle &jingle);
+    void addCutHereActions(QMenu &menu, int slot, double here);
+    void addGroupMenu(QMenu &menu, int slot, const Jingle &jingle);
+    void addPlayModeMenu(QMenu &menu, int slot, const Jingle &jingle);
+    void addClipboardActions(QMenu &menu, int slot, const Jingle &jingle, bool active);
+    void addGridMenus(QMenu &menu, int slot);
     void assignFile(int slot);
     void assignFiles(int slot, const QStringList &files);
     void editEffects(int slot);
@@ -223,6 +230,16 @@ private:
     void onMidiMessage(const MidiMessage &message);
 
     void onTick();
+
+    void updateButtons(bool blink);
+
+    JingleButton::View buttonView(int slot, bool blink, const QColor &modeColor);
+
+    void updateDisplay(bool blink);
+
+    void updateSpectrum(DisplayPanel::View &view);
+
+    void updateStream(DisplayPanel::View &view);
     void showMessage(const QString &text, int timeoutMs = 6000);
 
     Settings &m_settings;
