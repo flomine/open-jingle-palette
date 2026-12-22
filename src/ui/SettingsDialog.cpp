@@ -155,7 +155,7 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
                                                                       : tr("a code is set; type a new one to change it"));
     m_showCode->setToolTip(tr("Code asked to unlock editing. Leave empty to unlock with a long press instead."));
     showForm->addRow(tr("Unlock code:"), m_showCode);
-    layout->addWidget(showGroup);
+    addPage(showGroup, tr("Show mode"));
 
     // Display
     auto *display = new QGroupBox(tr("Display"), this);
