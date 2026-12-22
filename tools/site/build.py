@@ -22,7 +22,7 @@ import markdown
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import releases  # noqa: E402
-from strings import LANGS, OS_NAMES, TEXT  # noqa: E402
+from strings import LANGS, OS_NAMES, TEXT, UI_LANGUAGES  # noqa: E402
 
 try:
     from PIL import Image
@@ -63,12 +63,17 @@ def pages():
         source = path.relative_to(ROOT).as_posix()
         lang = next((code for code in LANGS[1:] if source.endswith(f".{code}.md")), "en")
         found[source] = (lang, destination(source, lang))
+    # Languages with only a home page and a download page (the guide stays in English).
+    for code in LANGS[1:]:
+        if TEXT[code].get("partial"):
+            found[f"virtual:home.{code}"] = (code, f"{code}/index.html")
+            found[f"virtual:download.{code}"] = (code, f"{code}/download.html")
     return found
 
 
 def counterpart(dest: str) -> str:
     """The destination without its language folder: what the translations of a page share."""
-    return dest[3:] if dest[:3] in ("fr/", "es/", "pt/") else dest
+    return dest[3:] if dest[:3] in tuple(f"{code}/" for code in LANGS[1:]) else dest
 
 
 def twins(dest: str, mapping: dict) -> dict:
@@ -217,9 +222,22 @@ def navigation(lang: str, dest: str) -> str:
              (t["roadmap"], "roadmap.html"), (t["build"], "building.html"), (t["download"], "download.html")]
     links = ""
     for label, href in items:
-        current = ' aria-current="page"' if dest == base + href else ""
-        links += f'<a href="{prefix}{base}{href}"{current}>{html.escape(label)}</a>'
+        folder = base if has_page(lang, href) else ""
+        current = ' aria-current="page"' if dest == folder + href else ""
+        links += f'<a href="{prefix}{folder}{href}"{current}>{html.escape(label)}</a>'
     return links
+
+
+def link_to(lang: str, dest: str, name: str) -> str:
+    """The link, from the page `dest`, to the page `name` of the site in the language `lang`."""
+    folder = "" if lang == "en" or not has_page(lang, name) else lang + "/"
+    return "../" * dest.count("/") + folder + name
+
+
+def has_page(lang: str, name: str) -> bool:
+    """Whether `name` (a page of the English site) exists in `lang`; a language with only a home
+    page and a download page sends the rest to the English pages."""
+    return not TEXT[lang].get("partial") or name in ("index.html", "download.html")
 
 
 def language_menu(lang: str, dest: str, mapping: dict) -> str:
@@ -274,7 +292,7 @@ def layout(lang: str, dest: str, title: str, description: str, content: str, map
 <a class="brand" href="{prefix}{base}index.html"><img src="{prefix}favicon.svg" alt="" width="28" height="28">Open Jingle Palette</a>
 <input type="checkbox" id="menu" class="menu-toggle"><label for="menu" class="burger" aria-label="{html.escape(t['menu'])}">☰</label>
 <nav class="links">{navigation(lang, dest)}</nav>
-<div class="tools"><div class="search"><input id="search" type="search" placeholder="{html.escape(t['search'])}" aria-label="{html.escape(t['search'])}" autocomplete="off" data-index="{prefix}search-{lang}.json" data-base="{prefix}" data-none="{html.escape(t['no_results'])}"><div id="results" class="results"></div></div>
+<div class="tools"><div class="search"><input id="search" type="search" placeholder="{html.escape(t['search'])}" aria-label="{html.escape(t['search'])}" autocomplete="off" data-index="{prefix}search-{'en' if t.get('partial') else lang}.json" data-base="{prefix}" data-none="{html.escape(t['no_results'])}"><div id="results" class="results"></div></div>
 {language_menu(lang, dest, mapping)}</div>
 </div></header>
 {content}
@@ -325,8 +343,14 @@ def downloads_data(lang: str, release) -> str:
 
 def render_home(lang: str, dest: str, mapping: dict, release) -> str:
     t = TEXT[lang]
-    suffix = "" if lang == "en" else "." + lang
-    pictures = "../" * dest.count("/") + "images/"
+    root = "../" * dest.count("/")
+    pictures = root + "images/"
+    suffix = "" if lang == "en" or t.get("partial") else "." + lang
+    guide = link_to(lang, dest, "manual/index.html")
+    features = link_to(lang, dest, "features.html")
+    roadmap = link_to(lang, dest, "roadmap.html")
+    guide_note = f"<small>{html.escape(t['guide_note'])}</small>\n" if t.get("partial") else ""
+    chips = "".join(f"<li>{html.escape(name)}</li>" for name in UI_LANGUAGES)
     cards = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["cards"])
     points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["points"])
     if release:
@@ -342,7 +366,8 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <p class="tagline">{html.escape(t['tagline'])}</p>
 <p>{html.escape(t['lede'])}</p>
 <div class="actions"><a id="cta" class="button primary" href="download.html" data-template="{html.escape(t['cta_os'])}" data-downloads="{data}">{html.escape(t['cta'])}</a>
-<a class="button" href="manual/index.html">{html.escape(t['cta_guide'])}</a></div>
+<a class="button" href="{guide}">{html.escape(t['cta_guide'])}</a></div>
+{guide_note}
 <small><span id="cta-note">{note}</span></small>
 <small><a href="download.html">{html.escape(t['other_systems'])}</a>{notes}</small>
 </div>
@@ -352,12 +377,15 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <div class="cards">{cards}</div>
 <h2>{html.escape(t['highlights'])}</h2>
 <div class="cards">{points}</div>
-<p><a href="manual/index.html">{html.escape(t['manual'])}</a> · <a href="features.html">{html.escape(t['features'])}</a> · <a href="roadmap.html">{html.escape(t['roadmap'])}</a></p>
+<p><a href="{guide}">{html.escape(t['manual'])}</a> · <a href="{features}">{html.escape(t['features'])}</a> · <a href="{roadmap}">{html.escape(t['roadmap'])}</a></p>
 <h2>{html.escape(t['screens'])}</h2>
 <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
 <div class="shot"><img src="{pictures}screenshot-dark{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
 <div class="shot"><img src="{pictures}screenshot-light{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
 </div>
+<h2>{html.escape(t['languages'])}</h2>
+<p>{html.escape(t['languages_text'])}</p>
+<ul class="chips">{chips}</ul>
 <h2>{html.escape(t['free'])}</h2>
 <p>{html.escape(t['free_text'])}</p>
 <p><a class="button" href="{REPO_URL}">{html.escape(t['source'])}</a></p>
@@ -372,6 +400,16 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
     return layout(lang, dest, "Open Jingle Palette – " + t["tagline"], t["description"], content, mapping,
                   home=True, extra_head=extra)
+
+
+def render_partial_download(lang: str, dest: str, mapping: dict, release) -> str:
+    t = TEXT[lang]
+    root = "../" * dest.count("/")
+    content = (f'<main><div class="doc"><article><h1>{html.escape(t["download"])}</h1>'
+               f'{download_box(lang, release)}'
+               f'<p>{html.escape(t["download_note"])} <a href="{root}download.html">{html.escape(t["download_note_link"])}</a></p>'
+               f'</article></div></main>')
+    return layout(lang, dest, t["download"] + " – Open Jingle Palette", t["description"], content, mapping)
 
 
 def render_page(source: str, lang: str, dest: str, mapping: dict, assets: dict, sizes: dict, release, index: list) -> str:
@@ -441,11 +479,13 @@ def main() -> int:
     if release is None:
         print("note: the latest release could not be read; the download page will link to GitHub", file=sys.stderr)
 
-    indexes = {code: [] for code in LANGS}
+    indexes = {code: [] for code in LANGS if not TEXT[code].get("partial")}
     for source, (lang, dest) in mapping.items():
         target = out / dest
         target.parent.mkdir(parents=True, exist_ok=True)
-        if source.startswith("README") and not source.startswith("docs/"):
+        if source.startswith("virtual:download"):
+            target.write_text(render_partial_download(lang, dest, mapping, release), encoding="utf-8")
+        elif source.startswith("virtual:") or (source.startswith("README") and not source.startswith("docs/")):
             target.write_text(render_home(lang, dest, mapping, release), encoding="utf-8")
         else:
             target.write_text(render_page(source, lang, dest, mapping, assets, sizes, release, indexes[lang]),

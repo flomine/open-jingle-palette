@@ -82,6 +82,9 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
 .shot{margin-top:1.2rem}
 .shot p{color:var(--muted);text-align:center;margin:.5rem 0 0}
 
+.chips{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.2rem .9rem}
+
 /* Download */
 .downloads{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin:1.2rem 0}
 .platform{border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;background:var(--bg2)}

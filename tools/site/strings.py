@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The words of the website, in the four languages of the documentation."""
 
-LANGS = ("en", "fr", "es", "pt")  # the order of the language links
+LANGS = ("en", "fr", "es", "pt", "hu")  # the order of the language links
 
 TEXT = {
     "en": {
@@ -42,6 +42,8 @@ TEXT = {
                                        "Eight interface languages."),
         ],
         "screens": "Light and dark colour schemes",
+        "languages": "Interface languages",
+        "languages_text": "The program starts in the language of the system, or in the one chosen in the settings.",
         "free": "Free and open",
         "free_text": "Open Jingle Palette is free software under the GNU GPL. It is a C++/Qt rewrite of "
                      "Jingle Palette, a Visual Basic 6 program for Windows. The source code, the issue tracker "
@@ -96,6 +98,8 @@ TEXT = {
                                        "Interface en huit langues."),
         ],
         "screens": "Thèmes clair et sombre",
+        "languages": "Langues de l'interface",
+        "languages_text": "Le programme démarre dans la langue du système, ou dans celle choisie dans les réglages.",
         "free": "Libre et ouvert",
         "free_text": "Open Jingle Palette est un logiciel libre sous licence GNU GPL. C'est une réécriture "
                      "en C++/Qt de Jingle Palette, un programme Visual Basic 6 pour Windows. Le code source, "
@@ -149,6 +153,8 @@ TEXT = {
                                        "Interfaz en ocho idiomas."),
         ],
         "screens": "Esquemas de color claro y oscuro",
+        "languages": "Idiomas de la interfaz",
+        "languages_text": "El programa arranca en el idioma del sistema, o en el elegido en los ajustes.",
         "free": "Libre y abierto",
         "free_text": "Open Jingle Palette es software libre bajo la licencia GNU GPL. Es una reescritura "
                      "en C++/Qt de Jingle Palette, un programa de Visual Basic 6 para Windows. El código "
@@ -202,6 +208,8 @@ TEXT = {
                                          "Interface em oito idiomas."),
         ],
         "screens": "Esquemas de cores claro e escuro",
+        "languages": "Idiomas da interface",
+        "languages_text": "O programa inicia no idioma do sistema, ou no escolhido nas configurações.",
         "free": "Livre e aberto",
         "free_text": "O Open Jingle Palette é software livre sob a licença GNU GPL. É uma reescrita em "
                      "C++/Qt do Jingle Palette, um programa em Visual Basic 6 para Windows. O código-fonte, "
@@ -216,6 +224,68 @@ TEXT = {
                   "macos-dmg": "Imagem de disco (.dmg)"},
         "not_found": "Página não encontrada", "not_found_text": "Esta página não existe. Volte ao início.",
     },
+    "hu": {
+        "lang": "hu", "locale": "hu_HU", "name": "Magyar", "partial": True,
+        "home": "Kezdőlap", "manual": "Útmutató", "features": "Funkciók", "roadmap": "Útiterv",
+        "build": "Fordítás", "download": "Letöltés",
+        "menu": "Menü", "search": "Keresés az útmutatóban", "no_results": "Nincs találat.",
+        "on_this_page": "Ezen az oldalon", "language": "Nyelv",
+        "tagline": "Azonnali hanglejátszó rádióhoz, színházhoz és élő műsorokhoz",
+        "description": "Szabad jingle-lejátszó Linuxra, Windowsra és macOS-re: jingle-ök, aláfestések, "
+                       "effektek és zenék, mindegyik egyetlen érintéssel indítható. Műsorlista, kapcsolt "
+                       "hangok, effektek, MIDI.",
+        "lede": "Jingle-ök, aláfestések, hangeffektek és zenék, mindegyik egyetlen érintéssel indítva. "
+                "Szabad szoftver Linuxra, Windowsra és macOS-re.",
+        "cta": "Letöltés", "cta_os": "Letöltés: {os}", "cta_guide": "Az útmutató olvasása",
+        "guide_note": "Az útmutató egyelőre csak angolul érhető el.",
+        "version_line": "{version} verzió, {date}", "other_systems": "Más rendszerek és fájlok",
+        "release_notes": "Kiadási jegyzet",
+        "who": "Kinek készült?",
+        "cards": [
+            ("Rádióstúdiók", "Jingle-ök, aláfestések és kísérőhangok adásban, pontos idő bemondása, "
+                             "automatikus átúsztatás a jingle-ök között és kimenet streaming kódolóhoz."),
+            ("Színház és élő műsorok", "Hangeffektek és hangulatok a kulisszák mögül indítva, azonnali "
+                                       "indítással, ki- és beúsztatással, ismétléssel. Egyetlen GO gombbal "
+                                       "vezérelt műsorlista, kapcsolt hangok."),
+            ("Rendezvények és más", "Bevonuló zenék, taps, búgók és kísérőhangok rendezvényekhez, sporthoz, "
+                                    "iskolákhoz, podcastokhoz és vetélkedőkhöz."),
+        ],
+        "highlights": "Mit tud?",
+        "points": [
+            ("Nagy gombok", "Nagy gombokból álló paletták, amelyek egérrel, billentyűzettel, "
+                            "érintőképernyővel vagy MIDI-vezérlővel is használhatók."),
+            ("Azonnali indítás", "Szinte minden hangformátum, a hangok palettaváltáskor is tovább szólnak, "
+                                 "automatikus átúsztatás, ismétlés és érintéses lejátszás."),
+            ("Élőben hallható effektek", "Hangerő, hangszínszabályzó, szűrők, visszhang, zengetés, "
+                                         "kompresszor, torzítás, tempó és hangmagasság, gombonként."),
+            ("Műsorlista és projektek", "Egy műsor vezérlése egyetlen GO gombbal, egy egész jelenet indítása "
+                                        "kapcsolt hangokkal, műsoronként egy projektfájl a hangjaival együtt."),
+            ("Csak amire szüksége van", "A beállításokban elrejthetők a program nem használt részei."),
+            ("Átveszi a Jingle Palette-et", "Az eredeti Jingle Palette paletták változtatás nélkül "
+                                            "megnyílnak. Nyolc felületi nyelv."),
+        ],
+        "screens": "Világos és sötét színséma",
+        "languages": "Felületi nyelvek",
+        "languages_text": "A program a rendszer nyelvén indul, vagy azon, amelyet a beállításokban választ.",
+        "free": "Szabad és nyílt",
+        "free_text": "Az Open Jingle Palette a GNU GPL alatt kiadott szabad szoftver. A Jingle Palette, egy "
+                     "Windowsra írt Visual Basic 6 program C++/Qt újraírása. A forráskód, a hibakövető és a "
+                     "beszélgetések a GitHubon találhatók.",
+        "source": "Forráskód",
+        "latest": "Legújabb verzió", "released": "Megjelent: {date}", "all_versions": "Összes verzió",
+        "recommended": "Az Ön rendszeréhez", "offline": "A fájlok listáját nem sikerült betölteni; "
+                                                          "nézze meg a kiadások oldalát.",
+        "mb": "MB", "beta": "béta",
+        "kinds": {"windows-installer": "Telepítő (.exe)", "windows-portable": "Hordozható változat (.zip)",
+                  "linux-appimage": "AppImage", "linux-flatpak": "Flatpak",
+                  "macos-dmg": "Lemezkép (.dmg)"},
+        "download_note": "A telepítés részletei és a Windows- és macOS-figyelmeztetések angolul olvashatók:",
+        "download_note_link": "Download (English)",
+        "not_found": "Az oldal nem található", "not_found_text": "Ez az oldal nem létezik. Térjen vissza a kezdőlapra.",
+    },
 }
 
 OS_NAMES = {"windows": "Windows", "linux": "Linux", "macos": "macOS"}
+
+# The languages of the interface of the program, each in its own language.
+UI_LANGUAGES = ("English", "Français", "Italiano", "Español", "Deutsch", "Ελληνικά", "Magyar", "Português (Brasil)")
