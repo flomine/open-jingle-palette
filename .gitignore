@@ -6,3 +6,4 @@ CMakeLists.txt.user*
 *.qm
 compile_commands.json
 /site/
+__pycache__/

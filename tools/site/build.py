@@ -4,11 +4,14 @@
 
     python3 tools/site/build.py [output-folder]      (default: site)
 
-Needs the "markdown" Python package. Nothing is published by this script: it only writes
-files in the output folder. English pages are at the root, French pages under /fr/, Spanish pages under /es/ and
-Brazilian Portuguese pages under /pt/.
+Needs the "markdown" Python package, and "pillow" to turn the pictures into WebP (without it
+they are copied as they are). The list of files of the latest release is read from the public
+GitHub API; if it cannot be reached the site is still built. Nothing is published by this
+script: it only writes files in the output folder. English pages are at the root, French
+pages under /fr/, Spanish pages under /es/ and Brazilian Portuguese pages under /pt/.
 """
 import html
+import json
 import posixpath
 import re
 import shutil
@@ -17,21 +20,24 @@ from pathlib import Path
 
 import markdown
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import releases  # noqa: E402
+from strings import LANGS, OS_NAMES, TEXT  # noqa: E402
+
+try:
+    from PIL import Image
+except ImportError:  # the pictures are then copied as they are
+    Image = None
+
 ROOT = Path(__file__).resolve().parents[2]
+TOOL = Path(__file__).resolve().parent
 REPO_URL = "https://github.com/flomine/open-jingle-palette"
+SITE_URL = "https://flomine.github.io/open-jingle-palette/"
+KEEP_AS_PNG = {"docs/images/social-preview.png"}  # pictures that other sites fetch: they want a PNG
 
-TEXT = {
-    "en": {"home": "Home", "manual": "User guide", "features": "Features", "roadmap": "Roadmap",
-           "build": "Building", "download": "Download", "lang": "en", "name": "English"},
-    "fr": {"home": "Accueil", "manual": "Mode d'emploi", "features": "Fonctions", "roadmap": "Feuille de route",
-           "build": "Compilation", "download": "Télécharger", "lang": "fr", "name": "Français"},
-    "es": {"home": "Inicio", "manual": "Guía de uso", "features": "Funciones", "roadmap": "Hoja de ruta",
-           "build": "Compilación", "download": "Descargar", "lang": "es", "name": "Español"},
-    "pt": {"home": "Início", "manual": "Guia de uso", "features": "Funções", "roadmap": "Roteiro",
-           "build": "Compilação", "download": "Baixar", "lang": "pt-BR", "name": "Português (Brasil)"},
-}
-LANGS = ("en", "fr", "es", "pt")  # the order of the language links
 
+# ---------------------------------------------------------------------------
+# Pages and links
 
 def destination(source: str, lang: str) -> str:
     """Where the page made from `source` (a repository path, "/" separators) goes."""
@@ -60,6 +66,21 @@ def pages():
     return found
 
 
+def counterpart(dest: str) -> str:
+    """The destination without its language folder: what the translations of a page share."""
+    return dest[3:] if dest[:3] in ("fr/", "es/", "pt/") else dest
+
+
+def twins(dest: str, mapping: dict) -> dict:
+    """{language: destination} of the same page in every language that has it."""
+    shared = counterpart(dest)
+    return {lang: d for _, (lang, d) in mapping.items() if counterpart(d) == shared}
+
+
+def page_url(dest: str) -> str:
+    return SITE_URL + (dest[: -len("index.html")] if dest.endswith("index.html") else dest)
+
+
 def rewrite_links(body: str, source: str, dest: str, mapping: dict, assets: dict) -> str:
     here = posixpath.dirname(source)
     dest_dir = posixpath.dirname(dest)
@@ -72,7 +93,7 @@ def rewrite_links(body: str, source: str, dest: str, mapping: dict, assets: dict
         if target in mapping:
             where = mapping[target][1]
         elif target in assets:
-            where = assets[target]
+            where = assets[target][0]
         else:
             # Something that is not part of the site: point to the repository.
             return f'{attribute}="{REPO_URL}/blob/main/{target}{anchor}"'
@@ -81,83 +102,328 @@ def rewrite_links(body: str, source: str, dest: str, mapping: dict, assets: dict
     return re.sub(r'(href|src)="([^"#]*)(#[^"]*)?"', fix, body)
 
 
-def navigation(lang: str, dest: str, mapping: dict) -> str:
+def size_images(body: str, dest: str, sizes: dict) -> str:
+    """Gives the pictures their size (no jump while the page loads) and loads them lazily,
+    except the first one, which is usually in view at once."""
+    dest_dir = posixpath.dirname(dest)
+    first = [True]
+
+    def fix(match):
+        before, src, after = match.group(1), match.group(2), match.group(3)
+        known = sizes.get(posixpath.normpath(posixpath.join(dest_dir, src)))
+        if known is None or "width=" in before + after:
+            return match.group(0)
+        lazy = "" if first[0] else ' loading="lazy"'
+        first[0] = False
+        return f'<img {before}src="{src}" width="{known[0]}" height="{known[1]}"{lazy} decoding="async"{after}>'
+
+    return re.sub(r'<img ([^>]*?)src="([^":]+)"([^>]*?)\s*/?>', fix, body)
+
+
+def drop_language_links(body: str) -> str:
+    """Removes the "English | Français | …" links at the top of a page: the header has a language
+    menu. What follows them on the same line (contents, previous, next) stays."""
+    match = re.search(r"</h1>\s*<p>(.*?)</p>", body, re.S)
+    if not match or "Français" not in match.group(1) or "Português" not in match.group(1):
+        return body
+    rest = re.sub(r"^.*?Português \(Brasil\)(?:</a>)?(?:\s*·\s*)?", "", match.group(1), count=1, flags=re.S).strip()
+    replacement = f"<p>{rest}</p>" if rest else ""
+    return body[:match.start()] + "</h1>\n" + replacement + body[match.end():]
+
+
+# ---------------------------------------------------------------------------
+# Pictures
+
+def prepare_assets(out: Path):
+    """Copies the pictures to the site, as WebP when possible.
+    Returns ({repository path: (site path, (width, height))}, {site path: (width, height)})."""
+    assets = {}
+    sources = list((ROOT / "docs" / "images").glob("*.png"))
+    sources += [p for p in (ROOT / "docs" / "manual" / "images").rglob("*") if p.is_file()]
+    for image in sources:
+        relative = image.relative_to(ROOT).as_posix()
+        where = relative[len("docs/"):]
+        size = None
+        webp = Image is not None and image.suffix.lower() == ".png" and relative not in KEEP_AS_PNG
+        if webp:
+            where = where[: -len(".png")] + ".webp"
+        target = out / where
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if Image is not None and image.suffix.lower() == ".png":
+            with Image.open(image) as picture:
+                size = picture.size
+                if webp:
+                    picture.save(target, "WEBP", quality=90, method=6)
+                else:
+                    shutil.copyfile(image, target)
+        else:
+            shutil.copyfile(image, target)
+        assets[relative] = (where, size)
+    sizes = {where: size for where, size in assets.values() if size}
+    return assets, sizes
+
+
+# ---------------------------------------------------------------------------
+# Page pieces
+
+def plain(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def describe(body: str, fallback: str) -> str:
+    """The first real paragraph of a page, cut to the length search engines show."""
+    for paragraph in re.findall(r"<p>(.*?)</p>", body, re.S):
+        text = plain(paragraph)
+        if len(text) > 60 and "Français" not in text and "Español" not in text:
+            return text if len(text) <= 160 else text[:157].rsplit(" ", 1)[0] + "…"
+    return fallback
+
+
+def toc_html(tokens) -> str:
+    """The table of contents of a page (levels 2 and 3), or "" when it is too short to be useful."""
+    top = tokens[0]["children"] if len(tokens) == 1 else tokens
+    if len(top) < 3:
+        return ""
+
+    def items(nodes, depth):
+        if not nodes:
+            return ""
+        entries = ""
+        for node in nodes:
+            below = items(node["children"], depth + 1) if depth < 2 else ""
+            entries += f'<li><a href="#{node["id"]}">{html.escape(html.unescape(node["name"]))}</a>{below}</li>'
+        return f"<ul>{entries}</ul>"
+
+    return items(top, 1)
+
+
+def search_entries(body: str, dest: str, title: str) -> list:
+    """The sections of a page for the search of the guide."""
+    heads = list(re.finditer(r'<h([123])[^>]*\bid="([^"]*)"[^>]*>(.*?)</h\1>', body, re.S))
+    entries = []
+    for number, head in enumerate(heads):
+        end = heads[number + 1].start() if number + 1 < len(heads) else len(body)
+        text = plain(body[head.end():end])[:1200]
+        anchor = "" if head.group(1) == "1" else "#" + head.group(2)
+        entries.append({"u": dest + anchor, "p": title, "h": plain(head.group(3)), "x": text})
+    return entries
+
+
+def navigation(lang: str, dest: str) -> str:
     t = TEXT[lang]
-    prefix = "../" * dest.count("/")
     base = "" if lang == "en" else lang + "/"
-    items = [
-        (t["home"], base + "index.html"),
-        (t["manual"], base + "manual/index.html"),
-        (t["features"], base + "features.html"),
-        (t["roadmap"], base + "roadmap.html"),
-        (t["build"], base + "building.html"),
-    ]
-    items.append((t["download"], base + "download.html"))
-    links = "".join(f'<a href="{prefix}{href}">{html.escape(label)}</a>' for label, href in items)
-    # The same page in the other languages, if there is one (the home page otherwise).
-    for other_lang in LANGS:
-        if other_lang == lang:
-            continue
-        twin = next((d for s, (l, d) in mapping.items() if l == other_lang and counterpart(d) == counterpart(dest)), None)
-        if twin is None:
-            twin = "index.html" if other_lang == "en" else other_lang + "/index.html"
-        css = "lang first" if other_lang == next(c for c in LANGS if c != lang) else "lang"
-        links += f'<a class="{css}" href="{prefix}{twin}">{TEXT[other_lang]["name"]}</a>'
+    prefix = "../" * dest.count("/")
+    items = [(t["home"], "index.html"), (t["manual"], "manual/index.html"), (t["features"], "features.html"),
+             (t["roadmap"], "roadmap.html"), (t["build"], "building.html"), (t["download"], "download.html")]
+    links = ""
+    for label, href in items:
+        current = ' aria-current="page"' if dest == base + href else ""
+        links += f'<a href="{prefix}{base}{href}"{current}>{html.escape(label)}</a>'
     return links
 
 
-def counterpart(dest: str) -> str:
-    return dest[3:] if dest[:3] in ("fr/", "es/", "pt/") else dest
-
-
-STYLE = """
-:root{color-scheme:light dark;--bg:#fff;--fg:#1f2430;--muted:#5d6675;--line:#d9dde4;--accent:#1565c0;--code:#f1f3f6}
-@media (prefers-color-scheme:dark){:root{--bg:#161a20;--fg:#e6e9ee;--muted:#9aa6b6;--line:#2e3540;--accent:#6aa9ff;--code:#222831}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
-nav{max-width:60rem;margin:0 auto;padding:.7rem 1rem;display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center}
-nav a{color:var(--fg);text-decoration:none;font-weight:600}
-nav a:hover{color:var(--accent)}
-nav .lang{color:var(--muted);font-weight:400}
-nav .lang.first{margin-left:auto}
-main{max-width:60rem;margin:0 auto;padding:1rem 1rem 4rem}
-a{color:var(--accent)}
-img{max-width:100%;height:auto;border-radius:6px}
-pre,code{background:var(--code);border-radius:4px;font-size:.92em}
-code{padding:.1em .3em}
-pre{padding:.8rem 1rem;overflow:auto}
-pre code{padding:0;background:none}
-table{border-collapse:collapse;display:block;overflow:auto}
-th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left}
-blockquote{margin-left:0;padding-left:1rem;border-left:4px solid var(--line);color:var(--muted)}
-h1,h2,h3{line-height:1.25}
-footer{max-width:60rem;margin:0 auto;padding:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-"""
-
-
-def render(source: str, lang: str, dest: str, mapping: dict, assets: dict) -> str:
-    text = (ROOT / source).read_text(encoding="utf-8")
-    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "toc"],
-                             extension_configs={"toc": {"permalink": False}})
-    body = rewrite_links(body, source, dest, mapping, assets)
-    heading = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
-    title = html.unescape(re.sub(r"<[^>]+>", "", heading.group(1))) if heading else "Open Jingle Palette"
-    if title != "Open Jingle Palette":
-        title += " – Open Jingle Palette"
+def language_menu(lang: str, dest: str, mapping: dict) -> str:
     prefix = "../" * dest.count("/")
+    same = twins(dest, mapping)
+    entries = ""
+    for other in LANGS:
+        if other == lang:
+            continue
+        target = same.get(other) or ("index.html" if other == "en" else other + "/index.html")
+        entries += f'<a href="{prefix}{target}" hreflang="{TEXT[other]["lang"]}" lang="{TEXT[other]["lang"]}">{TEXT[other]["name"]}</a>'
+    return (f'<details class="langs"><summary aria-label="{html.escape(TEXT[lang]["language"])}">'
+            f'{TEXT[lang]["name"]} ▾</summary><div>{entries}</div></details>')
+
+
+def head_tags(lang: str, dest: str, title: str, description: str, mapping: dict, home: bool) -> str:
     t = TEXT[lang]
+    prefix = "../" * dest.count("/")
+    same = twins(dest, mapping)
+    tags = [
+        f"<title>{html.escape(title)}</title>",
+        f'<meta name="description" content="{html.escape(description, quote=True)}">',
+        f'<link rel="canonical" href="{page_url(dest)}">',
+        f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">',
+        '<meta name="theme-color" content="#1565c0">',
+    ]
+    for other, target in same.items():
+        tags.append(f'<link rel="alternate" hreflang="{TEXT[other]["lang"]}" href="{page_url(target)}">')
+    if "en" in same:
+        tags.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(same["en"])}">')
+    image = SITE_URL + "images/social-preview.png"
+    for name, value in (("og:type", "website"), ("og:site_name", "Open Jingle Palette"),
+                        ("og:title", title), ("og:description", description), ("og:url", page_url(dest)),
+                        ("og:image", image), ("og:locale", t["locale"])):
+        tags.append(f'<meta property="{name}" content="{html.escape(value, quote=True)}">')
+    tags.append('<meta name="twitter:card" content="summary_large_image">')
+    return "\n".join(tags)
+
+
+def layout(lang: str, dest: str, title: str, description: str, content: str, mapping: dict,
+           home: bool = False, extra_head: str = "") -> str:
+    t = TEXT[lang]
+    prefix = "../" * dest.count("/")
+    base = "" if lang == "en" else lang + "/"
     return f"""<!doctype html>
 <html lang="{t['lang']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title>
-<link rel="stylesheet" href="{prefix}style.css"></head>
-<body><header><nav>{navigation(lang, dest, mapping)}</nav></header>
-<main>
-{body}
-</main>
+{head_tags(lang, dest, title, description, mapping, home)}
+<link rel="stylesheet" href="{prefix}style.css">
+{extra_head}</head>
+<body><header class="top"><div class="bar">
+<a class="brand" href="{prefix}{base}index.html"><img src="{prefix}favicon.svg" alt="" width="28" height="28">Open Jingle Palette</a>
+<input type="checkbox" id="menu" class="menu-toggle"><label for="menu" class="burger" aria-label="{html.escape(t['menu'])}">☰</label>
+<nav class="links">{navigation(lang, dest)}</nav>
+<div class="tools"><div class="search"><input id="search" type="search" placeholder="{html.escape(t['search'])}" aria-label="{html.escape(t['search'])}" autocomplete="off" data-index="{prefix}search-{lang}.json" data-base="{prefix}" data-none="{html.escape(t['no_results'])}"><div id="results" class="results"></div></div>
+{language_menu(lang, dest, mapping)}</div>
+</div></header>
+{content}
 <footer>Open Jingle Palette · GPL-3.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a></footer>
+<script src="{prefix}site.js" defer></script>
 </body></html>
+"""
+
+
+def download_box(lang: str, release) -> str:
+    """The files of the latest release, by system."""
+    t = TEXT[lang]
+    if release is None:
+        return (f'<p class="release-line">{html.escape(t["offline"])}</p>'
+                f'<p><a class="button primary" href="{REPO_URL}/releases/latest">{html.escape(t["all_versions"])}</a></p>')
+    date = release["date"]
+    line = (f'<p class="release-line"><strong>{html.escape(t["latest"])}: {release["version"]}</strong> · '
+            f'{html.escape(t["released"].format(date=date))} · '
+            f'<a href="{release["url"]}">{html.escape(t["release_notes"])}</a> · '
+            f'<a href="{REPO_URL}/releases">{html.escape(t["all_versions"])}</a></p>')
+    boxes = ""
+    for system in ("windows", "linux", "macos"):
+        files = [f for f in release["files"] if f["system"] == system]
+        if not files:
+            continue
+        beta = any(f["beta"] for f in files)
+        name = OS_NAMES[system] + (f" ({t['beta']})" if beta else "")
+        rows = "".join(
+            f'<a class="file" href="{f["url"]}"><b>{html.escape(t["kinds"][f["kind"]])}</b>'
+            f'<span>{f["megabytes"]} {t["mb"]}</span></a>' for f in files)
+        boxes += (f'<div class="platform" data-platform="{system}"><h3>{name}'
+                  f'<span class="badge">{html.escape(t["recommended"])}</span></h3>{rows}</div>')
+    return line + f'<div class="downloads">{boxes}</div>'
+
+
+def downloads_data(lang: str, release) -> str:
+    """For the button of the home page: the main file of each system."""
+    if release is None:
+        return "{}"
+    t = TEXT[lang]
+    best = {}
+    for f in release["files"]:
+        if f["system"] not in best:
+            best[f["system"]] = {"url": f["url"], "os": OS_NAMES[f["system"]], "name": f["name"],
+                                 "size": f'{f["megabytes"]} {t["mb"]}'}
+    return json.dumps(best)
+
+
+def render_home(lang: str, dest: str, mapping: dict, release) -> str:
+    t = TEXT[lang]
+    suffix = "" if lang == "en" else "." + lang
+    pictures = "../" * dest.count("/") + "images/"
+    cards = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["cards"])
+    points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["points"])
+    if release:
+        note = html.escape(t["version_line"].format(version=release["version"], date=release["date"]))
+        notes = f' · <a href="{release["url"]}">{html.escape(t["release_notes"])}</a>'
+    else:
+        note, notes = "", ""
+    data = html.escape(downloads_data(lang, release), quote=True)
+    alt = html.escape(t["tagline"], quote=True)
+    content = f"""<div class="home">
+<section class="hero"><div>
+<h1>Open Jingle Palette</h1>
+<p class="tagline">{html.escape(t['tagline'])}</p>
+<p>{html.escape(t['lede'])}</p>
+<div class="actions"><a id="cta" class="button primary" href="download.html" data-template="{html.escape(t['cta_os'])}" data-downloads="{data}">{html.escape(t['cta'])}</a>
+<a class="button" href="manual/index.html">{html.escape(t['cta_guide'])}</a></div>
+<small><span id="cta-note">{note}</span></small>
+<small><a href="download.html">{html.escape(t['other_systems'])}</a>{notes}</small>
+</div>
+<picture><source media="(prefers-color-scheme: light)" srcset="{pictures}screenshot-light{suffix}.webp"><img src="{pictures}screenshot-dark{suffix}.webp" alt="{alt}" width="2560" height="1600" fetchpriority="high"></picture>
+</section>
+<h2>{html.escape(t['who'])}</h2>
+<div class="cards">{cards}</div>
+<h2>{html.escape(t['highlights'])}</h2>
+<div class="cards">{points}</div>
+<p><a href="manual/index.html">{html.escape(t['manual'])}</a> · <a href="features.html">{html.escape(t['features'])}</a> · <a href="roadmap.html">{html.escape(t['roadmap'])}</a></p>
+<h2>{html.escape(t['screens'])}</h2>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
+<div class="shot"><img src="{pictures}screenshot-dark{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
+<div class="shot"><img src="{pictures}screenshot-light{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
+</div>
+<h2>{html.escape(t['free'])}</h2>
+<p>{html.escape(t['free_text'])}</p>
+<p><a class="button" href="{REPO_URL}">{html.escape(t['source'])}</a></p>
+</div>"""
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Open Jingle Palette",
+          "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows, macOS",
+          "description": t["description"], "url": page_url(dest), "inLanguage": t["lang"],
+          "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    if release:
+        ld["softwareVersion"] = release["version"]
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
+    return layout(lang, dest, "Open Jingle Palette – " + t["tagline"], t["description"], content, mapping,
+                  home=True, extra_head=extra)
+
+
+def render_page(source: str, lang: str, dest: str, mapping: dict, assets: dict, sizes: dict, release, index: list) -> str:
+    text = (ROOT / source).read_text(encoding="utf-8")
+    converter = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
+                                  extension_configs={"toc": {"permalink": False}})
+    body = converter.convert(text)
+    body = rewrite_links(body, source, dest, mapping, assets)
+    body = size_images(body, dest, sizes)
+    body = drop_language_links(body)
+    heading = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    page_title = plain(heading.group(1)) if heading else "Open Jingle Palette"
+    title = page_title if page_title == "Open Jingle Palette" else page_title + " – Open Jingle Palette"
+    if destination_is(dest, "download.html"):
+        body = re.sub(r"(</h1>.*?</p>)", lambda m: m.group(1) + download_box(lang, release), body, count=1, flags=re.S)
+    index.extend(search_entries(body, dest, page_title))
+    toc = toc_html(converter.toc_tokens) if converter.toc_tokens else ""
+    t = TEXT[lang]
+    if toc:
+        aside = f'<aside class="toc"><details open><summary>{html.escape(t["on_this_page"])}</summary>{toc}</details></aside>'
+        content = f'<main><div class="doc with-toc"><article>{body}</article>{aside}</div></main>'
+    else:
+        content = f'<main><div class="doc"><article>{body}</article></div></main>'
+    return layout(lang, dest, title, describe(body, t["description"]), content, mapping)
+
+
+def destination_is(dest: str, name: str) -> bool:
+    return counterpart(dest) == name
+
+
+# ---------------------------------------------------------------------------
+# Whole site
+
+def sitemap(mapping: dict) -> str:
+    entries = ""
+    for _, (lang, dest) in sorted(mapping.items(), key=lambda item: item[1][1]):
+        alternates = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{TEXT[other]["lang"]}" href="{page_url(target)}"/>'
+            for other, target in twins(dest, mapping).items())
+        entries += f"<url><loc>{page_url(dest)}</loc>{alternates}</url>\n"
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + entries + "</urlset>\n")
+
+
+def not_found() -> str:
+    t = TEXT["en"]
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t['not_found']} – Open Jingle Palette</title><link rel="stylesheet" href="{SITE_URL}style.css"></head>
+<body><main><h1>{t['not_found']}</h1><p>{t['not_found_text']}</p>
+<p><a class="button primary" href="{SITE_URL}">Open Jingle Palette</a></p></main></body></html>
 """
 
 
@@ -170,31 +436,37 @@ def main() -> int:
     out.mkdir(parents=True)
 
     mapping = pages()
-    # Images and other files the pages point to.
-    assets = {}
-    for image in (ROOT / "docs" / "images").glob("*.png"):
-        assets[image.relative_to(ROOT).as_posix()] = image.relative_to(ROOT / "docs").as_posix()
-    for image in (ROOT / "docs" / "manual" / "images").rglob("*"):
-        if image.is_file():
-            relative = image.relative_to(ROOT).as_posix()
-            assets[relative] = relative[len("docs/"):]
-    for source, where in assets.items():
-        target = out / where
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / source, target)
+    assets, sizes = prepare_assets(out)
+    release = releases.latest()
+    if release is None:
+        print("note: the latest release could not be read; the download page will link to GitHub", file=sys.stderr)
 
+    indexes = {code: [] for code in LANGS}
     for source, (lang, dest) in mapping.items():
         target = out / dest
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(render(source, lang, dest, mapping, assets), encoding="utf-8")
-    # Files copied as they are to the root of the site (search engine verification, robots.txt…).
-    static = Path(__file__).resolve().parent / "static"
+        if source.startswith("README") and not source.startswith("docs/"):
+            target.write_text(render_home(lang, dest, mapping, release), encoding="utf-8")
+        else:
+            target.write_text(render_page(source, lang, dest, mapping, assets, sizes, release, indexes[lang]),
+                              encoding="utf-8")
+    for lang, entries in indexes.items():
+        (out / f"search-{lang}.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")),
+                                                 encoding="utf-8")
+
+    # Files copied as they are to the root of the site (search engine verification…).
+    static = TOOL / "static"
     for path in sorted(static.glob("*")) if static.is_dir() else []:
         shutil.copyfile(path, out / path.name)
-    (out / "style.css").write_text(STYLE.strip() + "\n", encoding="utf-8")
+    for name in ("style.css", "site.js"):
+        shutil.copyfile(TOOL / "assets" / name, out / name)
+    shutil.copyfile(ROOT / "resources" / "openjp.svg", out / "favicon.svg")
+    (out / "sitemap.xml").write_text(sitemap(mapping), encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    (out / "404.html").write_text(not_found(), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"{len(mapping)} pages and {len(assets)} files written to {out}")
+    print(f"{len(mapping)} pages and {len(assets)} pictures written to {out}")
     return 0
 
 

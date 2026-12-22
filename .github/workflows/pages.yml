@@ -1,8 +1,9 @@
 name: Website
 
-# The website is rebuilt and published whenever the documentation changes on main, and
-# can also be started by hand (Actions tab, "Run workflow"). GitHub Pages must be
-# switched on first (Settings, Pages, Source: GitHub Actions).
+# The website is rebuilt and published whenever the documentation changes on main, after
+# every build (so that the download page lists the files of the latest release), and can
+# also be started by hand (Actions tab, "Run workflow"). GitHub Pages must be switched on
+# first (Settings, Pages, Source: GitHub Actions).
 on:
   push:
     branches: [main]
@@ -10,7 +11,11 @@ on:
       - 'docs/**'
       - 'README*.md'
       - 'tools/site/**'
+      - 'resources/openjp.svg'
       - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +29,11 @@ concurrency:
 
 jobs:
   deploy:
+    # After a build, only when it succeeded and was not a pull request (the release is
+    # published at the end of a tag build).
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -34,8 +44,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          pip install markdown
+          pip install markdown pillow
           python3 tools/site/build.py site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
