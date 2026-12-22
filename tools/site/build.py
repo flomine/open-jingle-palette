@@ -296,7 +296,7 @@ def layout(lang: str, dest: str, title: str, description: str, content: str, map
 {language_menu(lang, dest, mapping)}</div>
 </div></header>
 {content}
-<footer>Open Jingle Palette · GPL-3.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a></footer>
+<footer>Open Jingle Palette · GPL-3.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a> · <a href="{REPO_URL}/discussions">{html.escape(t['support'])}</a></footer>
 <script src="{prefix}site.js" defer></script>
 </body></html>
 """

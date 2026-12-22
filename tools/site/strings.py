@@ -5,6 +5,7 @@ LANGS = ("en", "fr", "es", "pt", "hu")  # the order of the language links
 
 TEXT = {
     "en": {
+        "support": "Support and discussions",
         "lang": "en", "locale": "en_US", "name": "English",
         "home": "Home", "manual": "User guide", "features": "Features", "roadmap": "Roadmap",
         "build": "Building", "download": "Download",
@@ -45,8 +46,7 @@ TEXT = {
         "languages": "Interface languages",
         "languages_text": "The program starts in the language of the system, or in the one chosen in the settings.",
         "free": "Free and open",
-        "free_text": "Open Jingle Palette is free software under the GNU GPL. It is a C++/Qt rewrite of "
-                     "Jingle Palette, a Visual Basic 6 program for Windows. The source code, the issue tracker "
+        "free_text": "Open Jingle Palette is free software under the GNU GPL. The source code, the issue tracker "
                      "and the discussions are on GitHub.",
         "source": "Source code",
         "latest": "Latest version", "released": "Released on {date}", "all_versions": "All versions",
@@ -59,6 +59,7 @@ TEXT = {
         "not_found": "Page not found", "not_found_text": "This page does not exist. Go back to the home page.",
     },
     "fr": {
+        "support": "Support et discussions",
         "lang": "fr", "locale": "fr_FR", "name": "Français",
         "home": "Accueil", "manual": "Mode d'emploi", "features": "Fonctions", "roadmap": "Feuille de route",
         "build": "Compilation", "download": "Télécharger",
@@ -101,9 +102,8 @@ TEXT = {
         "languages": "Langues de l'interface",
         "languages_text": "Le programme démarre dans la langue du système, ou dans celle choisie dans les réglages.",
         "free": "Libre et ouvert",
-        "free_text": "Open Jingle Palette est un logiciel libre sous licence GNU GPL. C'est une réécriture "
-                     "en C++/Qt de Jingle Palette, un programme Visual Basic 6 pour Windows. Le code source, "
-                     "le suivi des problèmes et les discussions sont sur GitHub.",
+        "free_text": "Open Jingle Palette est un logiciel libre sous licence GNU GPL. Le code source, le suivi des "
+                     "problèmes et les discussions sont sur GitHub.",
         "source": "Code source",
         "latest": "Dernière version", "released": "Publiée le {date}", "all_versions": "Toutes les versions",
         "recommended": "Pour votre système", "offline": "La liste des fichiers n'a pas pu être chargée ; "
@@ -115,6 +115,7 @@ TEXT = {
         "not_found": "Page introuvable", "not_found_text": "Cette page n'existe pas. Retournez à l'accueil.",
     },
     "es": {
+        "support": "Soporte y debates",
         "lang": "es", "locale": "es_ES", "name": "Español",
         "home": "Inicio", "manual": "Guía de uso", "features": "Funciones", "roadmap": "Hoja de ruta",
         "build": "Compilación", "download": "Descargar",
@@ -156,9 +157,8 @@ TEXT = {
         "languages": "Idiomas de la interfaz",
         "languages_text": "El programa arranca en el idioma del sistema, o en el elegido en los ajustes.",
         "free": "Libre y abierto",
-        "free_text": "Open Jingle Palette es software libre bajo la licencia GNU GPL. Es una reescritura "
-                     "en C++/Qt de Jingle Palette, un programa de Visual Basic 6 para Windows. El código "
-                     "fuente, el seguimiento de problemas y las discusiones están en GitHub.",
+        "free_text": "Open Jingle Palette es software libre bajo la licencia GNU GPL. El código fuente, el seguimiento "
+                     "de problemas y las discusiones están en GitHub.",
         "source": "Código fuente",
         "latest": "Última versión", "released": "Publicada el {date}", "all_versions": "Todas las versiones",
         "recommended": "Para su sistema", "offline": "No se pudo cargar la lista de archivos; "
@@ -170,6 +170,7 @@ TEXT = {
         "not_found": "Página no encontrada", "not_found_text": "Esta página no existe. Vuelva al inicio.",
     },
     "pt": {
+        "support": "Suporte e discussões",
         "lang": "pt-BR", "locale": "pt_BR", "name": "Português (Brasil)",
         "home": "Início", "manual": "Guia de uso", "features": "Funções", "roadmap": "Roteiro",
         "build": "Compilação", "download": "Baixar",
@@ -211,9 +212,8 @@ TEXT = {
         "languages": "Idiomas da interface",
         "languages_text": "O programa inicia no idioma do sistema, ou no escolhido nas configurações.",
         "free": "Livre e aberto",
-        "free_text": "O Open Jingle Palette é software livre sob a licença GNU GPL. É uma reescrita em "
-                     "C++/Qt do Jingle Palette, um programa em Visual Basic 6 para Windows. O código-fonte, "
-                     "o rastreador de problemas e as discussões estão no GitHub.",
+        "free_text": "O Open Jingle Palette é software livre sob a licença GNU GPL. O código-fonte, o rastreador de "
+                     "problemas e as discussões estão no GitHub.",
         "source": "Código-fonte",
         "latest": "Última versão", "released": "Publicada em {date}", "all_versions": "Todas as versões",
         "recommended": "Para o seu sistema", "offline": "Não foi possível carregar a lista de arquivos; "
@@ -225,6 +225,7 @@ TEXT = {
         "not_found": "Página não encontrada", "not_found_text": "Esta página não existe. Volte ao início.",
     },
     "hu": {
+        "support": "Támogatás és beszélgetések",
         "lang": "hu", "locale": "hu_HU", "name": "Magyar", "partial": True,
         "home": "Kezdőlap", "manual": "Útmutató", "features": "Funkciók", "roadmap": "Útiterv",
         "build": "Fordítás", "download": "Letöltés",
@@ -268,8 +269,7 @@ TEXT = {
         "languages": "Felületi nyelvek",
         "languages_text": "A program a rendszer nyelvén indul, vagy azon, amelyet a beállításokban választ.",
         "free": "Szabad és nyílt",
-        "free_text": "Az Open Jingle Palette a GNU GPL alatt kiadott szabad szoftver. A Jingle Palette, egy "
-                     "Windowsra írt Visual Basic 6 program C++/Qt újraírása. A forráskód, a hibakövető és a "
+        "free_text": "Az Open Jingle Palette a GNU GPL alatt kiadott szabad szoftver. A forráskód, a hibakövető és a "
                      "beszélgetések a GitHubon találhatók.",
         "source": "Forráskód",
         "latest": "Legújabb verzió", "released": "Megjelent: {date}", "all_versions": "Összes verzió",

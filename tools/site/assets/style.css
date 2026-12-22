@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--bg:#fff;--bg2:#f4f6f9;--fg:#1f2430;--muted:#5d6675;--line:#d9dde4;--accent:#1565c0;--accent-fg:#fff;--code:#f1f3f6;--shadow:0 1px 3px rgba(20,30,50,.12)}
-@media (prefers-color-scheme:dark){:root{--bg:#161a20;--bg2:#1d222a;--fg:#e6e9ee;--muted:#9aa6b6;--line:#2e3540;--accent:#6aa9ff;--accent-fg:#0d1117;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.5)}}
+:root{color-scheme:light dark;--bg:#fff;--bg2:#f4f6f9;--fg:#1f2430;--muted:#5d6675;--line:#d9dde4;--accent:#1565c0;--accent-dark:#0b3d80;--accent-fg:#fff;--key:#e9edf2;--key-edge:#b4bcc8;--code:#f1f3f6;--shadow:0 1px 3px rgba(20,30,50,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#161a20;--bg2:#1d222a;--fg:#e6e9ee;--muted:#9aa6b6;--line:#2e3540;--accent:#6aa9ff;--accent-dark:#3a6db3;--accent-fg:#0d1117;--key:#2b323c;--key-edge:#10141a;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.5)}}
 *{box-sizing:border-box}
 html{scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -60,10 +60,19 @@ th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left}
 blockquote{margin-left:0;padding-left:1rem;border-left:4px solid var(--line);color:var(--muted)}
 footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 
-/* Buttons */
-.button{display:inline-block;padding:.7rem 1.3rem;border-radius:8px;border:1px solid var(--accent);font-weight:700;text-decoration:none;color:var(--accent);background:transparent}
-.button.primary{background:var(--accent);color:var(--accent-fg)}
-.button:hover{filter:brightness(1.1)}
+/* Buttons: raised keys like the buttons of the program; they sink when the pointer is over them */
+.button,.platform a.file{transition:transform .08s ease-out,box-shadow .08s ease-out}
+.button{display:inline-block;padding:.7rem 1.3rem;border-radius:8px;border:1px solid var(--key-edge);font-weight:700;text-decoration:none;color:var(--accent);
+  background:linear-gradient(var(--key),color-mix(in srgb,var(--key) 82%,#000));
+  box-shadow:0 4px 0 var(--key-edge),0 7px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.button.primary{color:var(--accent-fg);border-color:var(--accent-dark);
+  background:linear-gradient(color-mix(in srgb,var(--accent) 80%,#fff),var(--accent));
+  box-shadow:0 4px 0 var(--accent-dark),0 7px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.button:hover,.button:focus-visible,.button.pressed{transform:translateY(3px);
+  box-shadow:0 1px 0 var(--key-edge),inset 0 3px 6px rgba(0,0,0,.3)}
+.button.primary:hover,.button.primary:focus-visible,.button.primary.pressed{box-shadow:0 1px 0 var(--accent-dark),inset 0 3px 6px rgba(0,0,0,.35)}
+.button:active{transform:translateY(4px);box-shadow:0 0 0 var(--key-edge),inset 0 4px 8px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.button,.platform a.file{transition:none}}
 
 /* Home page */
 .home{max-width:72rem;margin:0 auto;padding:0 1rem 4rem}
@@ -92,8 +101,9 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
 .platform h3{margin:0 0 .6rem}
 .platform .badge{display:none;font-size:.8rem;font-weight:700;color:var(--accent-fg);background:var(--accent);border-radius:999px;padding:.1rem .6rem;margin-left:.4rem;vertical-align:middle}
 .platform.recommended .badge{display:inline-block}
-.platform a.file{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem .7rem;margin:.3rem 0;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bg)}
-.platform a.file:hover{border-color:var(--accent)}
+.platform a.file{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem .7rem;margin:.45rem 0 .6rem;border:1px solid var(--key-edge);border-radius:8px;text-decoration:none;
+  background:linear-gradient(var(--key),color-mix(in srgb,var(--key) 85%,#000));box-shadow:0 3px 0 var(--key-edge),inset 0 1px 0 rgba(255,255,255,.3)}
+.platform a.file:hover,.platform a.file:focus-visible{transform:translateY(2px);box-shadow:0 1px 0 var(--key-edge),inset 0 2px 4px rgba(0,0,0,.3)}
 .platform a.file span{color:var(--muted);white-space:nowrap}
 .release-line{color:var(--muted)}
 
