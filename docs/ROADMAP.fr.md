@@ -322,7 +322,7 @@ de feu qui doit coïncider exactement avec le geste).
 Ces points avancent en parallèle des versions ci-dessus.
 
 - [ ] Priorité temps réel pour le fil audio quand le système le permet
-- [ ] Journal des événements et des décrochages audio, facile à joindre à un rapport de bug
+- [x] Journal des événements et des décrochages audio, facile à joindre à un rapport de bug
 - [ ] Tests automatiques étendus aux nouvelles fonctions ; tests lancés sous Linux et
       Windows à chaque modification
 - [ ] Mesurer et réduire la latence de démarrage et la mémoire utilisée avec de grandes

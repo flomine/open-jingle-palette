@@ -232,18 +232,18 @@ debería ver solo las funciones con las que trabaja.
 
 Nada debería fallar durante una función.
 
-- [ ] **Modo espectáculo:** bloquea todas las acciones de edición (asignar, eliminar, mover, pegar,
+- [x] **Modo espectáculo:** bloquea todas las acciones de edición (asignar, eliminar, mover, pegar,
       ajustes); solo queda posible reproducir; se desbloquea con una pulsación larga o un código
-- [ ] **Guardado automático** después de cada cambio, con historial: deshacer / rehacer
-- [ ] **Recuperación tras un fallo:** volver a abrir el proyecto tal como estaba, con un informe de lo que
+- [x] **Guardado automático** después de cada cambio, con historial: deshacer / rehacer
+- [x] **Recuperación tras un fallo:** volver a abrir el proyecto tal como estaba, con un informe de lo que
       ocurrió
-- [ ] **Comprobación previa al espectáculo:** un botón comprueba que todos los sonidos del proyecto existen
+- [x] **Comprobación previa al espectáculo:** un botón comprueba que todos los sonidos del proyecto existen
       y se decodifican, y que las salidas de audio responden
-- [ ] **Reconexión del dispositivo de audio:** si una tarjeta de sonido USB desaparece y vuelve,
+- [x] **Reconexión del dispositivo de audio:** si una tarjeta de sonido USB desaparece y vuelve,
       la reproducción se reanuda en ella sin reiniciar el programa
-- [ ] **Precarga:** cargar todo un proyecto en memoria (un espectáculo suele usar unas pocas
+- [x] **Precarga:** cargar todo un proyecto en memoria (un espectáculo suele usar unas pocas
       decenas de sonidos) para que no haya acceso al disco durante la reproducción
-- [ ] Aviso claro cuando un sonido no se puede reproducir, sin detener los demás
+- [x] Aviso claro cuando un sonido no se puede reproducir, sin detener los demás
 
 ---
 
@@ -305,7 +305,7 @@ exactamente con el gesto).
 Se trabaja en estos puntos junto con las versiones anteriores.
 
 - [ ] Prioridad de tiempo real para el hilo de audio donde el sistema lo permita
-- [ ] Registro de eventos y de cortes de audio, fácil de adjuntar a un informe de error
+- [x] Registro de eventos y de cortes de audio, fácil de adjuntar a un informe de error
 - [ ] Pruebas automatizadas ampliadas a las nuevas funciones; pruebas ejecutadas en Linux y Windows
       con cada cambio
 - [ ] Medir y reducir la latencia de inicio y el uso de memoria con paletas grandes

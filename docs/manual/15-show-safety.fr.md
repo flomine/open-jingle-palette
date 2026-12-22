@@ -2,7 +2,7 @@
 
 # 15. La sécurité du spectacle
 
-[English](15-show-safety.md) | Français · [Sommaire](README.fr.md) · Précédent : [La conduite](14-cue-list.fr.md)
+[English](15-show-safety.md) | Français | [Español](15-show-safety.es.md) | [Português (Brasil)](15-show-safety.pt.md) · [Sommaire](README.fr.md) · Précédent : [La conduite](14-cue-list.fr.md)
 
 Rien ne doit mal tourner pendant une représentation. Ce chapitre réunit ce que fait le
 programme pour protéger un spectacle.

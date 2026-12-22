@@ -20,6 +20,7 @@ Una guía breve e ilustrada de Open Jingle Palette, organizada por tareas.
 12. [Proyectos](12-projects.es.md): un archivo por espectáculo, con sus sonidos
 13. [Sonidos enlazados](13-linked-sounds.es.md): una pulsación lanza toda una escena
 14. [La lista de cues](14-cue-list.es.md): llevar un espectáculo con un solo botón GO
+15. [Seguridad del espectáculo](15-show-safety.es.md): modo show, copias, comprobaciones
 
 Vea también la [lista de funciones y atajos de teclado](../FEATURES.es.md).
 

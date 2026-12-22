@@ -2,7 +2,7 @@
 
 # 14. A lista de cues
 
-[English](14-cue-list.md) | [Français](14-cue-list.fr.md) | [Español](14-cue-list.es.md) | Português (Brasil) · [Sumário](README.pt.md) · Anterior: [Sons vinculados](13-linked-sounds.pt.md)
+[English](14-cue-list.md) | [Français](14-cue-list.fr.md) | [Español](14-cue-list.es.md) | Português (Brasil) · [Sumário](README.pt.md) · Anterior: [Sons vinculados](13-linked-sounds.pt.md) · Próximo: [Segurança no espetáculo](15-show-safety.pt.md)
 
 > A aba **Cues**, o botão GO e as suas teclas podem ser ocultados: se estiverem faltando, marque *Lista de cues* de novo em **Configurações → Funções** (veja o [capítulo 8](08-settings.pt.md)). Os cues continuam no projeto.
 

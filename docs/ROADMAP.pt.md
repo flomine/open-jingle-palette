@@ -232,18 +232,18 @@ deve ver só as funções com que trabalha.
 
 Nada deve dar errado durante uma apresentação.
 
-- [ ] **Modo de espetáculo:** trava toda ação de edição (atribuir, excluir, mover, colar,
+- [x] **Modo de espetáculo:** trava toda ação de edição (atribuir, excluir, mover, colar,
       configurações); só tocar continua possível; destravado por um toque longo ou um código
-- [ ] **Salvamento automático** após cada alteração, com histórico: desfazer / refazer
-- [ ] **Recuperação após falha:** reabrir o projeto como estava, com um relatório do que
+- [x] **Salvamento automático** após cada alteração, com histórico: desfazer / refazer
+- [x] **Recuperação após falha:** reabrir o projeto como estava, com um relatório do que
       aconteceu
-- [ ] **Verificação pré-espetáculo:** um botão verifica se todos os sons do projeto existem
+- [x] **Verificação pré-espetáculo:** um botão verifica se todos os sons do projeto existem
       e são decodificados, e se as saídas de áudio respondem
-- [ ] **Reconexão do dispositivo de áudio:** se uma placa de som USB desaparece e volta,
+- [x] **Reconexão do dispositivo de áudio:** se uma placa de som USB desaparece e volta,
       a reprodução é retomada nela sem reiniciar o programa
-- [ ] **Pré-carregamento:** carregar um projeto inteiro na memória (um show costuma usar algumas
+- [x] **Pré-carregamento:** carregar um projeto inteiro na memória (um show costuma usar algumas
       dezenas de sons) para que nenhum acesso ao disco ocorra durante a reprodução
-- [ ] Aviso claro quando um som não pode tocar, sem parar os outros
+- [x] Aviso claro quando um som não pode tocar, sem parar os outros
 
 ---
 
@@ -304,7 +304,7 @@ exatamente com o gesto).
 Estes itens são trabalhados junto com as versões acima.
 
 - [ ] Prioridade de tempo real para a thread de áudio onde o sistema permitir
-- [ ] Registro de eventos e de quedas de áudio, fácil de anexar a um relatório de erro
+- [x] Registro de eventos e de quedas de áudio, fácil de anexar a um relatório de erro
 - [ ] Testes automatizados estendidos aos novos recursos; testes executados em Linux e Windows
       a cada alteração
 - [ ] Medir e reduzir a latência de início e o uso de memória com paletas grandes

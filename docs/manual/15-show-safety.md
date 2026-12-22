@@ -1,6 +1,6 @@
 # 15. Show safety
 
-English | [Français](15-show-safety.fr.md) · [Contents](README.md) · Previous: [The cue list](14-cue-list.md)
+English | [Français](15-show-safety.fr.md) | [Español](15-show-safety.es.md) | [Português (Brasil)](15-show-safety.pt.md) · [Contents](README.md) · Previous: [The cue list](14-cue-list.md)
 
 Nothing should go wrong during a performance. This chapter gathers what the program does
 to protect a show.

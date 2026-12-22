@@ -41,6 +41,13 @@ Uma lista completa do que o Open Jingle Palette sabe fazer. Para o que está pla
 - **Proteção contra parada**: um botão protegido continua tocando quando é apertado de novo ou quando
   a mixagem automática inicia outro jingle
 - Loop, posição inicial (ponto de cue), posição final e deslocamento para cada botão; pausar e retomar
+- Verificação pré-show: um botão confere se cada som existe e é decodificado, e informa o que está errado
+- Um som que não pode tocar é sinalizado na barra de status e no registro; os outros continuam tocando
+- Pré-carregamento: os sons do projeto são decodificados na memória, então nada é lido do disco durante a reprodução
+- Reconexão da placa de som: a reprodução é retomada quando uma placa USB volta
+- Recuperação após falha: o show reabre como estava, com um relatório e um registro de eventos
+- Desfazer / refazer e backups automáticos datados das paletas
+- Modo show: bloqueia toda ação de edição durante uma apresentação; desbloqueado por toque longo ou por um código
 - Lista de cues: cues numerados com notas e referências ao roteiro, conduzidos com um grande botão GO (Espaço),
   encadeamento automático, desfazer GO, voltar / pular / ir para um cue nos ensaios, fade geral, exportação em PDF, importação / exportação em CSV (planilha), controle MIDI
 - Sons vinculados: grupos de botões (também de outras paletas e dos jingles fixos) disparados com um único
