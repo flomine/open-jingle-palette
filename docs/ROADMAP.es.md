@@ -244,6 +244,9 @@ Nada debería fallar durante una función.
 - [x] **Precarga:** cargar todo un proyecto en memoria (un espectáculo suele usar unas pocas
       decenas de sonidos) para que no haya acceso al disco durante la reproducción
 - [x] Aviso claro cuando un sonido no se puede reproducir, sin detener los demás
+- [ ] **Ajustes en una carpeta dedicada:** guardar los ajustes del programa en la
+      carpeta que se elija, por ejemplo en una memoria USB, compartida por la versión
+      portátil de Windows y el AppImage de Linux
 
 ---
 

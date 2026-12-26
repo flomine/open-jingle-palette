@@ -242,6 +242,9 @@ Nothing should go wrong during a performance.
 - [x] **Preloading:** load a whole project into memory (a show typically uses a few
       dozen sounds) so that no disk access happens while playing
 - [x] Clear warning when a sound cannot play, without stopping the others
+- [ ] **Settings in a dedicated folder:** keep the program's settings in a folder of
+      your choice, for example on a USB stick, shared by the Windows portable version
+      and the Linux AppImage
 
 ---
 
