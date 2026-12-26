@@ -95,7 +95,9 @@ USB stick
 
 The program looks for this folder next to itself and up to two folders above. When it finds
 it, the settings, the default palettes, the automatic backups and the logs are written
-there. Without it, everything stays on the computer, as before.
+there. Without it, everything stays on the computer, as before. To check that the folder is
+taken into account, open **Settings**, **Display** tab: it shows **Settings kept in:** and
+the folder.
 
 - The first time, the folder receives the settings and the default palettes of the
   computer you are on, which are left as they are.

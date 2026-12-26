@@ -14,6 +14,7 @@
 #include "ui/JingleButton.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
+#include "ui/SettingsDialog.h"
 
 #include <QApplication>
 #include <QDateTime>
@@ -290,6 +291,10 @@ private slots:
         {
             auto app = open();
             QCOMPARE(app->window->windowTitle(), QStringLiteral("Open Jingle Palette"));
+            SettingsDialog dialog(app->settings, {});
+            const auto *folder = dialog.findChild<QLabel *>(QStringLiteral("dataFolder"));
+            QVERIFY(folder);
+            QCOMPARE(folder->text(), QDir::toNativeSeparators(DataFolder::path()));
         }
         Library after;
         QVERIFY(after.load(Settings::libraryFile()));

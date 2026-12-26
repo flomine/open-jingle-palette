@@ -97,7 +97,8 @@ Pen drive
 
 O programa procura essa pasta ao seu lado e até duas pastas acima. Se a encontrar, as
 configurações, as paletas padrão, os backups automáticos e os registros são gravados nela.
-Caso contrário, tudo fica no computador, como antes.
+Caso contrário, tudo fica no computador, como antes. Para verificar se a
+pasta está sendo usada, abra **Configurações**, aba **Exibição**: ela mostra **Configurações salvas em:** e a pasta.
 
 - Na primeira vez, a pasta recebe as configurações e as paletas padrão do computador em uso,
   que ficam como estavam.

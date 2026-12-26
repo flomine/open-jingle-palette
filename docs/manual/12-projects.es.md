@@ -96,7 +96,8 @@ Memoria USB
 
 El programa busca esta carpeta a su lado y hasta dos carpetas más arriba. Si la encuentra,
 los ajustes, las paletas predeterminadas, las copias de seguridad automáticas y los
-registros se guardan en ella. Si no, todo queda en el ordenador, como antes.
+registros se guardan en ella. Si no, todo queda en el ordenador, como antes. Para comprobar
+que la carpeta se tiene en cuenta, abra **Ajustes**, pestaña **Pantalla**: muestra **Ajustes guardados en:** y la carpeta.
 
 - La primera vez, la carpeta recibe los ajustes y las paletas predeterminadas del ordenador
   que esté usando, que quedan como estaban.

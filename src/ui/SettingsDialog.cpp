@@ -6,6 +6,7 @@
 #include "Features.h"
 #include "FeaturesDialog.h"
 #include "Settings.h"
+#include "app/DataFolder.h"
 #include "audio/Engine.h"
 
 #include <QCheckBox>
@@ -14,6 +15,7 @@
 #include <QKeySequenceEdit>
 #include <QDateTime>
 #include <QDialogButtonBox>
+#include <QDir>
 #include <QDoubleSpinBox>
 #include <QFontComboBox>
 #include <QFormLayout>
@@ -238,6 +240,14 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
     m_checkUpdates->setChecked(settings.checkUpdatesAtStartup());
     m_checkUpdates->setToolTip(tr("Asks GitHub for the latest release. Nothing else is sent."));
     displayForm->addRow(QString(), m_checkUpdates);
+    // Only said when it is not the usual place, to check that a USB stick is taken into account.
+    if (DataFolder::isUsed()) {
+        auto *folder = new QLabel(QDir::toNativeSeparators(DataFolder::path()), display);
+        folder->setObjectName(QStringLiteral("dataFolder"));
+        folder->setWordWrap(true);
+        folder->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        displayForm->addRow(tr("Settings kept in:"), folder);
+    }
     addPage(display, tr("Display"));
 
     // Buttons

@@ -103,7 +103,9 @@ Clé USB
 
 Le programme cherche ce dossier à côté de lui et jusqu'à deux dossiers au-dessus. S'il le
 trouve, les réglages, les palettes par défaut, les sauvegardes automatiques et les journaux
-y sont enregistrés. Sinon, tout reste sur l'ordinateur, comme avant.
+y sont enregistrés. Sinon, tout reste sur l'ordinateur, comme avant. Pour vérifier que le
+dossier est bien pris en compte, ouvrez **Réglages**, onglet **Affichage** : il indique
+**Réglages enregistrés dans :** suivi du dossier.
 
 - La première fois, le dossier reçoit les réglages et les palettes par défaut de
   l'ordinateur utilisé, qui restent tels quels.
