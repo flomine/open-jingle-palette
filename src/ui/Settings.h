@@ -17,6 +17,10 @@ class Settings {
 public:
     Settings();
 
+    // The first time a data folder (see DataFolder.h) is used, it receives the
+    // settings and the default palettes of this computer, which are left as they are.
+    static void fillDataFolder();
+
     // Where the palettes are stored.
     static QString libraryFile();
     // The event log and the marker of a running session.
@@ -135,6 +139,10 @@ public:
     void setLastFolder(const QString &folder);
 
 private:
+    QString path(const QString &key) const;
+    void setPath(const QString &key, const QString &path);
+    void setRecentProjects(QStringList files);
+
     mutable QSettings m_settings;
 };
 

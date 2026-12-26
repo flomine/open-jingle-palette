@@ -75,6 +75,38 @@ folder of the project. After that, the project folder alone (the `.ojp` file and
 The time announce sounds (the time signal and the jingle played after it) are program
 settings, not part of the project, so they are not collected.
 
+## Everything on a USB stick
+
+From version 1.8, the program can keep its settings on a stick instead of on the computer,
+and the Windows portable version and the Linux AppImage then share them. Create an empty
+folder named **`openjp-data`** next to the programs:
+
+```
+USB stick
+├── openjp-data/            the settings, shared by both
+├── Windows/
+│   └── OpenJinglePalette/  the unzipped portable version (openjp.exe)
+├── Linux/
+│   └── OpenJinglePalette-….AppImage
+└── MyShow/
+    ├── MyShow.ojp
+    └── Sounds/
+```
+
+The program looks for this folder next to itself and up to two folders above. When it finds
+it, the settings, the default palettes, the automatic backups and the logs are written
+there. Without it, everything stays on the computer, as before.
+
+- The first time, the folder receives the settings and the default palettes of the
+  computer you are on, which are left as they are.
+- Files on the stick are remembered relative to it, so the drive letter does not matter.
+- The audio outputs and the MIDI device are remembered for each system, because their
+  names differ: choose them once under Windows and once under Linux.
+- Sounds that are only on a computer do not travel: use a project and **Collect sounds…**.
+- Use a stick formatted in exFAT, and eject it properly. If Linux refuses to start the
+  AppImage from the stick, copy it to the computer together with `openjp-data`, and copy that folder back to the stick
+  when you have finished.
+
 ## What a project holds
 
 - all the palettes, with the size of their grid, and the hot jingles;

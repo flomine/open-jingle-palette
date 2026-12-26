@@ -260,7 +260,7 @@ Rien ne doit mal tourner pendant une représentation.
       général quelques dizaines de sons) pour qu'aucun accès disque n'ait lieu pendant
       le jeu
 - [x] Avertissement clair quand un son ne peut pas être lu, sans arrêter les autres
-- [ ] **Réglages dans un dossier dédié :** garder les réglages du programme dans un
+- [x] **Réglages dans un dossier dédié :** garder les réglages du programme dans un
       dossier de son choix, par exemple sur une clé USB, partagé par la version portable
       Windows et l'AppImage Linux
 

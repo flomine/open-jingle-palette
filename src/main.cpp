@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Open Jingle Palette - instant jingle player for radio studios.
 
+#include "app/DataFolder.h"
 #include "app/Log.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
@@ -22,6 +23,10 @@ int main(int argc, char *argv[])
     QApplication::setDesktopFileName(QStringLiteral("io.github.flomine.open-jingle-palette"));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/resources/openjp.svg")));
 
+    // A data folder next to the program replaces the folders of the computer.
+    ojp::DataFolder::use(ojp::DataFolder::find(ojp::DataFolder::programFolder(
+        QApplication::applicationDirPath(), qEnvironmentVariable("APPIMAGE"), qEnvironmentVariable("APPDIR"))));
+    ojp::Settings::fillDataFolder();
     ojp::Settings settings;
 
     // Interface language: user choice, or the system language.
@@ -43,6 +48,9 @@ int main(int argc, char *argv[])
     ojp::log::info(QStringLiteral("Interface language: %1, colour scheme: %2")
                        .arg(language.isEmpty() ? QStringLiteral("system (%1)").arg(locale.name()) : language,
                             settings.colourScheme()));
+
+    if (ojp::DataFolder::isUsed())
+        ojp::log::info(QStringLiteral("Data folder: %1").arg(ojp::DataFolder::path()));
 
     ojp::MainWindow window(settings);
     window.show();

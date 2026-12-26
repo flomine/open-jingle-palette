@@ -81,6 +81,9 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 
 ## Proyectos
 
+- **Todo en una memoria USB**: con una carpeta `openjp-data` junto al programa, los ajustes,
+  las paletas y las copias de seguridad quedan en la memoria, compartidos por la versión
+  portátil de Windows y el AppImage de Linux
 - Un **archivo de proyecto** (`.ojp`) conserva un espectáculo completo: paletas, jingles fijos, modos de reproducción y
   la carpeta de sus sonidos
 - La **carpeta de sonidos** de un proyecto hace relativas las rutas de sus sonidos, de modo que el proyecto

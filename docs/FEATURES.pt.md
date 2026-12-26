@@ -81,6 +81,9 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 
 ## Projetos
 
+- **Tudo em um pen drive**: com uma pasta `openjp-data` ao lado do programa, as
+  configurações, as paletas e os backups ficam no pen drive, compartilhados pela versão
+  portátil do Windows e pelo AppImage do Linux
 - Um **arquivo de projeto** (`.ojp`) guarda um show inteiro: paletas, jingles fixos, modos de reprodução e
   a pasta dos seus sons
 - A **pasta de sons** de um projeto torna relativos os caminhos dos seus sons, de modo que o projeto

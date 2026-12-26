@@ -79,6 +79,9 @@ Set for each button and heard live while adjusting them:
 
 ## Projects
 
+- **Everything on a USB stick**: with an `openjp-data` folder next to the program, the
+  settings, palettes and backups stay on the stick, shared by the Windows portable version
+  and the Linux AppImage
 - A **project file** (`.ojp`) keeps a whole show: palettes, hot jingles, play modes and
   the folder of its sounds
 - The **sound folder** of a project makes the paths of its sounds relative, so the project

@@ -3,6 +3,7 @@
 
 #include "TestUtils.h"
 #include "app/Backups.h"
+#include "app/DataFolder.h"
 #include "app/EventLog.h"
 #include "app/Log.h"
 #include "app/Preloader.h"
@@ -28,6 +29,53 @@ using namespace ojp;
 class TestModel : public QObject {
     Q_OBJECT
 private slots:
+    void dataFolderIsFoundNextToTheProgramOrAbove()
+    {
+        QTemporaryDir stick;
+        const QDir root(stick.path());
+        QVERIFY(root.mkpath(QStringLiteral("Windows/OpenJinglePalette")));
+        const QString program = root.filePath(QStringLiteral("Windows/OpenJinglePalette"));
+        QVERIFY(DataFolder::find(program).isEmpty());
+        QVERIFY(root.mkpath(DataFolder::folderName()));
+        QCOMPARE(DataFolder::find(program), root.filePath(DataFolder::folderName()));
+        QCOMPARE(DataFolder::find(stick.path()), root.filePath(DataFolder::folderName()));
+        QVERIFY(root.mkpath(QStringLiteral("a/b/c")));
+        QVERIFY(DataFolder::find(root.filePath(QStringLiteral("a/b/c"))).isEmpty()); // too far below
+    }
+
+    void theFolderOfAnAppImageIsThatOfItsFile()
+    {
+        const QString mounted = QStringLiteral("/tmp/.mount_abc");
+        const QString binaries = mounted + QStringLiteral("/usr/bin");
+        const QString appImage = QStringLiteral("/media/stick/Linux/OpenJinglePalette.AppImage");
+        QCOMPARE(DataFolder::programFolder(binaries, appImage, mounted), QStringLiteral("/media/stick/Linux"));
+        // Variables inherited from another AppImage do not count.
+        QCOMPARE(DataFolder::programFolder(QStringLiteral("/usr/bin"), appImage, mounted), QStringLiteral("/usr/bin"));
+        QCOMPARE(DataFolder::programFolder(binaries, QString(), QString()), binaries);
+    }
+
+    void pathsOfTheStickAreStoredRelativeToIt()
+    {
+        QTemporaryDir stick;
+        const QDir root(stick.path());
+        const QString inside = root.filePath(QStringLiteral("Sounds/door.wav"));
+        const QString outside = QDir::rootPath() + QStringLiteral("elsewhere/bell.wav");
+        QCOMPARE(DataFolder::stored(inside), inside); // not in use: nothing changes
+
+        DataFolder::use(root.filePath(DataFolder::folderName()));
+        Library library;
+        library.palettes.append(Palette::create(QStringLiteral("One")));
+        library.palettes[0].jingles[0].path = inside;
+        library.hot.jingles[0].path = outside;
+        const Library stored = DataFolder::stored(library);
+        QCOMPARE(stored.palettes[0].jingles[0].path, QStringLiteral("Sounds/door.wav"));
+        QCOMPARE(stored.hot.jingles[0].path, outside);
+        const Library back = DataFolder::resolved(stored);
+        QCOMPARE(back.palettes[0].jingles[0].path, inside);
+        QCOMPARE(back.hot.jingles[0].path, outside);
+        DataFolder::use(QString());
+    }
+
     void displayName()
     {
         Jingle j;

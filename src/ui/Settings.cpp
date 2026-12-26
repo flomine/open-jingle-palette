@@ -3,8 +3,9 @@
 
 #include "Settings.h"
 
-#include <QCryptographicHash>
+#include "app/DataFolder.h"
 
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QStandardPaths>
@@ -14,37 +15,74 @@ namespace ojp {
 namespace {
 constexpr int kMaxStreamHistory = 20;
 constexpr int kMaxRecentProjects = 10;
-}
 
-Settings::Settings() = default;
+// Where the files of the program are written.
+QString computerFolder() { return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation); }
+QString dataFolder() { return DataFolder::isUsed() ? DataFolder::path() : computerFolder(); }
+QString dataFile(const QString &name) { return QDir(dataFolder()).filePath(name); }
+QString iniFile() { return dataFile(QStringLiteral("openjp.ini")); }
 
-QString Settings::libraryFile()
+// Audio and MIDI devices do not have the same names on every system, so a shared
+// data folder remembers them for each one.
+bool isDeviceKey(const QString &key)
 {
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    return QDir(dir).filePath(QStringLiteral("palettes.json"));
+    return key == QLatin1String("audio/device") || key == QLatin1String("audio/auxDevice")
+           || key == QLatin1String("midi/port");
 }
 
-QString Settings::logFile()
+QString deviceKey(const QString &key)
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("openjp.log"));
+    if (!DataFolder::isUsed())
+        return key;
+#if defined(Q_OS_WIN)
+    return key + QLatin1String("-windows");
+#elif defined(Q_OS_MACOS)
+    return key + QLatin1String("-macos");
+#else
+    return key + QLatin1String("-linux");
+#endif
+}
+} // namespace
+
+Settings::Settings()
+    : m_settings(DataFolder::isUsed() ? QSettings(iniFile(), QSettings::IniFormat) : QSettings())
+{
 }
 
-QString Settings::sessionFile()
+void Settings::fillDataFolder()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("session.lock"));
+    if (!DataFolder::isUsed() || QFile::exists(iniFile()))
+        return;
+    const QSettings computer;
+    Settings shared;
+    const QStringList keys = computer.allKeys();
+    for (const QString &key : keys)
+        shared.m_settings.setValue(isDeviceKey(key) ? deviceKey(key) : key, computer.value(key));
+    // Files that are already next to the data folder are remembered relative to it.
+    for (const QString &key : {QStringLiteral("project/last"), QStringLiteral("announce/signal"),
+                               QStringLiteral("announce/jingle"), QStringLiteral("state/lastFolder")})
+        shared.setPath(key, computer.value(key).toString());
+    shared.setRecentProjects(computer.value("project/recent").toStringList());
+    shared.m_settings.setValue("data/created", true); // the file exists even without any setting
+
+    const QString source = QDir(computerFolder()).filePath(QStringLiteral("palettes.json"));
+    Library library;
+    if (!QFile::exists(libraryFile()) && library.load(source))
+        DataFolder::stored(library).save(libraryFile());
 }
 
-QString Settings::backupFolder()
-{
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    return QDir(dir).filePath(QStringLiteral("backups"));
-}
+QString Settings::path(const QString &key) const { return DataFolder::resolved(m_settings.value(key).toString()); }
+void Settings::setPath(const QString &key, const QString &path) { m_settings.setValue(key, DataFolder::stored(path)); }
+
+QString Settings::libraryFile() { return dataFile(QStringLiteral("palettes.json")); }
+QString Settings::logFile() { return dataFile(QStringLiteral("openjp.log")); }
+QString Settings::sessionFile() { return dataFile(QStringLiteral("session.lock")); }
+QString Settings::backupFolder() { return dataFile(QStringLiteral("backups")); }
 
 QString Settings::builtinTimeSignal()
 {
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    QDir().mkpath(dir);
-    const QString target = QDir(dir).filePath(QStringLiteral("time_signal.wav"));
+    QDir().mkpath(dataFolder());
+    const QString target = dataFile(QStringLiteral("time_signal.wav"));
     QFile resource(QStringLiteral(":/resources/time_signal.wav"));
     if (QFile::exists(target) && QFile(target).size() == resource.size())
         return target;
@@ -54,10 +92,10 @@ QString Settings::builtinTimeSignal()
     return target;
 }
 
-QString Settings::outputDevice() const { return m_settings.value("audio/device").toString(); }
-void Settings::setOutputDevice(const QString &name) { m_settings.setValue("audio/device", name); }
-QString Settings::auxDevice() const { return m_settings.value("audio/auxDevice").toString(); }
-void Settings::setAuxDevice(const QString &name) { m_settings.setValue("audio/auxDevice", name); }
+QString Settings::outputDevice() const { return m_settings.value(deviceKey("audio/device")).toString(); }
+void Settings::setOutputDevice(const QString &name) { m_settings.setValue(deviceKey("audio/device"), name); }
+QString Settings::auxDevice() const { return m_settings.value(deviceKey("audio/auxDevice")).toString(); }
+void Settings::setAuxDevice(const QString &name) { m_settings.setValue(deviceKey("audio/auxDevice"), name); }
 double Settings::auxLevel() const { return m_settings.value("audio/auxLevel", 0.0).toDouble(); }
 void Settings::setAuxLevel(double db) { m_settings.setValue("audio/auxLevel", db); }
 int Settings::masterVolume() const { return m_settings.value("audio/masterVolume", 100).toInt(); }
@@ -126,8 +164,8 @@ void Settings::setButtonAppearance(const JingleButton::Appearance &a)
 int Settings::hotRows() const { return m_settings.value("buttons/hotRows", 1).toInt(); }
 void Settings::setHotRows(int rows) { m_settings.setValue("buttons/hotRows", rows); }
 
-QString Settings::midiPort() const { return m_settings.value("midi/port").toString(); }
-void Settings::setMidiPort(const QString &port) { m_settings.setValue("midi/port", port); }
+QString Settings::midiPort() const { return m_settings.value(deviceKey("midi/port")).toString(); }
+void Settings::setMidiPort(const QString &port) { m_settings.setValue(deviceKey("midi/port"), port); }
 QString Settings::midiBindings() const { return m_settings.value("midi/bindings").toString(); }
 void Settings::setMidiBindings(const QString &json) { m_settings.setValue("midi/bindings", json); }
 bool Settings::midiProgramChange() const { return m_settings.value("midi/programChange", false).toBool(); }
@@ -140,10 +178,7 @@ QString Settings::language() const { return m_settings.value("ui/language").toSt
 void Settings::setLanguage(const QString &code) { m_settings.setValue("ui/language", code); }
 bool Settings::detailedLog() const { return m_settings.value("log/detailed", false).toBool(); }
 void Settings::setDetailedLog(bool on) { m_settings.setValue("log/detailed", on); }
-QString Settings::logFolder()
-{
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("logs"));
-}
+QString Settings::logFolder() { return dataFile(QStringLiteral("logs")); }
 bool Settings::sidePanelLeft() const { return m_settings.value("ui/sidePanelLeft", false).toBool(); }
 void Settings::setSidePanelLeft(bool left) { m_settings.setValue("ui/sidePanelLeft", left); }
 QString Settings::colourScheme() const { return m_settings.value("ui/scheme", QStringLiteral("dark")).toString(); }
@@ -161,8 +196,8 @@ void Settings::setTouchPlay(bool on) { m_settings.setValue("state/touchPlay", on
 int Settings::announceMinute() const { return m_settings.value("announce/minute", 59).toInt(); }
 int Settings::announceSecond() const { return m_settings.value("announce/second", 55).toInt(); }
 int Settings::announceDelay() const { return m_settings.value("announce/delay", 6).toInt(); }
-QString Settings::announceSignal() const { return m_settings.value("announce/signal").toString(); }
-QString Settings::announceJingle() const { return m_settings.value("announce/jingle").toString(); }
+QString Settings::announceSignal() const { return path("announce/signal"); }
+QString Settings::announceJingle() const { return path("announce/jingle"); }
 double Settings::announceJingleGain() const { return m_settings.value("announce/jingleGain", 0.0).toDouble(); }
 bool Settings::announceEveryHour() const { return m_settings.value("announce/everyHour", false).toBool(); }
 bool Settings::announceFadeStream() const { return m_settings.value("announce/fadeStream", false).toBool(); }
@@ -173,8 +208,8 @@ void Settings::setAnnounce(int minute, int second, int delay, const QString &sig
     m_settings.setValue("announce/minute", minute);
     m_settings.setValue("announce/second", second);
     m_settings.setValue("announce/delay", delay);
-    m_settings.setValue("announce/signal", signal);
-    m_settings.setValue("announce/jingle", jingle);
+    setPath("announce/signal", signal);
+    setPath("announce/jingle", jingle);
     m_settings.setValue("announce/jingleGain", jingleGainDb);
     m_settings.setValue("announce/everyHour", everyHour);
     m_settings.setValue("announce/fadeStream", fadeStream);
@@ -192,9 +227,22 @@ void Settings::addStreamUrl(const QString &url)
     m_settings.setValue("stream/history", history);
 }
 
-QString Settings::lastProject() const { return m_settings.value("project/last").toString(); }
-void Settings::setLastProject(const QString &file) { m_settings.setValue("project/last", file); }
-QStringList Settings::recentProjects() const { return m_settings.value("project/recent").toStringList(); }
+QString Settings::lastProject() const { return path("project/last"); }
+void Settings::setLastProject(const QString &file) { setPath("project/last", file); }
+QStringList Settings::recentProjects() const
+{
+    QStringList recent = m_settings.value("project/recent").toStringList();
+    for (QString &file : recent)
+        file = DataFolder::resolved(file);
+    return recent;
+}
+
+void Settings::setRecentProjects(QStringList files)
+{
+    for (QString &file : files)
+        file = DataFolder::stored(file);
+    m_settings.setValue("project/recent", files);
+}
 
 void Settings::addRecentProject(const QString &file)
 {
@@ -203,14 +251,14 @@ void Settings::addRecentProject(const QString &file)
     recent.prepend(file);
     while (recent.size() > kMaxRecentProjects)
         recent.removeLast();
-    m_settings.setValue("project/recent", recent);
+    setRecentProjects(recent);
 }
 
 void Settings::removeRecentProject(const QString &file)
 {
     QStringList recent = recentProjects();
     recent.removeAll(file);
-    m_settings.setValue("project/recent", recent);
+    setRecentProjects(recent);
 }
 
 QByteArray Settings::windowGeometry() const { return m_settings.value("window/geometry").toByteArray(); }
@@ -243,7 +291,7 @@ int Settings::preloadMegabytes() const { return m_settings.value("audio/preloadM
 void Settings::setPreloadMegabytes(int mb) { m_settings.setValue("audio/preloadMb", mb); }
 int Settings::sideTab() const { return m_settings.value("window/sideTab", 0).toInt(); }
 void Settings::setSideTab(int index) { m_settings.setValue("window/sideTab", index); }
-QString Settings::lastFolder() const { return m_settings.value("state/lastFolder").toString(); }
-void Settings::setLastFolder(const QString &folder) { m_settings.setValue("state/lastFolder", folder); }
+QString Settings::lastFolder() const { return path("state/lastFolder"); }
+void Settings::setLastFolder(const QString &folder) { setPath("state/lastFolder", folder); }
 
 } // namespace ojp

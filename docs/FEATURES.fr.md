@@ -87,6 +87,9 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 ## Projets
 
+- **Tout sur une clé USB** : avec un dossier `openjp-data` à côté du programme, les réglages,
+  les palettes et les sauvegardes restent sur la clé, partagés par la version portable
+  Windows et l'AppImage Linux
 - Un **fichier de projet** (`.ojp`) garde tout un spectacle : palettes, jingles permanents,
   modes de lecture et dossier des sons
 - Le **dossier des sons** d'un projet rend les chemins de ses sons relatifs : le projet se

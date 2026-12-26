@@ -77,6 +77,38 @@ do projeto. Depois disso, só a pasta do projeto (o arquivo `.ojp` e
 Os sons da hora certa (o sinal horário e o jingle tocado depois dele) são configurações
 do programa, não fazem parte do projeto, então não são reunidos.
 
+## Tudo em um pen drive
+
+A partir da versão 1.8, o programa pode guardar suas configurações em um pen drive em vez do
+computador, e a versão portátil do Windows e o AppImage do Linux passam a compartilhá-las.
+Crie uma pasta vazia chamada **`openjp-data`** ao lado dos programas:
+
+```
+Pen drive
+├── openjp-data/            as configurações, comuns aos dois
+├── Windows/
+│   └── OpenJinglePalette/  a versão portátil descompactada (openjp.exe)
+├── Linux/
+│   └── OpenJinglePalette-….AppImage
+└── MeuShow/
+    ├── MeuShow.ojp
+    └── Sounds/
+```
+
+O programa procura essa pasta ao seu lado e até duas pastas acima. Se a encontrar, as
+configurações, as paletas padrão, os backups automáticos e os registros são gravados nela.
+Caso contrário, tudo fica no computador, como antes.
+
+- Na primeira vez, a pasta recebe as configurações e as paletas padrão do computador em uso,
+  que ficam como estavam.
+- Os arquivos do pen drive são lembrados em relação a ele: a letra da unidade não importa.
+- As saídas de áudio e o dispositivo MIDI são lembrados para cada sistema, pois os nomes são
+  diferentes: escolha-os uma vez no Windows e outra no Linux.
+- Sons que estão apenas em um computador não viajam: use um projeto e **Reunir sons…**.
+- Use um pen drive formatado em exFAT e ejete-o corretamente. Se o Linux se recusar a
+  executar o AppImage a partir do pen drive, copie-o para o computador junto com a pasta
+  `openjp-data` e, ao terminar, copie essa pasta de volta para o pen drive.
+
 ## O que um projeto guarda
 
 - todas as paletas, com o tamanho da sua grade, e os jingles fixos;

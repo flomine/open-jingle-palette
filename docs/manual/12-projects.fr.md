@@ -83,6 +83,40 @@ USB ou un autre ordinateur et ouvrez-le.
 Les sons du top horaire (le signal et le jingle joué après) sont des réglages du programme
 et non du projet : ils ne sont pas rassemblés.
 
+## Tout sur une clé USB
+
+À partir de la version 1.8, le programme peut garder ses réglages sur une clé au lieu de
+l'ordinateur, et la version portable Windows et l'AppImage Linux les partagent alors. Créez
+un dossier vide nommé **`openjp-data`** à côté des programmes :
+
+```
+Clé USB
+├── openjp-data/            les réglages, communs aux deux
+├── Windows/
+│   └── OpenJinglePalette/  la version portable dézippée (openjp.exe)
+├── Linux/
+│   └── OpenJinglePalette-….AppImage
+└── MonSpectacle/
+    ├── MonSpectacle.ojp
+    └── Sounds/
+```
+
+Le programme cherche ce dossier à côté de lui et jusqu'à deux dossiers au-dessus. S'il le
+trouve, les réglages, les palettes par défaut, les sauvegardes automatiques et les journaux
+y sont enregistrés. Sinon, tout reste sur l'ordinateur, comme avant.
+
+- La première fois, le dossier reçoit les réglages et les palettes par défaut de
+  l'ordinateur utilisé, qui restent tels quels.
+- Les fichiers présents sur la clé sont repérés par rapport à elle : la lettre du lecteur
+  n'a pas d'importance.
+- Les sorties audio et l'appareil MIDI sont mémorisés pour chaque système, car leurs noms
+  diffèrent : choisissez-les une fois sous Windows et une fois sous Linux.
+- Les sons présents seulement sur un ordinateur ne suivent pas : utilisez un projet et
+  **Rassembler les sons…**.
+- Prenez une clé formatée en exFAT et éjectez-la proprement. Si Linux refuse de lancer
+  l'AppImage depuis la clé, copiez-la sur l'ordinateur avec le dossier `openjp-data`, puis
+  recopiez ce dossier sur la clé quand vous avez terminé.
+
 ## Ce que contient un projet
 
 - toutes les palettes, avec la taille de leur grille, et les jingles permanents ;

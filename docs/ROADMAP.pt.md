@@ -244,7 +244,7 @@ Nada deve dar errado durante uma apresentação.
 - [x] **Pré-carregamento:** carregar um projeto inteiro na memória (um show costuma usar algumas
       dezenas de sons) para que nenhum acesso ao disco ocorra durante a reprodução
 - [x] Aviso claro quando um som não pode tocar, sem parar os outros
-- [ ] **Configurações em uma pasta dedicada:** guardar as configurações do programa
+- [x] **Configurações em uma pasta dedicada:** guardar as configurações do programa
       em uma pasta à sua escolha, por exemplo em um pen drive, compartilhada pela versão
       portátil do Windows e pelo AppImage do Linux
 

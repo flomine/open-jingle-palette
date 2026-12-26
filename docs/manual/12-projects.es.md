@@ -76,6 +76,39 @@ sonidos del proyecto. A partir de entonces, la carpeta del proyecto por sí sola
 Los sonidos de la señal horaria (la señal y el jingle que suena después) son ajustes del
 programa, no forman parte del proyecto, así que no se reúnen.
 
+## Todo en una memoria USB
+
+A partir de la versión 1.8, el programa puede guardar sus ajustes en una memoria en lugar de
+en el ordenador, y la versión portátil de Windows y el AppImage de Linux los comparten. Cree
+una carpeta vacía llamada **`openjp-data`** junto a los programas:
+
+```
+Memoria USB
+├── openjp-data/            los ajustes, comunes a los dos
+├── Windows/
+│   └── OpenJinglePalette/  la versión portátil descomprimida (openjp.exe)
+├── Linux/
+│   └── OpenJinglePalette-….AppImage
+└── MiEspectaculo/
+    ├── MiEspectaculo.ojp
+    └── Sounds/
+```
+
+El programa busca esta carpeta a su lado y hasta dos carpetas más arriba. Si la encuentra,
+los ajustes, las paletas predeterminadas, las copias de seguridad automáticas y los
+registros se guardan en ella. Si no, todo queda en el ordenador, como antes.
+
+- La primera vez, la carpeta recibe los ajustes y las paletas predeterminadas del ordenador
+  que esté usando, que quedan como estaban.
+- Los archivos de la memoria se recuerdan respecto a ella: la letra de la unidad no importa.
+- Las salidas de audio y el dispositivo MIDI se recuerdan para cada sistema, porque sus
+  nombres son distintos: elíjalos una vez en Windows y otra en Linux.
+- Los sonidos que solo están en un ordenador no viajan: use un proyecto y
+  **Reunir los sonidos…**.
+- Use una memoria formateada en exFAT y expúlsela correctamente. Si Linux se niega a
+  ejecutar el AppImage desde la memoria, cópielo al ordenador junto con la carpeta `openjp-data` y,
+  cuando termine, vuelva a copiar esa carpeta en la memoria.
+
 ## Qué contiene un proyecto
 
 - todas las paletas, con el tamaño de su cuadrícula, y los jingles fijos;

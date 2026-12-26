@@ -7,6 +7,7 @@
 // runs on the offscreen platform with a silent audio output and its own data and settings
 // folders, so it never touches the real ones.
 
+#include "app/DataFolder.h"
 #include "TestUtils.h"
 #include "model/Palette.h"
 #include "model/Project.h"
@@ -241,9 +242,62 @@ private slots:
     void init()
     {
         ++g_generation;
+        DataFolder::use(QString());
         QFile::remove(Settings::libraryFile());
         // Each test starts as the very first launch.
         QSettings().clear();
+    }
+
+    void aDataFolderReceivesThisComputerAndFollowsTheStick()
+    {
+        const QString stick = freshFolder(QStringLiteral("stick"));
+        const QString door = makeSound(stick, QStringLiteral("door.wav"));
+        QVERIFY(QDir(stick).mkpath(DataFolder::folderName()));
+        const QString computerLibrary = Settings::libraryFile();
+        {
+            Settings computer;
+            computer.setColourScheme(QStringLiteral("light"));
+            computer.setOutputDevice(QStringLiteral("Card of the PC"));
+            computer.addRecentProject(QDir(stick).filePath(QStringLiteral("show.ojp")));
+        }
+        Library library;
+        library.palettes.append(Palette::create(QStringLiteral("Mine")));
+        library.palettes[0].jingles[0].path = door;
+        QVERIFY(QDir().mkpath(QFileInfo(computerLibrary).absolutePath()));
+        QVERIFY(library.save(computerLibrary));
+
+        const QString data = QDir(stick).filePath(DataFolder::folderName());
+        DataFolder::use(data);
+        Settings::fillDataFolder();
+        QCOMPARE(Settings::libraryFile(), QDir(data).filePath(QStringLiteral("palettes.json")));
+        Library stored;
+        QVERIFY(stored.load(Settings::libraryFile()));
+        QCOMPARE(stored.palettes[0].jingles[0].path, QStringLiteral("door.wav"));
+        {
+            Settings shared;
+            QCOMPARE(shared.colourScheme(), QStringLiteral("light"));
+            QCOMPARE(shared.outputDevice(), QStringLiteral("Card of the PC"));
+            shared.setColourScheme(QStringLiteral("dark"));
+        }
+        Settings::fillDataFolder(); // only the first time
+        QCOMPARE(Settings().colourScheme(), QStringLiteral("dark"));
+
+        // The stick gets another drive letter.
+        const QString moved = stick + QStringLiteral("-moved");
+        QVERIFY(QDir().rename(stick, moved));
+        DataFolder::use(QDir(moved).filePath(DataFolder::folderName()));
+        QCOMPARE(Settings().recentProjects(), QStringList{QDir(moved).filePath(QStringLiteral("show.ojp"))});
+        {
+            auto app = open();
+            QCOMPARE(app->window->windowTitle(), QStringLiteral("Open Jingle Palette"));
+        }
+        Library after;
+        QVERIFY(after.load(Settings::libraryFile()));
+        QCOMPARE(after.palettes[0].jingles[0].path, QStringLiteral("door.wav"));
+
+        // The computer was left as it was.
+        DataFolder::use(QString());
+        QCOMPARE(Settings().colourScheme(), QStringLiteral("light"));
     }
 
     void newProjectCreatesAFolderTitleAndRecentEntry()

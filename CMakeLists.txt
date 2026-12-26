@@ -99,6 +99,8 @@ add_library(ojp_core STATIC
     src/app/Preloader.h
     src/app/Backups.cpp
     src/app/Backups.h
+    src/app/DataFolder.cpp
+    src/app/DataFolder.h
     src/app/EventLog.cpp
     src/app/EventLog.h
     src/app/AnalysisQueue.h

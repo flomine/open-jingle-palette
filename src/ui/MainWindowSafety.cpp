@@ -3,6 +3,7 @@
 
 #include "MainWindow.h"
 
+#include "app/DataFolder.h"
 #include "app/Log.h"
 #include "app/ShowCheck.h"
 #include "audio/Decoder.h"
@@ -190,7 +191,7 @@ void MainWindow::saveLibrary()
     QString error;
     bool saved;
     if (m_project.fileName.isEmpty()) {
-        saved = m_library.save(Settings::libraryFile(), &error);
+        saved = DataFolder::stored(m_library).save(Settings::libraryFile(), &error);
     } else {
         m_project.settings = projectSettings();
         saved = m_project.save(m_project.fileName, &error);

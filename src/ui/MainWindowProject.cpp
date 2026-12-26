@@ -3,6 +3,7 @@
 
 #include "MainWindow.h"
 
+#include "app/DataFolder.h"
 #include "app/Log.h"
 #include "app/ShowCheck.h"
 #include "DisplayPanel.h"
@@ -172,7 +173,10 @@ void MainWindow::loadDefaultWorkspace()
     m_project = Project();
     QString error;
     const QString file = Settings::libraryFile();
-    if (QFileInfo::exists(file) && !m_library.load(file, &error)) {
+    const bool exists = QFileInfo::exists(file);
+    if (exists && m_library.load(file, &error)) {
+        m_library = DataFolder::resolved(m_library);
+    } else if (exists) {
         // Never overwrite a file we could not read: keep a copy aside.
         QFile::copy(file, file + QStringLiteral(".unreadable"));
         log::warning(QStringLiteral("The palettes could not be read: %1 (%2)").arg(error, file));
