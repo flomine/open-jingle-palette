@@ -261,10 +261,28 @@ Nada debería fallar durante una función.
 - [ ] **Biblioteca de sonidos:** explorar las carpetas de efectos de sonido y ambientes, con
       etiquetas, favoritos y búsqueda instantánea; arrastrar un sonido a un botón; escucha previa en
       la salida de preescucha
+- [ ] **Reproducir / pausar el reproductor del ordenador:** un botón que hace lo mismo que la
+      tecla multimedia de un teclado, para pausar y reanudar la música de otro programa
 
 ---
 
-## 1.10 — Control remoto
+## 1.10 — Compartir y nube
+
+Un espectáculo preparado una vez y llevado a todos los ordenadores del equipo. Los sonidos se
+reproducen siempre desde una copia local: una función no depende de la red.
+
+- [ ] **Actualizar desde una carpeta compartida:** poner al día la copia local de un proyecto y
+      sus sonidos desde una carpeta sincronizada por otro programa (Google Drive, Dropbox,
+      Nextcloud) o desde una memoria USB
+- [ ] **WebDAV:** lo mismo desde un servidor WebDAV (Nextcloud, muchos discos de red)
+- [ ] **Importar un proyecto desde una dirección web**, para distribuir un espectáculo ya
+      preparado
+- [ ] **Buscar sonidos en Freesound** y ponerlos en un botón, conservando el nombre del autor
+      y la licencia
+
+---
+
+## 1.11 — Control remoto
 
 Los sonidos se pueden lanzar lejos del ordenador: por el operador desde bambalinas,
 o por un actor en el escenario (el timbre de un teléfono, un timbre de puerta, un disparo que debe coincidir

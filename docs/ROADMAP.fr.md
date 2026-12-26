@@ -276,10 +276,29 @@ Rien ne doit mal tourner pendant une représentation.
 - [ ] **Bibliothèque de sons :** parcourir les dossiers de bruitages et d'ambiances, avec
       mots-clés, favoris et recherche instantanée ; glisser un son sur un bouton ;
       l'écouter sur la sortie de pré-écoute
+- [ ] **Lecture / pause du lecteur de l'ordinateur :** un bouton qui fait ce que fait la
+      touche multimédia d'un clavier, pour mettre en pause et relancer la musique d'un autre
+      programme
 
 ---
 
-## 1.10 — Pilotage à distance
+## 1.10 — Partage et cloud
+
+Un spectacle préparé une fois, puis porté sur tous les ordinateurs de l'équipe. Les sons sont
+toujours joués depuis une copie locale : une représentation ne dépend pas du réseau.
+
+- [ ] **Actualiser depuis un dossier partagé :** mettre à jour la copie locale d'un projet et
+      de ses sons depuis un dossier synchronisé par un autre programme (Google Drive, Dropbox,
+      Nextcloud) ou depuis une clé USB
+- [ ] **WebDAV :** la même chose depuis un serveur WebDAV (Nextcloud, de nombreux disques
+      réseau)
+- [ ] **Importer un projet depuis une adresse web**, pour distribuer une régie toute prête
+- [ ] **Chercher des sons sur Freesound** et les placer sur un bouton, en conservant le nom de
+      l'auteur et la licence
+
+---
+
+## 1.11 — Pilotage à distance
 
 Les sons peuvent être déclenchés loin de l'ordinateur : par le régisseur depuis les
 coulisses, ou par un comédien sur scène (une sonnerie de téléphone, une sonnette, un coup

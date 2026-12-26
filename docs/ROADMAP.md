@@ -259,10 +259,27 @@ Nothing should go wrong during a performance.
 - [ ] **Sound library:** browse the folders of sound effects and ambiences, with
       tags, favourites and instant search; drag a sound onto a button; preview on
       the pre-listen output
+- [ ] **Play / pause the computer's player:** a button that does what the media key of a
+      keyboard does, to pause and resume the music of another program
 
 ---
 
-## 1.10 — Remote control
+## 1.10 — Sharing and cloud
+
+A show prepared once, then carried to every computer of the team. Sounds are always played
+from a local copy, so a performance does not depend on the network.
+
+- [ ] **Update from a shared folder:** bring a local copy of a project and its sounds up to
+      date from a folder synchronised by another program (Google Drive, Dropbox, Nextcloud)
+      or from a USB stick
+- [ ] **WebDAV:** the same from a WebDAV server (Nextcloud, many network drives)
+- [ ] **Import a project from a web address**, to hand out a ready-made show
+- [ ] **Search sounds on Freesound** and put them on a button, keeping the name of the
+      author and the licence
+
+---
+
+## 1.11 — Remote control
 
 Sounds can be triggered away from the computer: by the operator from the wings,
 or by an actor on stage (a phone ring, a doorbell, a gunshot that must match the

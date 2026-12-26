@@ -260,10 +260,27 @@ Nada deve dar errado durante uma apresentação.
 - [ ] **Biblioteca de sons:** navegar pelas pastas de efeitos sonoros e ambientes, com
       etiquetas, favoritos e busca instantânea; arrastar um som para um botão; pré-escuta na
       saída de pré-escuta
+- [ ] **Tocar / pausar o player do computador:** um botão que faz o mesmo que a tecla de
+      mídia de um teclado, para pausar e retomar a música de outro programa
 
 ---
 
-## 1.10 — Controle remoto
+## 1.10 — Compartilhamento e nuvem
+
+Um show preparado uma vez e levado a todos os computadores da equipe. Os sons são sempre
+tocados a partir de uma cópia local: uma apresentação não depende da rede.
+
+- [ ] **Atualizar a partir de uma pasta compartilhada:** atualizar a cópia local de um projeto
+      e seus sons a partir de uma pasta sincronizada por outro programa (Google Drive, Dropbox,
+      Nextcloud) ou de um pen drive
+- [ ] **WebDAV:** o mesmo a partir de um servidor WebDAV (Nextcloud, muitos discos de rede)
+- [ ] **Importar um projeto de um endereço web**, para distribuir um show pronto
+- [ ] **Buscar sons no Freesound** e colocá-los em um botão, mantendo o nome do autor e a
+      licença
+
+---
+
+## 1.11 — Controle remoto
 
 Os sons podem ser disparados longe do computador: pelo operador, da coxia,
 ou por um ator no palco (um toque de telefone, uma campainha, um tiro que deve coincidir
