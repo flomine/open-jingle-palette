@@ -19,6 +19,7 @@
 
 #include <cmath>
 #include <QDir>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QTemporaryDir>
@@ -48,7 +49,8 @@ private slots:
         const QString mounted = QStringLiteral("/tmp/.mount_abc");
         const QString binaries = mounted + QStringLiteral("/usr/bin");
         const QString appImage = QStringLiteral("/media/stick/Linux/OpenJinglePalette.AppImage");
-        QCOMPARE(DataFolder::programFolder(binaries, appImage, mounted), QStringLiteral("/media/stick/Linux"));
+        // Windows adds its drive letter to such a path.
+        QCOMPARE(DataFolder::programFolder(binaries, appImage, mounted), QFileInfo(appImage).absolutePath());
         // Variables inherited from another AppImage do not count.
         QCOMPARE(DataFolder::programFolder(QStringLiteral("/usr/bin"), appImage, mounted), QStringLiteral("/usr/bin"));
         QCOMPARE(DataFolder::programFolder(binaries, QString(), QString()), binaries);
