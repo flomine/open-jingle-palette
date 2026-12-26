@@ -69,6 +69,9 @@ These options are greyed out when the cue list is switched off in **Features**.
 - **Check for a new version at startup**: asks GitHub for the latest release and shows a
   link when there is a newer one. Nothing else is sent. The same check is available at
   any time in **About**.
+- **Settings kept in**: only shown when the program uses an `openjp-data` folder, for
+  example on a USB stick; it says which one (see [Everything on a USB
+  stick](12-projects.md#everything-on-a-usb-stick)).
 
 ## Jingle buttons
 

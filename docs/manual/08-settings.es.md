@@ -71,6 +71,9 @@ Estas opciones aparecen atenuadas cuando la lista de cues está desactivada en *
 - **Buscar una nueva versión al iniciar**: pregunta a GitHub por la última versión y muestra un
   enlace cuando hay una más reciente. No se envía nada más. La misma comprobación está disponible en cualquier
   momento en **Acerca de**.
+- **Ajustes guardados en**: solo se muestra cuando el programa usa una carpeta
+  `openjp-data`, por ejemplo en una memoria USB; indica cuál (véase [Todo en una memoria
+  USB](12-projects.es.md#todo-en-una-memoria-usb)).
 
 ## Botones de jingle
 

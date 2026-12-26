@@ -75,6 +75,9 @@ Ces options sont grisées quand la conduite est désactivée dans **Fonctions**.
 - **Rechercher une nouvelle version au démarrage** : demande à GitHub la dernière
   version publiée et affiche un lien s'il en existe une plus récente. Rien d'autre n'est
   envoyé. La même recherche est disponible à tout moment dans **À propos**.
+- **Réglages enregistrés dans** : affiché seulement quand le programme utilise un dossier
+  `openjp-data`, par exemple sur une clé USB ; il indique lequel (voir « Tout sur une clé USB »
+  au [chapitre 12](12-projects.fr.md)).
 
 ## Boutons de jingles
 

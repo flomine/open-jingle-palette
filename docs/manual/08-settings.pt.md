@@ -71,6 +71,9 @@ Estas opções ficam esmaecidas quando a lista de cues está desligada em **Fun�
 - **Verificar uma nova versão ao iniciar**: pergunta ao GitHub qual é a versão mais recente e mostra um
   link quando há uma mais nova. Nada mais é enviado. A mesma verificação está disponível a qualquer
   momento em **Sobre**.
+- **Configurações salvas em**: aparece somente quando o programa usa uma pasta
+  `openjp-data`, por exemplo em um pen drive; indica qual (veja [Tudo em um pen
+  drive](12-projects.pt.md#tudo-em-um-pen-drive)).
 
 ## Botões de jingle
 
