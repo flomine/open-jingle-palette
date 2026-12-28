@@ -287,7 +287,7 @@ void Voice::takePeak(float &left, float &right)
     right = m_peakRight.exchange(0.0f);
 }
 
-void Voice::render(float *mix, unsigned frames)
+void Voice::render(float *const *mixes, int count, uint32_t redirect, unsigned frames)
 {
     if (m_state.load() != State::Playing) {
         // Tell the decoding thread it may safely rewind the ring buffer.
@@ -330,7 +330,13 @@ void Voice::render(float *mix, unsigned frames)
         m_fadeCurve = effects.fadeCurve;
         m_appliedEffectsVersion = effectsVersion;
     }
+    uint32_t outputs = m_outputs.load();
+    if (outputs & redirect)
+        outputs = (outputs & ~redirect) | 1u;
+    count = std::min(count, kMaxOutputs);
     if (m_consumed.load() == 0) {
+        for (int o = 0; o < kMaxOutputs; ++o)
+            m_sends[o] = outputs & (1u << o) ? 1.0f : 0.0f;
         // A new playback must not hear the tail of the previous one.
         m_filters.reset();
         m_equalizer.reset();
@@ -401,10 +407,23 @@ void Voice::render(float *mix, unsigned frames)
                 g *= fadeGain(m_fadeCurve, static_cast<float>((playableFrames - index) / fadeOutFrames));
             const float l = buffer[i * 2] * g * m_panLeft;
             const float r = buffer[i * 2 + 1] * g * m_panRight;
-            mix[(done + i) * 2] += l;
-            mix[(done + i) * 2 + 1] += r;
+            buffer[i * 2] = l;
+            buffer[i * 2 + 1] = r;
             peakL = std::max(peakL, std::fabs(l));
             peakR = std::max(peakR, std::fabs(r));
+        }
+        for (int o = 0; o < count; ++o) {
+            float &send = m_sends[o];
+            const float wanted = outputs & (1u << o) ? 1.0f : 0.0f;
+            if (send == 0.0f && wanted == 0.0f)
+                continue;
+            float *mix = mixes[o] + static_cast<size_t>(done) * 2;
+            for (size_t i = 0; i < got; ++i) {
+                if (send != wanted)
+                    send = wanted > send ? std::min(wanted, send + rampStep) : std::max(wanted, send - rampStep);
+                mix[i * 2] += buffer[i * 2] * send;
+                mix[i * 2 + 1] += buffer[i * 2 + 1] * send;
+            }
         }
         done += static_cast<unsigned>(got);
         played += got;

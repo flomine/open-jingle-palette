@@ -15,6 +15,7 @@
 #include "audio/PcmCache.h"
 #include "audio/Reverb.h"
 #include "audio/Spectrum.h"
+#include "audio/OutputFeed.h"
 #include "audio/Voice.h"
 #include "model/Palette.h"
 
@@ -1012,6 +1013,128 @@ private slots:
         d.run(1.0);
         d.engine.pullAux(aux.data(), 480);
         d.engine.enableAuxBuffer(false);
+    }
+
+    void aMissingOutputFallsBackToTheMainOne()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        voice->setOutputs((1u << 0) | (1u << 1));
+        d.engine.addVoice(voice);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        // Output 2 is not set up: its sounds go to the main one, and only once.
+        const float both = d.run(0.1);
+        QVERIFY2(std::abs(both - 0.5f) < 0.02f, qPrintable(QString::number(both)));
+        voice->setOutputs(1u << 1);
+        d.run(0.05);
+        QVERIFY(d.run(0.1) > 0.4f);
+        // What is meant for the headphones is never heard elsewhere.
+        voice->setOutputs(1u << Engine::kPreListen);
+        d.run(0.05);
+        QCOMPARE(d.run(0.1), 0.0f);
+    }
+
+    void outputsOnTheirOwnDevice()
+    {
+        Engine engine;
+        Engine::OutputConfigs configs;
+        configs[1].device = "Backstage";
+        configs[2].device = "Monitors";
+        configs[2].fallback = false;
+        configs[Engine::kPreListen].device = "Headphones";
+        engine.setOutputs(configs);
+        QVERIFY(!engine.isOutputReady(1));
+        engine.start(std::string()); // silent devices, which run in real time
+        for (int output : {1, 2, Engine::kPreListen})
+            QVERIFY(engine.isOutputReady(output));
+        QVERIFY(engine.isOutputConfigured(1) && !engine.isOutputConfigured(3));
+
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        voice->setOutputs(1u << 1);
+        engine.addVoice(voice);
+        voice->play();
+        auto peakOf = [&](int output, int ms = 150) {
+            float l = 0.0f;
+            float r = 0.0f;
+            QTest::qWait(60);
+            engine.takePeak(output, l, r);
+            QTest::qWait(ms);
+            engine.takePeak(output, l, r);
+            return std::max(l, r);
+        };
+        QTRY_VERIFY(voice->isPlaying());
+        QVERIFY(peakOf(1) > 0.4f);
+        QCOMPARE(peakOf(0), 0.0f);
+        QCOMPARE(peakOf(2), 0.0f);
+        engine.setOutputGain(1, 0.5f);
+        QVERIFY(std::abs(peakOf(1) - 0.25f) < 0.02f);
+        engine.setOutputGain(1, 1.0f);
+        engine.setOutputLimiter(1, -12.0f);
+        QVERIFY(peakOf(1) < 0.26f);
+        engine.setOutputLimiter(1, 0.0f);
+
+        // Its device is unplugged: the sound is heard on the main output, then goes back.
+        engine.simulateUnplugged("Backstage", true);
+        engine.maintainOutputs(true);
+        QVERIFY(!engine.isOutputReady(1));
+        QVERIFY(peakOf(0) > 0.4f);
+        engine.simulateUnplugged("Backstage", false);
+        engine.maintainOutputs(false);
+        QVERIFY(!engine.isOutputReady(1)); // only when asked to look for devices
+        engine.maintainOutputs(true);
+        QVERIFY(engine.isOutputReady(1));
+        QCOMPARE(peakOf(0), 0.0f);
+
+        // An output without fallback, and the headphones, just go quiet.
+        for (int output : {2, Engine::kPreListen}) {
+            engine.simulateUnplugged(output == 2 ? "Monitors" : "Headphones", true);
+            engine.maintainOutputs(true);
+            voice->setOutputs(1u << output);
+            QVERIFY(!engine.isOutputReady(output));
+            QCOMPARE(peakOf(0), 0.0f);
+        }
+    }
+
+    void aFeedFollowsADeviceOfAnotherSpeed()
+    {
+        // The other device runs 0.05 % faster or slower for ten minutes: without a correction
+        // the buffer would run dry, or overflow, several times.
+        for (const double speed : {1.0005, 0.9995}) {
+            OutputFeed feed;
+            feed.enable(true, kRate);
+            std::vector<float> block(480 * 2);
+            double phase = 0.0;
+            double due = 0.0;
+            float last = 0.0f;
+            float biggestStep = 0.0f;
+            int silentBlocks = 0;
+            for (int i = 0; i < 60000; ++i) {
+                for (size_t f = 0; f < 480; ++f) {
+                    phase += 2.0 * 3.14159265358979 * 200.0 / kRate;
+                    block[f * 2] = block[f * 2 + 1] = static_cast<float>(0.5 * std::sin(phase));
+                }
+                feed.noteBurst(480);
+                feed.push(block.data(), 480);
+                for (due += speed; due >= 1.0; due -= 1.0) {
+                    feed.pull(block.data(), 480);
+                    float peak = 0.0f;
+                    for (size_t f = 0; f < 480; ++f) {
+                        if (i > 20)
+                            biggestStep = std::max(biggestStep, std::fabs(block[f * 2] - last));
+                        last = block[f * 2];
+                        peak = std::max(peak, std::fabs(last));
+                    }
+                    if (i > 20 && peak < 0.4f)
+                        ++silentBlocks;
+                }
+            }
+            QCOMPARE(silentBlocks, 0);
+            // A 200 Hz sine at half level moves by 0.0131 between two frames: no jump, no click.
+            QVERIFY2(biggestStep < 0.014f, qPrintable(QString::number(biggestStep)));
+        }
     }
 
     void reportsErrors()

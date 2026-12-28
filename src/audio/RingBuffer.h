@@ -61,6 +61,10 @@ public:
         return count;
     }
 
+    // Samples written and read since the last reset.
+    size_t written() const { return m_write.load(std::memory_order_acquire); }
+    size_t taken() const { return m_read.load(std::memory_order_acquire); }
+
 private:
     void copyIn(size_t position, const float *src, size_t count)
     {

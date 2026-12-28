@@ -8,6 +8,7 @@
 #include <miniaudio.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -19,8 +20,13 @@ struct Engine::Device {
     bool contextReady = false;
     ma_device device{};
     bool deviceReady = false;
-    void (*callback)(void *, float *, unsigned) = nullptr;
+    Callback callback = nullptr;
     void *user = nullptr;
+    unsigned channels = 2;
+    // Counts the calls of the device, to notice one that died without saying so.
+    std::atomic<uint32_t> calls{0};
+    uint32_t callsSeen = 0;
+    std::chrono::steady_clock::time_point lastCall = std::chrono::steady_clock::now();
     std::atomic<bool> *lost = nullptr; // set when the device stops by itself
 
     ~Device()
@@ -34,12 +40,11 @@ struct Engine::Device {
 
 namespace {
 
-constexpr double kAuxBufferSeconds = 0.5;
-
 void dataCallback(ma_device *device, void *output, const void *, ma_uint32 frames)
 {
     auto *owner = static_cast<Engine::Device *>(device->pUserData);
-    owner->callback(owner->user, static_cast<float *>(output), frames);
+    owner->calls.fetch_add(1, std::memory_order_relaxed);
+    owner->callback(owner->user, static_cast<float *>(output), frames, owner->channels);
 }
 
 void notificationCallback(const ma_device_notification *notification)
@@ -52,14 +57,28 @@ void notificationCallback(const ma_device_notification *notification)
     }
 }
 
-void mainCallback(void *user, float *out, unsigned frames)
+void mainCallback(void *user, float *out, unsigned frames, unsigned channels)
 {
-    static_cast<Engine *>(user)->process(out, frames);
+    static_cast<Engine *>(user)->process(out, frames, channels);
 }
 
-void auxCallback(void *user, float *out, unsigned frames)
+void auxCallback(void *user, float *out, unsigned frames, unsigned)
 {
     static_cast<Engine *>(user)->pullAux(out, frames);
+}
+
+constexpr auto kStallTime = std::chrono::milliseconds(800);
+
+// How many channels a device really has. Asking for more would mix them together.
+int channelsOf(ma_context &context, const ma_device_id *id)
+{
+    ma_device_info info{};
+    if (ma_context_get_device_info(&context, ma_device_type_playback, id, &info) != MA_SUCCESS)
+        return 2;
+    ma_uint32 channels = 0;
+    for (ma_uint32 i = 0; i < info.nativeDataFormatCount; ++i)
+        channels = std::max(channels, info.nativeDataFormats[i].channels);
+    return channels == 0 ? 2 : static_cast<int>(channels);
 }
 
 bool forceSilentOutput()
@@ -74,6 +93,8 @@ Engine::Engine()
 {
     for (auto &slot : m_slots)
         slot.store(nullptr);
+    m_buses[kMainOutput].route.store(Route::MainDevice);
+    updateRedirect();
 }
 
 Engine::~Engine()
@@ -101,9 +122,26 @@ std::vector<std::string> Engine::playbackDevices()
     return names;
 }
 
-std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bool silent,
-                                                     void (*callback)(void *, float *, unsigned), void *user,
-                                                     std::string *actualName)
+std::vector<Engine::PlaybackDevice> Engine::playbackDeviceInfos()
+{
+    std::vector<PlaybackDevice> found;
+    ma_context context;
+    if (ma_context_init(nullptr, 0, nullptr, &context) != MA_SUCCESS)
+        return found;
+    ma_device_info *infos = nullptr;
+    ma_uint32 count = 0;
+    if (ma_context_get_devices(&context, &infos, &count, nullptr, nullptr) == MA_SUCCESS) {
+        // The list belongs to the context, which reuses it: copy it before asking for more.
+        const std::vector<ma_device_info> devices(infos, infos + count);
+        for (const ma_device_info &info : devices)
+            found.push_back({info.name, channelsOf(context, &info.id)});
+    }
+    ma_context_uninit(&context);
+    return found;
+}
+
+std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bool silent, int channels,
+                                                     Callback callback, void *user, std::string *actualName)
 {
     auto device = std::make_unique<Device>();
     device->callback = callback;
@@ -131,10 +169,12 @@ std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bo
             return nullptr;
     }
 
+    // Two channels suit every device. For more, take those of the device as they are (0), so
+    // that they are not mixed together to fit another layout.
     ma_device_config config = ma_device_config_init(ma_device_type_playback);
     config.playback.pDeviceID = haveId ? &id : nullptr;
     config.playback.format = ma_format_f32;
-    config.playback.channels = 2;
+    config.playback.channels = channels > 2 && !silent ? 0 : static_cast<ma_uint32>(channels);
     config.sampleRate = kSampleRate;
     config.performanceProfile = ma_performance_profile_low_latency;
     config.dataCallback = dataCallback;
@@ -143,6 +183,7 @@ std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bo
     if (ma_device_init(&device->context, &config, &device->device) != MA_SUCCESS)
         return nullptr;
     device->deviceReady = true;
+    device->channels = device->device.playback.channels;
     if (ma_device_start(&device->device) != MA_SUCCESS)
         return nullptr;
     if (actualName)
@@ -150,10 +191,26 @@ std::unique_ptr<Engine::Device> Engine::createDevice(const std::string &name, bo
     return device;
 }
 
+int Engine::channelsNeededOn(const std::string &device) const
+{
+    int channels = 2;
+    for (int b = 1; b < kBuses; ++b) {
+        if (!m_configs[b].device.empty() && m_configs[b].device == device)
+            channels = std::max(channels, m_configs[b].firstChannel + 2);
+    }
+    return channels;
+}
+
 bool Engine::openDevice(const std::string &name, bool silent)
 {
+    if (!silent && !name.empty() && isUnplugged(name))
+        return false;
+    // The channels of the main output only make sense on the device they were chosen for.
+    int channels = channelsNeededOn(name);
+    if (name == m_requestedName)
+        channels = std::max(channels, m_configs[kMainOutput].firstChannel + 2);
     std::string actualName;
-    auto device = createDevice(name, silent, mainCallback, this, &actualName);
+    auto device = createDevice(name, silent, channels, mainCallback, this, &actualName);
     if (!device)
         return false;
     device->lost = &m_lost;
@@ -162,25 +219,45 @@ bool Engine::openDevice(const std::string &name, bool silent)
     m_deviceReady = true;
     m_silent = silent;
     m_deviceName = actualName;
+    routeToMainDevice();
     return true;
+}
+
+void Engine::openMainDevice()
+{
+    // Two devices must never pull the voices at once: close the old one first.
+    m_device.reset();
+    m_deviceReady = false;
+    if (!forceSilentOutput()) {
+        if (openDevice(m_requestedName, false))
+            return;
+        if (!m_backupName.empty() && m_backupName != m_requestedName && openDevice(m_backupName, false))
+            return;
+        if (!m_requestedName.empty() && openDevice(std::string(), false))
+            return;
+    }
+    openDevice(std::string(), true);
 }
 
 bool Engine::startAux(const std::string &deviceName, std::string *message)
 {
     stopAux();
+    m_auxRequested = deviceName;
     if (deviceName.empty())
         return true;
     if (forceSilentOutput())
         return true;
     enableAuxBuffer(true);
     std::string actualName;
-    m_aux = createDevice(deviceName, false, auxCallback, this, &actualName);
+    m_aux = isUnplugged(deviceName) ? nullptr : createDevice(deviceName, false, 2, auxCallback, this, &actualName);
     if (!m_aux) {
         enableAuxBuffer(false);
         if (message)
             *message = "The auxiliary output device is not available.";
         return false;
     }
+    m_aux->lost = &m_auxLost;
+    m_auxLost.store(false);
     m_auxName = actualName;
     return true;
 }
@@ -188,44 +265,166 @@ bool Engine::startAux(const std::string &deviceName, std::string *message)
 void Engine::stopAux()
 {
     m_aux.reset();
+    m_auxLost.store(false);
+    m_auxRequested.clear();
     m_auxName.clear();
     enableAuxBuffer(false);
 }
 
 void Engine::enableAuxBuffer(bool on)
 {
-    m_auxBuffering.store(false);
-    // Neither side touches the ring while buffering is off and the aux
-    // device is closed, so it can be resized safely here.
-    if (on) {
-        m_auxRing.setCapacity(static_cast<size_t>(kAuxBufferSeconds * kSampleRate) * 2);
-        m_auxPrimed.store(false);
-        m_auxBuffering.store(true);
-    }
+    m_auxFeed.enable(on, kSampleRate);
 }
 
 void Engine::pullAux(float *out, unsigned frames)
 {
-    const size_t wanted = static_cast<size_t>(frames) * 2;
-    // Wait for a small cushion before starting, to absorb clock drift.
-    const size_t cushion = static_cast<size_t>(0.05 * kSampleRate) * 2;
-    if (!m_auxPrimed.load()) {
-        if (m_auxRing.readAvailable() < cushion + wanted) {
-            std::fill(out, out + wanted, 0.0f);
-            return;
-        }
-        m_auxPrimed.store(true);
+    m_auxFeed.pull(out, frames);
+}
+
+// ---------------------------------------------------------------------------
+// Outputs
+
+void Engine::setRoute(int output, Route route, int firstChannel)
+{
+    Bus &bus = m_buses[output];
+    bus.firstChannel.store(firstChannel);
+    bus.route.store(route);
+    bus.feed.enable(route == Route::Feed, kSampleRate);
+}
+
+// The sounds of an output that cannot be heard go to the main one, if it was asked for. An
+// output that is not set up on this computer counts as missing: a show made elsewhere is heard.
+void Engine::updateRedirect()
+{
+    uint32_t redirect = 0;
+    for (int b = 1; b < kOutputs; ++b) {
+        const bool wanted = m_configs[b].device.empty() || m_configs[b].fallback;
+        if (wanted && m_buses[b].route.load() == Route::None)
+            redirect |= 1u << b;
     }
-    // The two devices never run at exactly the same speed: drop audio when
-    // too much accumulates, wait again when it runs out.
-    const size_t limit = cushion * 4 + wanted;
-    float discard[512];
-    while (m_auxRing.readAvailable() > limit)
-        m_auxRing.read(discard, std::min<size_t>(512, m_auxRing.readAvailable() - limit));
-    const size_t got = m_auxRing.read(out, wanted);
-    if (got < wanted) {
-        std::fill(out + got, out + wanted, 0.0f);
-        m_auxPrimed.store(false);
+    m_redirect.store(redirect);
+}
+
+// Outputs that are other channels of the main device are written by it.
+void Engine::routeToMainDevice()
+{
+    const int channels = static_cast<int>(m_device->channels);
+    const int first = m_deviceName == m_requestedName || m_requestedName.empty() ? m_configs[kMainOutput].firstChannel : 0;
+    m_buses[kMainOutput].firstChannel.store(first + 2 <= channels ? first : 0);
+    for (int b = 1; b < kBuses; ++b) {
+        const OutputConfig &config = m_configs[b];
+        if (m_buses[b].route.load() == Route::Feed)
+            continue;
+        const bool here = !m_silent && !config.device.empty() && config.device == m_deviceName
+                          && config.firstChannel + 2 <= channels;
+        setRoute(b, here ? Route::MainDevice : Route::None, config.firstChannel);
+    }
+    updateRedirect();
+}
+
+void Engine::setOutputs(const OutputConfigs &configs)
+{
+    if (configs == m_configs)
+        return;
+    const int channelsBefore = std::max(channelsNeededOn(m_deviceName), m_configs[kMainOutput].firstChannel + 2);
+    m_configs = configs;
+    m_links.clear();
+    for (int b = 1; b < kBuses; ++b)
+        setRoute(b, Route::None);
+    if (m_deviceReady) {
+        const int channels = std::max(channelsNeededOn(m_deviceName), m_configs[kMainOutput].firstChannel + 2);
+        if (channels != channelsBefore && !m_silent)
+            openMainDevice();
+        else
+            routeToMainDevice();
+        openMissingOutputs();
+    }
+    updateRedirect();
+}
+
+void Engine::openMissingOutputs()
+{
+    const bool silent = forceSilentOutput();
+    for (int b = 1; b < kBuses; ++b) {
+        const std::string &name = m_configs[b].device;
+        if (name.empty() || m_buses[b].route.load() != Route::None || isUnplugged(name))
+            continue;
+        if (!silent && name == m_deviceName && !m_lost.load())
+            continue; // the main device is there but has not enough channels
+        if (!silent && name == m_requestedName && m_deviceName != m_requestedName)
+            continue; // leave the device to the main output, which will take it back
+        auto link = std::make_unique<Link>();
+        link->engine = this;
+        link->name = name;
+        for (int other = b; other < kBuses; ++other) {
+            if (m_configs[other].device == name && m_buses[other].route.load() == Route::None)
+                link->outputs |= 1u << other;
+        }
+        // The callback only reads the outputs whose feed is enabled, below.
+        link->device = createDevice(name, silent, channelsNeededOn(name), linkCallback, link.get(), nullptr);
+        if (!link->device)
+            continue;
+        link->device->lost = &link->lost;
+        const int channels = static_cast<int>(link->device->channels);
+        for (int other = b; other < kBuses; ++other) {
+            if ((link->outputs & (1u << other)) && m_configs[other].firstChannel + 2 <= channels)
+                setRoute(other, Route::Feed, m_configs[other].firstChannel);
+        }
+        m_links.push_back(std::move(link));
+    }
+    updateRedirect();
+}
+
+// Some systems do not tell when a sound card is unplugged: it just stops asking for sound.
+bool Engine::hasStalled(Device &device)
+{
+    const auto now = std::chrono::steady_clock::now();
+    const uint32_t calls = device.calls.load(std::memory_order_relaxed);
+    if (calls != device.callsSeen) {
+        device.callsSeen = calls;
+        device.lastCall = now;
+    }
+    return now - device.lastCall > kStallTime;
+}
+
+void Engine::maintainOutputs(bool search)
+{
+    if (m_device && hasStalled(*m_device))
+        m_lost.store(true);
+    if (m_aux && hasStalled(*m_aux))
+        m_auxLost.store(true);
+    for (auto &link : m_links) {
+        if (hasStalled(*link->device))
+            link->lost.store(true);
+    }
+    for (auto it = m_links.begin(); it != m_links.end();) {
+        if (!(*it)->lost.load()) {
+            ++it;
+            continue;
+        }
+        for (int b = 1; b < kBuses; ++b) {
+            if (((*it)->outputs & (1u << b)) && m_buses[b].route.load() == Route::Feed)
+                setRoute(b, Route::None);
+        }
+        updateRedirect();
+        it = m_links.erase(it);
+    }
+    if (!search || !m_deviceReady)
+        return;
+    bool missing = !m_auxRequested.empty() && !isAuxRunning() && !forceSilentOutput();
+    for (int b = 1; b < kBuses; ++b) {
+        // An output with too few channels is not missing: its device is open.
+        const bool open = std::any_of(m_links.begin(), m_links.end(),
+                                      [&](const auto &link) { return link->name == m_configs[b].device; });
+        missing = missing || (isOutputConfigured(b) && !open && m_buses[b].route.load() == Route::None);
+    }
+    if (!missing)
+        return;
+    openMissingOutputs();
+    if (!m_auxRequested.empty() && !isAuxRunning() && !forceSilentOutput()) {
+        const std::string name = m_auxRequested;
+        startAux(name);
+        m_auxRequested = name;
     }
 }
 
@@ -235,6 +434,57 @@ bool Engine::deviceLost() const
     // the device stopped without a word.
     return m_lost.load() || (m_deviceReady && m_device && ma_device_get_state(&m_device->device) == ma_device_state_stopped);
 }
+
+bool Engine::isOutputReady(int output) const
+{
+    if (output == kMainOutput)
+        return m_deviceReady && !deviceLost();
+    if (m_buses[output].route.load() == Route::MainDevice)
+        return !deviceLost();
+    return m_buses[output].route.load() == Route::Feed;
+}
+
+void Engine::simulateUnplugged(const std::string &device, bool unplugged)
+{
+    if (!unplugged) {
+        m_unplugged.erase(device);
+        return;
+    }
+    m_unplugged.insert(device);
+    for (auto &link : m_links) {
+        if (link->name == device)
+            link->lost.store(true);
+    }
+    if (!m_deviceName.empty() && m_deviceName == device)
+        m_lost.store(true);
+}
+
+void Engine::linkCallback(void *user, float *out, unsigned frames, unsigned channels)
+{
+    auto *link = static_cast<Link *>(user);
+    std::fill(out, out + static_cast<size_t>(frames) * channels, 0.0f);
+    float block[kBlockFrames * 2];
+    for (int b = 1; b < kBuses; ++b) {
+        Bus &bus = link->engine->m_buses[b];
+        if (!(link->outputs & (1u << b)) || bus.route.load() != Route::Feed)
+            continue;
+        const auto first = static_cast<unsigned>(bus.firstChannel.load());
+        if (first + 2 > channels)
+            continue;
+        for (unsigned done = 0; done < frames;) {
+            const unsigned n = std::min(kBlockFrames, frames - done);
+            bus.feed.pull(block, n);
+            float *to = out + static_cast<size_t>(done) * channels + first;
+            for (unsigned i = 0; i < n; ++i, to += channels) {
+                to[0] += block[i * 2];
+                to[1] += block[i * 2 + 1];
+            }
+            done += n;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 
 bool Engine::needsReconnect() const
 {
@@ -252,66 +502,44 @@ bool Engine::tryReconnect()
     if (!silentMode && !wasLost) {
         // The output works, on a fallback: only switch when the wanted device is really back,
         // because switching is not silent.
-        const auto devices = playbackDevices();
+        auto devices = playbackDevices();
+        devices.erase(std::remove_if(devices.begin(), devices.end(), [this](const auto &d) { return isUnplugged(d); }),
+                      devices.end());
         const std::string wanted = m_requestedName;
         const bool back = wanted.empty() ? !devices.empty()
                                          : std::find(devices.begin(), devices.end(), wanted) != devices.end();
         if (!back)
             return false;
     }
-    // Two devices must never pull the voices at once: close the old one first.
-    m_device.reset();
-    m_deviceReady = false;
-    std::string actualName;
-    std::unique_ptr<Device> device;
-    bool silent = silentMode;
-    if (!silentMode)
-        device = createDevice(m_requestedName, false, mainCallback, this, &actualName);
-    if (!device && !silentMode && !m_requestedName.empty())
-        device = createDevice(std::string(), false, mainCallback, this, &actualName);
-    if (!device) {
-        silent = true;
-        actualName.clear();
-        device = createDevice(std::string(), true, mainCallback, this, &actualName);
-    }
-    if (!device)
-        return false;
-    device->lost = &m_lost;
-    m_lost.store(false);
-    m_device = std::move(device);
-    m_deviceReady = true;
-    m_silent = silent;
-    m_deviceName = actualName;
-    return silentMode || (!silent && (m_requestedName.empty() || actualName == m_requestedName));
+    openMainDevice();
+    openMissingOutputs();
+    return silentMode || (!m_silent && (m_requestedName.empty() || m_deviceName == m_requestedName));
 }
 
 bool Engine::start(const std::string &deviceName, std::string *message)
 {
     stop();
     m_requestedName = deviceName;
-    if (forceSilentOutput()) {
-        openDevice(std::string(), true);
+    openMainDevice();
+    openMissingOutputs();
+    if (forceSilentOutput() || (!m_silent && (deviceName.empty() || m_deviceName == deviceName)))
         return true;
-    }
-    if (openDevice(deviceName, false))
-        return true;
-    if (!deviceName.empty() && openDevice(std::string(), false)) {
-        if (message)
-            *message = "The selected audio device is not available; using the default device.";
-        return false;
-    }
-    openDevice(std::string(), true);
     if (message)
-        *message = "No audio device could be opened; running without sound.";
+        *message = m_silent ? "No audio device could be opened; running without sound."
+                            : "The selected audio device is not available; using another device.";
     return false;
 }
 
 void Engine::stop()
 {
     stopAux();
+    m_links.clear();
     m_device.reset();
     m_deviceReady = false;
     m_lost.store(false);
+    for (int b = 1; b < kBuses; ++b)
+        setRoute(b, Route::None);
+    updateRedirect();
     // Without a running device, removed voices can be freed right away.
     m_retired.clear();
 }
@@ -354,10 +582,10 @@ void Engine::collectGarbage()
                     m_retired.end());
 }
 
-void Engine::takePeak(float &left, float &right)
+void Engine::takePeak(int output, float &left, float &right)
 {
-    left = m_peakLeft.exchange(0.0f);
-    right = m_peakRight.exchange(0.0f);
+    left = m_buses[output].peakLeft.exchange(0.0f);
+    right = m_buses[output].peakRight.exchange(0.0f);
 }
 
 void Engine::recentOutput(float *out, int count) const
@@ -369,49 +597,92 @@ void Engine::recentOutput(float *out, int count) const
             std::memory_order_relaxed);
 }
 
-void Engine::process(float *out, unsigned frames)
+void Engine::process(float *out, unsigned frames, unsigned channels)
 {
-    std::fill(out, out + static_cast<size_t>(frames) * 2, 0.0f);
+    std::fill(out, out + static_cast<size_t>(frames) * channels, 0.0f);
+    for (Bus &bus : m_buses)
+        bus.feed.noteBurst(frames);
+    m_auxFeed.noteBurst(frames);
+    for (unsigned done = 0; done < frames;) {
+        const unsigned n = std::min(kBlockFrames, frames - done);
+        processBlock(out + static_cast<size_t>(done) * channels, n, channels);
+        done += n;
+    }
+    m_cycles.fetch_add(1, std::memory_order_release);
+}
+
+void Engine::processBlock(float *out, unsigned frames, unsigned channels)
+{
+    const size_t samples = static_cast<size_t>(frames) * 2;
+    float *mixes[kBuses];
+    for (int b = 0; b < kBuses; ++b) {
+        mixes[b] = m_buses[b].mix.data();
+        std::fill(mixes[b], mixes[b] + samples, 0.0f);
+    }
+    const uint32_t redirect = m_redirect.load(std::memory_order_acquire);
     for (auto &slot : m_slots) {
         Voice *voice = slot.load(std::memory_order_acquire);
         if (voice)
-            voice->render(out, frames);
+            voice->render(mixes, kBuses, redirect, frames);
     }
 
-    if (m_auxBuffering.load()) {
-        // Copy for the auxiliary output, before the master volume.
+    if (m_auxFeed.isEnabled()) {
+        // Copy of the main output for the auxiliary one, before the master volume.
         const float auxGain = m_auxGain.load();
-        float block[512];
-        size_t done = 0;
-        const size_t total = static_cast<size_t>(frames) * 2;
-        while (done < total) {
-            const size_t n = std::min<size_t>(512, total - done);
-            for (size_t i = 0; i < n; ++i)
-                block[i] = std::clamp(out[done + i] * auxGain, -1.0f, 1.0f);
-            m_auxRing.write(block, n); // drops audio if the aux device stalls
-            done += n;
+        float copy[kBlockFrames * 2];
+        for (size_t i = 0; i < samples; ++i)
+            copy[i] = std::clamp(mixes[kMainOutput][i] * auxGain, -1.0f, 1.0f);
+        m_auxFeed.push(copy, frames);
+    }
+
+    for (int b = 0; b < kBuses; ++b) {
+        Bus &bus = m_buses[b];
+        const Route route = bus.route.load(std::memory_order_acquire);
+        if (route == Route::None)
+            continue;
+        float *mix = mixes[b];
+        const float gain = bus.gain.load();
+        for (size_t i = 0; i < samples; ++i)
+            mix[i] *= gain;
+        if (const float ceiling = bus.ceiling.load(); ceiling != bus.appliedCeiling) {
+            bus.limiter.configure(ceiling, kSampleRate);
+            bus.appliedCeiling = ceiling;
+        }
+        bus.limiter.process(mix, frames);
+        float peakL = 0.0f;
+        float peakR = 0.0f;
+        for (unsigned i = 0; i < frames; ++i) {
+            float &l = mix[i * 2];
+            float &r = mix[i * 2 + 1];
+            l = std::clamp(l, -1.0f, 1.0f);
+            r = std::clamp(r, -1.0f, 1.0f);
+            peakL = std::max(peakL, std::fabs(l));
+            peakR = std::max(peakR, std::fabs(r));
+        }
+        if (peakL > bus.peakLeft.load(std::memory_order_relaxed))
+            bus.peakLeft.store(peakL, std::memory_order_relaxed);
+        if (peakR > bus.peakRight.load(std::memory_order_relaxed))
+            bus.peakRight.store(peakR, std::memory_order_relaxed);
+        if (route == Route::Feed) {
+            bus.feed.push(mix, frames);
+            continue;
+        }
+        const auto first = static_cast<unsigned>(bus.firstChannel.load());
+        if (first + 2 > channels)
+            continue;
+        // Two outputs may share the same channels: their sounds add up.
+        float *to = out + first;
+        for (unsigned i = 0; i < frames; ++i, to += channels) {
+            to[0] = std::clamp(to[0] + mix[i * 2], -1.0f, 1.0f);
+            to[1] = std::clamp(to[1] + mix[i * 2 + 1], -1.0f, 1.0f);
         }
     }
 
-    const float master = m_masterGain.load();
-    float peakL = 0.0f;
-    float peakR = 0.0f;
+    const float *main = mixes[kMainOutput];
     const uint32_t scopeAt = m_scopeWritten.load(std::memory_order_relaxed);
-    for (unsigned i = 0; i < frames; ++i) {
-        float &l = out[i * 2];
-        float &r = out[i * 2 + 1];
-        l = std::clamp(l * master, -1.0f, 1.0f);
-        r = std::clamp(r * master, -1.0f, 1.0f);
-        peakL = std::max(peakL, std::fabs(l));
-        peakR = std::max(peakR, std::fabs(r));
-        m_scope[(scopeAt + i) & (kScopeFrames - 1)].store((l + r) * 0.5f, std::memory_order_relaxed);
-    }
+    for (unsigned i = 0; i < frames; ++i)
+        m_scope[(scopeAt + i) & (kScopeFrames - 1)].store((main[i * 2] + main[i * 2 + 1]) * 0.5f, std::memory_order_relaxed);
     m_scopeWritten.store(scopeAt + frames, std::memory_order_release);
-    if (peakL > m_peakLeft.load(std::memory_order_relaxed))
-        m_peakLeft.store(peakL, std::memory_order_relaxed);
-    if (peakR > m_peakRight.load(std::memory_order_relaxed))
-        m_peakRight.store(peakR, std::memory_order_relaxed);
-    m_cycles.fetch_add(1, std::memory_order_release);
 }
 
 } // namespace ojp

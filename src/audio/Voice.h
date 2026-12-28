@@ -94,8 +94,16 @@ public:
     // Returns and resets the peak levels measured since the last call.
     void takePeak(float &left, float &right);
 
+    // The outputs this sound is sent to, a bit mask (see Engine). A change while playing is
+    // smoothed.
+    void setOutputs(uint32_t outputs) { m_outputs.store(outputs); }
+    uint32_t outputs() const { return m_outputs.load(); }
+
     // --- Audio thread ---
-    void render(float *mix, unsigned frames);
+    // Adds the sound to the mix of each of its outputs. Those in `redirect` cannot be heard:
+    // the first output (the main one) takes their place.
+    static constexpr int kMaxOutputs = 16;
+    void render(float *const *mixes, int count, uint32_t redirect, unsigned frames);
 
 private:
     void decodeLoop();
@@ -159,7 +167,10 @@ private:
     Effects m_effects;
     std::atomic<uint32_t> m_effectsVersion{0};
 
+    std::atomic<uint32_t> m_outputs{1};
+
     // Audio thread only.
+    float m_sends[kMaxOutputs]{}; // how much goes to each output, 0 to 1
     uint32_t m_appliedEffectsVersion = 0;
     Filters m_filters;
     Equalizer m_equalizer;
