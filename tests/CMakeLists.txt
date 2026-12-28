@@ -17,6 +17,13 @@ add_executable(tst_devices tst_devices.cpp TestUtils.h)
 target_link_libraries(tst_devices PRIVATE ojp_core Qt6::Test)
 add_test(NAME tst_devices COMMAND tst_devices)
 
+# A virtual MIDI controller against the main window.
+if(RTMIDI_FOUND AND TARGET ojp_ui)
+    add_executable(tst_midi tst_midi.cpp TestUtils.h)
+    target_link_libraries(tst_midi PRIVATE ojp_ui Qt6::Test)
+    add_test(NAME tst_midi COMMAND tst_midi)
+endif()
+
 # The check run on every package before a release (see src/ui/SelfTest.h).
 if(TARGET openjp)
     add_test(NAME self_test COMMAND openjp --self-test)
