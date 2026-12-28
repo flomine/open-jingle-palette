@@ -11,6 +11,7 @@
 #include <QRandomGenerator>
 
 #include <algorithm>
+#include <utility>
 
 namespace ojp {
 
@@ -52,9 +53,10 @@ Player::~Player()
 {
     m_timer.stop();
     m_engine.stop();
-    for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
-        if (it->voice)
-            m_engine.removeVoice(it->voice);
+    for (Entry &entry : m_entries) {
+        dropVoice(entry.leaving);
+        dropVoice(entry.next);
+        dropVoice(entry.voice);
     }
     m_entries.clear();
 }
@@ -250,9 +252,17 @@ const Player::Entry *Player::entryFor(const QString &key) const
     return it == m_entries.constEnd() ? nullptr : &it.value();
 }
 
-void Player::applyJingle(Entry &entry, const Jingle &jingle)
+void Player::applyJingle(Entry &entry, const Jingle &button)
 {
+    if (entry.jingle.loop != button.loop || entry.jingle.listMode != button.listMode) {
+        dropVoice(entry.next); // another sound may come next
+        entry.nextKnown = false;
+    }
+    entry.jingle = button;
+    const Jingle jingle = button.forTrack(entry.track);
     entry.title = jingle.caption();
+    if (button.hasList() && !button.label.trimmed().isEmpty())
+        entry.title += QStringLiteral(" — ") + jingle.displayName();
     entry.noStop = jingle.noStop;
     entry.speed = jingle.effects.hasSpeedChange() ? jingle.effects.speed() : 1.0;
     if (!entry.voice)
@@ -269,11 +279,8 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.outputs = jingle.outputs;
     applyOutputs(entry);
     applyLevel(entry);
-    entry.voice->setLoop(jingle.loop);
-    entry.voice->setStart(jingle.startSeconds);
-    entry.voice->setEnd(jingle.endSeconds);
-    entry.voice->setOffset(jingle.offsetSeconds);
-    entry.voice->setLoopPart(jingle.loopFrom, jingle.loopTo, jingle.loopCount);
+    entry.voice->setLoop(jingle.loop && !button.isPlaylist());
+    applyPositions(*entry.voice, jingle);
     QVector<Marker> markers;
     if (!jingle.effects.reverse) {
         for (const Marker &marker : jingle.markers) {
@@ -292,6 +299,14 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     sendEffects(entry);
 }
 
+void Player::applyPositions(Voice &voice, const Jingle &jingle) const
+{
+    voice.setStart(jingle.startSeconds);
+    voice.setEnd(jingle.endSeconds);
+    voice.setOffset(jingle.offsetSeconds);
+    voice.setLoopPart(jingle.loopFrom, jingle.loopTo, jingle.loopCount);
+}
+
 // Markers before the place where the sound starts are not reached.
 void Player::rewindMarkers(Entry &entry)
 {
@@ -302,24 +317,254 @@ void Player::rewindMarkers(Entry &entry)
     entry.startedMs = m_clock.elapsed();
 }
 
-void Player::sendEffects(Entry &entry)
+Effects Player::effectsFor(const Entry &entry, bool first, bool followed) const
 {
     Effects fx = entry.effects;
     fx.pitch = std::clamp(fx.pitch + entry.varyPitch, -Effects::kMaxPitchSemitones, Effects::kMaxPitchSemitones);
+    if (entry.jingle.isPlaylist()) {
+        // The fades of the button are those of the whole list.
+        if (!first)
+            fx.fadeIn = 0.0;
+        if (followed)
+            fx.fadeOut = 0.0;
+    }
+    return fx;
+}
+
+void Player::sendEffects(Entry &entry)
+{
+    Effects fx = effectsFor(entry, entry.crossIn < 0.0, entry.next && entry.jingle.isPlaylist());
+    if (entry.crossIn > 0.0)
+        fx.fadeIn = entry.crossIn;
     entry.voice->setEffects(fx);
 }
 
 void Player::applyLevel(Entry &entry)
 {
+    const double added = entry.varyDb + entry.levelDb + entry.duckLevelDb;
     if (entry.voice)
-        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.varyDb + entry.levelDb + entry.duckLevelDb)));
+        entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + added)));
+    if (entry.leaving)
+        entry.leaving->setGain(static_cast<float>(gainFromDb(entry.leavingBaseDb + added)));
 }
 
 void Player::applyOutputs(Entry &entry)
 {
-    const OutputMask outputs = entry.outputsOverride ? entry.outputsOverride : entry.outputs;
+    const OutputMask chosen = entry.outputsOverride ? entry.outputsOverride : entry.outputs;
+    const OutputMask outputs = chosen ? chosen : 1u << Engine::kMainOutput;
+    for (const auto &voice : {entry.voice, entry.leaving}) {
+        if (voice)
+            voice->setOutputs(outputs);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons with several sounds
+
+std::shared_ptr<Voice> Player::makeVoice(const QString &path, QString *error)
+{
+    auto voice = std::make_shared<Voice>(path.toUtf8().toStdString(), Engine::kSampleRate);
+    if (m_engine.addVoice(voice))
+        return voice;
+    // Every place is taken: such a button would look ready and stay silent.
+    log::warning(QStringLiteral("Too many sounds are loaded (%1): %2 cannot be played").arg(Engine::kMaxVoices).arg(path));
+    if (error)
+        *error = tr("Too many sounds are loaded at the same time.");
+    return nullptr;
+}
+
+void Player::dropVoice(std::shared_ptr<Voice> &voice)
+{
+    if (!voice)
+        return;
+    voice->stop();
+    m_engine.removeVoice(voice);
+    voice.reset();
+}
+
+void Player::stopVoices(Entry &entry)
+{
     if (entry.voice)
-        entry.voice->setOutputs(outputs ? outputs : 1u << Engine::kMainOutput);
+        entry.voice->stop();
+    dropVoice(entry.leaving);
+    if (entry.jingle.isPlaylist())
+        dropVoice(entry.next); // it must not take over
+}
+
+void Player::fadeOutVoices(Entry &entry, int milliseconds)
+{
+    if (entry.voice)
+        entry.voice->fadeOutAndStop(milliseconds);
+    if (entry.leaving)
+        entry.leaving->fadeOutAndStop(milliseconds);
+    if (entry.jingle.isPlaylist())
+        dropVoice(entry.next);
+}
+
+// The sound to play first, or after the current one; -1 when the list ends there.
+int Player::chooseTrack(const Entry &entry, bool afterCurrent) const
+{
+    const Jingle &jingle = entry.jingle;
+    const int count = jingle.trackCount();
+    auto usable = [&](int track) {
+        const QString path = jingle.trackPath(track);
+        return !entry.badTracks.contains(track) && (!isLocalPath(path) || QFileInfo(path).isFile());
+    };
+    if (jingle.listMode == Jingle::ListMode::Random) {
+        QVector<int> choices;
+        for (int track = 0; track < count; ++track) {
+            if (usable(track) && !(afterCurrent && track == entry.track))
+                choices.append(track);
+        }
+        return choices.isEmpty() ? -1 : choices[QRandomGenerator::global()->bounded(static_cast<int>(choices.size()))];
+    }
+    const int from = afterCurrent ? entry.track + 1 : 0;
+    for (int track = from; track < count; ++track) {
+        if (usable(track))
+            return track;
+    }
+    if (afterCurrent && jingle.loop) {
+        for (int track = 0; track <= entry.track; ++track) {
+            if (usable(track))
+                return track;
+        }
+    }
+    return -1;
+}
+
+// Loads the sound that comes next while the current one plays, so that it starts at once.
+void Player::prepareNext(Entry &entry)
+{
+    if (entry.next && entry.next->hasError()) {
+        log::warning(QStringLiteral("Skipped, it cannot be read: %1").arg(entry.jingle.trackPath(entry.nextTrack)));
+        entry.badTracks.insert(entry.nextTrack);
+        dropVoice(entry.next);
+        entry.nextKnown = false;
+    }
+    if (entry.nextKnown)
+        return;
+    entry.nextKnown = true;
+    entry.nextTrack = chooseTrack(entry, true);
+    if (entry.nextTrack >= 0)
+        entry.next = makeVoice(entry.jingle.trackPath(entry.nextTrack), nullptr);
+    if (entry.next) {
+        // Its buffer is filled with these, so that nothing is read again when it starts.
+        applyPositions(*entry.next, entry.jingle.forTrack(entry.nextTrack));
+        entry.next->setEffects(effectsFor(entry, false, false));
+    }
+    sendEffects(entry); // the fade out depends on what follows
+}
+
+// Puts another sound of the list on the button. `voice` is null when it is not loaded yet.
+void Player::setTrack(Entry &entry, int track, std::shared_ptr<Voice> voice)
+{
+    if (!voice)
+        voice = makeVoice(entry.jingle.trackPath(track), &entry.error);
+    if (!voice)
+        return;
+    dropVoice(entry.voice);
+    entry.voice = std::move(voice);
+    entry.track = track;
+    entry.nextKnown = false;
+    entry.crossIn = -1.0;
+    const Jingle jingle = entry.jingle; // applyJingle writes it
+    applyJingle(entry, jingle);
+}
+
+// After it was played, a button gets its first sound back, or another one drawn at random.
+void Player::readyTrack(Entry &entry)
+{
+    entry.trackDue = false;
+    if (!entry.jingle.hasList())
+        return;
+    const bool random = entry.jingle.listMode == Jingle::ListMode::Random;
+    if (random && entry.next && !entry.next->hasError()) {
+        const int track = entry.nextTrack;
+        setTrack(entry, track, std::exchange(entry.next, nullptr));
+        return;
+    }
+    const int track = chooseTrack(entry, random);
+    dropVoice(entry.next);
+    if (track >= 0 && track != entry.track) {
+        setTrack(entry, track, nullptr);
+    } else {
+        entry.nextKnown = false;
+        entry.crossIn = -1.0;
+        sendEffects(entry);
+    }
+}
+
+// Plays the button from its beginning, whatever it was doing.
+void Player::restartEntry(Entry &entry)
+{
+    if (entry.trackDue) {
+        stopVoices(entry);
+        readyTrack(entry);
+    }
+    if (entry.voice->isActive())
+        entry.voice->restart();
+    else
+        entry.voice->play();
+    entry.trackDue = entry.jingle.hasList();
+    rewindMarkers(entry);
+}
+
+void Player::playNext(Entry &entry, double crossfade)
+{
+    const bool again = entry.nextTrack <= entry.track; // the list starts again
+    dropVoice(entry.leaving);
+    entry.leaving = std::exchange(entry.voice, nullptr);
+    entry.leavingBaseDb = entry.baseDb;
+    if (crossfade > 0.0)
+        entry.leaving->fadeOutAndStop(std::max(1, static_cast<int>(crossfade * 1000.0)));
+    // Without a crossfade the sound plays its last milliseconds under the new one.
+    const int track = entry.nextTrack;
+    setTrack(entry, track, std::exchange(entry.next, nullptr));
+    entry.crossIn = std::max(0.0, crossfade);
+    sendEffects(entry);
+    entry.voice->play();
+    const qint64 started = entry.startedMs;
+    rewindMarkers(entry);
+    entry.startedMs = started;
+    if (again)
+        entry.nextMarker = static_cast<int>(entry.markers.size()); // they fire once per play
+}
+
+void Player::pollTracks()
+{
+    for (Entry &entry : m_entries) {
+        if (entry.leaving && !entry.leaving->isActive())
+            dropVoice(entry.leaving);
+        if (!entry.voice || !entry.jingle.hasList())
+            continue;
+        const bool playlist = entry.jingle.isPlaylist();
+        if (entry.voice->isActive()) {
+            if (entry.voice->isFadingOut())
+                continue;
+            prepareNext(entry);
+            const double length = entry.voice->duration();
+            if (!playlist || !entry.next || !entry.voice->isPlaying() || entry.voice->isEndless() || length <= 0.0)
+                continue;
+            const double speed = std::max(0.01, entry.voice->speed());
+            // A crossfade never takes more than half of a sound.
+            double crossfade = std::min(entry.jingle.crossfade, (entry.voice->end() - entry.voice->start()) / speed / 2.0);
+            if (entry.next->duration() > 0.0)
+                crossfade = std::min(crossfade, entry.next->duration() / speed / 2.0);
+            const double left = entry.voice->remaining();
+            if (left <= std::max(crossfade, kTickMs / 1000.0))
+                playNext(entry, crossfade > 0.0 ? left : 0.0);
+        } else if (playlist && entry.trackDue && entry.voice->takeEnded() && entry.next && !entry.next->hasError()) {
+            playNext(entry, 0.0); // its length was not known, or the program was busy
+        } else if (entry.voice->hasError() && !entry.badTracks.contains(entry.track)) {
+            // Another sound of the list takes the place of one that cannot be read.
+            entry.badTracks.insert(entry.track);
+            entry.trackDue = false;
+            if (const int track = chooseTrack(entry, false); track >= 0)
+                setTrack(entry, track, nullptr);
+        } else if (entry.trackDue) {
+            readyTrack(entry);
+        }
+    }
 }
 
 void Player::removeRamps(const QString &key)
@@ -333,7 +578,7 @@ Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
     if (jingle.isEmpty())
         return nullptr;
     if (Entry *existing = entryFor(key)) {
-        if (existing->source == jingle.path) {
+        if (existing->sources == jingle.paths()) {
             applyJingle(*existing, jingle);
             return existing;
         }
@@ -344,19 +589,19 @@ Player::Entry *Player::ensureEntry(const QString &key, const Jingle &jingle)
     }
 
     Entry entry;
-    entry.source = jingle.path;
-    if (isLocalPath(jingle.path) && !QFileInfo(jingle.path).isFile()) {
-        entry.missing = true;
-        log::warning(QStringLiteral("Sound file not found: %1").arg(jingle.path));
-    } else {
-        entry.voice = std::make_shared<Voice>(jingle.path.toUtf8().toStdString(), Engine::kSampleRate);
-        if (!m_engine.addVoice(entry.voice)) {
-            // Every place is taken: such a button would look ready and stay silent.
-            log::warning(QStringLiteral("Too many sounds are loaded (%1): %2 cannot be played").arg(Engine::kMaxVoices).arg(jingle.path));
-            entry.voice.reset();
-            entry.error = tr("Too many sounds are loaded at the same time.");
+    entry.sources = jingle.paths();
+    entry.jingle = jingle;
+    entry.crossIn = -1.0;
+    entry.track = std::max(0, jingle.hasList() ? chooseTrack(entry, false) : 0);
+    for (int track = 0; track < jingle.trackCount(); ++track) {
+        const QString path = jingle.trackPath(track);
+        if (isLocalPath(path) && !QFileInfo(path).isFile()) {
+            entry.missing = entry.missing || track == entry.track;
+            log::warning(QStringLiteral("Sound file not found: %1").arg(path));
         }
     }
+    if (!entry.missing)
+        entry.voice = makeVoice(jingle.trackPath(entry.track), &entry.error);
     applyJingle(entry, jingle);
     return &m_entries.insert(key, entry).value();
 }
@@ -366,10 +611,9 @@ void Player::releaseEntry(const QString &key)
     auto it = m_entries.find(key);
     if (it == m_entries.end())
         return;
-    if (it->voice) {
-        it->voice->stop();
-        m_engine.removeVoice(it->voice);
-    }
+    dropVoice(it->leaving);
+    dropVoice(it->next);
+    dropVoice(it->voice);
     m_entries.erase(it);
     m_startOrder.removeAll(key);
 }
@@ -396,7 +640,7 @@ void Player::reloadSound(const QString &path)
 {
     QStringList stale;
     for (auto it = m_entries.cbegin(); it != m_entries.cend(); ++it) {
-        if (it->source == path && isJingleKey(it.key()) && !(it->voice && it->voice->isActive()))
+        if (it->sources.contains(path) && isJingleKey(it.key()) && !(it->voice && it->voice->isActive()))
             stale.append(it.key());
     }
     for (const QString &key : stale)
@@ -469,7 +713,7 @@ void Player::syncPalette()
         const Palette &palette = prefix == kHotPrefix ? m_hot : m_palette;
         const int slot = QStringView(m_preListenKey).mid(at).toInt();
         if ((prefix == kHotPrefix || prefix == currentPrefix) && slot < palette.size()
-            && palette.jingles[slot].path == entry->source)
+            && palette.jingles[slot].paths() == entry->sources)
             applyJingle(*entry, palette.jingles[slot]);
     }
 }
@@ -490,6 +734,8 @@ Player::SlotInfo Player::slotInfo(int slot) const
         return info;
     }
     const Voice &voice = *entry->voice;
+    info.track = entry->track;
+    info.followed = entry->next && entry->jingle.isPlaylist();
     info.duration = voice.duration();
     info.position = voice.position();
     info.start = voice.start();
@@ -497,11 +743,11 @@ Player::SlotInfo Player::slotInfo(int slot) const
     info.remaining = voice.remaining();
     const double speed = voice.isActive() ? voice.speed() : entry->speed;
     double length = info.end - info.start;
-    if (const Jingle &jingle = jingleAt(slot); jingle.hasLoopPart() && jingle.loopCount > 1)
+    if (const Jingle jingle = jingleAt(slot).forTrack(entry->track); jingle.hasLoopPart() && jingle.loopCount > 1)
         length += (jingle.loopCount - 1) * (jingle.loopTo - jingle.loopFrom);
     info.length = speed > 0.0 ? std::max(0.0, length) / speed : 0.0;
     info.fadingOut = voice.isFadingOut();
-    info.endless = voice.isEndless();
+    info.endless = voice.isEndless() || (entry->jingle.isPlaylist() && entry->jingle.loop);
     info.vamping = voice.isVamping();
     if (voice.hasError()) {
         info.state = SlotState::Error;
@@ -559,7 +805,7 @@ void Player::fadeOutOthers(const QSet<QString> &keep)
         if (keep.contains(it.key()) || !isJingleKey(it.key()) || !it->voice || it->noStop)
             continue;
         if (it->voice->isActive() && !it->voice->isFadingOut())
-            it->voice->fadeOutAndStop(m_fadeMs);
+            fadeOutVoices(*it, m_fadeMs);
     }
 }
 
@@ -586,11 +832,7 @@ void Player::startKey(const QString &key, bool fadeOthers, bool resetLevel)
     // already in the buffer when the button is pressed; here only if it came too late.
     if (entry->varyDue || entry->voice->isActive())
         rollVariation(*entry);
-    if (entry->voice->isActive())
-        entry->voice->restart();
-    else
-        entry->voice->play();
-    rewindMarkers(*entry);
+    restartEntry(*entry);
     entry->varyDue = true;
     noteStarted(key);
 }
@@ -663,11 +905,10 @@ void Player::press(int slot)
         if (jingle.noStop)
             return;
         if (mode == PlayMode::AutoRepeat) {
-            voice.restart();
-            rewindMarkers(*entry);
+            restartEntry(*entry);
             noteStarted(key);
         } else {
-            voice.stop();
+            stopVoices(*entry);
         }
         return;
     }
@@ -680,7 +921,7 @@ void Player::release(int slot)
         return;
     if (Entry *entry = entryFor(keyFor(slot))) {
         if (entry->voice)
-            entry->voice->stop();
+            stopVoices(*entry);
     }
 }
 
@@ -699,7 +940,7 @@ void Player::stopSlot(int slot)
 {
     if (Entry *entry = entryFor(keyFor(slot))) {
         if (entry->voice)
-            entry->voice->stop();
+            stopVoices(*entry);
     }
 }
 
@@ -719,7 +960,7 @@ void Player::stopAll()
     m_followArmed = false;
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
         if (it.key() != kStreamKey && it->voice)
-            it->voice->stop();
+            stopVoices(*it);
     }
     if (m_announceState == AnnounceState::Signal || m_announceState == AnnounceState::Jingle)
         finishAnnounce();
@@ -737,7 +978,7 @@ void Player::togglePreListen(int slot)
     m_preListenKey = keyFor(slot);
     entry->outputsOverride = 1u << Engine::kPreListen;
     applyOutputs(*entry);
-    entry->voice->play();
+    restartEntry(*entry);
 }
 
 void Player::stopPreListen()
@@ -775,7 +1016,8 @@ Player::DisplayInfo Player::displayInfo() const
         info.title = entry->title;
         info.remaining = voice.remaining();
         info.duration = voice.duration() + voice.repeatedSeconds();
-        info.looping = voice.isEndless();
+        info.looping = voice.isEndless() || (entry->jingle.isPlaylist() && entry->jingle.loop);
+        info.followed = entry->next && entry->jingle.isPlaylist();
     }
     return info;
 }
@@ -830,7 +1072,7 @@ void Player::setAnnounceArmed(bool armed)
             signal->voice->stop();
         if (m_announceState == AnnounceState::Signal) {
             if (Entry *jingle = entryFor(kAnnounceJingleKey); jingle && jingle->voice)
-                jingle->voice->stop();
+                stopVoices(*jingle);
         }
         m_announceState = AnnounceState::Off;
         m_nextAnnounce = QDateTime();
@@ -1031,7 +1273,7 @@ void Player::stopGroup(const QString &id)
         removeRamps(key);
         Entry *entry = entryFor(key);
         if (entry && entry->voice && !entry->noStop)
-            entry->voice->stop();
+            stopVoices(*entry);
     }
 }
 
@@ -1080,12 +1322,12 @@ void Player::runStep(const Member &member)
     case GroupAction::Stop:
         removeRamps(key);
         if (Entry *e = entryFor(key); e && e->voice && !e->noStop)
-            e->voice->stop();
+            stopVoices(*e);
         break;
     case GroupAction::FadeOut:
         removeRamps(key);
         if (Entry *e = entryFor(key); e && e->voice && !e->noStop && e->voice->isActive() && !e->voice->isFadingOut())
-            e->voice->fadeOutAndStop(fadeMs);
+            fadeOutVoices(*e, fadeMs);
         break;
     case GroupAction::Devamp:
         if (Entry *e = entryFor(key); e && e->voice)
@@ -1506,7 +1748,7 @@ bool Player::undoGo()
         removeRamps(key);
         Entry *entry = entryFor(key);
         if (entry && entry->voice && entry->voice->isActive() && !entry->voice->isFadingOut())
-            entry->voice->fadeOutAndStop(120);
+            fadeOutVoices(*entry, 120);
     }
     m_cueKeys.clear();
     m_cueGroup.clear();
@@ -1565,7 +1807,7 @@ void Player::fadeAll(double seconds)
         if (it.key() == kStreamKey || it.key() == kPreListenKey || !it->voice)
             continue;
         if (it->voice->isActive() && !it->voice->isFadingOut())
-            it->voice->fadeOutAndStop(ms);
+            fadeOutVoices(*it, ms);
     }
     emit cueChanged();
 }
@@ -1581,6 +1823,7 @@ void Player::poll()
         m_syncTicks = 0;
         syncPalette();
     }
+    pollTracks();
     pollVariation();
     pollGroups();
     pollMarkers();

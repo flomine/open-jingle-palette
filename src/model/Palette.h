@@ -7,7 +7,10 @@
 
 #include <QJsonObject>
 #include <QString>
+#include <QStringList>
 #include <QVector>
+
+#include <functional>
 
 #include <cstdint>
 
@@ -99,6 +102,22 @@ struct Marker {
 
 // One button of a palette.
 struct Jingle {
+    // Another sound of the same button (see tracks).
+    struct Track {
+        QString path;
+        double loudness = 0.0; // as Jingle::loudness, for this file
+        QString loudnessPath;
+        QString fingerprint;
+        bool operator==(const Track &o) const
+        {
+            return path == o.path && loudness == o.loudness && loudnessPath == o.loudnessPath;
+        }
+    };
+    enum class ListMode {
+        InOrder, // one press plays them one after the other
+        Random,  // each press plays one of them, never twice the same in a row
+    };
+
     QString path;        // local file path or URL; empty means an unassigned button
     double gainDb = 0.0; // individual volume, in decibels
     bool loop = false;
@@ -118,6 +137,22 @@ struct Jingle {
     bool hasLoopPart() const { return loopTo > loopFrom && !effects.reverse; }
     // The sound goes on until something stops it or lets it finish.
     bool isEndless() const { return hasLoopPart() ? loopCount == 0 : loop; }
+    // The other sounds of a button that has several; `path` is the first one. The volume, the
+    // effects and the outputs are for all of them; the positions, the repeated part and the
+    // markers belong to the first. `loop` repeats the whole list, or the sound that was drawn.
+    QVector<Track> tracks;
+    ListMode listMode = ListMode::InOrder;
+    double crossfade = 0.0; // seconds during which two sounds of the list overlap
+    static constexpr double kMaxCrossfade = 30.0;
+    bool hasList() const { return !tracks.isEmpty(); }
+    bool isPlaylist() const { return hasList() && listMode == ListMode::InOrder; }
+    int trackCount() const { return 1 + static_cast<int>(tracks.size()); }
+    QString trackPath(int index) const { return index == 0 ? path : tracks.value(index - 1).path; }
+    QStringList paths() const; // of every sound of the button, in order
+    // The button as if this sound of the list were its only one.
+    Jingle forTrack(int index) const;
+    // Lets `visit` change the file of every sound of the button.
+    void forEachFile(const std::function<void(QString &path, QString &fingerprint)> &visit);
     QVector<Marker> markers; // in order of time
     void sortMarkers();
     // Loudness normalisation: when on, the level of the sound is moved to the
@@ -180,6 +215,10 @@ struct Jingle {
         loudness = lufs;
         loudnessPath = path;
     }
+    // Files whose loudness is still to be measured.
+    QStringList pathsWithoutLoudness() const;
+    // Gives its loudness to every sound of the button that plays this file.
+    void setLoudnessOf(const QString &file, double lufs);
     // The volume actually applied: gainDb, plus what brings the measured loudness
     // to `targetLufs` when normalisation is on and the loudness is known.
     double effectiveGainDb(double targetLufs) const;

@@ -40,6 +40,8 @@ public:
         bool fadingOut = false;
         bool endless = false; // it goes on until something stops it
         bool vamping = false; // a part of it is being repeated (see devamp)
+        int track = 0;         // which sound of its list plays, or is ready
+        bool followed = false; // another sound of its list comes after this one
         QString error;
     };
 
@@ -49,6 +51,7 @@ public:
         double remaining = 0.0;
         double duration = 0.0;
         bool looping = false;
+        bool followed = false; // another sound of the same button comes next
         int playing = 0;      // sounds on air (not fading out), the counted one included
     };
 
@@ -227,7 +230,19 @@ signals:
 private:
     struct Entry {
         std::shared_ptr<Voice> voice;
-        QString source;
+        QStringList sources; // the sounds of the button, to see when they change
+        // A button with several sounds: `voice` plays the sound `track`, `next` is ready to
+        // take over and `leaving` is the one that fades out under it.
+        Jingle jingle;
+        int track = 0;
+        std::shared_ptr<Voice> next;
+        int nextTrack = 0;
+        bool nextKnown = false; // `next` was looked for (there may be none)
+        bool trackDue = false;  // it was played: another sound may have to be made ready
+        QSet<int> badTracks;    // those that cannot be read
+        std::shared_ptr<Voice> leaving;
+        double leavingBaseDb = 0.0;
+        double crossIn = -1.0; // the fade in of a sound that came after another; -1 for the first
         QString title;
         bool missing = false;
         QString error; // why there is no voice, if it is not the missing file
@@ -284,6 +299,20 @@ private:
     void applyLevel(Entry &entry);
     void applyOutputs(Entry &entry);
     void sendEffects(Entry &entry);
+    // The effects of a button for one sound of its list, its random variation included.
+    Effects effectsFor(const Entry &entry, bool first, bool followed) const;
+    void applyPositions(Voice &voice, const Jingle &jingle) const;
+    std::shared_ptr<Voice> makeVoice(const QString &path, QString *error);
+    void dropVoice(std::shared_ptr<Voice> &voice);
+    void stopVoices(Entry &entry);
+    void fadeOutVoices(Entry &entry, int milliseconds);
+    int chooseTrack(const Entry &entry, bool afterCurrent) const;
+    void prepareNext(Entry &entry);
+    void setTrack(Entry &entry, int track, std::shared_ptr<Voice> voice);
+    void readyTrack(Entry &entry);
+    void restartEntry(Entry &entry);
+    void playNext(Entry &entry, double crossfade);
+    void pollTracks();
     void rollVariation(Entry &entry);
     void removeRamps(const QString &key);
     void pollGroups();

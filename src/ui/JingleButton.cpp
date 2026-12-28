@@ -22,7 +22,7 @@ namespace ojp {
 
 namespace {
 
-enum class Badge { Loop, Stop, Repeat, Hold, Keep, Cue, Volume, Level, Effects, Duck, Output };
+enum class Badge { Loop, Stop, Repeat, Hold, Keep, Cue, Volume, Level, Effects, Duck, Output, List, Random };
 
 // Draws one indicator icon in the unit square, in the pen and brush already set.
 void drawBadgeIcon(QPainter &painter, Badge badge, const QRectF &rect)
@@ -39,6 +39,22 @@ void drawBadgeIcon(QPainter &painter, Badge badge, const QRectF &rect)
         painter.setBrush(ink);
     };
     switch (badge) {
+    case Badge::List:
+        // The lines of a list, and a triangle that plays them.
+        painter.drawLine(QPointF(0.14, 0.24), QPointF(0.86, 0.24));
+        painter.drawLine(QPointF(0.14, 0.5), QPointF(0.46, 0.5));
+        painter.drawLine(QPointF(0.14, 0.76), QPointF(0.46, 0.76));
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.6, 0.42), QPointF(0.6, 0.88), QPointF(0.92, 0.65)});
+        break;
+    case Badge::Random:
+        // The face of a die.
+        painter.drawRoundedRect(QRectF(0.14, 0.14, 0.72, 0.72), 0.14, 0.14);
+        filled();
+        painter.drawEllipse(QPointF(0.33, 0.33), 0.06, 0.06);
+        painter.drawEllipse(QPointF(0.5, 0.5), 0.06, 0.06);
+        painter.drawEllipse(QPointF(0.67, 0.67), 0.06, 0.06);
+        break;
     case Badge::Loop: {
         // A circular arrow: an arc of 280 degrees with a head at its end.
         const QRectF circle(0.14, 0.14, 0.72, 0.72);
@@ -197,7 +213,7 @@ void JingleButton::setView(const View &view)
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
                          || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects || view.duck != m_view.duck || view.normalized != m_view.normalized
                          || view.gainDb != m_view.gainDb || view.groupName != m_view.groupName
-                         || view.outputs != m_view.outputs || view.preListen != m_view.preListen
+                         || view.outputs != m_view.outputs || view.sounds != m_view.sounds || view.randomSound != m_view.randomSound || view.preListen != m_view.preListen
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -425,6 +441,8 @@ void JingleButton::paintEvent(QPaintEvent *)
             icons << Badge::Duck;
         if (!m_view.outputs.isEmpty())
             icons << Badge::Output;
+        if (!m_view.sounds.isEmpty())
+            icons << (m_view.randomSound ? Badge::Random : Badge::List);
         if (m_view.loop)
             icons << Badge::Loop;
         if (!icons.isEmpty()) {
@@ -464,6 +482,8 @@ void JingleButton::paintEvent(QPaintEvent *)
             badges << tr("DUCK");
         if (!m_view.outputs.isEmpty())
             badges << QStringLiteral("→") + m_view.outputs;
+        if (!m_view.sounds.isEmpty())
+            badges << (m_view.randomSound ? QStringLiteral("?") : QStringLiteral("♫")) + m_view.sounds;
         if (m_view.loop)
             badges << QStringLiteral("⟳");
         if (!badges.isEmpty())
@@ -472,7 +492,7 @@ void JingleButton::paintEvent(QPaintEvent *)
     if ((m_view.state == S::Playing || m_view.state == S::Paused) && m_view.duration > 0.0 && !m_view.loop) {
         painter.setPen(lightFill ? QColor(0x1b, 0x1e, 0x23) : theme::kTextOnColour);
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.remaining));
-    } else if (m_view.state == S::Ready && m_view.duration > 0.0 && m_appearance.showLengths) {
+    } else if (m_view.state == S::Ready && m_view.length > 0.0 && m_appearance.showLengths) {
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
     }
 

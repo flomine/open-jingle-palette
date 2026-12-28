@@ -138,10 +138,87 @@ QString Jingle::displayName() const
     return name.trimmed();
 }
 
+QStringList Jingle::paths() const
+{
+    QStringList list;
+    if (!path.isEmpty())
+        list << path;
+    for (const Track &track : tracks)
+        list << track.path;
+    return list;
+}
+
+Jingle Jingle::forTrack(int index) const
+{
+    Jingle one = *this;
+    one.tracks.clear();
+    if (index <= 0 || index > tracks.size())
+        return one;
+    const Track &track = tracks[index - 1];
+    one.path = track.path;
+    one.loudness = track.loudness;
+    one.loudnessPath = track.loudnessPath;
+    one.fingerprint = track.fingerprint;
+    one.startSeconds = one.endSeconds = one.offsetSeconds = 0.0;
+    one.loopFrom = one.loopTo = 0.0;
+    one.loopCount = 0;
+    one.markers.clear();
+    return one;
+}
+
+void Jingle::forEachFile(const std::function<void(QString &, QString &)> &visit)
+{
+    if (!path.isEmpty())
+        visit(path, fingerprint);
+    for (Track &track : tracks)
+        visit(track.path, track.fingerprint);
+}
+
+QStringList Jingle::pathsWithoutLoudness() const
+{
+    QStringList list;
+    if (!path.isEmpty() && !hasLoudness())
+        list << path;
+    for (const Track &track : tracks) {
+        if (track.loudnessPath != track.path)
+            list << track.path;
+    }
+    return list;
+}
+
+void Jingle::setLoudnessOf(const QString &file, double lufs)
+{
+    if (path == file)
+        setLoudness(lufs);
+    for (Track &track : tracks) {
+        if (track.path == file) {
+            track.loudness = lufs;
+            track.loudnessPath = file;
+        }
+    }
+}
+
 QJsonObject Jingle::toJson() const
 {
     QJsonObject object;
     object.insert(QStringLiteral("path"), path);
+    if (hasList()) {
+        QJsonArray list;
+        for (const Track &track : tracks) {
+            QJsonObject t;
+            t.insert(QStringLiteral("path"), track.path);
+            if (track.loudnessPath == track.path)
+                t.insert(QStringLiteral("loudness"), std::round(track.loudness * 10.0) / 10.0);
+            if (!track.fingerprint.isEmpty())
+                t.insert(QStringLiteral("fingerprint"), track.fingerprint);
+            list.append(t);
+        }
+        object.insert(QStringLiteral("tracks"), list);
+        if (listMode == ListMode::Random)
+            object.insert(QStringLiteral("random"), true);
+        if (crossfade > 0.0)
+            object.insert(QStringLiteral("crossfade"), crossfade);
+    }
     if (gainDb != 0.0)
         object.insert(QStringLiteral("gainDb"), gainDb);
     if (loop)
@@ -295,6 +372,24 @@ Jingle Jingle::fromJson(const QJsonObject &object)
 {
     Jingle jingle;
     jingle.path = object.value(QStringLiteral("path")).toString();
+    for (const QJsonValue &value : object.value(QStringLiteral("tracks")).toArray()) {
+        const QJsonObject t = value.toObject();
+        Track track;
+        track.path = t.value(QStringLiteral("path")).toString();
+        if (track.path.isEmpty() || jingle.path.isEmpty())
+            continue;
+        if (t.contains(QStringLiteral("loudness"))) {
+            track.loudness = std::clamp(t.value(QStringLiteral("loudness")).toDouble(), -100.0, 20.0);
+            track.loudnessPath = track.path;
+        }
+        track.fingerprint = t.value(QStringLiteral("fingerprint")).toString();
+        jingle.tracks.append(track);
+    }
+    if (jingle.hasList()) {
+        if (object.value(QStringLiteral("random")).toBool(false))
+            jingle.listMode = ListMode::Random;
+        jingle.crossfade = std::clamp(object.value(QStringLiteral("crossfade")).toDouble(0.0), 0.0, kMaxCrossfade);
+    }
     jingle.gainDb = object.value(QStringLiteral("gainDb")).toDouble(0.0);
     jingle.loop = object.value(QStringLiteral("loop")).toBool(false);
     jingle.mode = playModeFromName(object.value(QStringLiteral("mode")).toString());
@@ -424,7 +519,8 @@ double Jingle::effectiveGainDb(double targetLufs) const
 
 bool Jingle::operator==(const Jingle &other) const
 {
-    return path == other.path && uid == other.uid && outputs == other.outputs && gainDb == other.gainDb && loop == other.loop && mode == other.mode
+    return path == other.path && tracks == other.tracks && listMode == other.listMode
+           && crossfade == other.crossfade && uid == other.uid && outputs == other.outputs && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
            && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds
            && loopFrom == other.loopFrom && loopTo == other.loopTo && loopCount == other.loopCount

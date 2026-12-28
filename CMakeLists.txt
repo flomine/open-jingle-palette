@@ -142,6 +142,8 @@ add_library(ojp_ui STATIC
     src/ui/DisplayPanel.cpp
     src/ui/DuckingDialog.cpp
     src/ui/DuckingDialog.h
+    src/ui/SoundListDialog.cpp
+    src/ui/SoundListDialog.h
     src/ui/DisplayPanel.h
     src/ui/EffectsDialog.cpp
     src/ui/EffectsDialog.h

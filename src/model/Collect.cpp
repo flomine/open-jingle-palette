@@ -30,8 +30,7 @@ CollectPlan planCollect(const Project &project, const QString &folder)
     // Every file once, in the order of the buttons.
     QStringList sources;
     QSet<QString> seen;
-    auto visit = [&](const Jingle &jingle) {
-        const QString &path = jingle.path;
+    auto visit = [&](const QString &path) {
         if (path.isEmpty() || path.contains(QLatin1String("://")) || seen.contains(path))
             return;
         seen.insert(path);
@@ -40,12 +39,16 @@ CollectPlan planCollect(const Project &project, const QString &folder)
         else
             plan.missing.append(path);
     };
+    auto visitAll = [&](const Jingle &jingle) {
+        for (const QString &path : jingle.paths())
+            visit(path);
+    };
     for (const Palette &palette : project.library.palettes) {
         for (const Jingle &jingle : palette.jingles)
-            visit(jingle);
+            visitAll(jingle);
     }
     for (const Jingle &jingle : project.library.hot.jingles)
-        visit(jingle);
+        visitAll(jingle);
 
     QSet<QString> taken; // target names already planned (lower case: some file systems ignore the case)
     for (const QString &source : std::as_const(sources)) {

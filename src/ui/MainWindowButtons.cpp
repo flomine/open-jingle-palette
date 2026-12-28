@@ -7,6 +7,7 @@
 #include "audio/Decoder.h"
 #include "DisplayPanel.h"
 #include "DuckingDialog.h"
+#include "SoundListDialog.h"
 #include "EffectsDialog.h"
 #include "Features.h"
 #include "MainWindowSupport.h"
@@ -179,6 +180,13 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
     QAction *assign = menu.addAction(tr("Assign a file…"), this, [this, slot] { assignFile(slot); });
     assign->setEnabled(!active);
     if (!jingle.isEmpty()) {
+        QAction *list = menu.addAction(tr("Several sounds…"), this, [this, slot] { editSoundList(slot); });
+        list->setCheckable(true);
+        list->setChecked(jingle.hasList());
+        list->setEnabled(!active);
+        list->setToolTip(tr("A playlist, or a sound drawn at random at each press"));
+    }
+    if (!jingle.isEmpty()) {
         menu.addAction(tr("Label…"), this, [this, slot] { editLabel(slot); });
         addColorMenu(menu, slot, jingle);
         if (featureOn(feature::kEffects))
@@ -192,7 +200,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         normalize->setCheckable(true);
         normalize->setChecked(jingle.normalize);
         normalize->setToolTip(tr("Bring the sound to the loudness set in the settings (EBU R128)"));
-        if (active && info.duration > 0.0)
+        if (active && info.duration > 0.0 && info.track == 0)
             addCutHereActions(menu, slot, info.position);
         QAction *loop = menu.addAction(tr("Loop"), this, [this, slot] { toggleLoop(slot); });
         loop->setCheckable(true);
@@ -457,7 +465,7 @@ void MainWindow::editWaveform(int slot)
             return m_player.preListenPosition();
         const Player::SlotInfo info = m_player.slotInfo(slot);
         const bool sounding = info.state == Player::SlotState::Playing || info.state == Player::SlotState::Paused;
-        return sounding ? info.position : -1.0;
+        return sounding && info.track == 0 ? info.position : -1.0;
     };
     CueChoices cues;
     if (featureOn(feature::kCues) && !m_library.cues.isEmpty()) {
@@ -470,6 +478,17 @@ void MainWindow::editWaveform(int slot)
         apply(dialog.jingle());
     if (m_player.isPreListening(slot))
         m_player.stopPreListen();
+}
+
+void MainWindow::editSoundList(int slot)
+{
+    if (refuseIfLocked() || refuseIfOnAir(slot))
+        return;
+    SoundListDialog dialog(jingleAt(slot), this);
+    if (dialog.exec() != QDialog::Accepted || refuseIfOnAir(slot))
+        return;
+    jingleAt(slot) = dialog.result();
+    paletteChanged();
 }
 
 void MainWindow::editDucking(int slot)
@@ -585,11 +604,12 @@ void MainWindow::requestLoudness()
 {
     auto scan = [this](const Palette &palette) {
         for (const Jingle &jingle : palette.jingles) {
-            if (!jingle.normalize || jingle.hasLoudness() || jingle.path.isEmpty()
-                || m_analysisSkipped.contains(jingle.path) || Decoder::isUrl(jingle.path.toStdString()))
+            if (!jingle.normalize)
                 continue;
-            if (QFileInfo(jingle.path).isFile())
-                m_analysis.request(jingle.path);
+            for (const QString &path : jingle.pathsWithoutLoudness()) {
+                if (!m_analysisSkipped.contains(path) && !Decoder::isUrl(path.toStdString()) && QFileInfo(path).isFile())
+                    m_analysis.request(path);
+            }
         }
     };
     for (const Palette &palette : std::as_const(m_library.palettes))
@@ -610,10 +630,8 @@ void MainWindow::analysisFinished(const QString &path, bool ok)
         return;
     }
     auto apply = [&](Palette &palette) {
-        for (Jingle &jingle : palette.jingles) {
-            if (jingle.path == path)
-                jingle.setLoudness(result->loudness);
-        }
+        for (Jingle &jingle : palette.jingles)
+            jingle.setLoudnessOf(path, result->loudness);
     };
     for (Palette &palette : m_library.palettes)
         apply(palette);

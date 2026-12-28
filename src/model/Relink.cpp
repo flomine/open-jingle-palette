@@ -49,19 +49,25 @@ QVector<MissingSound> findMissingSounds(const Project &project)
 {
     QVector<MissingSound> missing;
     QHash<QString, int> index;
-    auto visit = [&](const Jingle &jingle, const QString &where) {
-        if (!isLocal(jingle.path) || QFileInfo(jingle.path).isFile())
+    auto visitFile = [&](const QString &path, const QString &fingerprint, const QString &where) {
+        if (!isLocal(path) || QFileInfo(path).isFile())
             return;
-        auto it = index.find(jingle.path);
+        auto it = index.find(path);
         if (it == index.end()) {
-            index.insert(jingle.path, static_cast<int>(missing.size()));
-            missing.append(MissingSound{jingle.path, jingle.fingerprint, {}});
-            it = index.find(jingle.path);
+            index.insert(path, static_cast<int>(missing.size()));
+            missing.append(MissingSound{path, fingerprint, {}});
+            it = index.find(path);
         }
         MissingSound &entry = missing[it.value()];
         if (entry.fingerprint.isEmpty())
-            entry.fingerprint = jingle.fingerprint;
-        entry.usedBy.append(where);
+            entry.fingerprint = fingerprint;
+        if (!entry.usedBy.contains(where))
+            entry.usedBy.append(where);
+    };
+    auto visit = [&](const Jingle &jingle, const QString &where) {
+        visitFile(jingle.path, jingle.fingerprint, where);
+        for (const Jingle::Track &track : jingle.tracks)
+            visitFile(track.path, track.fingerprint, where);
     };
     for (const Palette &palette : project.library.palettes) {
         for (int i = 0; i < palette.jingles.size(); ++i)
@@ -143,14 +149,18 @@ int applyRelinks(Project &project, const QHash<QString, QString> &changes)
 {
     int count = 0;
     project.forEachJingle([&](Jingle &jingle) {
-        const auto it = changes.constFind(jingle.path);
-        if (it == changes.constEnd() || it.value().isEmpty() || it.value() == jingle.path)
-            return;
-        jingle.path = it.value();
-        // The file found may not be the one that was saved: keep the old fingerprint only if it matches.
-        if (!jingle.fingerprint.isEmpty() && Project::fingerprint(jingle.path) != jingle.fingerprint)
-            jingle.fingerprint.clear();
-        ++count;
+        bool changed = false;
+        jingle.forEachFile([&](QString &path, QString &fingerprint) {
+            const auto it = changes.constFind(path);
+            if (it == changes.constEnd() || it.value().isEmpty() || it.value() == path)
+                return;
+            path = it.value();
+            // The file found may not be the one that was saved: keep the old fingerprint only if it matches.
+            if (!fingerprint.isEmpty() && Project::fingerprint(path) != fingerprint)
+                fingerprint.clear();
+            changed = true;
+        });
+        count += changed ? 1 : 0;
     });
     return count;
 }

@@ -32,6 +32,8 @@ public:
         double length = 0.0;
         bool fadingOut = false;
         bool loop = false;
+        QString sounds;          // how many sounds it holds, when there are several
+        bool randomSound = false; // one of them is drawn at each press
         bool customGain = false;
         bool effects = false;
         bool duck = false;       // lowers the other sounds while it plays

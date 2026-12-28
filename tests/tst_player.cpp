@@ -55,6 +55,22 @@ private:
         f.other->jingles[5].groupDelay = 0.3;
     }
 
+    // A palette whose first button holds several sounds of 0.8 s.
+    Palette listPalette(int count)
+    {
+        Palette palette = Palette::create(QStringLiteral("Lists"));
+        for (int i = 0; i < count; ++i) {
+            const QString file = m_dir.filePath(QStringLiteral("list%1.wav").arg(i));
+            if (!QFileInfo::exists(file))
+                test::writeSineWav(file, 0.8, 300.0 + 200.0 * i);
+            if (i == 0)
+                palette.jingles[0].path = file;
+            else
+                palette.jingles[0].tracks.append({file, 0.0, QString(), QString()});
+        }
+        return palette;
+    }
+
 private slots:
     void initTestCase()
     {
@@ -770,6 +786,144 @@ private slots:
         QCOMPARE(player.cueCursor(), 2);
         QVERIFY(!player.isSlotActive(1));
         player.stopAll();
+    }
+
+    void aPlaylistGoesThroughItsSounds()
+    {
+        Palette palette = listPalette(3);
+        palette.jingles[0].tracks.insert(1, {m_dir.filePath(QStringLiteral("missing.wav")), 0.0, QString(), QString()});
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        player.press(0);
+        // Every sound is heard once, in order, without a hole between two of them.
+        QVector<int> seen;
+        float lowest = 1.0f;
+        QElapsedTimer clock;
+        clock.start();
+        while (player.isSlotActive(0) && clock.elapsed() < 6000) {
+            const int track = player.slotInfo(0).track;
+            if (seen.isEmpty() || seen.last() != track)
+                seen.append(track);
+            const qint64 now = clock.elapsed();
+            if (now > 300 && now < 2100) {
+                std::array<float, 1024> out;
+                player.recentOutput(out.data(), static_cast<int>(out.size()));
+                float peak = 0.0f;
+                for (float sample : out)
+                    peak = std::max(peak, std::abs(sample));
+                lowest = std::min(lowest, peak);
+            }
+            QTest::qWait(5);
+        }
+        QCOMPARE(seen, (QVector<int>{0, 1, 3})); // the missing file is skipped
+        QVERIFY2(clock.elapsed() > 2100 && clock.elapsed() < 3200, qPrintable(QString::number(clock.elapsed())));
+        QVERIFY2(lowest > 0.2f, qPrintable(QString::number(lowest)));
+        // The button is ready to start again from the first.
+        QVERIFY(waitFor([&] { return player.slotInfo(0).track == 0 && player.slotInfo(0).state == Player::SlotState::Ready; }));
+    }
+
+    void aPlaylistCrossfadesLoopsAndStops()
+    {
+        Palette palette = listPalette(2);
+        palette.jingles[0].crossfade = 5.0; // more than half of a sound: 0.4 s
+        palette.jingles[0].loop = true;
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        QElapsedTimer clock;
+        clock.start();
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).track == 1; }));
+        QVERIFY2(clock.elapsed() < 700, qPrintable(QString::number(clock.elapsed()))); // before the end of the first
+        QVERIFY(player.slotInfo(0).endless);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).track == 0; })); // round again
+        QVERIFY(waitFor([&] { return player.slotInfo(0).track == 1; }));
+        // A stop in the middle of a crossfade silences both sounds, and nothing takes over.
+        player.press(0);
+        QVERIFY(!player.isSlotActive(0));
+        QTest::qWait(150);
+        float left = 0.0f;
+        float right = 0.0f;
+        player.takeMasterPeak(left, right);
+        QTest::qWait(700);
+        player.takeMasterPeak(left, right);
+        QVERIFY2(left < 0.001f, qPrintable(QString::number(left)));
+        QVERIFY(!player.isSlotActive(0));
+        QCOMPARE(player.slotInfo(0).track, 0);
+        // The same with a fade out that lasts longer than the sound.
+        player.press(0);
+        QTest::qWait(200);
+        player.fadeAll(3.0);
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0); }));
+        QTest::qWait(300);
+        QVERIFY(!player.isSlotActive(0));
+    }
+
+    void aCueWaitsForTheEndOfAPlaylist()
+    {
+        Library library;
+        Palette palette = listPalette(2);
+        palette.jingles[1].path = m_short;
+        library.palettes.append(palette);
+        Cue first;
+        first.steps = {CueStep{library.ensureUid(palette.id, 0)}};
+        Cue second;
+        second.steps = {CueStep{library.ensureUid(palette.id, 1)}};
+        second.follow = CueFollow::AfterEnd;
+        library.cues = {first, second};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        QElapsedTimer clock;
+        clock.start();
+        player.go();
+        QVERIFY(waitFor([&] { return player.lastCue() == 1; }, 5000));
+        QVERIFY2(clock.elapsed() > 1400, qPrintable(QString::number(clock.elapsed())));
+        QVERIFY(!player.isSlotActive(0));
+    }
+
+    void aSoundIsDrawnAtEachPress()
+    {
+        Palette palette = listPalette(4);
+        palette.jingles[0].listMode = Jingle::ListMode::Random;
+        palette.jingles[0].mode = PlayMode::AutoRepeat;
+        // One that cannot be read is never drawn twice.
+        const QString broken = m_dir.filePath(QStringLiteral("broken.wav"));
+        QFile file(broken);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("this is no sound");
+        file.close();
+        palette.jingles[0].tracks[2].path = broken;
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QSet<int> drawn;
+        int last = -1;
+        for (int i = 0; i < 24; ++i) {
+            QVERIFY(waitFor([&] { return player.slotInfo(0).state != Player::SlotState::Loading
+                                         && player.slotInfo(0).state != Player::SlotState::Error; }));
+            player.press(0);
+            QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Playing; }));
+            const int track = player.slotInfo(0).track;
+            QVERIFY(track != last);
+            QVERIFY(track != 3);
+            drawn.insert(track);
+            last = track;
+            QTest::qWait(60);
+            if (i % 3 == 0)
+                player.stopSlot(0); // the next press comes from silence
+            QTest::qWait(60);
+        }
+        QCOMPARE(drawn, (QSet<int>{0, 1, 2}));
+        // Only the drawn sound plays.
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0); }));
+        QTest::qWait(200);
+        QVERIFY(!player.isSlotActive(0));
     }
 
     void aRehearsalResumesWithWhatShouldBeHeard()

@@ -29,12 +29,13 @@ QString travellingRoot()
 template<typename Convert>
 Library withPaths(Library library, Convert convert)
 {
+    const auto change = [&convert](QString &path, QString &) { path = convert(path); };
     for (Palette &palette : library.palettes) {
         for (Jingle &jingle : palette.jingles)
-            jingle.path = convert(jingle.path);
+            jingle.forEachFile(change);
     }
     for (Jingle &jingle : library.hot.jingles)
-        jingle.path = convert(jingle.path);
+        jingle.forEachFile(change);
     return library;
 }
 

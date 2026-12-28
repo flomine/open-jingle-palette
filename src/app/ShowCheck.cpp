@@ -71,10 +71,10 @@ ShowCheckResult checkShow(const Library &library, const std::function<void(int, 
             if (jingle.isEmpty())
                 continue;
             ++result.buttons;
-            if (Decoder::isUrl(jingle.path.toStdString()))
-                continue;
-            if (!files.contains(jingle.path))
-                files << jingle.path;
+            for (const QString &path : jingle.paths()) {
+                if (!Decoder::isUrl(path.toStdString()) && !files.contains(path))
+                    files << path;
+            }
         }
     };
     for (const Palette &palette : library.palettes)
@@ -97,6 +97,11 @@ ShowCheckResult checkShow(const Library &library, const std::function<void(int, 
             const Jingle &jingle = palette.jingles[slot];
             if (jingle.isEmpty())
                 continue;
+            for (const Jingle::Track &track : jingle.tracks) {
+                if (const auto state = states.constFind(track.path); state != states.constEnd() && !state->ok)
+                    result.problems.append({where(palette, slot, hot, jingle),
+                                            QStringLiteral("%1: %2").arg(QFileInfo(track.path).fileName(), state->error)});
+            }
             if (Decoder::isUrl(jingle.path.toStdString())) {
                 ++result.streams;
                 continue;

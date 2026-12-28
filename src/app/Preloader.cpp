@@ -17,8 +17,10 @@ QStringList preloadPaths(const Library &library)
     QStringList paths;
     auto scan = [&](const Palette &palette) {
         for (const Jingle &jingle : palette.jingles) {
-            if (!jingle.path.isEmpty() && !Decoder::isUrl(jingle.path.toStdString()))
-                paths << jingle.path;
+            for (const QString &path : jingle.paths()) {
+                if (!Decoder::isUrl(path.toStdString()))
+                    paths << path;
+            }
         }
     };
     for (const Palette &palette : library.palettes)
@@ -33,8 +35,10 @@ QStringList preloadOrder(const QStringList &paths, const Palette &first)
 {
     QStringList ordered;
     for (const Jingle &jingle : first.jingles) {
-        if (paths.contains(jingle.path) && !ordered.contains(jingle.path))
-            ordered << jingle.path;
+        for (const QString &path : jingle.paths()) {
+            if (paths.contains(path) && !ordered.contains(path))
+                ordered << path;
+        }
     }
     for (const QString &path : paths) {
         if (!ordered.contains(path))

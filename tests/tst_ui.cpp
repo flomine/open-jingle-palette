@@ -5,11 +5,13 @@
 #include "ui/CueDialog.h"
 #include "ui/CueExport.h"
 #include "ui/JingleButton.h"
+#include "ui/SoundListDialog.h"
 #include "ui/Theme.h"
 #include "ui/WaveformDialog.h"
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QListWidget>
 #include <QPushButton>
 #include <QSignalSpy>
 #include <QTableWidget>
@@ -68,6 +70,38 @@ private:
     }
 
 private slots:
+    void theSoundsOfAButtonAreEdited()
+    {
+        Jingle jingle = Jingle::fromPath(QStringLiteral("/a.wav"));
+        jingle.startSeconds = 1.0;
+        SoundListDialog dialog(jingle);
+        auto *list = dialog.findChild<QListWidget *>();
+        QVERIFY(dialog.result() == jingle);
+        dialog.addFiles({QStringLiteral("/b.wav"), QStringLiteral("/c.wav")});
+        QCOMPARE(list->count(), 3);
+        QVERIFY(dialog.result().isPlaylist());
+        QCOMPARE(dialog.result().startSeconds, 1.0);
+        QVERIFY(!dialog.grab().isNull());
+        auto click = [&](const QString &text) {
+            for (QPushButton *button : dialog.findChildren<QPushButton *>()) {
+                if (button->text() == text)
+                    button->click();
+            }
+        };
+        list->setCurrentRow(0);
+        click(QStringLiteral("Move down"));
+        dialog.findChild<QComboBox *>()->setCurrentIndex(1);
+        const Jingle moved = dialog.result();
+        QCOMPARE(moved.paths(), (QStringList{QStringLiteral("/b.wav"), QStringLiteral("/a.wav"), QStringLiteral("/c.wav")}));
+        QCOMPARE(moved.startSeconds, 0.0); // it belonged to the other sound
+        QCOMPARE(moved.listMode, Jingle::ListMode::Random);
+        click(QStringLiteral("Remove"));
+        click(QStringLiteral("Remove"));
+        click(QStringLiteral("Remove")); // one always stays
+        QCOMPARE(list->count(), 1);
+        QVERIFY(!dialog.result().hasList());
+    }
+
     void cueListExportsToHtmlAndPdf()
     {
         Library library = showLibrary();

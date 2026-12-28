@@ -71,7 +71,9 @@ QString Project::resolvedPath(const QString &storedPath, const QString &soundRoo
 QByteArray Project::toJson(const QString &projectFile) const
 {
     Library stored = library;
-    auto convert = [this](Jingle &jingle) { jingle.path = storedPath(jingle.path, soundRoot); };
+    auto convert = [this](Jingle &jingle) {
+        jingle.forEachFile([this](QString &path, QString &) { path = storedPath(path, soundRoot); });
+    };
     for (Palette &palette : stored.palettes) {
         for (Jingle &jingle : palette.jingles)
             convert(jingle);
@@ -129,7 +131,9 @@ bool Project::fromJson(const QByteArray &data, const QString &projectFile, QStri
         soundRoot = QDir::cleanPath(QDir(QFileInfo(projectFile).absolutePath()).absoluteFilePath(storedRoot));
     currentPalette = project.value(QStringLiteral("currentPalette")).toString();
     settings = project.value(QStringLiteral("settings")).toObject();
-    forEachJingle([this](Jingle &jingle) { jingle.path = resolvedPath(jingle.path, soundRoot); });
+    forEachJingle([this](Jingle &jingle) {
+        jingle.forEachFile([this](QString &path, QString &) { path = resolvedPath(path, soundRoot); });
+    });
     return true;
 }
 
@@ -147,8 +151,10 @@ bool Project::load(const QString &file, QString *error)
 bool Project::save(const QString &file, QString *error)
 {
     forEachJingle([](Jingle &jingle) {
-        if (jingle.fingerprint.isEmpty() && !jingle.path.isEmpty())
-            jingle.fingerprint = fingerprint(jingle.path);
+        jingle.forEachFile([](const QString &path, QString &print) {
+            if (print.isEmpty())
+                print = fingerprint(path);
+        });
     });
     QDir().mkpath(QFileInfo(file).absolutePath());
     QSaveFile output(file);

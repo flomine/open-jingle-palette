@@ -187,6 +187,7 @@ private:
     void newGroupFor(int slot);
     void editGroupRole(int slot);
     void editDucking(int slot);
+    void editSoundList(int slot);
     QWidget *buildGroupsTab();
     void refreshGroupList();
     QString selectedGroup() const;

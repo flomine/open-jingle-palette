@@ -526,6 +526,36 @@ private slots:
         QCOMPARE(groupActionFromName(groupActionName(GroupAction::Devamp)), GroupAction::Devamp);
     }
 
+    void aListOfSoundsRoundTrips()
+    {
+        Jingle jingle = Jingle::fromPath(QStringLiteral("/a.wav"));
+        jingle.startSeconds = 2.0;
+        jingle.gainDb = -3.0;
+        jingle.setLoudness(-20.0);
+        QVERIFY(!jingle.hasList());
+        QVERIFY(!jingle.toJson().contains(QStringLiteral("tracks")));
+        jingle.tracks = {{QStringLiteral("/b.wav"), 0.0, QString(), QStringLiteral("12-ab")},
+                         {QStringLiteral("/c.wav"), 0.0, QString(), QString()}};
+        jingle.crossfade = 2.5;
+        QVERIFY(jingle.isPlaylist());
+        QCOMPARE(jingle.pathsWithoutLoudness(), (QStringList{QStringLiteral("/b.wav"), QStringLiteral("/c.wav")}));
+        jingle.setLoudnessOf(QStringLiteral("/c.wav"), -10.0);
+        QVERIFY(Jingle::fromJson(jingle.toJson()) == jingle);
+        jingle.listMode = Jingle::ListMode::Random;
+        const Jingle back = Jingle::fromJson(jingle.toJson());
+        QVERIFY(back == jingle);
+        QCOMPARE(back.tracks[0].fingerprint, QStringLiteral("12-ab"));
+        QCOMPARE(back.paths(), (QStringList{QStringLiteral("/a.wav"), QStringLiteral("/b.wav"), QStringLiteral("/c.wav")}));
+        // The volume is for all of them, the positions for the first.
+        QCOMPARE(back.forTrack(0).startSeconds, 2.0);
+        const Jingle third = back.forTrack(2);
+        QCOMPARE(third.path, QStringLiteral("/c.wav"));
+        QCOMPARE(third.startSeconds, 0.0);
+        QCOMPARE(third.gainDb, -3.0);
+        QCOMPARE(third.loudness, -10.0);
+        QVERIFY(third.hasLoudness() && !third.hasList());
+    }
+
     void markersKeepTheirCue()
     {
         Library library;
@@ -826,6 +856,7 @@ private slots:
         jingles[1].fingerprint = Project::fingerprint(renamed);
         jingles[2].path = QStringLiteral("/old/THEME.mp3"); // unique name, other case
         jingles[3].path = QStringLiteral("/old/gone.wav");  // nowhere
+        jingles[4].tracks.append({QStringLiteral("/old/THEME.mp3"), 0.0, QString(), QString()}); // in a list
         jingles[4].path = renamed;                          // present: not missing
         jingles[5].path = QStringLiteral("http://x.org/live"); // not a file
         project.library.hot.jingles[0].path = QStringLiteral("/old/door.wav"); // used twice
@@ -852,7 +883,8 @@ private slots:
         QHash<QString, QString> changes;
         for (auto it = found.cbegin(); it != found.cend(); ++it)
             changes.insert(it.key(), it.value().found);
-        QCOMPARE(applyRelinks(project, changes), 4); // 3 relinked buttons + the hot one
+        QCOMPARE(applyRelinks(project, changes), 5); // 4 relinked buttons + the hot one
+        QCOMPARE(jingles[4].tracks[0].path, unique);
         QCOMPARE(jingles[0].path, door2);
         QCOMPARE(project.library.hot.jingles[0].path, door2);
         QCOMPARE(jingles[3].path, QStringLiteral("/old/gone.wav"));
@@ -885,6 +917,8 @@ private slots:
         jingles[1].path = b;
         jingles[2].path = c;
         jingles[3].path = a; // used twice
+        jingles[7].path = inside;
+        jingles[7].tracks.append({b, 0.0, QString(), QString()}); // in a list
         jingles[4].path = inside;
         jingles[5].path = QStringLiteral("http://x.org/live");
         jingles[6].path = dir.filePath(QStringLiteral("gone.wav"));
@@ -911,8 +945,9 @@ private slots:
         QVERIFY(QFileInfo(folder + QStringLiteral("/door.wav")).size() == 1000);
         QVERIFY(QFileInfo(folder + QStringLiteral("/door (2).wav")).size() == 2000);
 
-        // a (2 buttons), b (a button and a hot jingle) and c (it uses the identical copy) change.
-        QCOMPARE(applyCollect(project, plan), 5);
+        // a (2 buttons), b (2 buttons and a hot jingle) and c (it uses the identical copy) change.
+        QCOMPARE(applyCollect(project, plan), 6);
+        QCOMPARE(jingles[7].tracks[0].path, folder + QStringLiteral("/door (2).wav"));
         QCOMPARE(jingles[0].path, folder + QStringLiteral("/door.wav"));
         QCOMPARE(jingles[3].path, folder + QStringLiteral("/door.wav"));
         QCOMPARE(jingles[1].path, folder + QStringLiteral("/door (2).wav"));
