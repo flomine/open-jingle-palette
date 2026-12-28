@@ -38,6 +38,8 @@ public:
         double remaining = 0.0; // real time left, speed changes included
         double length = 0.0;    // real playing time from the start position
         bool fadingOut = false;
+        bool endless = false; // it goes on until something stops it
+        bool vamping = false; // a part of it is being repeated (see devamp)
         QString error;
     };
 
@@ -161,6 +163,8 @@ public:
     void release(int slot);
     void togglePause(int slot);
     void stopSlot(int slot);
+    // Lets the repeated part of the sound finish, then plays the rest.
+    void devamp(int slot);
     void stopAll();
 
     // --- Pre-listen ---
@@ -322,6 +326,7 @@ private:
     bool m_goUndoable = false;
     QString m_cueGroup;       // the group the last cue started, if any
     QStringList m_cueKeys;   // sounds the last cue started, to know when it has ended
+    QStringList m_cueFinishing; // sounds it let finish: they count for its end, but it did not start them
     bool m_followArmed = false;
     bool m_followWaitEnd = false;
     bool m_followEndSeen = false;

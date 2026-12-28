@@ -682,6 +682,43 @@ private slots:
         player.stopAll();
     }
 
+    // The first button repeats a part of its sound; a cue lets it finish.
+    void aCueLetsARepeatedPartFinish()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Vamp"));
+        Jingle &bed = palette.jingles[0];
+        bed.path = m_long;
+        bed.endSeconds = 1.0;
+        bed.loopFrom = 0.2;
+        bed.loopTo = 0.6;
+        palette.jingles[1].path = m_short;
+        makeCues(library, palette);
+        library.cues.resize(3);
+        library.cues[1].steps = {CueStep{library.palettes[0].jingles[0].uid, GroupAction::Devamp}};
+        library.cues[2].steps = {CueStep{library.palettes[0].jingles[1].uid}};
+        library.cues[2].follow = CueFollow::AfterEnd;
+        library.cues[2].followDelay = 0.0;
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        player.go();
+        QVERIFY(waitFor([&] { return player.slotInfo(0).vamping; }));
+        QVERIFY(player.slotInfo(0).endless);
+        QVERIFY(player.displayInfo().looping);
+        QTest::qWait(1300); // longer than the sound
+        QVERIFY(player.slotInfo(0).vamping);
+        player.go();
+        QVERIFY(player.isSlotActive(0)); // it finishes first
+        QVERIFY(waitFor([&] { return !player.slotInfo(0).endless; }));
+        QVERIFY(player.isFollowPending());
+        QVERIFY(waitFor([&] { return player.isSlotActive(1); }, 2500)); // the next cue follows its end
+        QVERIFY(!player.isSlotActive(0));
+        player.stopAll();
+    }
+
     void undoGoTakesBackTheLastCue()
     {
         Library library;

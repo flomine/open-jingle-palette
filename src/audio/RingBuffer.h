@@ -61,6 +61,13 @@ public:
         return count;
     }
 
+    // Forgets what was written from this position on (counted from the last reset). Called by the
+    // consumer, while the producer waits: see Voice::devamp().
+    void truncate(size_t position) { m_write.store(position, std::memory_order_release); }
+
+    // Copies what was last stored at a position, even after truncate(). Called by the producer.
+    void peek(size_t position, float *dst, size_t count) const { copyOut(position, dst, count); }
+
     // Samples written and read since the last reset.
     size_t written() const { return m_write.load(std::memory_order_acquire); }
     size_t taken() const { return m_read.load(std::memory_order_acquire); }

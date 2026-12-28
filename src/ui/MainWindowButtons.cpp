@@ -197,7 +197,7 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         QAction *loop = menu.addAction(tr("Loop"), this, [this, slot] { toggleLoop(slot); });
         loop->setCheckable(true);
         loop->setChecked(jingle.loop);
-        loop->setEnabled(!active);
+        loop->setEnabled(!active && !jingle.hasLoopPart()); // a repeated part takes its place
         if (featureOn(feature::kGroups))
             addGroupMenu(menu, slot, jingle);
         if (featureOn(feature::kOutputs))
@@ -231,6 +231,8 @@ void MainWindow::addPlaybackActions(QMenu &menu, int slot, const Jingle &jingle,
         menu.addAction(tr("Stop"), this, [this, slot] { m_player.stopSlot(slot); });
         menu.addAction(info.state == Player::SlotState::Paused ? tr("Resume") : tr("Pause"), this,
                        [this, slot] { m_player.togglePause(slot); });
+        if (info.vamping)
+            menu.addAction(tr("Finish the repeated part"), this, [this, slot] { m_player.devamp(slot); });
     } else {
         menu.addAction(tr("Play"), this, [this, slot] { m_player.press(slot); });
     }
@@ -442,6 +444,9 @@ void MainWindow::editWaveform(int slot)
         jingle.startSeconds = edited.startSeconds;
         jingle.endSeconds = edited.endSeconds;
         jingle.offsetSeconds = edited.offsetSeconds;
+        jingle.loopFrom = edited.loopFrom;
+        jingle.loopTo = edited.loopTo;
+        jingle.loopCount = edited.loopCount;
         jingle.effects.fadeIn = edited.effects.fadeIn;
         jingle.effects.fadeOut = edited.effects.fadeOut;
         paletteChanged();

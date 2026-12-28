@@ -11,8 +11,10 @@
 
 #include <functional>
 
+class QCheckBox;
 class QLabel;
 class QScrollBar;
+class QSpinBox;
 class QTimer;
 
 namespace ojp {
@@ -25,7 +27,7 @@ class WaveformView : public QWidget {
 public:
     explicit WaveformView(QWidget *parent = nullptr);
 
-    enum class Handle { None, Start, End, Offset, FadeIn, FadeOut };
+    enum class Handle { None, Start, End, Offset, FadeIn, FadeOut, LoopFrom, LoopTo };
 
     void setAnalysis(const AnalysisQueue::Result &analysis);
     // The values being edited; the view never changes the jingle by itself.
@@ -93,6 +95,7 @@ public slots:
 private:
     void loadAnalysis();
     void edited();
+    void setRepeats(bool on);
     void updateReadout();
     void updateScrollBar();
 
@@ -103,6 +106,8 @@ private:
     WaveformView *m_view = nullptr;
     QScrollBar *m_scroll = nullptr;
     QLabel *m_readout = nullptr;
+    QCheckBox *m_repeat = nullptr;
+    QSpinBox *m_repeatCount = nullptr;
     QTimer *m_timer = nullptr;
     bool m_updatingScroll = false;
 };

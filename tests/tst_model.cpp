@@ -497,6 +497,35 @@ private slots:
         QVERIFY(!Jingle::fromPath(QStringLiteral("/x.wav")).toJson().contains(QStringLiteral("group")));
     }
 
+    void theRepeatedPartRoundTrips()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("P"));
+        Jingle &jingle = palette.jingles[0];
+        jingle.path = QStringLiteral("/a.wav");
+        jingle.loop = true;
+        QVERIFY(!jingle.hasLoopPart());
+        QVERIFY(jingle.isEndless());
+        jingle.loopFrom = 2.5;
+        jingle.loopTo = 7.25;
+        jingle.loopCount = 3;
+        QVERIFY(jingle.hasLoopPart());
+        QVERIFY(!jingle.isEndless()); // the part takes the place of the loop, and it ends
+        palette.jingles[1].path = QStringLiteral("/b.wav");
+        palette.jingles[1].loopTo = 1.0;
+        QVERIFY(palette.jingles[1].isEndless());
+        library.palettes.append(palette);
+        Library back;
+        QVERIFY(back.fromJson(library.toJson()));
+        QVERIFY(back.palettes[0].jingles[0] == jingle);
+        QVERIFY(back.palettes[0].jingles[1] == palette.jingles[1]);
+        // A part that ends before it begins is no part.
+        QJsonObject object = jingle.toJson();
+        object.insert(QStringLiteral("loopPart"), QJsonObject{{QStringLiteral("from"), 5.0}, {QStringLiteral("to"), 4.0}});
+        QVERIFY(!Jingle::fromJson(object).hasLoopPart());
+        QCOMPARE(groupActionFromName(groupActionName(GroupAction::Devamp)), GroupAction::Devamp);
+    }
+
     void outputsRoundTrip()
     {
         Library library;

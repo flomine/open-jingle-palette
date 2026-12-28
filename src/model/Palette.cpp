@@ -57,6 +57,8 @@ QString groupActionName(GroupAction action)
         return QStringLiteral("fadeOut");
     case GroupAction::Restart:
         return QStringLiteral("restart");
+    case GroupAction::Devamp:
+        return QStringLiteral("devamp");
     case GroupAction::Play:
         break;
     }
@@ -73,6 +75,8 @@ GroupAction groupActionFromName(const QString &name)
         return GroupAction::FadeOut;
     if (name == QLatin1String("restart"))
         return GroupAction::Restart;
+    if (name == QLatin1String("devamp"))
+        return GroupAction::Devamp;
     return GroupAction::Play;
 }
 
@@ -152,6 +156,14 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("end"), endSeconds);
     if (offsetSeconds > 0.0)
         object.insert(QStringLiteral("offset"), offsetSeconds);
+    if (loopTo > loopFrom) {
+        QJsonObject part;
+        part.insert(QStringLiteral("from"), loopFrom);
+        part.insert(QStringLiteral("to"), loopTo);
+        if (loopCount > 0)
+            part.insert(QStringLiteral("count"), loopCount);
+        object.insert(QStringLiteral("loopPart"), part);
+    }
     if (normalize)
         object.insert(QStringLiteral("normalize"), true);
     if (hasLoudness())
@@ -277,6 +289,14 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.startSeconds = std::max(0.0, object.value(QStringLiteral("start")).toDouble(0.0));
     jingle.endSeconds = std::max(0.0, object.value(QStringLiteral("end")).toDouble(0.0));
     jingle.offsetSeconds = std::max(0.0, object.value(QStringLiteral("offset")).toDouble(0.0));
+    const QJsonObject part = object.value(QStringLiteral("loopPart")).toObject();
+    const double partFrom = std::max(0.0, part.value(QStringLiteral("from")).toDouble(0.0));
+    const double partTo = part.value(QStringLiteral("to")).toDouble(0.0);
+    if (partTo > partFrom) {
+        jingle.loopFrom = partFrom;
+        jingle.loopTo = partTo;
+        jingle.loopCount = std::clamp(part.value(QStringLiteral("count")).toInt(0), 0, kMaxLoopCount);
+    }
     jingle.normalize = object.value(QStringLiteral("normalize")).toBool(false);
     jingle.uid = object.value(QStringLiteral("uid")).toString();
     jingle.outputs = readOutputs(object);
@@ -381,7 +401,8 @@ bool Jingle::operator==(const Jingle &other) const
 {
     return path == other.path && uid == other.uid && outputs == other.outputs && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
-           && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
+           && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds
+           && loopFrom == other.loopFrom && loopTo == other.loopTo && loopCount == other.loopCount && effects == other.effects
            && groupId == other.groupId && groupAction == other.groupAction && groupDelay == other.groupDelay
            && groupGainDb == other.groupGainDb && groupFade == other.groupFade
            && duck == other.duck && duckDb == other.duckDb && duckDown == other.duckDown

@@ -33,6 +33,7 @@ enum class GroupAction {
     FadeTo,  // fades the sound to a level, relative to its own volume
     FadeOut, // fades the sound out and stops it
     Restart, // starts the sound again from its beginning
+    Devamp,  // lets the repeated part of the sound finish, then goes on with the rest
 };
 
 // A set of buttons started by one press. The members are the buttons that
@@ -98,6 +99,15 @@ struct Jingle {
     double startSeconds = 0.0; // playback starts (and loops back) here
     double endSeconds = 0.0;   // playback stops (or loops) here; 0 = end of file
     double offsetSeconds = 0.0; // the first playback starts this long after the start position
+    // A part of the sound that is played `loopCount` times (0: until a cue or the operator lets
+    // it finish) before the rest. It takes the place of `loop`. None when loopTo is 0.
+    double loopFrom = 0.0;
+    double loopTo = 0.0;
+    int loopCount = 0;
+    static constexpr int kMaxLoopCount = 999;
+    bool hasLoopPart() const { return loopTo > loopFrom && !effects.reverse; }
+    // The sound goes on until something stops it or lets it finish.
+    bool isEndless() const { return hasLoopPart() ? loopCount == 0 : loop; }
     // Loudness normalisation: when on, the level of the sound is moved to the
     // target of the settings (see effectiveGainDb), on top of gainDb.
     bool normalize = false;

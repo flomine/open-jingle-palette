@@ -153,6 +153,25 @@ private slots:
         QVERIFY(edited.count() > 0);
     }
 
+    void waveformRepeatMarkersStayInOrder()
+    {
+        WaveformView view;
+        view.resize(800, 200);
+        view.setAnalysis(tenSeconds());
+        Jingle jingle = Jingle::fromPath(QStringLiteral("/a.wav"));
+        view.setJingle(jingle);
+        QCOMPARE(view.handleAt(QPoint(320, 150)), WaveformView::Handle::None);
+        jingle.loopFrom = 4.0;
+        jingle.loopTo = 6.0;
+        view.setJingle(jingle);
+        QCOMPARE(view.handleAt(QPoint(320, 150)), WaveformView::Handle::LoopFrom);
+        QCOMPARE(view.handleAt(QPoint(480, 150)), WaveformView::Handle::LoopTo);
+        view.moveHandle(WaveformView::Handle::LoopFrom, 9.0); // stops just before the other one
+        QCOMPARE(view.jingle().loopFrom, 5.9);
+        view.moveHandle(WaveformView::Handle::LoopTo, 20.0); // not past the end
+        QCOMPARE(view.jingle().loopTo, 10.0);
+    }
+
     void waveformMouseAndZoom()
     {
         WaveformView view;

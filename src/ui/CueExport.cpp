@@ -54,6 +54,9 @@ QString stepText(const Library &library, const CueStep &step)
     case GroupAction::Restart:
         verb = CueText::tr("Restart");
         break;
+    case GroupAction::Devamp:
+        verb = CueText::tr("Finish the repeated part of");
+        break;
     }
     QString text = verb + QStringLiteral(" ") + name;
     if (step.delay > 0.0)

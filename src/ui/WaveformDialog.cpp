@@ -5,14 +5,17 @@
 
 #include "Theme.h"
 
+#include <QCheckBox>
 #include <QDialogButtonBox>
 #include <QFileInfo>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
 #include <QScrollBar>
+#include <QSpinBox>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QWheelEvent>
@@ -142,6 +145,10 @@ double WaveformView::handleTime(Handle handle) const
         return m_jingle.startSeconds + m_jingle.effects.fadeIn;
     case Handle::FadeOut:
         return regionEnd() - m_jingle.effects.fadeOut;
+    case Handle::LoopFrom:
+        return m_jingle.loopFrom;
+    case Handle::LoopTo:
+        return m_jingle.loopTo;
     case Handle::None:
         break;
     }
@@ -175,6 +182,12 @@ void WaveformView::moveHandle(Handle handle, double t)
     case Handle::FadeOut:
         m_jingle.effects.fadeOut = std::round(std::clamp(end - t, 0.0, std::min(Effects::kMaxFadeSeconds, end - start)) * 10.0) / 10.0;
         break;
+    case Handle::LoopFrom:
+        m_jingle.loopFrom = std::round(std::clamp(t, start, std::max(start, m_jingle.loopTo - 2.0 * kMinRegion)) * 100.0) / 100.0;
+        break;
+    case Handle::LoopTo:
+        m_jingle.loopTo = std::round(std::clamp(t, std::min(end, m_jingle.loopFrom + 2.0 * kMinRegion), end) * 100.0) / 100.0;
+        break;
     case Handle::None:
         return;
     }
@@ -201,6 +214,8 @@ WaveformView::Handle WaveformView::handleAt(const QPoint &pos) const
     };
     consider(Handle::FadeIn, upper);
     consider(Handle::FadeOut, upper);
+    consider(Handle::LoopFrom, m_jingle.hasLoopPart());
+    consider(Handle::LoopTo, m_jingle.hasLoopPart());
     consider(Handle::Start, true);
     consider(Handle::End, true);
     consider(Handle::Offset, !upper);
@@ -266,6 +281,11 @@ void WaveformView::paintEvent(QPaintEvent *)
     const double xEnd = xAt(end);
     painter.fillRect(QRectF(0, 0, std::max(0.0, xStart), height()), QColor(0, 0, 0, 120));
     painter.fillRect(QRectF(std::min<double>(width(), xEnd), 0, width(), height()), QColor(0, 0, 0, 120));
+
+    if (m_jingle.hasLoopPart()) {
+        const double from = xAt(m_jingle.loopFrom);
+        painter.fillRect(QRectF(from, 0, xAt(m_jingle.loopTo) - from, height()), QColor(0xb3, 0x88, 0xff, 45));
+    }
 
     // Waveform: one line per pixel column, from the lowest to the highest sample in it.
     const double bucket = data.bucketSeconds();
@@ -352,6 +372,11 @@ void WaveformView::paintEvent(QPaintEvent *)
     line(Handle::End, QColor(0xff, 0x6b, 0x6b), tr("End"), false);
     if (m_jingle.offsetSeconds > 0.0 || m_dragging == Handle::Offset)
         line(Handle::Offset, QColor(0xff, 0xc1, 0x07), tr("Offset"), false);
+    if (m_jingle.hasLoopPart()) {
+        const QColor violet(0xb3, 0x88, 0xff);
+        line(Handle::LoopFrom, violet, tr("Repeat"), false);
+        line(Handle::LoopTo, violet, tr("Back"), false);
+    }
     if (m_jingle.effects.fadeIn > 0.0 || m_dragging == Handle::FadeIn)
         line(Handle::FadeIn, theme::kAccent, tr("Fade in"), true);
     if (m_jingle.effects.fadeOut > 0.0 || m_dragging == Handle::FadeOut)
@@ -394,6 +419,30 @@ WaveformDialog::WaveformDialog(const Jingle &jingle, AnalysisQueue &analysis,
     m_readout = new QLabel(this);
     layout->addWidget(m_readout);
 
+    auto *repeat = new QHBoxLayout;
+    m_repeat = new QCheckBox(tr("Repeat a part of the sound (violet markers)"), this);
+    m_repeat->setChecked(jingle.hasLoopPart());
+    m_repeat->setEnabled(!jingle.effects.reverse);
+    repeat->addWidget(m_repeat);
+    m_repeatCount = new QSpinBox(this);
+    m_repeatCount->setRange(0, Jingle::kMaxLoopCount);
+    m_repeatCount->setSpecialValueText(tr("until a cue ends it"));
+    m_repeatCount->setSuffix(tr(" times"));
+    m_repeatCount->setValue(jingle.loopCount);
+    m_repeatCount->setEnabled(jingle.hasLoopPart());
+    m_repeatCount->setToolTip(tr("How many times the part is played before the rest of the sound. At 0, it is repeated "
+                                 "until a cue, a group or the menu of the button says “Finish the repeated part”."));
+    repeat->addWidget(m_repeatCount);
+    repeat->addStretch(1);
+    layout->addLayout(repeat);
+    connect(m_repeat, &QCheckBox::toggled, this, &WaveformDialog::setRepeats);
+    connect(m_repeatCount, &QSpinBox::valueChanged, this, [this](int count) {
+        Jingle edit = m_view->jingle();
+        edit.loopCount = count;
+        m_view->setJingle(edit);
+        edited();
+    });
+
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     auto addButton = [&](const QString &text, std::function<void()> action) {
         auto *button = buttons->addButton(text, QDialogButtonBox::ActionRole);
@@ -428,7 +477,7 @@ WaveformDialog::WaveformDialog(const Jingle &jingle, AnalysisQueue &analysis,
 
     updateReadout();
     loadAnalysis();
-    resize(860, 380);
+    resize(860, 420);
 }
 
 void WaveformDialog::reject()
@@ -453,6 +502,28 @@ void WaveformDialog::loadAnalysis()
     }
     m_view->setMessage(tr("Reading the sound…"));
     m_analysis.request(m_original.path);
+}
+
+void WaveformDialog::setRepeats(bool on)
+{
+    Jingle edit = m_view->jingle();
+    if (on) {
+        // The middle third of the played region, to be moved from there.
+        const double start = edit.startSeconds;
+        const double end = edit.endSeconds > 0.0 ? edit.endSeconds : m_view->duration();
+        edit.loopFrom = std::round((start + (end - start) / 3.0) * 100.0) / 100.0;
+        edit.loopTo = std::round((end - (end - start) / 3.0) * 100.0) / 100.0;
+        on = edit.hasLoopPart(); // not while the sound is being read
+    }
+    if (!on)
+        edit.loopFrom = edit.loopTo = 0.0;
+    m_repeatCount->setEnabled(on);
+    {
+        const QSignalBlocker blocker(m_repeat);
+        m_repeat->setChecked(on);
+    }
+    m_view->setJingle(edit);
+    edited();
 }
 
 void WaveformDialog::edited()

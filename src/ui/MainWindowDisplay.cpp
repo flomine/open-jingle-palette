@@ -88,7 +88,7 @@ JingleButton::View MainWindow::buttonView(int slot, bool blink, const QColor &mo
     view.remaining = info.remaining;
     view.length = info.length;
     view.fadingOut = info.fadingOut;
-    view.loop = jingle.loop;
+    view.loop = m_player.isSlotActive(slot) ? info.endless : jingle.isEndless();
     view.customGain = jingle.gainDb != 0.0;
     view.gainDb = jingle.gainDb;
     view.effects = !jingle.effects.isNeutral();
@@ -116,7 +116,7 @@ JingleButton::View MainWindow::buttonView(int slot, bool blink, const QColor &mo
         break;
     }
     view.blinkOn = blink && info.state == Player::SlotState::Paused; // only a paused button blinks
-    view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
+    view.warning = info.state == Player::SlotState::Playing && !info.endless && m_warningSeconds > 0
                    && info.duration > 0.0 && info.remaining < m_warningSeconds && !info.fadingOut;
     if (m_mode == Mode::Assign || (m_mode != Mode::Normal && !jingle.isEmpty()))
         view.modeColor = modeColor;

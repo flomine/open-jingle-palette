@@ -200,6 +200,114 @@ private slots:
         QVERIFY(d.run(0.05) == 0.0f);
     }
 
+    // A sound whose level says where it was read: 1/10 of full scale per second.
+    QString steps()
+    {
+        const QString file = m_dir.filePath(QStringLiteral("steps.wav"));
+        if (!QFile::exists(file)) {
+            QFile parts(file);
+            QByteArray data;
+            for (int second = 0; second < 5; ++second) {
+                const QString one = m_dir.filePath(QStringLiteral("step.wav"));
+                test::writeSineWav(one, 1.0, 1000.0, 44100, 0.1 * (second + 1));
+                QFile in(one);
+                in.open(QIODevice::ReadOnly);
+                const QByteArray bytes = in.readAll();
+                if (data.isEmpty())
+                    data = bytes.left(44);
+                data += bytes.mid(44);
+            }
+            const auto size = static_cast<uint32_t>(data.size());
+            for (int i = 0; i < 4; ++i) {
+                data[4 + i] = static_cast<char>(((size - 8) >> (8 * i)) & 0xff);
+                data[40 + i] = static_cast<char>(((size - 44) >> (8 * i)) & 0xff);
+            }
+            parts.open(QIODevice::WriteOnly);
+            parts.write(data);
+        }
+        return file;
+    }
+    // Which second of steps() is heard around `t`.
+    static int stepAt(const std::vector<float> &samples, double t)
+    {
+        return static_cast<int>(std::lround(peakBetween(samples, 0, t - 0.02, t + 0.02) * 10.0)) - 1;
+    }
+
+    void aPartIsRepeated()
+    {
+        Driver d;
+        auto voice = std::make_shared<Voice>(steps().toStdString(), kRate);
+        voice->setLoopPart(1.0, 2.0, 3);
+        d.engine.addVoice(voice);
+        d.run(0.05);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        const auto samples = d.collect(4.5);
+        // 0, then 1 three times, then the rest: each pass is 10 ms shorter than the part.
+        const int expected[] = {0, 1, 1, 1, 2};
+        for (int i = 0; i < 5; ++i)
+            QCOMPARE(stepAt(samples, i + 0.4), expected[i]);
+        QVERIFY2(std::fabs(voice->position() - 2.52) < 0.05, qPrintable(QString::number(voice->position())));
+        QVERIFY2(std::fabs(voice->remaining() - 2.48) < 0.05, qPrintable(QString::number(voice->remaining())));
+        QVERIFY(!voice->isVamping());
+        // The jump is not heard as a hole nor as a click.
+        for (double t = 1.1; t < 3.9; t += 0.004)
+            QVERIFY2(std::fabs(peakBetween(samples, 0, t, t + 0.004) - 0.2f) < 0.02f, qPrintable(QString::number(t)));
+        QVERIFY(d.runUntil([&] { return !voice->isActive(); }));
+        QVERIFY(voice->takeEnded());
+    }
+
+    void devampFinishesThePartThenGoesOn_data()
+    {
+        QTest::addColumn<double>("at");
+        QTest::addColumn<double>("tempo");
+        QTest::newRow("in the first pass") << 1.3 << 0.0;
+        QTest::newRow("in a later pass, the next one already read") << 3.7 << 0.0;
+        QTest::newRow("with another speed") << 2.8 << 25.0;
+    }
+    void devampFinishesThePartThenGoesOn()
+    {
+        QFETCH(double, at);
+        QFETCH(double, tempo);
+        Driver d;
+        auto voice = std::make_shared<Voice>(steps().toStdString(), kRate);
+        voice->setLoopPart(1.0, 2.0, 0);
+        Effects fx;
+        fx.tempo = tempo;
+        voice->setEffects(fx);
+        d.engine.addVoice(voice);
+        d.run(0.05);
+        QVERIFY(!voice->devamp());
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        QVERIFY(voice->isEndless());
+        const double speed = 1.0 + tempo / 100.0;
+        auto samples = d.collect(at / speed);
+        QVERIFY(voice->isVamping());
+        QVERIFY(voice->devamp());
+        const auto more = d.collect(2.0 / speed);
+        samples.insert(samples.end(), more.begin(), more.end());
+        // The end of the current pass, in seconds of sound.
+        const double end = 1.0 + std::ceil(at - 1.0);
+        for (double t = 0.1; t < at + 1.9; t += 0.1) {
+            const int expected = t < 1.0 ? 0 : t < end - 0.02 ? 1 : 2 + static_cast<int>(t - end);
+            if (std::fabs(t - std::round(t)) < 0.09)
+                continue; // around a change of level
+            QVERIFY2(stepAt(samples, t / speed) == expected,
+                     qPrintable(QStringLiteral("%1 s: %2").arg(t).arg(stepAt(samples, t / speed))));
+        }
+        for (double t = 0.1; t < at + 1.8; t += 0.01)
+            QVERIFY2(peakBetween(samples, 0, t / speed, (t + 0.01) / speed) > 0.05f, qPrintable(QString::number(t)));
+        QVERIFY(!voice->isVamping());
+        QVERIFY(!voice->isEndless());
+        QVERIFY(d.runUntil([&] { return !voice->isActive(); }));
+        QVERIFY(voice->takeEnded());
+        // The next play repeats again.
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        QVERIFY(voice->isVamping());
+    }
+
     void aSeamlessLoopMixesTheEndIntoTheStart()
     {
         Driver d;

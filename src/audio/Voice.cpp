@@ -9,6 +9,7 @@
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
+#include <deque>
 #include <functional>
 #include <mutex>
 #include <thread>
@@ -25,6 +26,10 @@ constexpr double kStreamBufferSeconds = 3.0;
 constexpr double kFilePrimeSeconds = 0.25;
 constexpr double kStreamPrimeSeconds = 1.0;
 constexpr double kGainRampSeconds = 0.005;
+// Without a longer seamless fade, the jump of a repeated part is mixed over this long.
+constexpr double kPartFadeSeconds = 0.01;
+// The end of a repeated part must be this far ahead for devamp() to change what follows it.
+constexpr double kDevampMarginSeconds = 0.04;
 
 // Opening a file and reading its first fraction of a second is the heavy part of a voice's
 // life. A palette of 120 sounds starts 120 threads at once, which starve the main thread of
@@ -228,6 +233,53 @@ void Voice::setEnd(double seconds)
     refillIfStopped();
 }
 
+void Voice::setLoopPart(double from, double to, int count)
+{
+    from = std::max(0.0, from);
+    to = std::max(0.0, to);
+    count = std::max(0, count);
+    const bool sameFrom = m_partFrom.exchange(from) == from;
+    const bool sameTo = m_partTo.exchange(to) == to;
+    const bool sameCount = m_partCount.exchange(count) == count;
+    if (!(sameFrom && sameTo && sameCount))
+        refillIfStopped();
+}
+
+bool Voice::devamp()
+{
+    if (!isVamping())
+        return false;
+    m_devamp.store(true);
+    wake();
+    return true;
+}
+
+Voice::PartTimes Voice::partTimes() const
+{
+    PartTimes times;
+    const double fade = m_appliedPartFade.load();
+    times.firstJump = m_appliedPartTo.load() - fade - m_appliedStart.load() - m_appliedOffset.load();
+    times.pass = std::max(0.05, m_appliedPartTo.load() - m_appliedPartFrom.load() - fade);
+    times.jumps = m_partJumps.load();
+    return times;
+}
+
+bool Voice::isVamping() const
+{
+    if (!m_part.load() || !isActive())
+        return false;
+    const PartTimes times = partTimes();
+    if (times.jumps < 0)
+        return true;
+    const double played = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
+    return played < times.firstJump + (times.jumps - 1) * times.pass && times.jumps > 0;
+}
+
+bool Voice::isEndless() const
+{
+    return m_part.load() ? m_partJumps.load() < 0 : m_loop.load();
+}
+
 // A stopped voice is refilled with the new positions right away.
 void Voice::refillIfStopped()
 {
@@ -264,9 +316,21 @@ double Voice::position() const
         const double length = std::max(0.05, total - start);
         return std::clamp(total - std::fmod(played + m_appliedOffset.load(), length), start, total);
     }
+    if (m_part.load()) {
+        const PartTimes times = partTimes();
+        if (times.jumps != 0 && played >= times.firstJump) {
+            const double since = played - times.firstJump;
+            double passes = std::floor(since / times.pass);
+            if (times.jumps > 0)
+                passes = std::min(passes, times.jumps - 1.0);
+            seconds = m_appliedPartFrom.load() + since - passes * times.pass;
+        }
+        return total > 0.0 ? std::min(seconds, total) : seconds;
+    }
     // With a seamless loop the end is mixed into the start, so each loop is shorter by the fade.
-    const double fade = m_loop.load() ? m_appliedFade.load() : 0.0;
-    if (total > start && m_loop.load() && played >= total - first - fade)
+    const bool looping = m_loop.load();
+    const double fade = looping ? m_appliedFade.load() : 0.0;
+    if (total > start && looping && played >= total - first - fade)
         seconds = start + std::fmod(played - (total - first - fade), std::max(0.05, total - start - fade));
     if (total > 0.0)
         seconds = std::min(seconds, total);
@@ -278,7 +342,17 @@ double Voice::remaining() const
     const double total = effectiveEnd(m_appliedStart.load(), m_appliedEnd.load());
     if (total <= 0.0)
         return 0.0;
-    return std::max(0.0, total - position()) / m_speed.load();
+    double left = total - position();
+    if (m_part.load()) {
+        // The repeats still to come count too.
+        const PartTimes times = partTimes();
+        const double played = static_cast<double>(m_consumed.load()) / m_sampleRate * m_speed.load();
+        if (times.jumps > 0) {
+            const double done = played < times.firstJump ? 0.0 : std::floor((played - times.firstJump) / times.pass) + 1.0;
+            left += std::max(0.0, times.jumps - done) * times.pass;
+        }
+    }
+    return std::max(0.0, left) / m_speed.load();
 }
 
 void Voice::takePeak(float &left, float &right)
@@ -293,6 +367,16 @@ void Voice::render(float *const *mixes, int count, uint32_t redirect, unsigned f
         // Tell the decoding thread it may safely rewind the ring buffer.
         m_audioAckEpoch.store(m_resetEpoch.load());
         return;
+    }
+
+    if (const long long from = m_dropFrom.load(); from >= 0) {
+        // The answer is read by the decoding thread, which does not touch the buffer meanwhile.
+        const auto position = static_cast<size_t>(from);
+        const bool inTime = m_ring.taken() + frames * Decoder::kChannels <= position;
+        if (inTime)
+            m_ring.truncate(position);
+        m_dropFrom.store(-1);
+        m_dropAnswer.store(inTime ? 1 : -1);
     }
 
     if (m_cancelFade.exchange(false)) {
@@ -362,12 +446,17 @@ void Voice::render(float *const *mixes, int count, uint32_t redirect, unsigned f
     double fadeOutFrames = 0.0;
     double fadeOutFrom = -1.0;
     double playableFrames = 0.0;
-    if (m_fadeOutSeconds > 0.0 && !m_isStream && !m_loop.load()) {
+    if (m_fadeOutSeconds > 0.0 && !m_isStream && !isEndless()) {
         const double start = m_appliedStart.load();
         const double total = effectiveEnd(start, m_appliedEnd.load());
         const double first = start + m_appliedOffset.load();
         if (total > first) {
-            playableFrames = (total - first) / m_speed.load() * m_sampleRate;
+            double seconds = total - first;
+            if (m_part.load()) {
+                const PartTimes times = partTimes();
+                seconds += std::max(0, times.jumps) * times.pass;
+            }
+            playableFrames = seconds / m_speed.load() * m_sampleRate;
             fadeOutFrames = std::min(m_fadeOutSeconds * m_sampleRate, playableFrames);
             fadeOutFrom = playableFrames - fadeOutFrames;
         }
@@ -591,7 +680,7 @@ void Voice::decodeLoop()
     std::vector<float> hold;
     auto readLooped = [&](float *data) -> long {
         long fade = 0;
-        if (m_loop.load() && !m_isStream && m_decoder->isSeekable()) {
+        if (wholeLoop() && !m_isStream && m_decoder->isSeekable()) {
             const long wanted = m_loopFadeFrames.load();
             // Keep at least two thirds of the sound as it is.
             const long sound = segmentFrames > 0 ? segmentFrames
@@ -651,6 +740,106 @@ void Voice::decodeLoop()
         }
     };
 
+    // A part of the sound that is repeated: positions are frames counted from the beginning of
+    // the file. The end of the part (`fade` frames) is mixed into its beginning.
+    struct Part {
+        long from = 0;
+        long to = 0;
+        long fade = 0;
+        long cursor = 0;    // the next frame to read
+        long end = -1;      // where the sound ends, -1 = the end of the file
+        int jumps = 0;      // done so far
+        int limit = 0;      // how many are wanted, -1 = no end
+        double given = 0.0; // frames given so far, as they come out (speed changes included)
+        std::vector<float> ready; // mixed frames, to be given first
+    } part;
+    struct Jump {
+        size_t frame = 0; // in the output
+        int number = 0;   // 1 for the first one
+    };
+    std::deque<Jump> jumps;
+    // After a devamp: what was going to be played, mixed with what is played instead.
+    std::vector<float> dropped;
+    size_t droppedPos = 0;
+    bool dropping = false; // waiting for the audio thread
+    bool droppedEof = false;
+
+    auto readFrames = [&](std::vector<float> &out, long frames) {
+        out.clear();
+        while (static_cast<long>(out.size() / 2) < frames) {
+            const long n = m_decoder->read(chunk.data(), std::min(kChunkFrames, frames - static_cast<long>(out.size() / 2)));
+            if (n <= 0)
+                break;
+            out.insert(out.end(), chunk.begin(), chunk.begin() + n * 2);
+        }
+        return static_cast<long>(out.size() / 2);
+    };
+    // Like readSegment(), with the repeats.
+    auto readPart = [&](float *data) -> long {
+        auto giveReady = [&] {
+            const long n = std::min<long>(kChunkFrames, static_cast<long>(part.ready.size() / 2));
+            std::copy(part.ready.begin(), part.ready.begin() + n * 2, data);
+            part.ready.erase(part.ready.begin(), part.ready.begin() + n * 2);
+            return n;
+        };
+        if (!part.ready.empty())
+            return giveReady();
+        if (part.limit < 0 || part.jumps < part.limit) {
+            const long untilJump = part.to - part.fade - part.cursor;
+            if (untilJump > 0) {
+                const long n = m_decoder->read(data, std::min(kChunkFrames, untilJump));
+                if (n > 0) {
+                    part.cursor += n;
+                    return n;
+                }
+            }
+            std::vector<float> tail;
+            std::vector<float> head;
+            const long tailFrames = readFrames(tail, part.fade);
+            const long headFrames = m_decoder->seek(static_cast<double>(part.from) / m_sampleRate)
+                                        ? readFrames(head, part.fade)
+                                        : 0;
+            if (headFrames <= 0) {
+                part.limit = part.jumps; // cannot go back: play the end of the part and stop
+                part.end = 0;
+                m_partJumps.store(part.jumps);
+                part.ready = std::move(tail);
+                return tailFrames > 0 ? giveReady() : 0;
+            }
+            // A long mix keeps the power, a short one (which only avoids a click) the level.
+            const bool equalPower = headFrames > std::lround(2.0 * kPartFadeSeconds * m_sampleRate);
+            for (long i = 0; i < std::min(tailFrames, headFrames); ++i) {
+                const double t = (static_cast<double>(i) + 0.5) / static_cast<double>(headFrames);
+                const auto up = static_cast<float>(equalPower ? std::sin(t * 1.5707963267948966) : t);
+                const auto down = static_cast<float>(equalPower ? std::cos(t * 1.5707963267948966) : 1.0 - t);
+                for (int c = 0; c < 2; ++c)
+                    head[i * 2 + c] = tail[i * 2 + c] * down + head[i * 2 + c] * up;
+            }
+            part.cursor = part.from + headFrames;
+            ++part.jumps;
+            jumps.push_back({static_cast<size_t>(std::llround(part.given)), part.jumps});
+            part.ready = std::move(head);
+            return giveReady();
+        }
+        const long left = part.end < 0 ? kChunkFrames : std::min(kChunkFrames, part.end - part.cursor);
+        if (left <= 0)
+            return 0;
+        const long n = m_decoder->read(data, left);
+        if (n > 0)
+            part.cursor += n;
+        return n;
+    };
+    auto readSound = [&](float *data) { return m_part.load() ? readPart(data) : readLooped(data); };
+    auto writeRing = [&](long frames) {
+        const size_t total = dropped.size() / 2;
+        for (long i = 0; i < frames && droppedPos < total; ++i, ++droppedPos) {
+            const float up = (static_cast<float>(droppedPos) + 0.5f) / static_cast<float>(total);
+            for (int c = 0; c < 2; ++c)
+                chunk[i * 2 + c] = dropped[droppedPos * 2 + c] * (1.0f - up) + chunk[i * 2 + c] * up;
+        }
+        m_ring.write(chunk.data(), static_cast<size_t>(frames) * Decoder::kChannels);
+    };
+
     while (!m_quit.load()) {
         if (m_needsRewind.load()) {
             m_resetEpoch.fetch_add(1);
@@ -667,6 +856,13 @@ void Voice::decodeLoop()
             }
             m_ring.reset();
             hold.clear();
+            m_dropFrom.store(-1);
+            m_dropAnswer.store(0);
+            m_devamp.store(false);
+            dropping = false;
+            dropped.clear();
+            droppedPos = 0;
+            jumps.clear();
             m_consumed.store(0);
             m_eof.store(false);
             const double start = m_isStream ? 0.0 : std::min(m_start.load(), std::max(0.0, m_duration.load() - 0.05));
@@ -713,6 +909,32 @@ void Voice::decodeLoop()
                     atStart = false; // the decoder was moved: seek again before the next normal play
                 }
             }
+            // The repeated part, which must lie ahead and inside the sound.
+            part = Part();
+            const double partFrom = std::max(start, m_partFrom.load());
+            const double partTo = stopAt > 0.0 ? std::min(stopAt, m_partTo.load()) : m_partTo.load();
+            const int partCount = m_partCount.load();
+            const bool repeats = !m_isStream && !reversed && m_decoder->isSeekable() && partTo > first + 0.05
+                                 && partTo > partFrom + 0.05;
+            if (repeats) {
+                double seamless = 0.0;
+                {
+                    std::lock_guard<std::mutex> lock(m_effectsMutex);
+                    seamless = std::clamp(m_effects.loopFade, 0.0, Effects::kMaxLoopFade);
+                }
+                part.from = std::lround(partFrom * m_sampleRate);
+                part.to = std::lround(partTo * m_sampleRate);
+                part.fade = std::min({std::lround(std::max(kPartFadeSeconds, seamless) * m_sampleRate),
+                                      (part.to - part.from) / 3, std::lround((partTo - first) * m_sampleRate)});
+                part.cursor = std::lround(first * m_sampleRate);
+                part.end = cut ? std::lround(end * m_sampleRate) : -1;
+                part.limit = partCount - 1; // -1 = no end
+                m_appliedPartFrom.store(partFrom);
+                m_appliedPartTo.store(partTo);
+                m_appliedPartFade.store(static_cast<double>(part.fade) / m_sampleRate);
+                m_partJumps.store(part.limit);
+            }
+            m_part.store(repeats);
             if (!reversed && (!atStart || first > 0.0)) {
                 bool ok = !m_isStream && m_decoder->seek(first);
                 if (!ok) {
@@ -773,20 +995,70 @@ void Voice::decodeLoop()
             stretcherVersion = version;
         }
 
+        while (!jumps.empty() && jumps.front().frame + static_cast<size_t>(m_sampleRate) < m_ring.taken() / 2)
+            jumps.pop_front();
+        if (dropping) {
+            const int answer = m_dropAnswer.exchange(0);
+            if (answer == 0) {
+                std::unique_lock<std::mutex> lock(m_mutex);
+                m_cv.wait_for(lock, std::chrono::milliseconds(2));
+                continue;
+            }
+            dropping = false;
+            if (answer < 0) {
+                m_eof.store(droppedEof); // too late for this jump: try the next one
+            } else {
+                // The buffer now ends just before the jump: go on with the end of the part.
+                const size_t from = m_ring.written();
+                dropped.resize(static_cast<size_t>(std::lround(kPartFadeSeconds * m_sampleRate)) * 2);
+                droppedPos = 0;
+                m_ring.peek(from, dropped.data(), dropped.size());
+                while (jumps.size() > 1 && jumps.back().frame > from / 2)
+                    jumps.pop_back();
+                part.jumps = part.limit = jumps.back().number - 1;
+                jumps.pop_back();
+                part.ready.clear();
+                part.given = static_cast<double>(from / 2);
+                part.cursor = part.to - part.fade;
+                m_partJumps.store(part.limit);
+                m_decoder->seek(static_cast<double>(part.cursor) / m_sampleRate);
+                stretcher.clear();
+                inputDone = false;
+                m_devamp.store(false);
+            }
+        } else if (m_devamp.load() && primed) {
+            const size_t soon = m_ring.taken() / 2 + static_cast<size_t>(kDevampMarginSeconds * m_sampleRate);
+            const auto next = std::find_if(jumps.begin(), jumps.end(), [&](const Jump &jump) { return jump.frame >= soon; });
+            if (next == jumps.end()) {
+                // The jump is not read yet: it will not be made.
+                part.limit = part.jumps;
+                m_partJumps.store(part.limit);
+                m_devamp.store(false);
+            } else if (m_ring.written() / 2
+                       >= next->frame + static_cast<size_t>(std::lround(kPartFadeSeconds * m_sampleRate))) {
+                droppedEof = m_eof.exchange(false);
+                dropping = true;
+                m_dropAnswer.store(0);
+                m_dropFrom.store(static_cast<long long>(next->frame) * Decoder::kChannels);
+                continue;
+            }
+        }
+
         bool didWork = false;
         if (stretcher.isActive() && !m_eof.load()) {
             const size_t space = m_ring.writeAvailable() / Decoder::kChannels;
             if (stretcher.available() > 0 && space > 0) {
                 const long got = stretcher.receive(chunk.data(), static_cast<long>(std::min<size_t>(space, kChunkFrames)));
-                m_ring.write(chunk.data(), static_cast<size_t>(got) * Decoder::kChannels);
+                writeRing(got);
                 didWork = got > 0;
             } else if (stretcher.available() == 0 && !inputDone) {
-                const long n = readLooped(chunk.data());
+                const long n = readSound(chunk.data());
                 if (n > 0) {
                     stretcher.put(chunk.data(), n);
+                    part.given += static_cast<double>(n) / m_speed.load();
                     atStart = false;
                     didWork = true;
-                } else if (n == 0 && m_loop.load() && m_decoder->isSeekable()
+                } else if (n == 0 && wholeLoop() && m_decoder->isSeekable()
                            && rewindSegment()) {
                     didWork = true;
                 } else {
@@ -798,12 +1070,13 @@ void Voice::decodeLoop()
                 m_eof.store(true);
             }
         } else if (!m_eof.load() && m_ring.writeAvailable() >= chunk.size()) {
-            const long n = readLooped(chunk.data());
+            const long n = readSound(chunk.data());
             if (n > 0) {
-                m_ring.write(chunk.data(), static_cast<size_t>(n) * Decoder::kChannels);
+                writeRing(n);
+                part.given += static_cast<double>(n);
                 atStart = false;
                 didWork = true;
-            } else if (n == 0 && m_loop.load() && m_decoder->isSeekable() && rewindSegment()) {
+            } else if (n == 0 && wholeLoop() && m_decoder->isSeekable() && rewindSegment()) {
                 didWork = true;
             } else {
                 m_eof.store(true);

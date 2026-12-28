@@ -273,6 +273,7 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.voice->setStart(jingle.startSeconds);
     entry.voice->setEnd(jingle.endSeconds);
     entry.voice->setOffset(jingle.offsetSeconds);
+    entry.voice->setLoopPart(jingle.loopFrom, jingle.loopTo, jingle.loopCount);
     sendEffects(entry);
 }
 
@@ -470,8 +471,13 @@ Player::SlotInfo Player::slotInfo(int slot) const
     info.end = voice.end();
     info.remaining = voice.remaining();
     const double speed = voice.isActive() ? voice.speed() : entry->speed;
-    info.length = speed > 0.0 ? std::max(0.0, info.end - info.start) / speed : 0.0;
+    double length = info.end - info.start;
+    if (const Jingle &jingle = jingleAt(slot); jingle.hasLoopPart() && jingle.loopCount > 1)
+        length += (jingle.loopCount - 1) * (jingle.loopTo - jingle.loopFrom);
+    info.length = speed > 0.0 ? std::max(0.0, length) / speed : 0.0;
     info.fadingOut = voice.isFadingOut();
+    info.endless = voice.isEndless();
+    info.vamping = voice.isVamping();
     if (voice.hasError()) {
         info.state = SlotState::Error;
         info.error = QString::fromStdString(voice.errorMessage());
@@ -670,6 +676,14 @@ void Player::stopSlot(int slot)
     }
 }
 
+void Player::devamp(int slot)
+{
+    if (Entry *entry = entryFor(keyFor(slot))) {
+        if (entry->voice)
+            entry->voice->devamp();
+    }
+}
+
 void Player::stopAll()
 {
     log::detail(QStringLiteral("Stop all"));
@@ -734,7 +748,7 @@ Player::DisplayInfo Player::displayInfo() const
         info.title = entry->title;
         info.remaining = voice.remaining();
         info.duration = voice.duration();
-        info.looping = voice.loop();
+        info.looping = voice.isEndless();
     }
     return info;
 }
@@ -956,7 +970,7 @@ void Player::startGroup(const QString &id, OutputMask outputs)
         // Auto mix fades the sounds that are not part of the group.
         QSet<QString> keep;
         for (const Member &member : std::as_const(members)) {
-            if (member.jingle.groupAction == GroupAction::Play)
+            if (member.jingle.groupAction == GroupAction::Play || member.jingle.groupAction == GroupAction::Devamp)
                 keep.insert(keyFor(member.paletteId, member.slot));
         }
         fadeOutOthers(keep);
@@ -1045,6 +1059,10 @@ void Player::runStep(const Member &member)
         removeRamps(key);
         if (Entry *e = entryFor(key); e && e->voice && !e->noStop && e->voice->isActive() && !e->voice->isFadingOut())
             e->voice->fadeOutAndStop(fadeMs);
+        break;
+    case GroupAction::Devamp:
+        if (Entry *e = entryFor(key); e && e->voice)
+            e->voice->devamp();
         break;
     case GroupAction::FadeTo:
         if (Entry *e = entryFor(key); e && e->voice && e->voice->isActive()) {
@@ -1269,6 +1287,7 @@ void Player::fireCue(int index)
 {
     const Cue &cue = m_library->cues[index];
     m_cueKeys.clear();
+    m_cueFinishing.clear();
     m_cueGroup = cue.groupId;
     m_cueFiredMs = m_clock.elapsed();
     QVector<Member> members;
@@ -1277,6 +1296,8 @@ void Player::fireCue(int index)
         for (const Member &member : membersOf(cue.groupId)) {
             if (member.jingle.groupAction == GroupAction::Play)
                 m_cueKeys.append(keyFor(member.paletteId, member.slot));
+            else if (member.jingle.groupAction == GroupAction::Devamp)
+                m_cueFinishing.append(keyFor(member.paletteId, member.slot));
         }
         return;
     }
@@ -1288,9 +1309,12 @@ void Player::fireCue(int index)
         members.append(member);
         if (step.action == GroupAction::Play || step.action == GroupAction::Restart)
             m_cueKeys.append(keyFor(member.paletteId, member.slot));
+        else if (step.action == GroupAction::Devamp)
+            m_cueFinishing.append(keyFor(member.paletteId, member.slot));
     }
     if (m_autoMix) {
         QSet<QString> keep(m_cueKeys.begin(), m_cueKeys.end());
+        keep.unite(QSet<QString>(m_cueFinishing.begin(), m_cueFinishing.end()));
         fadeOutOthers(keep);
     }
     startMembers(members, QStringLiteral("cue"));
@@ -1356,7 +1380,7 @@ void Player::pollCues()
         // Wait until everything the previous cue started has ended.
         if (!m_pendingSteps.value(QStringLiteral("cue")).isEmpty() || now - m_cueFiredMs < 100)
             return;
-        for (const QString &key : std::as_const(m_cueKeys)) {
+        for (const QString &key : m_cueKeys + m_cueFinishing) {
             const Entry *entry = entryFor(key);
             if (entry && entry->voice && entry->voice->isActive())
                 return;

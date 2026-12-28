@@ -63,6 +63,15 @@ public:
     // still go back to the start position. Applied like setStart().
     void setOffset(double seconds);
     double offset() const { return m_offset.load(); }
+    // A part of the sound, in seconds of the file, that is played `count` times (0: until
+    // devamp()) before the sound goes on to its end. No part when `to` is not after `from`. It
+    // takes the place of setLoop(). Not for streams nor reversed sounds. Applied like setStart().
+    void setLoopPart(double from, double to, int count);
+    // Lets the repeated part finish what it is playing, then goes on with the rest of the sound.
+    // Returns false when nothing is being repeated.
+    bool devamp();
+    // A part is being repeated, and will be at least once more.
+    bool isVamping() const;
     // Position, in seconds, where playback stops (or loops). 0, or a value
     // not after the start, means the end of the file. Ignored for streams.
     // Applied like setStart().
@@ -83,6 +92,8 @@ public:
     bool hasError() const { return m_failed.load(); }
     std::string errorMessage() const;
     bool isStream() const { return m_isStream; }
+    // The sound does not end by itself: it loops, or a part of it does.
+    bool isEndless() const;
     double duration() const { return m_duration.load(); }
     double position() const;
     // Time left to play, taking speed changes into account.
@@ -111,6 +122,15 @@ private:
     bool startIfPrimed();
     void refillIfStopped();
     double effectiveEnd(double start, double end) const;
+    // The whole sound is looping (a repeated part takes its place).
+    bool wholeLoop() const { return m_loop.load() && !m_part.load(); }
+    // Where a repeated part stands, in seconds of sound played since the start.
+    struct PartTimes {
+        double firstJump = 0.0; // when the sound first goes back
+        double pass = 0.05;     // then the time between two jumps
+        int jumps = 0;          // how many there are, -1 = no end
+    };
+    PartTimes partTimes() const;
 
     const std::string m_source;
     const int m_sampleRate;
@@ -132,6 +152,21 @@ private:
     std::atomic<bool> m_failed{false};
     std::atomic<bool> m_ended{false};
     std::atomic<bool> m_eof{false};
+    // The repeated part: as set, then as applied to the audio in the ring buffer.
+    std::atomic<double> m_partFrom{0.0};
+    std::atomic<double> m_partTo{0.0};
+    std::atomic<int> m_partCount{0};
+    std::atomic<bool> m_part{false};
+    std::atomic<double> m_appliedPartFrom{0.0};
+    std::atomic<double> m_appliedPartTo{0.0};
+    std::atomic<double> m_appliedPartFade{0.0}; // the end of the part is mixed into its beginning
+    std::atomic<int> m_partJumps{0};            // -1 = no end
+    // devamp(): what was already read past the end of the part is dropped by the audio thread,
+    // the only one that knows what it has played. The decoding thread asks with a position in
+    // the ring buffer (-1: no request) and waits for the answer.
+    std::atomic<bool> m_devamp{false};
+    std::atomic<long long> m_dropFrom{-1};
+    std::atomic<int> m_dropAnswer{0}; // 1: done, -1: too late
     std::atomic<bool> m_needsRewind{false};
     std::atomic<double> m_duration{0.0};
     std::atomic<double> m_start{0.0};

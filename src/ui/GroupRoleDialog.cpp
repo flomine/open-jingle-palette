@@ -29,6 +29,7 @@ GroupRoleDialog::GroupRoleDialog(const Jingle &jingle, const QString &groupName,
     m_action->addItem(tr("Fade to a level"), static_cast<int>(GroupAction::FadeTo));
     m_action->addItem(tr("Fade out and stop"), static_cast<int>(GroupAction::FadeOut));
     m_action->addItem(tr("Restart"), static_cast<int>(GroupAction::Restart));
+    m_action->addItem(tr("Finish the repeated part"), static_cast<int>(GroupAction::Devamp));
     m_action->setCurrentIndex(m_action->findData(static_cast<int>(jingle.groupAction)));
     form->addRow(tr("Action:"), m_action);
 

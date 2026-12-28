@@ -160,6 +160,7 @@ void CueDialog::addStep(const CueStep &step)
     action->addItem(tr("Fade to a level"), static_cast<int>(GroupAction::FadeTo));
     action->addItem(tr("Fade out and stop"), static_cast<int>(GroupAction::FadeOut));
     action->addItem(tr("Restart"), static_cast<int>(GroupAction::Restart));
+    action->addItem(tr("Finish the repeated part"), static_cast<int>(GroupAction::Devamp));
     action->setCurrentIndex(action->findData(static_cast<int>(step.action)));
     m_steps->setCellWidget(row, ColAction, action);
     m_steps->setCellWidget(row, ColDelay, spin(0.0, 3600.0, step.delay, tr(" s"), m_steps));
