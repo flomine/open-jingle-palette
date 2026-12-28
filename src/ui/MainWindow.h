@@ -45,6 +45,7 @@ namespace ojp {
 
 class MidiInput;
 class Settings;
+class CueScreen;
 class OutputsPanel;
 class VuMeter;
 
@@ -62,6 +63,7 @@ public:
 
 protected:
     void closeEvent(QCloseEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
 
 private:
     enum class Mode { Normal, Assign, PickAnnounceJingle, PreListen };
@@ -169,6 +171,10 @@ private:
     void cueGo();
     void cueUndo();
     void cueMove(int step);
+    void resumeAtCue();
+    // The cue list in large type over the whole screen (F11).
+    void showCueScreen(bool on);
+    void updateCueScreen();
     void addCue();
     void editCue();
     void deleteCue();
@@ -310,6 +316,8 @@ private:
     QLabel *m_cueCurrent = nullptr;
     QLabel *m_cueNext = nullptr;
     QPushButton *m_goButton = nullptr;
+    CueScreen *m_cueScreen = nullptr;    // made when it is first shown
+    Qt::WindowStates m_stateBefore;      // of the window, before the full screen
     ShowModeButton *m_showModeButton = nullptr;
     bool m_showMode = false;
     History m_history;

@@ -70,6 +70,7 @@ struct Cue {
     QString id;      // made when a marker first refers to the cue
     QString number;  // "12", "Q12", "3A": free text, shown in front of the title
     QString title;
+    QString line;    // the words, or what happens on stage, that the cue waits for
     QString note;    // for the operator
     QString script;  // page or line of the script
     QString groupId; // starts this group (empty: runs `steps` instead)
@@ -80,7 +81,7 @@ struct Cue {
     QString label() const { return number.isEmpty() ? title : number + QStringLiteral(" — ") + title; }
     bool operator==(const Cue &o) const
     {
-        return id == o.id && number == o.number && title == o.title && note == o.note && script == o.script
+        return id == o.id && number == o.number && title == o.title && line == o.line && note == o.note && script == o.script
                && groupId == o.groupId && steps == o.steps && follow == o.follow && followDelay == o.followDelay
                && outputs == o.outputs;
     }

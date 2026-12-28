@@ -772,6 +772,59 @@ private slots:
         player.stopAll();
     }
 
+    void aRehearsalResumesWithWhatShouldBeHeard()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Rehearsal"));
+        for (int i = 0; i < 5; ++i)
+            palette.jingles[i].path = i == 4 ? m_short : m_long;
+        palette.jingles[0].loop = true; // rain
+        palette.jingles[1].loop = true; // wind, stopped on the way
+        palette.jingles[2].loopTo = 0.5; // a bed that a cue lets finish
+        library.palettes.append(palette);
+        QStringList uid;
+        for (int i = 0; i < 5; ++i)
+            uid << library.ensureUid(palette.id, i);
+        Cue q1;
+        q1.steps = {CueStep{uid[0]}, CueStep{uid[1]}, CueStep{uid[3]}};
+        Cue q2;
+        q2.steps = {CueStep{uid[1], GroupAction::FadeOut}, CueStep{uid[0], GroupAction::FadeTo, 0.0, -20.0, 1.0},
+                    CueStep{uid[2]}};
+        Cue q3;
+        q3.steps = {CueStep{uid[2], GroupAction::Devamp}, CueStep{uid[4]}};
+        library.cues = {q1, q2, q3, q1};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(4).state == Player::SlotState::Ready; }));
+        player.press(4);
+
+        QCOMPARE(player.resumeAt(1), 2);
+        QCOMPARE(player.cueCursor(), 1);
+        QVERIFY(player.isSlotActive(0) && player.isSlotActive(1));
+        QVERIFY(!player.isSlotActive(3)); // it had an end
+        QVERIFY(!player.isSlotActive(4)); // what played was stopped
+
+        QCOMPARE(player.resumeAt(2), 2);
+        QVERIFY(player.isSlotActive(0) && !player.isSlotActive(1) && player.isSlotActive(2));
+        // The rain is as low as the cue left it.
+        float left = 0.0f;
+        float right = 0.0f;
+        player.stopSlot(2);
+        QTest::qWait(150);
+        player.takeMasterPeak(left, right);
+        QTest::qWait(200);
+        player.takeMasterPeak(left, right);
+        QVERIFY2(left > 0.02f && left < 0.1f, qPrintable(QString::number(left)));
+
+        QCOMPARE(player.resumeAt(3), 1); // the bed was let finish
+        QVERIFY(player.isSlotActive(0) && !player.isSlotActive(2) && !player.isSlotActive(4));
+        QCOMPARE(player.resumeAt(0), 0);
+        QVERIFY(!player.isSlotActive(0));
+        QCOMPARE(player.lastCue(), -1);
+    }
+
     void undoGoTakesBackTheLastCue()
     {
         Library library;

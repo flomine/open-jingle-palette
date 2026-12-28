@@ -209,7 +209,14 @@ void writeDemoLibrary()
     q4.followDelay = 2.0;
     Cue q5 = cue(QStringLiteral("Q5"), t("Interval", "Entracte", "Intermedio", "Intervalo"), QString(), t("Rain fades out", "La pluie s'éteint", "La lluvia se apaga", "A chuva se apaga"),
                  {step(2, GroupAction::FadeOut, 0.0, 3.0), step(11)});
+    q3.line = t("“Who can that be at this hour?”", "« Qui cela peut-il être à cette heure ? »", "«¿Quién será a estas horas?»", "«Quem será a esta hora?»");
     library.cues = {q1, q2, q3, q4, q5};
+    library.ensureCueIds();
+    // The opening music has a repeated part and a marker, for the picture of the waveform.
+    Jingle &music = library.palettes[0].jingles[7];
+    music.loopFrom = 24.0;
+    music.loopTo = 42.0;
+    music.markers = {{58.0, t("Curtain", "Rideau", "Telón", "Cortina"), library.cues[1].id}};
     library.save(Settings::libraryFile());
 }
 
@@ -974,6 +981,15 @@ int main(int argc, char *argv[])
         whileModal([midi] { midi->click(); },
                    [](QWidget *dialog) { save(dialog->grab().toImage(), QStringLiteral("midi")); });
     }
+
+    // --- The cue list over the whole screen ----------------------------------------------
+    button(2)->pressed(2);
+    for (QPushButton *b : window.findChildren<QPushButton *>()) {
+        if (b->text() == tr("ojp::MainWindow", "Full screen"))
+            b->click();
+    }
+    wait(800);
+    save(grabWindow(&window), QStringLiteral("cue-screen"));
 
     Q_UNUSED(ctx);
     window.hide();

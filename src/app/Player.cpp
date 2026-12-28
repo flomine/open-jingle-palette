@@ -774,7 +774,7 @@ Player::DisplayInfo Player::displayInfo() const
         info.active = true;
         info.title = entry->title;
         info.remaining = voice.remaining();
-        info.duration = voice.duration();
+        info.duration = voice.duration() + voice.repeatedSeconds();
         info.looping = voice.isEndless();
     }
     return info;
@@ -1299,6 +1299,100 @@ Player::Member Player::memberForStep(const CueStep &step) const
     member.jingle.groupGainDb = step.gainDb;
     member.jingle.groupFade = step.fade;
     return member;
+}
+
+QVector<Player::Member> Player::membersOfCue(const Cue &cue) const
+{
+    QVector<Member> members;
+    OutputMask outputs = cue.outputs;
+    if (!cue.groupId.isEmpty()) {
+        members = membersOf(cue.groupId);
+        if (const Group *group = outputs == 0 ? m_library->findGroup(cue.groupId) : nullptr)
+            outputs = group->outputs;
+    } else {
+        for (const CueStep &step : cue.steps) {
+            const Member member = memberForStep(step);
+            if (!member.jingle.isEmpty())
+                members.append(member);
+        }
+    }
+    for (Member &member : members)
+        member.outputs = outputs;
+    std::stable_sort(members.begin(), members.end(),
+                     [](const Member &a, const Member &b) { return a.jingle.groupDelay < b.jingle.groupDelay; });
+    return members;
+}
+
+int Player::resumeAt(int index)
+{
+    if (!m_library)
+        return 0;
+    index = std::clamp(index, 0, static_cast<int>(m_library->cues.size()));
+    // Plays the show up to there without a sound, keeping what has no end.
+    QStringList order;
+    QHash<QString, Member> heard;
+    for (int i = 0; i < index; ++i) {
+        const QVector<Member> members = membersOfCue(m_library->cues[i]);
+        if (m_autoMix) {
+            QSet<QString> keep;
+            for (const Member &member : members) {
+                if (member.jingle.groupAction != GroupAction::Stop && member.jingle.groupAction != GroupAction::FadeOut)
+                    keep.insert(keyFor(member.paletteId, member.slot));
+            }
+            for (const QString &key : QStringList(order)) {
+                if (!keep.contains(key) && !heard.value(key).jingle.noStop) {
+                    order.removeAll(key);
+                    heard.remove(key);
+                }
+            }
+        }
+        for (const Member &member : members) {
+            const QString key = keyFor(member.paletteId, member.slot);
+            const bool sounding = heard.contains(key);
+            switch (member.jingle.groupAction) {
+            case GroupAction::Play:
+            case GroupAction::Restart:
+                order.removeAll(key);
+                heard.remove(key);
+                if (member.jingle.isEndless()) {
+                    Member start = member;
+                    if (member.jingle.groupAction == GroupAction::Restart)
+                        start.jingle.groupGainDb = 0.0;
+                    order.append(key);
+                    heard.insert(key, start);
+                }
+                break;
+            case GroupAction::FadeTo:
+                if (sounding)
+                    heard[key].jingle.groupGainDb = member.jingle.groupGainDb;
+                break;
+            case GroupAction::Stop:
+            case GroupAction::FadeOut:
+                if (sounding && member.jingle.noStop)
+                    break; // a protected sound carries on, as in the show
+                order.removeAll(key);
+                heard.remove(key);
+                break;
+            case GroupAction::Devamp:
+                if (sounding && member.jingle.hasLoopPart()) {
+                    order.removeAll(key);
+                    heard.remove(key);
+                }
+                break;
+            }
+        }
+    }
+    stopAll();
+    setCueCursor(index);
+    m_lastCue = index - 1;
+    for (const QString &key : std::as_const(order)) {
+        Member member = heard.value(key);
+        member.jingle.groupAction = GroupAction::Play;
+        member.jingle.groupDelay = 0.0;
+        runStep(member);
+    }
+    emit cueChanged();
+    return static_cast<int>(order.size());
 }
 
 void Player::setCueCursor(int index)

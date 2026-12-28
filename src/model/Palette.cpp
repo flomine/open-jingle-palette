@@ -639,6 +639,8 @@ QJsonObject Cue::toJson() const
         object.insert(QStringLiteral("id"), id);
     object.insert(QStringLiteral("number"), number);
     object.insert(QStringLiteral("title"), title);
+    if (!line.isEmpty())
+        object.insert(QStringLiteral("line"), line);
     if (!note.isEmpty())
         object.insert(QStringLiteral("note"), note);
     if (!script.isEmpty())
@@ -677,6 +679,7 @@ Cue Cue::fromJson(const QJsonObject &object)
     cue.id = object.value(QStringLiteral("id")).toString();
     cue.number = object.value(QStringLiteral("number")).toString();
     cue.title = object.value(QStringLiteral("title")).toString();
+    cue.line = object.value(QStringLiteral("line")).toString();
     cue.note = object.value(QStringLiteral("note")).toString();
     cue.script = object.value(QStringLiteral("script")).toString();
     cue.groupId = object.value(QStringLiteral("group")).toString();

@@ -355,6 +355,14 @@ double Voice::remaining() const
     return std::max(0.0, left) / m_speed.load();
 }
 
+double Voice::repeatedSeconds() const
+{
+    if (!m_part.load())
+        return 0.0;
+    const PartTimes times = partTimes();
+    return std::max(0, times.jumps) * times.pass;
+}
+
 void Voice::takePeak(float &left, float &right)
 {
     left = m_peakLeft.exchange(0.0f);
@@ -451,11 +459,7 @@ void Voice::render(float *const *mixes, int count, uint32_t redirect, unsigned f
         const double total = effectiveEnd(start, m_appliedEnd.load());
         const double first = start + m_appliedOffset.load();
         if (total > first) {
-            double seconds = total - first;
-            if (m_part.load()) {
-                const PartTimes times = partTimes();
-                seconds += std::max(0, times.jumps) * times.pass;
-            }
+            const double seconds = total - first + repeatedSeconds();
             playableFrames = seconds / m_speed.load() * m_sampleRate;
             fadeOutFrames = std::min(m_fadeOutSeconds * m_sampleRate, playableFrames);
             fadeOutFrom = playableFrames - fadeOutFrames;

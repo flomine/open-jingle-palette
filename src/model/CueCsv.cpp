@@ -112,14 +112,15 @@ bool isHeader(const QStringList &row)
 
 QString cuesToCsv(const QVector<Cue> &cues)
 {
-    QString out = QStringLiteral("Number;Title;Script;Note;Starts;Wait\r\n");
+    QString out = QStringLiteral("Number;Title;Script;Note;Starts;Wait;Cue line\r\n");
     for (const Cue &cue : cues) {
         const QString starts = cue.follow == CueFollow::AfterStart ? QStringLiteral("start")
                                : cue.follow == CueFollow::AfterEnd ? QStringLiteral("end")
                                                                     : QString();
         const QString wait = cue.follow == CueFollow::None ? QString() : QString::number(cue.followDelay, 'g', 6);
         out += quoted(cue.number) + kSeparator + quoted(cue.title) + kSeparator + quoted(cue.script) + kSeparator
-               + quoted(cue.note) + kSeparator + starts + kSeparator + wait + QStringLiteral("\r\n");
+               + quoted(cue.note) + kSeparator + starts + kSeparator + wait + kSeparator
+               + quoted(cue.line) + QStringLiteral("\r\n");
     }
     return out;
 }
@@ -151,7 +152,9 @@ bool cuesFromCsv(const QString &input, QVector<Cue> &cues)
         QString wait = cell(5);
         wait.replace(QLatin1Char(','), QLatin1Char('.'));
         cue.followDelay = cue.follow == CueFollow::None ? 0.0 : std::max(0.0, wait.toDouble());
-        if (cue.number.isEmpty() && cue.title.isEmpty() && cue.script.isEmpty() && cue.note.isEmpty())
+        cue.line = cell(6);
+        if (cue.number.isEmpty() && cue.title.isEmpty() && cue.script.isEmpty() && cue.note.isEmpty()
+            && cue.line.isEmpty())
             continue;
         cues.append(cue);
     }
@@ -180,6 +183,8 @@ CueMergeResult mergeCues(QVector<Cue> &list, const QVector<Cue> &incoming)
         target.title = cue.title;
         target.script = cue.script;
         target.note = cue.note;
+        if (!cue.line.isEmpty()) // spreadsheets made before 1.10 have no such column
+            target.line = cue.line;
         target.follow = cue.follow;
         target.followDelay = cue.followDelay;
         ++result.updated;

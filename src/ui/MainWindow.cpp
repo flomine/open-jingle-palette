@@ -6,6 +6,7 @@
 #include "AboutDialog.h"
 #include "app/UpdateChecker.h"
 #include "audio/PcmCache.h"
+#include "CueScreen.h"
 #include "DisplayPanel.h"
 #include "Features.h"
 #include "JingleButton.h"
@@ -477,6 +478,7 @@ void MainWindow::buildShortcuts()
     m_undoShortcut->setContext(Qt::WindowShortcut);
     m_undoShortcut->setEnabled(cuesAvailable());
     connect(m_undoShortcut, &QShortcut::activated, this, &MainWindow::cueUndo);
+    shortcut(Qt::Key_F11, [this] { showCueScreen(!(m_cueScreen && m_cueScreen->isVisible())); });
     shortcut(Qt::Key_M, [this] { m_autoMix->toggle(); });
     shortcut(Qt::Key_R, [this] { m_autoRepeat->toggle(); });
     shortcut(Qt::Key_H, [this] { m_touch->toggle(); });
@@ -526,6 +528,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
         event->ignore();
         return;
     }
+    showCueScreen(false); // the window is saved as it was before
     saveLibrary();
     m_settings.setWindowGeometry(saveGeometry());
     EventLog::log(QStringLiteral("Session ended normally"));

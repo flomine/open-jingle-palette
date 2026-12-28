@@ -158,6 +158,8 @@ add_library(ojp_ui STATIC
     src/ui/CueExport.cpp
     src/ui/CueExport.h
     src/ui/CueDialog.h
+    src/ui/CueScreen.cpp
+    src/ui/CueScreen.h
     src/ui/GroupRoleDialog.cpp
     src/ui/GroupRoleDialog.h
     src/ui/JingleButton.cpp

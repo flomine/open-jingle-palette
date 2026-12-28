@@ -6,6 +6,7 @@
 #include "app/Log.h"
 #include "CueDialog.h"
 #include "CueExport.h"
+#include "CueScreen.h"
 #include "DisplayPanel.h"
 #include "Features.h"
 #include "model/CueCsv.h"
@@ -37,7 +38,10 @@
 #include <QSignalBlocker>
 #include <QSlider>
 #include <QSpinBox>
+#include <QStatusBar>
+#include <QLocale>
 #include <QTabWidget>
+#include <QTime>
 #include <QTimeEdit>
 #include <QVBoxLayout>
 
@@ -92,6 +96,20 @@ QWidget *MainWindow::buildCuesTab()
     connect(forward, &QPushButton::clicked, this, [this] { cueMove(1); });
     connect(fadeAll, &QPushButton::clicked, this, [this] { m_player.fadeAll(m_settings.fadeAllSeconds()); });
     layout->addLayout(move);
+
+    auto *screenRow = new QHBoxLayout;
+    auto *resume = new QPushButton(tr("Resume here"), page);
+    resume->setToolTip(tr("For rehearsals: stop everything, go to the selected cue and start the ambiences that "
+                          "should be heard at that point"));
+    auto *screen = new QPushButton(tr("Full screen"), page);
+    screen->setToolTip(tr("The cue list in large type, with the cue line and the notes (F11)"));
+    for (QPushButton *b : {resume, screen}) {
+        b->setFocusPolicy(Qt::NoFocus);
+        screenRow->addWidget(b);
+    }
+    connect(resume, &QPushButton::clicked, this, &MainWindow::resumeAtCue);
+    connect(screen, &QPushButton::clicked, this, [this] { showCueScreen(true); });
+    layout->addLayout(screenRow);
 
     m_cueList = new QListWidget(page);
     m_cueList->setFocusPolicy(Qt::NoFocus);
@@ -166,6 +184,8 @@ void MainWindow::refreshCues()
         QString text = tr("Next: %1").arg(next.label());
         if (!next.script.isEmpty())
             text += QStringLiteral("\n") + tr("Script: %1").arg(next.script);
+        if (!next.line.isEmpty())
+            text += QStringLiteral("\n") + next.line;
         if (!next.note.isEmpty())
             text += QStringLiteral("\n") + next.note;
         if (m_player.isFollowPending())
@@ -180,6 +200,90 @@ void MainWindow::refreshCues()
         m_goShortcut->setEnabled(cuesAvailable());
     if (m_undoShortcut)
         m_undoShortcut->setEnabled(cuesAvailable());
+    updateCueScreen();
+}
+
+void MainWindow::resumeAtCue()
+{
+    const int row = m_cueList->currentRow();
+    if (row < 0 || row >= m_library.cues.size()) {
+        showMessage(tr("Select a cue first."));
+        return;
+    }
+    // In a show this would silence the house.
+    if (refuseIfLocked())
+        return;
+    const int started = m_player.resumeAt(row);
+    showMessage(tr("Ready for %1. Sounds started: %2").arg(m_library.cues[row].label()).arg(started));
+}
+
+void MainWindow::showCueScreen(bool on)
+{
+    if (on == (m_cueScreen && m_cueScreen->isVisible()))
+        return;
+    if (!on) {
+        m_cueScreen->hide();
+        setWindowState(m_stateBefore);
+        return;
+    }
+    if (!featureOn(feature::kCues))
+        return;
+    if (!m_cueScreen) {
+        m_cueScreen = new CueScreen(this);
+        connect(m_cueScreen, &CueScreen::goPressed, this, &MainWindow::cueGo);
+        connect(m_cueScreen, &CueScreen::closed, this, [this] { showCueScreen(false); });
+        connect(statusBar(), &QStatusBar::messageChanged, m_cueScreen, [this] { updateCueScreen(); });
+    }
+    m_stateBefore = windowState() & ~Qt::WindowFullScreen;
+    setWindowState(windowState() | Qt::WindowFullScreen);
+    m_cueScreen->setGeometry(rect());
+    m_cueScreen->raise();
+    m_cueScreen->show();
+    m_cueScreen->setFocus(); // no text field keeps the keys
+    updateCueScreen();
+}
+
+void MainWindow::resizeEvent(QResizeEvent *event)
+{
+    QMainWindow::resizeEvent(event);
+    if (m_cueScreen)
+        m_cueScreen->setGeometry(rect());
+}
+
+void MainWindow::updateCueScreen()
+{
+    if (!m_cueScreen || !m_cueScreen->isVisible())
+        return;
+    const QVector<Cue> &cues = m_library.cues;
+    const int cursor = m_player.cueCursor();
+    const int last = m_player.lastCue();
+    CueScreen::View view;
+    view.now = last >= 0 && last < cues.size() ? tr("Now: %1").arg(cues[last].label()) : tr("Nothing played yet");
+    const Player::DisplayInfo info = m_player.displayInfo();
+    if (info.active) {
+        view.sound = info.title;
+        const int tenths = static_cast<int>(info.remaining * 10.0);
+        view.countdown = info.looping ? QStringLiteral("⟳")
+                                      : QStringLiteral("-%1:%2.%3").arg(tenths / 600).arg(tenths / 10 % 60, 2, 10, QLatin1Char('0')).arg(tenths % 10);
+        view.warning = !info.looping && m_warningSeconds > 0 && info.remaining < m_warningSeconds;
+    }
+    view.clock = QLocale().toString(QTime::currentTime(), m_timeFormat);
+    view.canGo = cursor < cues.size();
+    if (view.canGo) {
+        const Cue &next = cues[cursor];
+        view.next = next.label().isEmpty() ? tr("(no title)") : next.label();
+        view.line = next.line;
+        view.note = next.note;
+        view.script = next.script;
+        if (m_player.isFollowPending())
+            view.follow = tr("It starts by itself.");
+        for (int i = cursor + 1; i < std::min(cursor + 4, static_cast<int>(cues.size())); ++i)
+            view.after << cues[i].label() + (cues[i].follow != CueFollow::None ? QStringLiteral("  ↪") : QString());
+    } else {
+        view.next = cues.isEmpty() ? tr("No cue yet: use Add.") : tr("End of the cue list");
+    }
+    view.message = statusBar()->currentMessage();
+    m_cueScreen->setView(view);
 }
 
 void MainWindow::cueGo()

@@ -51,6 +51,11 @@ CueDialog::CueDialog(Library &library, const Cue &cue, const OutputChoices &outp
     m_script = new QLineEdit(cue.script, this);
     m_script->setPlaceholderText(tr("page 14, line 3"));
     form->addRow(tr("Script:"), m_script);
+    m_line = new QLineEdit(cue.line, this);
+    m_line->setPlaceholderText(tr("“Who can that be at this hour?”"));
+    m_line->setToolTip(tr("The words, or what happens on stage, that the cue waits for. Shown in large type in the "
+                          "full-screen view."));
+    form->addRow(tr("Cue line:"), m_line);
     m_note = new QPlainTextEdit(cue.note, this);
     m_note->setFixedHeight(56);
     m_note->setPlaceholderText(tr("Note for the operator"));
@@ -177,6 +182,7 @@ Cue CueDialog::result()
     cue.number = m_number->text().trimmed();
     cue.title = m_title->text().trimmed();
     cue.script = m_script->text().trimmed();
+    cue.line = m_line->text().trimmed();
     cue.note = m_note->toPlainText().trimmed();
     cue.groupId = m_target->currentData().toString();
     if (m_outputs)

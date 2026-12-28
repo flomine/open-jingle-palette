@@ -71,8 +71,9 @@ QString cueListHtml(const Library &library, const QString &title)
     QString html = QStringLiteral(
         "<html><body style=\"font-family: sans-serif; font-size: 10pt;\"><h2>%1</h2>"
         "<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\" width=\"100%\">"
-        "<tr style=\"background-color: #dddddd;\"><th>%2</th><th>%3</th><th>%4</th><th>%5</th><th>%6</th><th>%7</th></tr>")
-                       .arg(escaped(title), CueText::tr("No."), CueText::tr("Cue"), CueText::tr("Script"), CueText::tr("What it does"), CueText::tr("Start"),
+        "<tr style=\"background-color: #dddddd;\"><th>%2</th><th>%3</th><th>%4</th><th>%5</th><th>%6</th><th>%7</th><th>%8</th></tr>")
+                       .arg(escaped(title), CueText::tr("No."), CueText::tr("Cue"), CueText::tr("Script"),
+                            CueText::tr("Cue line"), CueText::tr("What it does"), CueText::tr("Start"),
                             CueText::tr("Note"));
     for (const Cue &cue : library.cues) {
         QStringList actions;
@@ -90,8 +91,8 @@ QString cueListHtml(const Library &library, const QString &title)
         QStringList escapedActions;
         for (const QString &action : actions)
             escapedActions << escaped(action);
-        html += QStringLiteral("<tr><td><b>%1</b></td><td>%2</td><td>%3</td><td>%4</td><td>%5</td><td>%6</td></tr>")
-                    .arg(escaped(cue.number), escaped(cue.title), escaped(cue.script),
+        html += QStringLiteral("<tr><td><b>%1</b></td><td>%2</td><td>%3</td><td>%4</td><td>%5</td><td>%6</td><td>%7</td></tr>")
+                    .arg(escaped(cue.number), escaped(cue.title), escaped(cue.script), escaped(cue.line),
                          escapedActions.join(QStringLiteral("<br>")), escaped(start), escaped(cue.note));
     }
     html += QStringLiteral("</table></body></html>");

@@ -98,6 +98,8 @@ public:
     double position() const;
     // Time left to play, taking speed changes into account.
     double remaining() const;
+    // How much longer than the file the repeats of a part make the sound, in seconds of sound.
+    double repeatedSeconds() const;
     // Current playback speed (tempo and rate changes), 1 = original speed.
     double speed() const { return m_speed.load(); }
     // Returns true once after the sound reached its end by itself.

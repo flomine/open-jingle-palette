@@ -47,6 +47,7 @@ void MainWindow::onTick()
     const bool blink = (QTime::currentTime().msec() / 250) % 2 == 0;
     updateButtons(blink);
     updateDisplay(blink);
+    updateCueScreen();
 
     float left = 0.0f;
     float right = 0.0f;

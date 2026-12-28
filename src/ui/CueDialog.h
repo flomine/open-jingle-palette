@@ -44,6 +44,7 @@ private:
     QLineEdit *m_number = nullptr;
     QLineEdit *m_title = nullptr;
     QLineEdit *m_script = nullptr;
+    QLineEdit *m_line = nullptr;
     QPlainTextEdit *m_note = nullptr;
     QComboBox *m_target = nullptr; // "actions" or a group
     OutputPicker *m_outputs = nullptr; // absent when there is only the main output

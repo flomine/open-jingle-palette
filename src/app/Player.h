@@ -127,6 +127,10 @@ public:
     void setCueCursor(int index); // without playing anything
     // The cue fired last, or -1.
     int lastCue() const { return m_lastCue; }
+    // Rehearsal: stops everything, puts the cursor on a cue and starts what should be heard at
+    // that point of the show: the sounds without end that the cues before it started, at the
+    // level these cues left them. Returns how many were started.
+    int resumeAt(int index);
     // Fires the cue under the cursor and moves the cursor on.
     void go();
     // Takes back the last GO: stops what that cue started (with a short fade), cancels
@@ -295,6 +299,8 @@ private:
     void pollCues();
     void pollVariation();
     Member memberForStep(const CueStep &step) const;
+    // What a cue does, whether it starts a group or runs its own actions.
+    QVector<Member> membersOfCue(const Cue &cue) const;
     Entry *entryFor(const QString &key);
     const Entry *entryFor(const QString &key) const;
     Entry *ensureEntry(const QString &key, const Jingle &jingle);

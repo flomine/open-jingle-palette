@@ -403,8 +403,10 @@ void WaveformView::paintEvent(QPaintEvent *)
         painter.drawPolygon(QPolygonF({QPointF(x, y), QPointF(x + 10.0, y + 5.0), QPointF(x, y + 10.0)}));
         painter.setPen(color);
         const QString text = marker.name.isEmpty() ? QString::number(i + 1) : marker.name;
-        painter.drawText(QRectF(x + 13.0, y - 2.0, 120.0, 14.0), Qt::AlignLeft | Qt::AlignVCenter,
-                         painter.fontMetrics().elidedText(text, Qt::ElideRight, 120));
+        const QString shown = painter.fontMetrics().elidedText(text, Qt::ElideRight, 120);
+        const QRectF label(x + 11.0, y - 3.0, painter.fontMetrics().horizontalAdvance(shown) + 6.0, 16.0);
+        painter.fillRect(label, theme::kDisplay); // readable over the waveform
+        painter.drawText(label, Qt::AlignCenter, shown);
     }
 
     // Start, end, offset, fades and the repeated part.

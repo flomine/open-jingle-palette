@@ -10,6 +10,7 @@
 #include "ui/JingleButton.h"
 #include "ui/Features.h"
 #include "ui/FeaturesDialog.h"
+#include "ui/CueScreen.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
 
@@ -547,6 +548,37 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(1), 3000);
         QCOMPARE(w->player().cueCursor(), 2);
         QVERIFY(!go->isEnabled()); // end of the list
+        w->player().stopAll();
+        waitForSave();
+    }
+
+    void theCueListCoversTheScreenAndTheKeysStillWork()
+    {
+        writeLibraryWithCues();
+        auto app = open();
+        MainWindow *w = app->window.get();
+        QVERIFY(!w->findChild<CueScreen *>());
+        QTest::keyClick(w, Qt::Key_F11);
+        auto *screen = w->findChild<CueScreen *>();
+        QVERIFY(screen && screen->isVisible());
+        QVERIFY(w->isFullScreen());
+        QCOMPARE(screen->size(), w->size());
+        QCOMPARE(screen->view().next, QStringLiteral("Q1 — "));
+        QTest::keyClick(w, Qt::Key_Space);
+        QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(0), 3000);
+        QTRY_COMPARE(screen->view().sound, QStringLiteral("S1"));
+        QVERIFY(screen->view().next.startsWith(QStringLiteral("Q2")));
+        screen->grab(); // painting it does not crash
+        // Esc stops the sounds, as everywhere, and does not leave the screen.
+        QTest::keyClick(w, Qt::Key_Escape);
+        QTRY_VERIFY(!w->player().isSlotActive(0));
+        QVERIFY(screen->isVisible());
+        click(screen->findChild<QPushButton *>(QStringLiteral("screenGo")));
+        QTRY_VERIFY_WITH_TIMEOUT(w->player().isSlotActive(1), 3000);
+        QVERIFY(!screen->view().canGo);
+        QTest::keyClick(w, Qt::Key_F11);
+        QVERIFY(!screen->isVisible());
+        QVERIFY(!w->isFullScreen());
         w->player().stopAll();
         waitForSave();
     }

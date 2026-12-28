@@ -1035,6 +1035,7 @@ private slots:
         a.title = QStringLiteral("The \"postman\"; enters");
         a.script = QStringLiteral("p. 14");
         a.note = QStringLiteral("Wait\nfor the line, é à");
+        a.line = QStringLiteral("“Who is it?”; he says");
         Cue b;
         b.number = QStringLiteral("3A");
         b.title = QStringLiteral("Follows");
@@ -1048,6 +1049,7 @@ private slots:
         QCOMPARE(back[0].title, a.title);
         QCOMPARE(back[0].note, a.note);
         QCOMPARE(back[0].script, a.script);
+        QCOMPARE(back[0].line, a.line);
         QCOMPARE(back[1].number, QStringLiteral("3A"));
         QVERIFY(back[1].follow == CueFollow::AfterEnd);
         QCOMPARE(back[1].followDelay, 1.5);
