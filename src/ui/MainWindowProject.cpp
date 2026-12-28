@@ -207,11 +207,7 @@ void MainWindow::showProject()
 
 bool MainWindow::refuseIfAnyOnAir()
 {
-    bool onAir = false;
-    for (int slot = 0; slot < currentPalette().size(); ++slot)
-        onAir = onAir || m_player.isSlotActive(slot);
-    for (int i = 0; i < Player::kHotSlots; ++i)
-        onAir = onAir || m_player.isSlotActive(Player::kFirstHotSlot + i);
+    const bool onAir = m_player.isAnythingOnAir();
     if (onAir)
         QMessageBox::information(this, windowTitle(), tr("Stop the sounds that are on air first."));
     return onAir;

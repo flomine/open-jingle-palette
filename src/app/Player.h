@@ -120,6 +120,8 @@ public:
     const Jingle &jingleAt(int slot) const;
     SlotInfo slotInfo(int slot) const;
     bool isSlotActive(int slot) const;
+    // Whether anything is heard, or paused: any palette, the hot jingles, the announce, the stream.
+    bool isAnythingOnAir() const;
 
     // --- Modes ---
     void setAutoMix(bool on) { m_autoMix = on; }

@@ -486,11 +486,7 @@ void MainWindow::showMessage(const QString &text, int timeoutMs)
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
-    bool onAir = false;
-    for (int slot = 0; slot < currentPalette().size(); ++slot)
-        onAir = onAir || m_player.isSlotActive(slot);
-    onAir = onAir || m_player.streamState() == Player::StreamState::Playing;
-    if (onAir
+    if (m_player.isAnythingOnAir()
         && QMessageBox::question(this, windowTitle(), tr("Sound is on air. Quit anyway?")) != QMessageBox::Yes) {
         event->ignore();
         return;

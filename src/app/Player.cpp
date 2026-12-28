@@ -411,6 +411,15 @@ Player::SlotInfo Player::slotInfo(int slot) const
     return info;
 }
 
+bool Player::isAnythingOnAir() const
+{
+    for (const Entry &entry : m_entries) {
+        if (entry.voice && entry.voice->isActive())
+            return true;
+    }
+    return streamState() == StreamState::Playing;
+}
+
 bool Player::isSlotActive(int slot) const
 {
     const Entry *entry = entryFor(keyFor(slot));
