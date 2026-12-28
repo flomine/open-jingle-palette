@@ -30,9 +30,9 @@ HOME="$DIR" XDG_RUNTIME_DIR="$DIR" XDG_CONFIG_HOME="$DIR/config" PULSE_RUNTIME_P
     "$SERVER" -n --daemonize=no --exit-idle-time=-1 --use-pid-file=no --disable-shm=yes \
     ${MODULES:+--dl-search-path="$MODULES"} \
     -L "module-native-protocol-unix socket=$DIR/native auth-anonymous=1" \
-    -L "module-null-sink sink_name=ojp_hall channels=2 sink_properties=device.description=ojp_hall" \
-    -L "module-null-sink sink_name=ojp_headphones channels=2 sink_properties=device.description=ojp_headphones" \
-    -L "module-null-sink sink_name=ojp_surround channels=8 channel_map=front-left,front-right,rear-left,rear-right,front-center,lfe,side-left,side-right sink_properties=device.description=ojp_surround" \
+    -L "module-null-sink sink_name=ojp_hall norewinds=1 channels=2 sink_properties=device.description=ojp_hall" \
+    -L "module-null-sink sink_name=ojp_headphones norewinds=1 channels=2 sink_properties=device.description=ojp_headphones" \
+    -L "module-null-sink sink_name=ojp_surround norewinds=1 channels=8 channel_map=front-left,front-right,rear-left,rear-right,front-center,lfe,side-left,side-right sink_properties=device.description=ojp_surround" \
     >"$DIR/server.log" 2>&1 &
 PID=$!
 

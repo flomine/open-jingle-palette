@@ -100,7 +100,8 @@ inline bool unplug(const QString &card)
 inline bool plug(const QString &card)
 {
     return !pactl({QStringLiteral("load-module"), QStringLiteral("module-null-sink"),
-                   QStringLiteral("sink_name=") + card, QStringLiteral("sink_properties=device.description=") + card})
+                   QStringLiteral("sink_name=") + card, QStringLiteral("norewinds=1"),
+                   QStringLiteral("sink_properties=device.description=") + card})
                 .isEmpty();
 }
 

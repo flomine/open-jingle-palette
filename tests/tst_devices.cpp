@@ -159,7 +159,8 @@ private slots:
         QVERIFY(!player.isSilentOutput());
 
         QVERIFY(!pactl({QStringLiteral("load-module"), QStringLiteral("module-null-sink"),
-                        QStringLiteral("sink_name=ojp_hall"), QStringLiteral("sink_properties=device.description=ojp_hall")})
+                        QStringLiteral("sink_name=ojp_hall"), QStringLiteral("norewinds=1"),
+                        QStringLiteral("sink_properties=device.description=ojp_hall")})
                      .isEmpty());
         QTRY_VERIFY_WITH_TIMEOUT(player.deviceName() == QLatin1String("ojp_hall") && !player.audioDeviceLost(), 10000);
         QVERIFY(peakOn(QStringLiteral("ojp_hall")) > 0.2f);
