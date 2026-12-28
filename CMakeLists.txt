@@ -159,6 +159,8 @@ add_library(ojp_ui STATIC
     src/ui/MainWindow.h
     src/ui/RelinkDialog.cpp
     src/ui/RelinkDialog.h
+    src/ui/SelfTest.cpp
+    src/ui/SelfTest.h
     src/ui/Settings.cpp
     src/ui/Settings.h
     src/ui/SettingsDialog.cpp

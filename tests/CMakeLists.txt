@@ -12,6 +12,12 @@ ojp_add_test(tst_model)
 ojp_add_test(tst_audio)
 ojp_add_test(tst_player)
 
+# The check run on every package before a release (see src/ui/SelfTest.h).
+if(TARGET openjp)
+    add_test(NAME self_test COMMAND openjp --self-test)
+    set_tests_properties(self_test PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
 # The main window, driven like a person would, with its own data folders.
 add_executable(tst_window tst_window.cpp TestUtils.h)
 target_link_libraries(tst_window PRIVATE ojp_ui Qt6::Test)

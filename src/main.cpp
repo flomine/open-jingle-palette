@@ -4,6 +4,7 @@
 #include "app/DataFolder.h"
 #include "app/Log.h"
 #include "ui/MainWindow.h"
+#include "ui/SelfTest.h"
 #include "ui/Settings.h"
 #include "ui/Theme.h"
 
@@ -22,6 +23,13 @@ int main(int argc, char *argv[])
     QApplication::setApplicationVersion(QStringLiteral(OJP_VERSION));
     QApplication::setDesktopFileName(QStringLiteral("io.github.flomine.open-jingle-palette"));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/resources/openjp.svg")));
+
+    // "--self-test" or "--self-test=report.txt": see ui/SelfTest.h.
+    const QStringList arguments = app.arguments();
+    for (const QString &argument : arguments) {
+        if (argument == QLatin1String("--self-test") || argument.startsWith(QLatin1String("--self-test=")))
+            return ojp::runSelfTest(argument.section(QLatin1Char('='), 1));
+    }
 
     // A data folder next to the program replaces the folders of the computer.
     ojp::DataFolder::use(ojp::DataFolder::find(ojp::DataFolder::programFolder(
