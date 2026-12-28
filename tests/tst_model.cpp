@@ -19,6 +19,8 @@
 
 #include <cmath>
 #include <QDir>
+#include <QJsonArray>
+#include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -27,9 +29,71 @@
 
 using namespace ojp;
 
+// The first thing of `before` that `after` does not hold any more, or nothing.
+// What `after` holds in addition is fine: newer versions add settings.
+QString lost(const QJsonValue &before, const QJsonValue &after, const QString &where)
+{
+    if (before.isObject()) {
+        const QJsonObject object = before.toObject();
+        for (auto it = object.begin(); it != object.end(); ++it) {
+            const QString problem = lost(it.value(), after.toObject().value(it.key()), where + QLatin1Char('.') + it.key());
+            if (!problem.isEmpty())
+                return problem;
+        }
+        return QString();
+    }
+    if (before.isArray()) {
+        const QJsonArray array = before.toArray();
+        if (after.toArray().size() < array.size())
+            return where + QStringLiteral(" is shorter");
+        for (int i = 0; i < array.size(); ++i) {
+            const QString problem = lost(array[i], after.toArray()[i], where + QStringLiteral("[%1]").arg(i));
+            if (!problem.isEmpty())
+                return problem;
+        }
+        return QString();
+    }
+    return before == after ? QString() : where;
+}
+
+QJsonObject readJson(const QString &file)
+{
+    QFile in(file);
+    return in.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(in.readAll()).object() : QJsonObject();
+}
+
 class TestModel : public QObject {
     Q_OBJECT
 private slots:
+    void filesOfPublishedVersionsLoseNothing_data()
+    {
+        QTest::addColumn<QString>("folder");
+        const QDir data(QStringLiteral(OJP_TEST_DATA));
+        const QStringList versions = data.entryList({QStringLiteral("v*")}, QDir::Dirs);
+        for (const QString &version : versions)
+            QTest::newRow(qPrintable(version)) << data.filePath(version);
+    }
+
+    void filesOfPublishedVersionsLoseNothing()
+    {
+        QFETCH(QString, folder);
+        QString error;
+
+        const QString palettes = folder + QStringLiteral("/palettes.json");
+        const QJsonObject old = readJson(palettes);
+        QVERIFY(!old.isEmpty());
+        Library library;
+        QVERIFY2(library.load(palettes, &error), qPrintable(error));
+        QCOMPARE(lost(old, QJsonDocument::fromJson(library.toJson()).object(), QStringLiteral("palettes")), QString());
+
+        const QString show = folder + QStringLiteral("/show.ojp");
+        const QJsonObject oldShow = readJson(show);
+        QVERIFY(!oldShow.isEmpty());
+        Project project;
+        QVERIFY2(project.load(show, &error), qPrintable(error));
+        QCOMPARE(lost(oldShow, QJsonDocument::fromJson(project.toJson(show)).object(), QStringLiteral("show")), QString());
+    }
+
     void dataFolderIsFoundNextToTheProgramOrAbove()
     {
         QTemporaryDir stick;

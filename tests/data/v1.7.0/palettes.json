@@ -1,0 +1,160 @@
+{
+    "cues": [
+        {
+            "follow": "start",
+            "followDelay": 4,
+            "note": "Wait for it",
+            "number": "1",
+            "script": "p. 14",
+            "steps": [
+                {
+                    "action": "play",
+                    "delay": 0.5,
+                    "gainDb": -3,
+                    "uid": "uid-door"
+                },
+                {
+                    "action": "fadeOut",
+                    "delay": 2,
+                    "fade": 3,
+                    "uid": "uid-rain"
+                }
+            ],
+            "title": "Knock"
+        },
+        {
+            "follow": "end",
+            "group": "group-1",
+            "number": "Q2",
+            "title": "Storm"
+        }
+    ],
+    "format": "open-jingle-palette",
+    "groups": [
+        {
+            "id": "group-1",
+            "name": "Storm"
+        }
+    ],
+    "hot": {
+        "columns": 6,
+        "id": "hot",
+        "jingles": [
+            {
+                "path": "/ojp-fixture/sounds/laugh.mp3",
+                "slot": 0,
+                "uid": "uid-laugh"
+            }
+        ],
+        "name": "Hot jingles",
+        "rows": 2
+    },
+    "palettes": [
+        {
+            "columns": 4,
+            "id": "palette-1",
+            "jingles": [
+                {
+                    "color": "#336699",
+                    "compressor": {
+                        "attack": 20,
+                        "makeup": 4,
+                        "ratio": 6,
+                        "release": 250,
+                        "threshold": -24
+                    },
+                    "crusher": {
+                        "bits": 8,
+                        "rate": 8000
+                    },
+                    "distortion": 25,
+                    "duck": {
+                        "db": -18,
+                        "down": 0.5,
+                        "paletteOnly": true,
+                        "up": 2
+                    },
+                    "echo": {
+                        "mix": 15,
+                        "repeats": 50,
+                        "time": 500
+                    },
+                    "end": 9.5,
+                    "eq": [
+                        1,
+                        -2,
+                        3,
+                        -4,
+                        5,
+                        -6,
+                        7
+                    ],
+                    "filters": {
+                        "highPass": 120,
+                        "lowPass": 8000
+                    },
+                    "fingerprint": "1234-abcdef",
+                    "gainDb": -7.5,
+                    "label": "Door",
+                    "limiter": -3,
+                    "loop": true,
+                    "loudness": -19.5,
+                    "mode": "touch",
+                    "noStop": true,
+                    "normalize": true,
+                    "offset": 0.75,
+                    "pan": -0.5,
+                    "path": "/ojp-fixture/sounds/door.wav",
+                    "reverb": {
+                        "damping": 20,
+                        "mix": 30,
+                        "room": 70
+                    },
+                    "slot": 0,
+                    "speed": {
+                        "pitch": -3,
+                        "rate": 5,
+                        "tempo": 10
+                    },
+                    "start": 1.25,
+                    "uid": "uid-door"
+                },
+                {
+                    "group": {
+                        "action": "fadeTo",
+                        "delay": 2.5,
+                        "fade": 1.5,
+                        "gainDb": -9,
+                        "id": "group-1"
+                    },
+                    "mode": "repeat",
+                    "path": "/elsewhere/bell.ogg",
+                    "slot": 5,
+                    "uid": "uid-bell"
+                },
+                {
+                    "mode": "normal",
+                    "path": "https://example.org/radio.mp3",
+                    "slot": 11,
+                    "uid": "uid-stream"
+                }
+            ],
+            "name": "Act one",
+            "rows": 3
+        },
+        {
+            "columns": 6,
+            "id": "palette-2",
+            "jingles": [
+                {
+                    "path": "/ojp-fixture/sounds/rain.flac",
+                    "slot": 29,
+                    "uid": "uid-rain"
+                }
+            ],
+            "name": "Act two",
+            "rows": 5
+        }
+    ],
+    "version": 2
+}

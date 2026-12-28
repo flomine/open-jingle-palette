@@ -9,6 +9,7 @@ function(ojp_add_test name)
 endfunction()
 
 ojp_add_test(tst_model)
+target_compile_definitions(tst_model PRIVATE OJP_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data")
 ojp_add_test(tst_audio)
 ojp_add_test(tst_player)
 
