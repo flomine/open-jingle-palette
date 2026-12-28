@@ -27,6 +27,8 @@ Eles controlam a janela inteira com o mouse e o teclado, e escutam o que chega �
 - sair enquanto um som está no ar;
 - conduzir uma peça pela lista de cues, e desfazer um GO;
 - o modo espetáculo;
+- uma lista de sons em um botão, um trecho repetido que um cue libera, um marcador que
+  dispara um cue, retomar um ensaio, a lista de cues em tela cheia;
 - a pré-escuta nos fones enquanto um som está no ar;
 - um arquivo de som ausente;
 - cada mudança feita pelo menu de um botão, depois desfazer e refazer;

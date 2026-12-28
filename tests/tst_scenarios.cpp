@@ -22,9 +22,10 @@
 #include <QDir>
 #include <QDragEnterEvent>
 #include <QDropEvent>
-#include <QInputDialog>
 #include <QElapsedTimer>
+#include <QInputDialog>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
 #include <QMimeData>
@@ -523,6 +524,109 @@ private slots:
         key(Qt::Key_P);
         QVERIFY(hears({}, kHeadphones));
         QVERIFY(hears({kRain}));
+    }
+
+    // Changes the prepared show before the program opens it.
+    static void editShow(const std::function<void(Library &)> &edit)
+    {
+        Library library;
+        QString error;
+        QVERIFY2(library.load(Settings::libraryFile(), &error), qPrintable(error));
+        edit(library);
+        QVERIFY(library.save(Settings::libraryFile()));
+    }
+
+    void oneButtonPlaysItsListOfSoundsInTurn()
+    {
+        QVERIFY(test::writeSineWav(sound(kRain), 2.0, kRain));
+        prepareShow();
+        editShow([this](Library &library) {
+            Jingle &jingle = library.palettes[0].jingles[0];
+            jingle.loop = false;
+            jingle.tracks = {Jingle::Track{sound(kDoor)}};
+        });
+        start();
+        QTRY_VERIFY(ready(0));
+        click(0);
+        QVERIFY(hears({kRain}));
+        QTest::qWait(1500); // the first sound is over
+        QVERIFY(hears({kDoor}));
+    }
+
+    void musicRepeatsUntilTheCueThatLetsItEnd()
+    {
+        QVERIFY(test::writeSineWav(sound(kRain), 3.0, kRain));
+        prepareShow();
+        editShow([](Library &library) {
+            Jingle &jingle = library.palettes[0].jingles[0];
+            jingle.loop = false;
+            jingle.loopFrom = 0.5;
+            jingle.loopTo = 1.5;
+            library.cues[1].steps = {CueStep{library.cues[0].steps[0].uid, GroupAction::Devamp}};
+        });
+        start();
+        QTRY_VERIFY(ready(0));
+        key(Qt::Key_Space);
+        QTest::qWait(4000); // longer than the file: the part is repeating
+        QVERIFY(hears({kRain}));
+        key(Qt::Key_Space);
+        QTest::qWait(3000);
+        QVERIFY(hears({}));
+    }
+
+    void aMarkerInASoundFiresTheNextCue()
+    {
+        prepareShow();
+        editShow([](Library &library) {
+            library.cues[1].id = QStringLiteral("door");
+            library.palettes[0].jingles[0].markers = {Marker{1.5, QStringLiteral("knock"), QStringLiteral("door")}};
+        });
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        key(Qt::Key_Space);
+        QVERIFY(hears({kRain}));
+        QTest::qWait(1000);
+        QVERIFY(hears({kRain, kDoor}));
+        QCOMPARE(m_window->player().cueCursor(), 2);
+    }
+
+    void aRehearsalResumesFromTheSelectedCue()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        QListWidget *cues = nullptr;
+        for (QListWidget *list : m_window->findChildren<QListWidget *>()) {
+            if (list->count() > 0 && list->item(0)->text().contains(QStringLiteral("Q1")))
+                cues = list;
+        }
+        QVERIFY(cues);
+        cues->setCurrentRow(1); // before the second cue, the rain is already falling
+        QPushButton *resume = nullptr;
+        for (QPushButton *b : m_window->findChildren<QPushButton *>()) {
+            if (b->text() == QStringLiteral("Resume here"))
+                resume = b;
+        }
+        QVERIFY(resume);
+        resume->click(); // its tab may not be the one shown
+        QVERIFY(hears({kRain}));
+        key(Qt::Key_Space);
+        QVERIFY(hears({kRain, kDoor}));
+    }
+
+    void thePlayIsRunFromTheFullScreenCueList()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        key(Qt::Key_F11);
+        QTRY_VERIFY(m_window->isFullScreen());
+        key(Qt::Key_Space);
+        QVERIFY(hears({kRain}));
+        key(Qt::Key_F11);
+        QTRY_VERIFY(!m_window->isFullScreen());
+        key(Qt::Key_Space);
+        QVERIFY(hears({kRain, kDoor}));
     }
 
     void theSoundCardIsUnpluggedDuringTheShow()

@@ -27,6 +27,8 @@ sound card ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - quitting while a sound is on air;
 - running a play from the cue list, and taking back a GO;
 - show mode;
+- a list of sounds on one button, a repeated part released by a cue, a marker that fires a
+  cue, resuming a rehearsal, the cue list on the full screen;
 - pre-listening in the headphones while a sound is on air;
 - a missing sound file;
 - every change made from the menu of a button, then undo and redo;

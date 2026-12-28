@@ -27,6 +27,8 @@ sonido ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - salir mientras suena algo;
 - llevar una obra con la lista de cues, y deshacer un GO;
 - el modo espectáculo;
+- una lista de sonidos en un botón, una parte repetida que un cue libera, un marcador que
+  lanza un cue, retomar un ensayo, la lista de cues a pantalla completa;
 - la preescucha en los auriculares mientras suena algo;
 - un archivo de sonido que falta;
 - cada cambio hecho desde el menú de un botón, y después deshacer y rehacer;

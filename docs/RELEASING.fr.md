@@ -28,6 +28,8 @@ carte son ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)) :
 - quitter pendant qu'un son passe ;
 - dérouler une pièce avec la conduite, et annuler un GO ;
 - le mode spectacle ;
+- une liste de sons sur un bouton, une partie répétée libérée par la conduite, un marqueur
+  qui lance un repère, la reprise d'une répétition, la conduite en plein écran ;
 - la préécoute au casque pendant qu'un son passe ;
 - un fichier son absent ;
 - chaque changement fait par le menu d'un bouton, puis annuler et rétablir ;
