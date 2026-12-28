@@ -29,6 +29,13 @@ bool isLocalPath(const QString &path)
     return !path.contains(QLatin1String("://"));
 }
 
+// A squared curve feels more natural than a linear one on a fader.
+float faderGain(int percent)
+{
+    const float linear = static_cast<float>(std::clamp(percent, 0, 100)) / 100.0f;
+    return linear * linear;
+}
+
 } // namespace
 
 Player::Player(QObject *parent)
@@ -107,9 +114,54 @@ bool Player::isSilentOutput() const
 void Player::setMasterVolume(int percent)
 {
     m_masterVolume = std::clamp(percent, 0, 100);
-    const float linear = static_cast<float>(m_masterVolume) / 100.0f;
-    // A squared curve feels more natural than a linear one on a fader.
-    m_engine.setMasterGain(linear * linear);
+    m_engine.setMasterGain(faderGain(m_masterVolume));
+}
+
+void Player::setOutputs(const OutputSetups &setups)
+{
+    m_outputs = setups;
+    Engine::OutputConfigs configs;
+    for (int i = 0; i < Engine::kBuses; ++i) {
+        const auto index = static_cast<size_t>(i);
+        const OutputSetup &setup = setups[index];
+        configs[index].device = i == Engine::kMainOutput ? std::string() : setup.device.toStdString();
+        configs[index].firstChannel = std::max(0, setup.firstChannel);
+        configs[index].fallback = setup.fallback;
+        m_engine.setOutputLimiter(i, static_cast<float>(setup.ceilingDb));
+        if (i != Engine::kMainOutput)
+            setOutputVolume(i, setup.volume);
+    }
+    m_engine.setOutputs(configs);
+    m_outputReported.fill(false);
+}
+
+void Player::setOutputVolume(int output, int percent)
+{
+    if (output == Engine::kMainOutput)
+        setMasterVolume(percent);
+    else
+        m_engine.setOutputGain(output, faderGain(percent));
+}
+
+QString Player::outputName(int output) const
+{
+    const QString name = m_outputs[static_cast<size_t>(output)].name.trimmed();
+    if (!name.isEmpty())
+        return name;
+    if (output == Engine::kMainOutput)
+        return tr("Main output");
+    if (output == Engine::kPreListen)
+        return tr("Pre-listen");
+    return tr("Output %1").arg(output + 1);
+}
+
+OutputMask Player::outputsOf(int slot) const
+{
+    const Entry *entry = entryFor(keyFor(slot));
+    if (entry && entry->outputsOverride && entry->voice && entry->voice->isActive())
+        return entry->outputsOverride;
+    const OutputMask chosen = jingleAt(slot).outputs;
+    return chosen ? chosen : 1u << Engine::kMainOutput;
 }
 
 void Player::takeMasterPeak(float &left, float &right)
@@ -212,6 +264,8 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.duckPaletteOnly = jingle.duckPaletteOnly;
     entry.duckGroupId = jingle.duckGroupId;
     entry.groupId = jingle.groupId;
+    entry.outputs = jingle.outputs;
+    applyOutputs(entry);
     applyLevel(entry);
     entry.voice->setLoop(jingle.loop);
     entry.voice->setStart(jingle.startSeconds);
@@ -231,6 +285,13 @@ void Player::applyLevel(Entry &entry)
 {
     if (entry.voice)
         entry.voice->setGain(static_cast<float>(gainFromDb(entry.baseDb + entry.varyDb + entry.levelDb + entry.duckLevelDb)));
+}
+
+void Player::applyOutputs(Entry &entry)
+{
+    const OutputMask outputs = entry.outputsOverride ? entry.outputsOverride : entry.outputs;
+    if (entry.voice)
+        entry.voice->setOutputs(outputs ? outputs : 1u << Engine::kMainOutput);
 }
 
 void Player::removeRamps(const QString &key)
@@ -467,6 +528,10 @@ void Player::startKey(const QString &key, bool fadeOthers, bool resetLevel)
         if (entry->levelDb != 0.0) {
             entry->levelDb = 0.0;
             applyLevel(*entry);
+        }
+        if (entry->outputsOverride) {
+            entry->outputsOverride = 0;
+            applyOutputs(*entry);
         }
     }
     if (fadeOthers)
@@ -826,12 +891,18 @@ void Player::toggleGroup(const QString &id)
         startGroup(id);
 }
 
-void Player::startGroup(const QString &id)
+void Player::startGroup(const QString &id, OutputMask outputs)
 {
     log::detail(QStringLiteral("Group started: %1").arg(id));
     QVector<Member> members = membersOf(id);
     if (members.isEmpty())
         return;
+    if (outputs == 0 && m_library) {
+        if (const Group *group = m_library->findGroup(id))
+            outputs = group->outputs;
+    }
+    for (Member &member : members)
+        member.outputs = outputs;
     m_pendingSteps.remove(id);
     if (m_autoMix) {
         // Auto mix fades the sounds that are not part of the group.
@@ -904,6 +975,7 @@ void Player::runStep(const Member &member)
         }
         removeRamps(key);
         entry->levelDb = jingle.groupGainDb;
+        entry->outputsOverride = member.outputs;
         applyJingle(*entry, jingle);
         startKey(key, false, false);
         break;
@@ -913,6 +985,8 @@ void Player::runStep(const Member &member)
             return;
         removeRamps(key);
         startKey(key, false, true);
+        entry->outputsOverride = member.outputs;
+        applyOutputs(*entry);
         break;
     case GroupAction::Stop:
         removeRamps(key);
@@ -1029,13 +1103,38 @@ void Player::pollAudioDevice()
         m_deviceReportedLost = true;
         emit audioDeviceChanged(false, tr("The audio device was lost. Trying to reconnect…"));
     }
-    if (now < m_nextDeviceCheckMs || !m_engine.needsReconnect())
-        return;
-    m_nextDeviceCheckMs = now + 3000; // reopening a device is not free
-    if (m_engine.tryReconnect()) {
-        m_deviceReportedLost = false;
-        emit audioDeviceChanged(true, tr("The audio device is back: playback continues on %1.")
-                                          .arg(QString::fromStdString(m_engine.deviceName())));
+    const bool search = now >= m_nextDeviceCheckMs;
+    if (search)
+        m_nextDeviceCheckMs = now + 3000; // looking for a device and opening it is not free
+    if (search && m_engine.needsReconnect()) {
+        const QString before = deviceName();
+        if (m_engine.tryReconnect()) {
+            m_deviceReportedLost = false;
+            emit audioDeviceChanged(true, tr("The audio device is back: playback continues on %1.").arg(deviceName()));
+        } else if (m_deviceReportedLost && !m_engine.deviceLost() && !m_engine.isSilentOutput() && deviceName() != before) {
+            emit audioDeviceChanged(false, tr("The audio device was lost: playback continues on %1 until it is back.")
+                                               .arg(deviceName()));
+        }
+    }
+    m_engine.maintainOutputs(search);
+    reportOutputs();
+}
+
+// Says once that an output lost its device, and once that it is back.
+void Player::reportOutputs()
+{
+    for (int i = 1; i < Engine::kBuses; ++i) {
+        const auto index = static_cast<size_t>(i);
+        const bool missing = m_engine.isOutputConfigured(i) && !m_engine.isOutputReady(i);
+        if (missing == m_outputReported[index])
+            continue;
+        m_outputReported[index] = missing;
+        if (!missing)
+            emit audioDeviceChanged(true, tr("%1 is back.").arg(outputName(i)));
+        else if (m_outputs[index].fallback && i != Engine::kPreListen)
+            emit audioDeviceChanged(false, tr("%1 is missing: its sounds go to the main output.").arg(outputName(i)));
+        else
+            emit audioDeviceChanged(false, tr("%1 is missing: its sounds are not heard.").arg(outputName(i)));
     }
 }
 
@@ -1126,7 +1225,7 @@ void Player::fireCue(int index)
     m_cueFiredMs = m_clock.elapsed();
     QVector<Member> members;
     if (!cue.groupId.isEmpty()) {
-        startGroup(cue.groupId);
+        startGroup(cue.groupId, cue.outputs);
         for (const Member &member : membersOf(cue.groupId)) {
             if (member.jingle.groupAction == GroupAction::Play)
                 m_cueKeys.append(keyFor(member.paletteId, member.slot));
@@ -1134,7 +1233,8 @@ void Player::fireCue(int index)
         return;
     }
     for (const CueStep &step : cue.steps) {
-        const Member member = memberForStep(step);
+        Member member = memberForStep(step);
+        member.outputs = cue.outputs;
         if (member.jingle.isEmpty())
             continue;
         members.append(member);

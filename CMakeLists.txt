@@ -109,6 +109,7 @@ add_library(ojp_core STATIC
     src/app/Log.cpp
     src/app/Log.h
     src/app/Player.cpp
+    src/app/OutputSetup.h
     src/app/Player.h
     src/app/UpdateChecker.cpp
     src/app/UpdateChecker.h

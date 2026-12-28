@@ -25,6 +25,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QTemporaryDir>
+#include <QJsonArray>
 #include <QTest>
 
 using namespace ojp;
@@ -494,6 +495,32 @@ private slots:
 
         // Nothing about groups is written for a plain button.
         QVERIFY(!Jingle::fromPath(QStringLiteral("/x.wav")).toJson().contains(QStringLiteral("group")));
+    }
+
+    void outputsRoundTrip()
+    {
+        Library library;
+        library.palettes.append(Palette::create(QStringLiteral("A")));
+        library.palettes[0].jingles[0] = Jingle::fromPath(QStringLiteral("/a.wav"));
+        library.palettes[0].jingles[0].outputs = 0b101; // outputs 1 and 3
+        library.groups.append(Group{QStringLiteral("g"), QStringLiteral("Storm"), 0b10});
+        Cue cue;
+        cue.title = QStringLiteral("Phone");
+        cue.outputs = 0b1000;
+        library.cues = {cue};
+        QCOMPARE(library.usedOutputs(), OutputMask(0b1111));
+
+        const QJsonObject json = library.palettes[0].jingles[0].toJson();
+        QCOMPARE(json.value(QStringLiteral("outputs")).toArray(), (QJsonArray{1, 3}));
+        Library back;
+        QVERIFY(back.fromJson(library.toJson()));
+        QCOMPARE(back.palettes[0].jingles[0], library.palettes[0].jingles[0]);
+        QCOMPARE(back.groups[0].outputs, OutputMask(0b10));
+        QCOMPARE(back.cues[0], cue);
+        // Nothing is written when nothing was chosen, and numbers out of range are ignored.
+        QVERIFY(!Jingle::fromPath(QStringLiteral("/a.wav")).toJson().contains(QStringLiteral("outputs")));
+        QJsonObject odd{{QStringLiteral("path"), QStringLiteral("/a.wav")}, {QStringLiteral("outputs"), QJsonArray{0, 2, 9, -1}}};
+        QCOMPARE(Jingle::fromJson(odd).outputs, OutputMask(0b10));
     }
 
     void cuesRoundTripAndFollowTheirButtons()

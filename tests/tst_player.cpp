@@ -819,6 +819,92 @@ private slots:
         player.stopAll();
     }
 
+    // Two outputs on devices of their own; silent ones in the tests.
+    static OutputSetups twoOutputs()
+    {
+        OutputSetups setups;
+        setups[1].name = QStringLiteral("Backstage");
+        setups[1].device = QStringLiteral("USB card");
+        setups[2].device = QStringLiteral("Monitors");
+        return setups;
+    }
+
+    static float peakOn(Player &player, int output)
+    {
+        float left = 0.0f;
+        float right = 0.0f;
+        QTest::qWait(80);
+        player.takeOutputPeak(output, left, right);
+        QTest::qWait(120);
+        player.takeOutputPeak(output, left, right);
+        return std::max(left, right);
+    }
+
+    void theOutputsComeFromTheCueThenTheGroupThenTheButton()
+    {
+        GroupFixture f;
+        makeGroup(f);
+        f.library.groups[0].outputs = 0b10;
+        f.current->jingles[0].outputs = 0b100;
+        Cue cue;
+        cue.groupId = f.groupId;
+        cue.outputs = 0b1;
+        Cue plain;
+        plain.steps = {CueStep{f.library.ensureUid(f.current->id, 0)}};
+        f.library.cues = {cue, plain};
+        Player player;
+        player.setOutputs(twoOutputs());
+        player.startAudio(QString());
+        player.setLibrary(&f.library);
+        player.setPalette(*f.current);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        QCOMPARE(player.outputsOf(0), OutputMask(0b100)); // the button's own
+
+        player.startGroup(f.groupId);
+        QCOMPARE(player.outputsOf(0), OutputMask(0b10));
+        QVERIFY(waitFor([&] { return player.slotInfo(0).position > 0.05; }));
+        QVERIFY(peakOn(player, 1) > 0.1f);
+        QCOMPARE(peakOn(player, 2), 0.0f);
+        player.stopAll();
+
+        player.go();
+        QCOMPARE(player.outputsOf(0), OutputMask(0b1));
+        player.stopAll();
+        QVERIFY(waitFor([&] { return !player.isSlotActive(0); }));
+        // A cue that says nothing leaves the choice to the button.
+        player.go();
+        QCOMPARE(player.outputsOf(0), OutputMask(0b100));
+        player.stopAll();
+    }
+
+    void aMissingOutputIsReportedAndItsSoundsAreStillHeard()
+    {
+        Palette palette = m_palette;
+        palette.jingles[0].outputs = 0b10;
+        Player player;
+        player.setOutputs(twoOutputs());
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QCOMPARE(player.outputName(1), QStringLiteral("Backstage"));
+        QCOMPARE(player.outputName(2), QStringLiteral("Output 3"));
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        QSignalSpy spy(&player, &Player::audioDeviceChanged);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).position > 0.05; }));
+        QCOMPARE(peakOn(player, 0), 0.0f);
+        player.simulateUnplugged(QStringLiteral("USB card"), true);
+        QVERIFY(waitFor([&] { return spy.count() == 1; }, 1000));
+        QVERIFY(!spy.at(0).at(0).toBool());
+        QVERIFY(spy.at(0).at(1).toString().startsWith(QStringLiteral("Backstage is missing")));
+        QVERIFY(peakOn(player, 0) > 0.1f);
+        player.simulateUnplugged(QStringLiteral("USB card"), false);
+        QVERIFY(waitFor([&] { return spy.count() == 2; }, 5000));
+        QVERIFY(spy.at(1).at(0).toBool());
+        QVERIFY(player.isOutputReady(1));
+        QCOMPARE(peakOn(player, 0), 0.0f);
+        player.stopAll();
+    }
+
     void audioDeviceLossIsReportedAndRecovered()
     {
         Player player;

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "OutputSetup.h"
 #include "audio/Engine.h"
 #include "model/Palette.h"
 
@@ -66,6 +67,23 @@ public:
     void setMasterVolume(int percent);
     int masterVolume() const { return m_masterVolume; }
     void takeMasterPeak(float &left, float &right);
+
+    // --- Several outputs ---
+    // Every output but the device and the volume of the main one (see startAudio and
+    // setMasterVolume). Sounds keep playing on the main output.
+    void setOutputs(const OutputSetups &setups);
+    // The device used when the one of the main output is missing (empty: the default one).
+    void setBackupDevice(const QString &name) { m_engine.setBackupDevice(name.toStdString()); }
+    void setOutputVolume(int output, int percent);
+    // An output that is not set up has no device; one that is not ready lost it.
+    bool isOutputConfigured(int output) const { return m_engine.isOutputConfigured(output); }
+    bool isOutputReady(int output) const { return m_engine.isOutputReady(output); }
+    QString outputName(int output) const;
+    void takeOutputPeak(int output, float &left, float &right) { m_engine.takePeak(output, left, right); }
+    // The outputs a button is, or would be, heard on.
+    OutputMask outputsOf(int slot) const;
+    void simulateUnplugged(const QString &device, bool unplugged) { m_engine.simulateUnplugged(device.toStdString(), unplugged); }
+
     // The last `count` frames of the output, mixed to mono (see Engine::recentOutput).
     void recentOutput(float *out, int count) const { m_engine.recentOutput(out, count); }
 
@@ -90,7 +108,8 @@ public:
     // --- Groups (linked sounds) ---
     // Starts every member of a group, each after its own delay; a group that is
     // running (pending or playing members) is stopped instead by toggleGroup.
-    void startGroup(const QString &id);
+    // `outputs` replaces the outputs of the group (a cue that says where to play it).
+    void startGroup(const QString &id, OutputMask outputs = 0);
     // Cancels the members still waiting and stops those that play.
     void stopGroup(const QString &id);
     void toggleGroup(const QString &id);
@@ -180,7 +199,7 @@ public:
 
 signals:
     void tick();
-    // The audio output was lost, or came back (`ok`); `message` says which.
+    // An audio output was lost, or came back (`ok`); `message` says which.
     void audioDeviceChanged(bool ok, const QString &message);
     // A sound started by a group or a cue cannot play; the others carry on.
     void soundProblem(const QString &message);
@@ -202,6 +221,8 @@ private:
         double varyDb = 0.0;  // random variation of the volume for this play
         double varyPitch = 0.0; // random variation of the pitch for this play, in semitones
         double levelDb = 0.0; // set by a group on top of baseDb (see GroupAction)
+        OutputMask outputs = 0;         // as set on the button
+        OutputMask outputsOverride = 0; // set by the group or the cue that started the sound
         // Ducking: this sound lowers the others (duck) or is lowered by them (duckLevelDb).
         bool duck = false;
         double duckAmountDb = 0.0;
@@ -220,6 +241,7 @@ private:
         QString paletteId;
         int slot = 0; // index in its palette (hot jingles: 0..kHotSlots-1)
         Jingle jingle;
+        OutputMask outputs = 0; // chosen by the group or the cue
     };
     struct PendingStep {
         qint64 dueMs = 0;
@@ -239,12 +261,14 @@ private:
     const Jingle *findJingle(const QString &paletteId, int slot) const;
     void runStep(const Member &member);
     void applyLevel(Entry &entry);
+    void applyOutputs(Entry &entry);
     void sendEffects(Entry &entry);
     void rollVariation(Entry &entry);
     void removeRamps(const QString &key);
     void pollGroups();
     void pollDucking(qint64 now);
     void pollAudioDevice();
+    void reportOutputs();
     void startMembers(QVector<Member> members, const QString &pendingKey);
     void fireCue(int index);
     void armFollow();
@@ -279,6 +303,8 @@ private:
     qint64 m_lastDuckMs = 0;
     qint64 m_nextDeviceCheckMs = 0;
     bool m_deviceReportedLost = false;
+    OutputSetups m_outputs;
+    std::array<bool, Engine::kBuses> m_outputReported{}; // the outputs said to be missing
     int m_cueCursor = 0;
     int m_syncTicks = 0;
     int m_lastCue = -1;

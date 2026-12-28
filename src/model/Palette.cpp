@@ -20,6 +20,30 @@ namespace ojp {
 
 namespace {
 constexpr int kFormatVersion = 2; // 2: palettes have a variable grid
+
+// Outputs are stored by number, from 1: "outputs": [1, 3].
+void insertOutputs(QJsonObject &object, OutputMask outputs)
+{
+    if (outputs == 0)
+        return;
+    QJsonArray list;
+    for (int i = 0; i < kOutputCount; ++i) {
+        if (outputs & (1u << i))
+            list.append(i + 1);
+    }
+    object.insert(QStringLiteral("outputs"), list);
+}
+
+OutputMask readOutputs(const QJsonObject &object)
+{
+    OutputMask outputs = 0;
+    for (const QJsonValue &value : object.value(QStringLiteral("outputs")).toArray()) {
+        const int number = value.toInt();
+        if (number >= 1 && number <= kOutputCount)
+            outputs |= 1u << (number - 1);
+    }
+    return outputs;
+}
 }
 
 QString groupActionName(GroupAction action)
@@ -134,6 +158,7 @@ QJsonObject Jingle::toJson() const
         object.insert(QStringLiteral("loudness"), std::round(loudness * 10.0) / 10.0);
     if (!uid.isEmpty())
         object.insert(QStringLiteral("uid"), uid);
+    insertOutputs(object, outputs);
     if (!groupId.isEmpty()) {
         QJsonObject group;
         group.insert(QStringLiteral("id"), groupId);
@@ -254,6 +279,7 @@ Jingle Jingle::fromJson(const QJsonObject &object)
     jingle.offsetSeconds = std::max(0.0, object.value(QStringLiteral("offset")).toDouble(0.0));
     jingle.normalize = object.value(QStringLiteral("normalize")).toBool(false);
     jingle.uid = object.value(QStringLiteral("uid")).toString();
+    jingle.outputs = readOutputs(object);
     if (object.contains(QStringLiteral("group"))) {
         const QJsonObject group = object.value(QStringLiteral("group")).toObject();
         jingle.groupId = group.value(QStringLiteral("id")).toString();
@@ -353,7 +379,7 @@ double Jingle::effectiveGainDb(double targetLufs) const
 
 bool Jingle::operator==(const Jingle &other) const
 {
-    return path == other.path && uid == other.uid && gainDb == other.gainDb && loop == other.loop && mode == other.mode
+    return path == other.path && uid == other.uid && outputs == other.outputs && gainDb == other.gainDb && loop == other.loop && mode == other.mode
            && noStop == other.noStop && startSeconds == other.startSeconds
            && endSeconds == other.endSeconds && offsetSeconds == other.offsetSeconds && effects == other.effects
            && groupId == other.groupId && groupAction == other.groupAction && groupDelay == other.groupDelay
@@ -592,6 +618,7 @@ QJsonObject Cue::toJson() const
         if (followDelay > 0.0)
             object.insert(QStringLiteral("followDelay"), followDelay);
     }
+    insertOutputs(object, outputs);
     return object;
 }
 
@@ -619,6 +646,7 @@ Cue Cue::fromJson(const QJsonObject &object)
     cue.follow = follow == QLatin1String("end")     ? CueFollow::AfterEnd
                  : follow == QLatin1String("start") ? CueFollow::AfterStart
                                                     : CueFollow::None;
+    cue.outputs = readOutputs(object);
     if (cue.follow != CueFollow::None)
         cue.followDelay = std::clamp(object.value(QStringLiteral("followDelay")).toDouble(0.0), 0.0, 3600.0);
     return cue;
@@ -655,6 +683,23 @@ QString Library::ensureUid(const QString &paletteId, int slot)
     if (jingle.uid.isEmpty())
         jingle.uid = QUuid::createUuid().toString(QUuid::WithoutBraces);
     return jingle.uid;
+}
+
+OutputMask Library::usedOutputs() const
+{
+    OutputMask used = 0;
+    auto collect = [&used](const Palette &palette) {
+        for (const Jingle &jingle : palette.jingles)
+            used |= jingle.outputs;
+    };
+    for (const Palette &palette : palettes)
+        collect(palette);
+    collect(hot);
+    for (const Group &group : groups)
+        used |= group.outputs;
+    for (const Cue &cue : cues)
+        used |= cue.outputs;
+    return used;
 }
 
 void Library::pruneCues()
@@ -804,6 +849,7 @@ QByteArray Library::toJson() const
             QJsonObject object;
             object.insert(QStringLiteral("id"), group.id);
             object.insert(QStringLiteral("name"), group.name);
+            insertOutputs(object, group.outputs);
             groupList.append(object);
         }
         root.insert(QStringLiteral("groups"), groupList);
@@ -858,6 +904,7 @@ bool Library::fromJson(const QByteArray &data, QString *error)
         Group group;
         group.id = object.value(QStringLiteral("id")).toString();
         group.name = object.value(QStringLiteral("name")).toString();
+        group.outputs = readOutputs(object);
         if (group.id.isEmpty() || indexOfGroup(group.id) >= 0)
             continue;
         group.name = uniqueGroupName(group.name);

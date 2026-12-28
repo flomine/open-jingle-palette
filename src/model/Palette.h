@@ -9,7 +9,14 @@
 #include <QString>
 #include <QVector>
 
+#include <cstdint>
+
 namespace ojp {
+
+// The outputs a sound is sent to, one bit each: bit 0 is the main output. 0 means that nothing
+// was chosen; the sound then goes where its group or cue says, or to the main output.
+using OutputMask = uint32_t;
+constexpr int kOutputCount = 8;
 
 // How a button reacts to presses.
 enum class PlayMode {
@@ -34,6 +41,7 @@ enum class GroupAction {
 struct Group {
     QString id;
     QString name;
+    OutputMask outputs = 0; // where its sounds go when it is started (0: where each button says)
 };
 
 // What a cue does to one button: the same actions as a member of a group.
@@ -66,11 +74,13 @@ struct Cue {
     QVector<CueStep> steps;
     CueFollow follow = CueFollow::None;
     double followDelay = 0.0;
+    OutputMask outputs = 0; // where the sounds it starts go (0: where the group or the button says)
     QString label() const { return number.isEmpty() ? title : number + QStringLiteral(" — ") + title; }
     bool operator==(const Cue &o) const
     {
         return number == o.number && title == o.title && note == o.note && script == o.script
-               && groupId == o.groupId && steps == o.steps && follow == o.follow && followDelay == o.followDelay;
+               && groupId == o.groupId && steps == o.steps && follow == o.follow && followDelay == o.followDelay
+               && outputs == o.outputs;
     }
     QJsonObject toJson() const;
     static Cue fromJson(const QJsonObject &object);
@@ -96,6 +106,7 @@ struct Jingle {
     double loudness = 0.0;
     QString loudnessPath;
     Effects effects;
+    OutputMask outputs = 0; // 0: the main output
     // Linked sounds: the group this button belongs to (empty: none) and its part
     // in it. Pressing a member that plays starts the whole group.
     QString groupId;
@@ -264,6 +275,8 @@ public:
     Location locate(const QString &uid) const;
     // The uid of a button, made if it has none yet.
     QString ensureUid(const QString &paletteId, int slot);
+    // Every output chosen by a button, a group or a cue.
+    OutputMask usedOutputs() const;
     // Removes the steps of the cues that point at buttons that no longer exist.
     void pruneCues();
 
