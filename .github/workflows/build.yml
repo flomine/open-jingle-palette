@@ -7,6 +7,24 @@ on:
   pull_request:
 
 jobs:
+  # What the compiler does not check. On a tag, also that the version, the release notes
+  # and the package information agree with it.
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-markdown python3-pil
+      - name: Check the repository
+        run: |
+          if [ "${GITHUB_REF#refs/tags/v}" != "$GITHUB_REF" ]; then
+            python3 tools/check_release.py --tag "$GITHUB_REF_NAME"
+          else
+            python3 tools/check_release.py
+          fi
+
   linux:
     runs-on: ubuntu-24.04
     steps:
@@ -16,13 +34,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build qt6-base-dev qt6-tools-dev qt6-tools-dev-tools \
             qt6-l10n-tools libgl1-mesa-dev pkg-config \
-            libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev
+            libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev \
+            pulseaudio pulseaudio-utils
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build
+      - name: Allow virtual MIDI ports, when the kernel of the runner has them
+        run: |
+          sudo apt-get install -y "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe snd-seq && sudo chmod a+rw /dev/snd/seq || echo "No MIDI: tst_midi will be skipped."
       - name: Test
         run: ctest --test-dir build --output-on-failure
+      - name: Test with virtual sound cards
+        run: tools/testing/with-virtual-cards.sh build/tests/tst_devices
 
   appimage:
     runs-on: ubuntu-24.04
@@ -138,6 +163,11 @@ jobs:
             version=$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' CMakeLists.txt | head -n 1)
           fi
           sh packaging/flatpak/build-bundle.sh "$version" dist-flatpak
+      - name: Self-test of the bundle
+        run: |
+          flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak --user install -y dist-flatpak/*.flatpak
+          flatpak run --env=QT_QPA_PLATFORM=offscreen io.github.flomine.open-jingle-palette --self-test
       - uses: actions/upload-artifact@v4
         with:
           name: OpenJinglePalette-flatpak
@@ -169,16 +199,80 @@ jobs:
             version=$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' CMakeLists.txt | head -n 1)
           fi
           sh packaging/macos/build-dmg.sh build "$version" dist
+      - name: Self-test of the disk image
+        run: |
+          hdiutil attach dist/*.dmg -mountpoint /tmp/dmg -nobrowse
+          /tmp/dmg/*.app/Contents/MacOS/openjp --self-test
+          hdiutil detach /tmp/dmg
       - uses: actions/upload-artifact@v4
         with:
           name: OpenJinglePalette-macos-dmg
           path: dist/*.dmg
 
+  # Each package is started on a clean machine, without the development libraries:
+  # "--self-test" says what is missing (see src/ui/SelfTest.h).
+  verify-appimage:
+    needs: appimage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenJinglePalette-linux-appimage
+      - name: Install a screen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+      - name: Self-test
+        run: |
+          chmod +x OpenJinglePalette-*.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a ./OpenJinglePalette-*.AppImage --self-test
+
+  verify-windows:
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenJinglePalette-windows
+          path: portable
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenJinglePalette-windows-installer
+          path: installer
+      - name: Self-test of the portable version and of the installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          function Test-Program($exe) {
+            $report = Join-Path $env:RUNNER_TEMP "selftest.txt"
+            Remove-Item $report -ErrorAction SilentlyContinue
+            $run = Start-Process $exe -ArgumentList "--self-test=$report" -PassThru
+            if (-not $run.WaitForExit(120000)) { $run.Kill(); throw "$exe did not finish" }
+            if (Test-Path $report) { Get-Content $report }
+            if ($run.ExitCode -ne 0) { throw "$exe failed with code $($run.ExitCode)" }
+          }
+          function Install-Silently($setup, $folder) {
+            $run = Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=$folder" -Wait -PassThru
+            if ($run.ExitCode -ne 0) { throw "$setup failed with code $($run.ExitCode)" }
+          }
+          Test-Program (Resolve-Path portable\openjp.exe).Path
+
+          $installed = Join-Path $env:RUNNER_TEMP "installed"
+          # Over the published version, as most people will get it.
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern "*-setup.exe" --dir previous
+          Install-Silently (Get-Item previous\*-setup.exe).FullName $installed
+          Install-Silently (Get-Item installer\*.exe).FullName $installed
+          Test-Program (Join-Path $installed "openjp.exe")
+
+          $run = Start-Process (Join-Path $installed "unins000.exe") -ArgumentList "/VERYSILENT" -Wait -PassThru
+          if ($run.ExitCode -ne 0) { throw "uninstalling failed with code $($run.ExitCode)" }
+
   # On a v* tag, once everything built and passed its tests, publish the
   # release with the AppImage and the Windows version attached.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [linux, appimage, windows, macos, flatpak]
+    needs: [checks, linux, appimage, windows, macos, flatpak, verify-appimage, verify-windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -205,6 +299,14 @@ jobs:
             echo "Open Jingle Palette ${GITHUB_REF_NAME#v}" > release-notes.md
           fi
           ls -l release
+          # Nothing is published if one of the main downloads is missing or empty.
+          for file in release/*.AppImage release/*-setup.exe release/*-windows-x64.zip; do
+            if [ ! -f "$file" ] || [ "$(stat -c %s "$file")" -lt 5000000 ]; then
+              echo "Missing or too small: $file"
+              exit 1
+            fi
+          done
+          (cd release && sha256sum * > SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2
         with:
           files: release/*

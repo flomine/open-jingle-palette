@@ -54,3 +54,9 @@ add_executable(tst_perf tst_perf.cpp TestUtils.h)
 target_link_libraries(tst_perf PRIVATE ojp_ui Qt6::Test)
 add_test(NAME tst_perf COMMAND tst_perf)
 set_tests_properties(tst_perf PROPERTIES ENVIRONMENT "OJP_NULL_AUDIO=1;QT_QPA_PLATFORM=offscreen" LABELS perf)
+
+# What the compiler does not check: versions, translations, documentation, website.
+find_package(Python3 COMPONENTS Interpreter)
+if(Python3_FOUND AND UNIX)
+    add_test(NAME release_checks COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_release.py)
+endif()

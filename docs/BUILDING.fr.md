@@ -105,3 +105,16 @@ ajoutez un fichier `.ts` à l'appel `qt_add_translations` de `CMakeLists.txt`, l
 La documentation existe en anglais, en français, en espagnol et en portugais du Brésil. L'anglais fait foi : un fichier
 `NOM.md` a ses traductions dans `NOM.fr.md`, `NOM.es.md` et `NOM.pt.md`, et tous sont mis à jour dans le
 même commit.
+
+## Tests et publication
+
+```sh
+ctest --test-dir build --output-on-failure           # tout ce qui n'a pas besoin de matériel
+tools/testing/with-virtual-cards.sh build/tests/tst_devices   # PulseAudio, cartes son virtuelles
+python3 tools/check_release.py --tag vX.Y.Z          # avant de publier une version
+build/openjp --self-test                             # aussi sur un paquet installé
+```
+
+Sur GitHub, chaque paquet est lancé avec `--self-test` sur une machine propre, et un tag `v*`
+ne publie une version que si tout réussit. `tools/testing/with-virtual-cards.sh` utilise un
+serveur audio privé : le son de l'ordinateur n'est pas touché.

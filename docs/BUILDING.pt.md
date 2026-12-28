@@ -103,3 +103,16 @@ texto novo da interface precisa ser traduzido em todos eles. Para adicionar um i
 A documentação existe em inglês, francês, espanhol e português do Brasil. O inglês é a referência: um arquivo
 `NOME.md` tem suas traduções em `NOME.fr.md`, `NOME.es.md` e `NOME.pt.md`, e todos são atualizados no mesmo
 commit.
+
+## Testes e publicação
+
+```sh
+ctest --test-dir build --output-on-failure           # tudo o que não precisa de hardware
+tools/testing/with-virtual-cards.sh build/tests/tst_devices   # PulseAudio, placas de som virtuais
+python3 tools/check_release.py --tag vX.Y.Z          # antes de publicar uma versão
+build/openjp --self-test                             # também em um pacote instalado
+```
+
+No GitHub, cada pacote é iniciado com `--self-test` em uma máquina limpa, e uma tag `v*`
+só publica uma versão se tudo passar. `tools/testing/with-virtual-cards.sh` usa um servidor
+de som privado: o som do computador não é tocado.

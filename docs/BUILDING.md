@@ -101,3 +101,16 @@ file to the `qt_add_translations` call in `CMakeLists.txt`, run
 The documentation exists in English, French, Spanish and Brazilian Portuguese. English is the reference: a file
 `NAME.md` has its translations in `NAME.fr.md`, `NAME.es.md` and `NAME.pt.md`, and all are updated in the same
 commit.
+
+## Tests and releases
+
+```sh
+ctest --test-dir build --output-on-failure           # everything that needs no hardware
+tools/testing/with-virtual-cards.sh build/tests/tst_devices   # PulseAudio, virtual sound cards
+python3 tools/check_release.py --tag vX.Y.Z          # before publishing a version
+build/openjp --self-test                             # also on an installed package
+```
+
+On GitHub, every package is started with `--self-test` on a clean machine, and a `v*` tag
+only publishes a release when all of this passes. `tools/testing/with-virtual-cards.sh` uses a
+private sound server: the sound of the computer is not touched.
