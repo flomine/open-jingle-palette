@@ -18,6 +18,12 @@ add_executable(tst_devices tst_devices.cpp TestUtils.h)
 target_link_libraries(tst_devices PRIVATE ojp_core Qt6::Test)
 add_test(NAME tst_devices COMMAND tst_devices)
 
+# What people do with the program, listened to on virtual sound cards (skipped like
+# tst_devices).
+add_executable(tst_scenarios tst_scenarios.cpp TestUtils.h VirtualCards.h)
+target_link_libraries(tst_scenarios PRIVATE ojp_ui Qt6::Test)
+add_test(NAME tst_scenarios COMMAND tst_scenarios)
+
 # A virtual MIDI controller against the main window.
 if(RTMIDI_FOUND AND TARGET ojp_ui)
     add_executable(tst_midi tst_midi.cpp TestUtils.h)
