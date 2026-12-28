@@ -229,18 +229,25 @@ void Engine::pullAux(float *out, unsigned frames)
     }
 }
 
+bool Engine::deviceLost() const
+{
+    // Not every loss is notified: with PulseAudio, a card that is unplugged leaves
+    // the device stopped without a word.
+    return m_lost.load() || (m_deviceReady && m_device && ma_device_get_state(&m_device->device) == ma_device_state_stopped);
+}
+
 bool Engine::needsReconnect() const
 {
     if (forceSilentOutput())
         return m_lost.load();
-    return m_lost.load() || m_silent || (!m_requestedName.empty() && m_deviceName != m_requestedName);
+    return deviceLost() || m_silent || (!m_requestedName.empty() && m_deviceName != m_requestedName);
 }
 
 bool Engine::tryReconnect()
 {
     if (!needsReconnect())
         return false;
-    const bool wasLost = m_lost.load();
+    const bool wasLost = deviceLost();
     const bool silentMode = forceSilentOutput();
     if (!silentMode && !wasLost) {
         // The output works, on a fallback: only switch when the wanted device is really back,

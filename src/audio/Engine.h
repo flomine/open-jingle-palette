@@ -49,7 +49,7 @@ public:
     // Reopens the requested device if it is back. Returns true when the output
     // was recovered.
     bool tryReconnect();
-    bool deviceLost() const { return m_lost.load(); }
+    bool deviceLost() const;
     // For tests and diagnostics: behaves as if the device had just disappeared.
     void simulateDeviceLoss() { m_lost.store(true); }
 
