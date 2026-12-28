@@ -999,8 +999,10 @@ private slots:
         // what the voice plays and not the silence before it.
         d.engine.enableAuxBuffer(false);
         d.engine.enableAuxBuffer(true);
-        const float mainPeak = d.run(0.2);
+        // What it held is thrown away by the next read: until then there may be no room.
         std::vector<float> aux(480 * 2);
+        d.engine.pullAux(aux.data(), 480);
+        const float mainPeak = d.run(0.2);
         float auxPeak = 0.0f;
         for (int i = 0; i < 10; ++i) {
             d.engine.pullAux(aux.data(), 480);
