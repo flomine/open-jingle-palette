@@ -266,14 +266,14 @@ Nada deve dar errado durante uma apresentação.
 
 ## 1.10 — Lista de cues avançada
 
-- [ ] **Pontos de loop** dentro de um som, com um número de repetições
-- [ ] **Saída do loop:** no GO, o loop em curso termina e o som continua
-- [ ] **Marcadores** em um som que disparam um cue
-- [ ] **Retomada no ensaio:** recomeçar de qualquer cue, com os ambientes que deveriam estar
+- [x] **Pontos de loop** dentro de um som, com um número de repetições
+- [x] **Saída do loop:** no GO, o loop em curso termina e o som continua
+- [x] **Marcadores** em um som que disparam um cue
+- [x] **Retomada no ensaio:** recomeçar de qualquer cue, com os ambientes que deveriam estar
       tocando naquele momento
-- [ ] **Lista de cues em tela cheia:** a deixa e as notas em letras grandes
-- [ ] **Playlist** em um botão, com crossfade entre os sons
-- [ ] **Sorteio** entre vários sons em um botão
+- [x] **Lista de cues em tela cheia:** a deixa e as notas em letras grandes
+- [x] **Playlist** em um botão, com crossfade entre os sons
+- [x] **Sorteio** entre vários sons em um botão
 
 ---
 

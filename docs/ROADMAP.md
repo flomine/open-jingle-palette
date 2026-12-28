@@ -264,14 +264,14 @@ Nothing should go wrong during a performance.
 
 ## 1.10 — Advanced cue list
 
-- [ ] **Loop points** inside a sound, with a number of repeats
-- [ ] **Devamp:** at GO, the current loop finishes, then the sound carries on
-- [ ] **Markers** in a sound that fire a cue
-- [ ] **Rehearsal resume:** start again from any cue, with the ambiences that should be
+- [x] **Loop points** inside a sound, with a number of repeats
+- [x] **Devamp:** at GO, the current loop finishes, then the sound carries on
+- [x] **Markers** in a sound that fire a cue
+- [x] **Rehearsal resume:** start again from any cue, with the ambiences that should be
       running at that moment
-- [ ] **Full-screen cue view:** the cue line and the notes in large type
-- [ ] **Playlist** on a button, with a crossfade between the sounds
-- [ ] **Random draw** between several sounds on a button
+- [x] **Full-screen cue view:** the cue line and the notes in large type
+- [x] **Playlist** on a button, with a crossfade between the sounds
+- [x] **Random draw** between several sounds on a button
 
 ---
 

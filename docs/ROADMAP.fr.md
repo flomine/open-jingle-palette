@@ -282,14 +282,14 @@ Rien ne doit mal tourner pendant une représentation.
 
 ## 1.10 — Conduite avancée
 
-- [ ] **Points de boucle** à l'intérieur d'un son, avec un nombre de répétitions
-- [ ] **Sortie de boucle :** au GO, la boucle en cours se termine, puis le son continue
-- [ ] **Marqueurs** dans un son, qui lancent un repère
-- [ ] **Reprise en répétition :** repartir de n'importe quel repère, avec les ambiances qui
+- [x] **Points de boucle** à l'intérieur d'un son, avec un nombre de répétitions
+- [x] **Sortie de boucle :** au GO, la boucle en cours se termine, puis le son continue
+- [x] **Marqueurs** dans un son, qui lancent un repère
+- [x] **Reprise en répétition :** repartir de n'importe quel repère, avec les ambiances qui
       devraient tourner à ce moment-là
-- [ ] **Conduite en plein écran :** la réplique et les notes en gros caractères
-- [ ] **Liste de lecture** sur un bouton, avec un fondu enchaîné entre les sons
-- [ ] **Tirage au hasard** entre plusieurs sons sur un bouton
+- [x] **Conduite en plein écran :** la réplique et les notes en gros caractères
+- [x] **Liste de lecture** sur un bouton, avec un fondu enchaîné entre les sons
+- [x] **Tirage au hasard** entre plusieurs sons sur un bouton
 
 ---
 

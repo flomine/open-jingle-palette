@@ -267,14 +267,14 @@ Nada debería fallar durante una función.
 
 ## 1.10 — Lista de cues avanzada
 
-- [ ] **Puntos de bucle** dentro de un sonido, con un número de repeticiones
-- [ ] **Salida del bucle:** con GO, el bucle en curso termina y el sonido continúa
-- [ ] **Marcadores** en un sonido que lanzan un cue
-- [ ] **Reanudar en ensayo:** volver a empezar desde cualquier cue, con los ambientes que
+- [x] **Puntos de bucle** dentro de un sonido, con un número de repeticiones
+- [x] **Salida del bucle:** con GO, el bucle en curso termina y el sonido continúa
+- [x] **Marcadores** en un sonido que lanzan un cue
+- [x] **Reanudar en ensayo:** volver a empezar desde cualquier cue, con los ambientes que
       deberían estar sonando en ese momento
-- [ ] **Lista de cues a pantalla completa:** el pie y las notas en letra grande
-- [ ] **Lista de reproducción** en un botón, con fundido cruzado entre los sonidos
-- [ ] **Sorteo** entre varios sonidos en un botón
+- [x] **Lista de cues a pantalla completa:** el pie y las notas en letra grande
+- [x] **Lista de reproducción** en un botón, con fundido cruzado entre los sonidos
+- [x] **Sorteo** entre varios sonidos en un botón
 
 ---
 
