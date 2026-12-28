@@ -2,7 +2,8 @@
 // Open Jingle Palette - instant jingle player for radio studios.
 //
 // The audio output against real sound cards, as far as a sound server can play
-// them: several cards, a card with eight channels, a card that is unplugged.
+// them: several cards, a card with eight channels, several outputs, a card that is
+// unplugged.
 // Skipped unless run through tools/testing/with-virtual-cards.sh.
 
 #include "TestUtils.h"
@@ -29,13 +30,20 @@ QString pactl(const QStringList &arguments)
     return QString::fromUtf8(process.readAllStandardOutput()).trimmed();
 }
 
-// The loudest sample that reaches a card, listened to for a moment.
-float peakOn(const QString &card, int milliseconds = 600)
+// The loudest sample that reaches a card, listened to for a moment: on all its channels,
+// or on the stereo pair that starts at `firstChannel` of a card of eight channels.
+float peakOn(const QString &card, int firstChannel = -1, int milliseconds = 600)
 {
+    const int channels = firstChannel < 0 ? 2 : 8;
     QProcess record;
-    record.start(QStringLiteral("parec"), {QStringLiteral("--device=") + card + QStringLiteral(".monitor"),
+    QStringList layout{QStringLiteral("--channels=%1").arg(channels)};
+    if (channels == 8) // in the order of the card: the recorder has another one by default
+        layout << QStringLiteral("--channel-map=front-left,front-right,rear-left,rear-right,"
+                                 "front-center,lfe,side-left,side-right");
+    record.start(QStringLiteral("parec"), QStringList{QStringLiteral("--device=") + card + QStringLiteral(".monitor"),
                                            QStringLiteral("--format=float32le"), QStringLiteral("--rate=48000"),
-                                           QStringLiteral("--channels=2"), QStringLiteral("--latency-msec=50")});
+                                           QStringLiteral("--latency-msec=50")}
+                                              + layout);
     if (!record.waitForStarted(2000))
         return -1.0f;
     // Count from the first samples received: the recorder takes a while to start.
@@ -53,8 +61,11 @@ float peakOn(const QString &card, int milliseconds = 600)
     record.waitForFinished(2000);
     const auto *samples = reinterpret_cast<const float *>(data.constData());
     float peak = 0.0f;
-    for (qsizetype i = 0; i < data.size() / qsizetype(sizeof(float)); ++i)
-        peak = std::max(peak, std::abs(samples[i]));
+    for (qsizetype i = 0; i < data.size() / qsizetype(sizeof(float)); ++i) {
+        const int channel = int(i % channels);
+        if (firstChannel < 0 || channel == firstChannel || channel == firstChannel + 1)
+            peak = std::max(peak, std::abs(samples[i]));
+    }
     qInfo("%s: %lld bytes, peak %.3f", qPrintable(card), static_cast<long long>(data.size()), double(peak));
     return peak;
 }
@@ -63,6 +74,28 @@ bool hasCard(const char *name)
 {
     const auto devices = Engine::playbackDevices();
     return std::find(devices.begin(), devices.end(), name) != devices.end();
+}
+
+// Takes a card away, as when it is unplugged.
+bool unplug(const QString &card)
+{
+    const QStringList modules = pactl({QStringLiteral("list"), QStringLiteral("short"), QStringLiteral("modules")})
+                                    .split(QLatin1Char('\n'));
+    for (const QString &line : modules) {
+        if (line.contains(QStringLiteral("sink_name=") + card + QLatin1Char(' '))) {
+            pactl({QStringLiteral("unload-module"), line.section(QLatin1Char('\t'), 0, 0)});
+            return true;
+        }
+    }
+    return false;
+}
+
+bool plug(const QString &card)
+{
+    return !pactl({QStringLiteral("load-module"), QStringLiteral("module-null-sink"),
+                   QStringLiteral("sink_name=") + card, QStringLiteral("norewinds=1"),
+                   QStringLiteral("sink_properties=device.description=") + card})
+                .isEmpty();
 }
 
 } // namespace
@@ -128,6 +161,81 @@ private slots:
         QVERIFY(peakOn(QStringLiteral("ojp_hall")) < 0.001f);
     }
 
+    void aButtonGoesToTheOutputItIsSentTo()
+    {
+        Player player;
+        QVERIFY(player.startAudio(QStringLiteral("ojp_hall")));
+        OutputSetups outputs;
+        outputs[1].device = QStringLiteral("ojp_headphones");
+        player.setOutputs(outputs);
+        QTRY_VERIFY(player.isOutputReady(1));
+        Palette palette = m_palette;
+        palette.jingles[0].outputs = 1u << 1;
+        player.setPalette(palette);
+        QTRY_VERIFY(player.slotInfo(0).state == Player::SlotState::Ready);
+        player.press(0);
+        QVERIFY(peakOn(QStringLiteral("ojp_headphones")) > 0.2f);
+        QVERIFY(peakOn(QStringLiteral("ojp_hall")) < 0.001f);
+    }
+
+    void twoOutputsShareACardWithEightChannels()
+    {
+        Player player;
+        QVERIFY(player.startAudio(QStringLiteral("ojp_surround")));
+        OutputSetups outputs;
+        outputs[1].device = QStringLiteral("ojp_surround");
+        outputs[1].firstChannel = 2;
+        player.setOutputs(outputs);
+        QTRY_VERIFY(player.isOutputReady(1));
+        Palette palette = m_palette;
+        palette.jingles[0].outputs = 1u << 1;
+        player.setPalette(palette);
+        QTRY_VERIFY(player.slotInfo(0).state == Player::SlotState::Ready);
+        player.press(0);
+        QVERIFY(peakOn(QStringLiteral("ojp_surround"), 2) > 0.2f);
+        QVERIFY(peakOn(QStringLiteral("ojp_surround"), 0) < 0.001f);
+    }
+
+    void preListeningStaysInTheHeadphones()
+    {
+        Player player;
+        QVERIFY(player.startAudio(QStringLiteral("ojp_hall")));
+        OutputSetups outputs;
+        outputs[Engine::kPreListen].device = QStringLiteral("ojp_headphones");
+        player.setOutputs(outputs);
+        QTRY_VERIFY(player.isOutputReady(Engine::kPreListen));
+        player.setPalette(m_palette);
+        QTRY_VERIFY(player.slotInfo(0).state == Player::SlotState::Ready);
+        player.togglePreListen(0);
+        QVERIFY(peakOn(QStringLiteral("ojp_headphones")) > 0.2f);
+        QVERIFY(peakOn(QStringLiteral("ojp_hall")) < 0.001f);
+    }
+
+    void anUnpluggedSecondCardIsReplacedByTheMainOne()
+    {
+        Player player;
+        QVERIFY(player.startAudio(QStringLiteral("ojp_hall")));
+        OutputSetups outputs;
+        outputs[1].device = QStringLiteral("ojp_headphones");
+        player.setOutputs(outputs);
+        QTRY_VERIFY(player.isOutputReady(1));
+        Palette palette = m_palette;
+        palette.jingles[0].outputs = 1u << 1;
+        player.setPalette(palette);
+        QTRY_VERIFY(player.slotInfo(0).state == Player::SlotState::Ready);
+        player.press(0);
+        QVERIFY(peakOn(QStringLiteral("ojp_headphones")) > 0.2f);
+
+        QVERIFY(unplug(QStringLiteral("ojp_headphones")));
+        QTRY_VERIFY_WITH_TIMEOUT(!player.isOutputReady(1), 10000);
+        QVERIFY(peakOn(QStringLiteral("ojp_hall")) > 0.2f);
+
+        QVERIFY(plug(QStringLiteral("ojp_headphones")));
+        QTRY_VERIFY_WITH_TIMEOUT(player.isOutputReady(1), 10000);
+        QVERIFY(peakOn(QStringLiteral("ojp_headphones")) > 0.2f);
+        QVERIFY(peakOn(QStringLiteral("ojp_hall")) < 0.001f);
+    }
+
     void anUnknownCardDoesNotSilenceTheShow()
     {
         Player player;
@@ -139,29 +247,17 @@ private slots:
 
     void anUnpluggedCardComesBack()
     {
-        QString module;
-        const QStringList modules = pactl({QStringLiteral("list"), QStringLiteral("short"), QStringLiteral("modules")})
-                                        .split(QLatin1Char('\n'));
-        for (const QString &line : modules) {
-            if (line.contains(QStringLiteral("sink_name=ojp_hall ")))
-                module = line.section(QLatin1Char('\t'), 0, 0);
-        }
-        QVERIFY(!module.isEmpty());
-
         Player player;
         QVERIFY(player.startAudio(QStringLiteral("ojp_hall")));
         playForever(player);
         QVERIFY(peakOn(QStringLiteral("ojp_hall")) > 0.2f);
 
-        pactl({QStringLiteral("unload-module"), module});
+        QVERIFY(unplug(QStringLiteral("ojp_hall")));
         // Noticed, and the show goes on through another card.
         QTRY_VERIFY_WITH_TIMEOUT(player.deviceName() != QLatin1String("ojp_hall"), 8000);
         QVERIFY(!player.isSilentOutput());
 
-        QVERIFY(!pactl({QStringLiteral("load-module"), QStringLiteral("module-null-sink"),
-                        QStringLiteral("sink_name=ojp_hall"), QStringLiteral("norewinds=1"),
-                        QStringLiteral("sink_properties=device.description=ojp_hall")})
-                     .isEmpty());
+        QVERIFY(plug(QStringLiteral("ojp_hall")));
         QTRY_VERIFY_WITH_TIMEOUT(player.deviceName() == QLatin1String("ojp_hall") && !player.audioDeviceLost(), 10000);
         QVERIFY(peakOn(QStringLiteral("ojp_hall")) > 0.2f);
     }
