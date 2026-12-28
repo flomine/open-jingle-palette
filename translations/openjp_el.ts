@@ -1071,94 +1071,104 @@
         <translation>Επιλέξτε τα τμήματα του προγράμματος που χρησιμοποιείτε. Ό,τι αποκρύψετε εξαφανίζεται από το παράθυρο, μαζί με τα πλήκτρα και τις ενέργειες MIDI· δεν διαγράφεται τίποτα και μπορείτε να το επαναφέρετε εδώ ανά πάσα στιγμή.</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="37"/>
+        <location filename="../src/ui/Features.h" line="38"/>
         <source>Cue list</source>
         <translation>Λίστα cue</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="38"/>
+        <location filename="../src/ui/Features.h" line="39"/>
         <source>The Cues tab, the GO button, its keys and the display of the next cue</source>
         <translation>Η καρτέλα Cue, το κουμπί GO, τα πλήκτρα του και η εμφάνιση του επόμενου cue</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="39"/>
+        <location filename="../src/ui/Features.h" line="40"/>
         <source>Linked sounds</source>
         <translation>Συνδεδεμένοι ήχοι</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="40"/>
+        <location filename="../src/ui/Features.h" line="41"/>
         <source>The Groups tab and the Group menu of the buttons</source>
         <translation>Η καρτέλα Ομάδες και το μενού Ομάδα των κουμπιών</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="41"/>
+        <location filename="../src/ui/Features.h" line="42"/>
         <source>Stream</source>
         <translation>Ροή</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="42"/>
+        <location filename="../src/ui/Features.h" line="43"/>
         <source>Playing an internet radio stream</source>
         <translation>Αναπαραγωγή ραδιοφώνου στο διαδίκτυο</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="43"/>
+        <location filename="../src/ui/Features.h" line="44"/>
         <source>Time announce</source>
         <translation>Ανακοίνωση ώρας</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="44"/>
+        <location filename="../src/ui/Features.h" line="45"/>
         <source>The Time tab and the time signals</source>
         <translation>Η καρτέλα Ώρα και τα ωριαία σήματα</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="45"/>
+        <location filename="../src/ui/Features.h" line="46"/>
         <source>Hot jingles</source>
         <translation>Σταθερά jingle</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="46"/>
+        <location filename="../src/ui/Features.h" line="47"/>
         <source>The row of jingles available whatever the palette</source>
         <translation>Η σειρά των jingle που είναι διαθέσιμα σε κάθε παλέτα</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="47"/>
+        <location filename="../src/ui/Features.h" line="48"/>
         <source>Volume and effects</source>
         <translation>Ένταση και εφέ</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="48"/>
+        <location filename="../src/ui/Features.h" line="49"/>
         <source>The “Volume and effects” window of a button</source>
         <translation>Το παράθυρο «Ένταση και εφέ» ενός κουμπιού</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="49"/>
+        <location filename="../src/ui/Features.h" line="50"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="50"/>
+        <location filename="../src/ui/Features.h" line="51"/>
         <source>Control from a MIDI keyboard, pad or console</source>
         <translation>Έλεγχος από πληκτρολόγιο, pad ή κονσόλα MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="51"/>
+        <location filename="../src/ui/Features.h" line="52"/>
         <source>Several outputs</source>
         <translation>Πολλές έξοδοι</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="52"/>
+        <location filename="../src/ui/Features.h" line="53"/>
         <source>The Outputs tab, the Output menu of the buttons and pre-listening on headphones</source>
         <translation>Η καρτέλα Έξοδοι, το μενού Έξοδος των κουμπιών και η προακρόαση στα ακουστικά</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="53"/>
+        <location filename="../src/ui/Features.h" line="54"/>
         <source>Show mode</source>
         <translation>Λειτουργία show</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="54"/>
+        <location filename="../src/ui/Features.h" line="55"/>
         <source>The button that locks every editing action during a performance</source>
         <translation>Το κουμπί που κλειδώνει κάθε ενέργεια επεξεργασίας κατά τη διάρκεια μιας παράστασης</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Features.h" line="56"/>
+        <source>Music player of the computer</source>
+        <translation>Αναπαραγωγέας μουσικής του υπολογιστή</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Features.h" line="57"/>
+        <source>The button that pauses and resumes the music of another program</source>
+        <translation>Το κουμπί που κάνει παύση και συνέχιση της μουσικής άλλου προγράμματος</translation>
     </message>
     <message>
         <location filename="../src/ui/FeaturesDialog.cpp" line="49"/>
@@ -1773,37 +1783,47 @@
         <translation>Τα κουμπιά παίζουν μόνο στα ακουστικά, όχι στον αέρα (P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="388"/>
+        <location filename="../src/ui/MainWindow.cpp" line="387"/>
+        <source>Music ⏯</source>
+        <translation>Μουσική ⏯</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="390"/>
+        <source>Pause or resume the music of another program (Spotify, VLC, a web browser…)</source>
+        <translation>Παύση ή συνέχιση της μουσικής άλλου προγράμματος (Spotify, VLC, πρόγραμμα περιήγησης…)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="395"/>
         <source>Volume</source>
         <translation>Ένταση</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="406"/>
+        <location filename="../src/ui/MainWindow.cpp" line="413"/>
         <source>Stop all</source>
         <translation>Διακοπή όλων</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="408"/>
+        <location filename="../src/ui/MainWindow.cpp" line="415"/>
         <source>Stop every jingle at once (Esc)</source>
         <translation>Διακοπή όλων των jingle ταυτόχρονα (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="416"/>
+        <location filename="../src/ui/MainWindow.cpp" line="423"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="420"/>
+        <location filename="../src/ui/MainWindow.cpp" line="427"/>
         <source>Control the jingles from a MIDI keyboard, pad or console</source>
         <translation>Έλεγχος των jingle από πληκτρολόγιο, pad ή κονσόλα MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="423"/>
+        <location filename="../src/ui/MainWindow.cpp" line="430"/>
         <source>Settings</source>
         <translation>Ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="427"/>
+        <location filename="../src/ui/MainWindow.cpp" line="434"/>
         <source>About</source>
         <translation>Σχετικά</translation>
     </message>
@@ -3001,7 +3021,7 @@ Your show was reopened as it was: every change is saved at once%2.</source>
         <translation>Το έργο περιέχει %1 σταθερά jingle· διατηρούνται.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="110"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="111"/>
         <source>Which parts of the program do you want to see?
 
 You can change this at any time in Settings, in the Features tab.</source>
@@ -3010,19 +3030,24 @@ You can change this at any time in Settings, in the Features tab.</source>
 Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις, στην καρτέλα Λειτουργίες.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="113"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="114"/>
         <source>Show everything</source>
         <translation>Εμφάνιση όλων</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="114"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="115"/>
         <source>I choose the features</source>
         <translation>Επιλέγω τις λειτουργίες</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="238"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="239"/>
         <source>The new language will be used after a restart.</source>
         <translation>Η νέα γλώσσα θα χρησιμοποιηθεί μετά από επανεκκίνηση.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="245"/>
+        <source>No music player was found on this computer.</source>
+        <translation>Δεν βρέθηκε αναπαραγωγέας μουσικής σε αυτόν τον υπολογιστή.</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindowSafety.cpp" line="220"/>
@@ -3096,7 +3121,7 @@ You can change this at any time in Settings, in the Features tab.</source>
         <translation>Σφάλμα ροής</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="519"/>
+        <location filename="../src/ui/MainWindow.cpp" line="526"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Ένας ήχος είναι στον αέρα. Έξοδος ούτως ή άλλως;</translation>
     </message>
@@ -3155,7 +3180,7 @@ You can change this at any time in Settings, in the Features tab.</source>
     </message>
     <message>
         <location filename="../src/ui/MidiDialog.cpp" line="95"/>
-        <location filename="../src/ui/MidiDialog.cpp" line="161"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="163"/>
         <source>Listening to %1.</source>
         <translation>Ακρόαση του %1.</translation>
     </message>
@@ -3231,31 +3256,36 @@ You can change this at any time in Settings, in the Features tab.</source>
     </message>
     <message>
         <location filename="../src/ui/MidiDialog.cpp" line="134"/>
+        <source>Music player: play / pause</source>
+        <translation>Αναπαραγωγέας μουσικής: αναπαραγωγή / παύση</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MidiDialog.cpp" line="136"/>
         <source>Fade all</source>
         <translation>Σβήσιμο όλων</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="136"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="138"/>
         <source>Time announce on/off</source>
         <translation>Ανακοίνωση ώρας ενεργή/ανενεργή</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="173"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="175"/>
         <source>Press a key, pad or button for “%1”…</source>
         <translation>Πατήστε ένα πλήκτρο, pad ή κουμπί για το «%1»…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="175"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="177"/>
         <source>Choose a MIDI input first.</source>
         <translation>Επιλέξτε πρώτα μια είσοδο MIDI.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="182"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="184"/>
         <source>Received: %1</source>
         <translation>Λήφθηκε: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="191"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="193"/>
         <source>Learned: %1</source>
         <translation>Εκπαιδεύτηκε: %1</translation>
     </message>

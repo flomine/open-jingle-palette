@@ -1071,94 +1071,104 @@
         <translation>Elija las partes del programa que utiliza. Lo que oculte desaparece de la ventana, con sus teclas y acciones MIDI; no se borra nada y puede volver a mostrarlo aquí en cualquier momento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="37"/>
+        <location filename="../src/ui/Features.h" line="38"/>
         <source>Cue list</source>
         <translation>Lista de cues</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="38"/>
+        <location filename="../src/ui/Features.h" line="39"/>
         <source>The Cues tab, the GO button, its keys and the display of the next cue</source>
         <translation>La pestaña Cues, el botón GO, sus teclas y la visualización del siguiente cue</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="39"/>
+        <location filename="../src/ui/Features.h" line="40"/>
         <source>Linked sounds</source>
         <translation>Sonidos enlazados</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="40"/>
+        <location filename="../src/ui/Features.h" line="41"/>
         <source>The Groups tab and the Group menu of the buttons</source>
         <translation>La pestaña Grupos y el menú Grupo de los botones</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="41"/>
+        <location filename="../src/ui/Features.h" line="42"/>
         <source>Stream</source>
         <translation>Stream</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="42"/>
+        <location filename="../src/ui/Features.h" line="43"/>
         <source>Playing an internet radio stream</source>
         <translation>Reproducción de una radio por Internet</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="43"/>
+        <location filename="../src/ui/Features.h" line="44"/>
         <source>Time announce</source>
         <translation>Señal horaria</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="44"/>
+        <location filename="../src/ui/Features.h" line="45"/>
         <source>The Time tab and the time signals</source>
         <translation>La pestaña Hora y las señales horarias</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="45"/>
+        <location filename="../src/ui/Features.h" line="46"/>
         <source>Hot jingles</source>
         <translation>Jingles fijos</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="46"/>
+        <location filename="../src/ui/Features.h" line="47"/>
         <source>The row of jingles available whatever the palette</source>
         <translation>La fila de jingles disponibles sea cual sea la paleta</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="47"/>
+        <location filename="../src/ui/Features.h" line="48"/>
         <source>Volume and effects</source>
         <translation>Volumen y efectos</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="48"/>
+        <location filename="../src/ui/Features.h" line="49"/>
         <source>The “Volume and effects” window of a button</source>
         <translation>La ventana «Volumen y efectos» de un botón</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="49"/>
+        <location filename="../src/ui/Features.h" line="50"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="50"/>
+        <location filename="../src/ui/Features.h" line="51"/>
         <source>Control from a MIDI keyboard, pad or console</source>
         <translation>Control desde un teclado, pad o consola MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="51"/>
+        <location filename="../src/ui/Features.h" line="52"/>
         <source>Several outputs</source>
         <translation>Varias salidas</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="52"/>
+        <location filename="../src/ui/Features.h" line="53"/>
         <source>The Outputs tab, the Output menu of the buttons and pre-listening on headphones</source>
         <translation>La pestaña Salidas, el menú Salida de los botones y la preescucha con auriculares</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="53"/>
+        <location filename="../src/ui/Features.h" line="54"/>
         <source>Show mode</source>
         <translation>Modo show</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="54"/>
+        <location filename="../src/ui/Features.h" line="55"/>
         <source>The button that locks every editing action during a performance</source>
         <translation>El botón que bloquea toda acción de edición durante una función</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Features.h" line="56"/>
+        <source>Music player of the computer</source>
+        <translation>Reproductor de música del ordenador</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Features.h" line="57"/>
+        <source>The button that pauses and resumes the music of another program</source>
+        <translation>El botón que pausa y reanuda la música de otro programa</translation>
     </message>
     <message>
         <location filename="../src/ui/FeaturesDialog.cpp" line="49"/>
@@ -1773,37 +1783,47 @@
         <translation>Los botones suenan solo en los auriculares, no en antena (P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="388"/>
+        <location filename="../src/ui/MainWindow.cpp" line="387"/>
+        <source>Music ⏯</source>
+        <translation>Música ⏯</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="390"/>
+        <source>Pause or resume the music of another program (Spotify, VLC, a web browser…)</source>
+        <translation>Pausar o reanudar la música de otro programa (Spotify, VLC, un navegador…)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="395"/>
         <source>Volume</source>
         <translation>Volumen</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="406"/>
+        <location filename="../src/ui/MainWindow.cpp" line="413"/>
         <source>Stop all</source>
         <translation>Parar todo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="408"/>
+        <location filename="../src/ui/MainWindow.cpp" line="415"/>
         <source>Stop every jingle at once (Esc)</source>
         <translation>Para todos los jingles a la vez (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="416"/>
+        <location filename="../src/ui/MainWindow.cpp" line="423"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="420"/>
+        <location filename="../src/ui/MainWindow.cpp" line="427"/>
         <source>Control the jingles from a MIDI keyboard, pad or console</source>
         <translation>Controle los jingles con un teclado, un pad o una consola MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="423"/>
+        <location filename="../src/ui/MainWindow.cpp" line="430"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="427"/>
+        <location filename="../src/ui/MainWindow.cpp" line="434"/>
         <source>About</source>
         <translation>Acerca de</translation>
     </message>
@@ -3001,7 +3021,7 @@ Tu show se reabrió tal como estaba: cada cambio se guarda al instante%2.</trans
         <translation>El proyecto contiene %1 jingles fijos; se conservan.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="110"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="111"/>
         <source>Which parts of the program do you want to see?
 
 You can change this at any time in Settings, in the Features tab.</source>
@@ -3010,19 +3030,24 @@ You can change this at any time in Settings, in the Features tab.</source>
 Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="113"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="114"/>
         <source>Show everything</source>
         <translation>Mostrar todo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="114"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="115"/>
         <source>I choose the features</source>
         <translation>Elijo las funciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="238"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="239"/>
         <source>The new language will be used after a restart.</source>
         <translation>El nuevo idioma se usará tras reiniciar.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="245"/>
+        <source>No music player was found on this computer.</source>
+        <translation>No se ha encontrado ningún reproductor de música en este ordenador.</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindowSafety.cpp" line="220"/>
@@ -3096,7 +3121,7 @@ Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</tra
         <translation>Error del stream</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="519"/>
+        <location filename="../src/ui/MainWindow.cpp" line="526"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Hay un sonido en el aire. ¿Salir de todos modos?</translation>
     </message>
@@ -3155,7 +3180,7 @@ Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</tra
     </message>
     <message>
         <location filename="../src/ui/MidiDialog.cpp" line="95"/>
-        <location filename="../src/ui/MidiDialog.cpp" line="161"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="163"/>
         <source>Listening to %1.</source>
         <translation>Escuchando %1.</translation>
     </message>
@@ -3231,31 +3256,36 @@ Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</tra
     </message>
     <message>
         <location filename="../src/ui/MidiDialog.cpp" line="134"/>
+        <source>Music player: play / pause</source>
+        <translation>Reproductor de música: reproducir / pausa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MidiDialog.cpp" line="136"/>
         <source>Fade all</source>
         <translation>Todo en fundido</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="136"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="138"/>
         <source>Time announce on/off</source>
         <translation>Señal horaria sí/no</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="173"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="175"/>
         <source>Press a key, pad or button for “%1”…</source>
         <translation>Pulse una tecla, un pad o un botón para «%1»…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="175"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="177"/>
         <source>Choose a MIDI input first.</source>
         <translation>Elija primero una entrada MIDI.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="182"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="184"/>
         <source>Received: %1</source>
         <translation>Recibido: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MidiDialog.cpp" line="191"/>
+        <location filename="../src/ui/MidiDialog.cpp" line="193"/>
         <source>Learned: %1</source>
         <translation>Aprendido: %1</translation>
     </message>

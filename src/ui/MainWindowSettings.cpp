@@ -88,6 +88,7 @@ void MainWindow::applyFeatures()
     if (!featureOn(feature::kShow) && m_showMode)
         setShowMode(false); // never leave the editing locked with no way to unlock it
     m_showModeButton->setVisible(featureOn(feature::kShow));
+    m_playerButton->setVisible(featureOn(feature::kPlayer) && MediaPlayer::isSupported());
 #ifdef OJP_HAVE_MIDI
     if (m_midi) {
         if (!featureOn(feature::kMidi))
@@ -236,6 +237,12 @@ void MainWindow::openSettings()
     }
     if (dialog.languageChanged())
         QMessageBox::information(this, windowTitle(), tr("The new language will be used after a restart."));
+}
+
+void MainWindow::playPauseOtherPlayer()
+{
+    if (featureOn(feature::kPlayer) && !m_mediaPlayer.playPause())
+        showMessage(tr("No music player was found on this computer."), 5000);
 }
 
 } // namespace ojp

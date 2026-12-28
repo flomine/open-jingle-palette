@@ -135,6 +135,7 @@ Set for each button and heard live while adjusting them:
 
 ## Control
 
+- **Music ⏯**: pauses and resumes the music player of the computer (Linux and Windows)
 - Keyboard shortcuts (below)
 - **MIDI control**: play the buttons and hot jingles, stop all, change palette or toggle
   the modes from a MIDI keyboard, pad controller or mixing console, set up by learning;

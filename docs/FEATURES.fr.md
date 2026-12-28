@@ -144,6 +144,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 ## Pilotage
 
+- **Musique ⏯** : met en pause et relance le lecteur de musique de l'ordinateur (Linux et Windows)
 - Raccourcis clavier (ci-dessous)
 - **Pilotage MIDI** : lancer les boutons et les jingles permanents, tout arrêter, changer
   de palette ou activer les modes depuis un clavier MIDI, des pads ou une console, réglé

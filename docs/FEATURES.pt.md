@@ -137,6 +137,7 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 
 ## Controle
 
+- **Música ⏯**: pausa e retoma o player de música do computador (Linux e Windows)
 - Atalhos de teclado (abaixo)
 - **Controle MIDI**: toque os botões e os jingles fixos, pare tudo, troque de paleta ou alterne
   os modos a partir de um teclado MIDI, controlador de pads ou mesa de som, configurado por aprendizado;

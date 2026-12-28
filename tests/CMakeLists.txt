@@ -31,6 +31,15 @@ if(RTMIDI_FOUND AND TARGET ojp_ui)
     add_test(NAME tst_midi COMMAND tst_midi)
 endif()
 
+# The play / pause button against fake players, on a private bus.
+find_program(DBUS_RUN_SESSION dbus-run-session)
+if(UNIX AND NOT APPLE AND DBUS_RUN_SESSION)
+    add_executable(tst_mediaplayer tst_mediaplayer.cpp)
+    target_link_libraries(tst_mediaplayer PRIVATE ojp_core Qt6::Test)
+    add_test(NAME tst_mediaplayer COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_mediaplayer>)
+    set_tests_properties(tst_mediaplayer PROPERTIES ENVIRONMENT "OJP_PRIVATE_BUS=1")
+endif()
+
 # The check run on every package before a release (see src/ui/SelfTest.h).
 if(TARGET openjp)
     add_test(NAME self_test COMMAND openjp --self-test)

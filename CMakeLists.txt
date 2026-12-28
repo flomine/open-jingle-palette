@@ -103,6 +103,8 @@ add_library(ojp_core STATIC
     src/app/Backups.h
     src/app/DataFolder.cpp
     src/app/DataFolder.h
+    src/app/MediaPlayer.cpp
+    src/app/MediaPlayer.h
     src/app/EventLog.cpp
     src/app/EventLog.h
     src/app/AnalysisQueue.h
@@ -117,6 +119,12 @@ add_library(ojp_core STATIC
 target_include_directories(ojp_core PUBLIC src)
 target_link_libraries(ojp_core PUBLIC Qt6::Core Qt6::Network PkgConfig::FFMPEG PkgConfig::SOUNDTOUCH ojp_miniaudio Threads::Threads)
 target_compile_definitions(ojp_core PUBLIC OJP_VERSION="${PROJECT_VERSION}")
+# The music players of Linux are reached through D-Bus.
+if(UNIX AND NOT APPLE)
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    target_link_libraries(ojp_core PUBLIC Qt6::DBus)
+    target_compile_definitions(ojp_core PRIVATE OJP_HAVE_DBUS)
+endif()
 if(MSVC)
     target_compile_options(ojp_core PRIVATE /W4)
 else()

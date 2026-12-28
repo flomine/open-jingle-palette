@@ -122,6 +122,8 @@ void MainWindow::onMidiMessage(const MidiMessage &message)
     } else if (action == QLatin1String("time-announce")) {
         if (featureOn(feature::kTime))
             m_announceArm->toggle();
+    } else if (action == QLatin1String("player-pause")) {
+        playPauseOtherPlayer();
     } else if (action == QLatin1String("cue-go")) {
         cueGo();
     } else if (action == QLatin1String("cue-undo")) {

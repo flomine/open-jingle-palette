@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "app/MediaPlayer.h"
 #include "app/AnalysisQueue.h"
 #include "app/Backups.h"
 #include "app/EventLog.h"
@@ -164,6 +165,7 @@ private:
     // Cue list
     QWidget *buildCuesTab();
     void refreshCues();
+    void playPauseOtherPlayer();
     void cueGo();
     void cueUndo();
     void cueMove(int step);
@@ -324,6 +326,8 @@ private:
     QPushButton *m_touch = nullptr;
     QPushButton *m_assign = nullptr;
     QPushButton *m_preListen = nullptr;
+    QPushButton *m_playerButton = nullptr;
+    MediaPlayer m_mediaPlayer;
     QSlider *m_volume = nullptr;
     QLabel *m_volumeLabel = nullptr;
 

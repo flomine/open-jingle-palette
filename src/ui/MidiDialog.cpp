@@ -130,6 +130,8 @@ QString MidiDialog::actionLabel(const QString &action)
         return tr("Cue list: back");
     if (action == QLatin1String("cue-forward"))
         return tr("Cue list: forward");
+    if (action == QLatin1String("player-pause"))
+        return tr("Music player: play / pause");
     if (action == QLatin1String("fade-all"))
         return tr("Fade all");
     if (action == QLatin1String("time-announce"))

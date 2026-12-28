@@ -22,6 +22,7 @@ inline const QString kEffects = QStringLiteral("effects");
 inline const QString kMidi = QStringLiteral("midi");
 inline const QString kOutputs = QStringLiteral("outputs");
 inline const QString kShow = QStringLiteral("show");
+inline const QString kPlayer = QStringLiteral("player");
 
 // What the Features tab says about each part. To add a part: give it an identifier above and a line
 // here, then hide it where applyFeatures() lists what each part controls.
@@ -52,6 +53,8 @@ inline const QList<Info> &list()
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The Outputs tab, the Output menu of the buttons and pre-listening on headphones")},
         {kShow, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Show mode"),
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The button that locks every editing action during a performance")},
+        {kPlayer, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Music player of the computer"),
+         QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The button that pauses and resumes the music of another program")},
     };
     return parts;
 }

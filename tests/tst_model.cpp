@@ -898,7 +898,7 @@ private slots:
         QCOMPARE(copy.palettes[0].columns, 10);
         QCOMPARE(copy.palettes[0].jingles[29].path, QStringLiteral("/end.wav"));
         QCOMPARE(copy.hot.jingles.size(), 12);
-        QCOMPARE(MidiMap::allActions(120).size(), 120 + 12 + 13);
+        QCOMPARE(MidiMap::allActions(120).size(), 120 + 12 + 14);
 
         // A version 1 file has no grid: 5 rows of 6 buttons, hot jingles in the first slots.
         const QByteArray v1 = R"({"format":"open-jingle-palette","version":1,
@@ -1069,7 +1069,7 @@ private slots:
         copy.fromJson(map.toJson());
         QCOMPARE(copy.bindings().size(), 2);
         QCOMPARE(copy.actionFor(*MidiMessage::parse({0xB0, 20, 0})), QStringLiteral("hot:3"));
-        QCOMPARE(MidiMap::allActions().size(), 55);
+        QCOMPARE(MidiMap::allActions().size(), 56);
     }
 
     void logFileKeepsTheRunsAndHidesTheHomeFolder()

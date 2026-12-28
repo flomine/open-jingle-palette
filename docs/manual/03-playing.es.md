@@ -69,6 +69,15 @@ El control **Volumen** fija el nivel de la salida principal. No cambia el
 volumen individual de los botones ni la salida auxiliar
 (vea el [capítulo 8](08-settings.es.md)).
 
+## La música de otro programa
+
+**Música ⏯** pausa el reproductor de música del ordenador (Spotify, VLC, un navegador…) y
+lo reanuda, como la tecla multimedia de un teclado: detenga la música de espera, lance sus
+jingles y vuelva a ponerla. No elige la pista ni cambia su volumen. En Linux se pausan los
+reproductores que estén sonando; en Windows se envía la tecla multimedia al reproductor que
+Windows elija. El botón no está disponible en macOS y se puede ocultar en la pestaña
+**Funciones** de los ajustes. Se le puede asignar un pad MIDI.
+
 ## Varias salidas
 
 ![La pestaña Salidas del panel lateral](images/es/tab-outputs.png)

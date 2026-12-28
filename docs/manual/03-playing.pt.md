@@ -68,6 +68,15 @@ O controle **Volume** define o nível da saída principal. Ele não altera o
 volume individual dos botões, nem a saída auxiliar
 (veja o [capítulo 8](08-settings.pt.md)).
 
+## A música de outro programa
+
+**Música ⏯** pausa o player de música do computador (Spotify, VLC, um navegador…) e o
+retoma, como a tecla de mídia de um teclado: pare a música de espera, toque os seus jingles
+e volte a ligá-la. O botão não escolhe a faixa nem altera o volume. No Linux são pausados os
+players que estiverem tocando; no Windows a tecla de mídia é enviada ao player que o Windows
+escolher. O botão não existe no macOS e pode ser ocultado na aba **Funções** das
+configurações. Um pad MIDI pode ser ligado a ele.
+
 ## Várias saídas
 
 ![A aba Saídas do painel lateral](images/pt/tab-outputs.png)

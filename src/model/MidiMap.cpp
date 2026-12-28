@@ -105,7 +105,8 @@ QStringList MidiMap::allActions(int buttonCount)
     actions << QStringLiteral("stop-all") << QStringLiteral("next-palette") << QStringLiteral("previous-palette")
             << QStringLiteral("auto-mix") << QStringLiteral("auto-repeat") << QStringLiteral("touch-play")
             << QStringLiteral("assign") << QStringLiteral("time-announce") << QStringLiteral("cue-go") << QStringLiteral("cue-undo") << QStringLiteral("cue-back")
-            << QStringLiteral("cue-forward") << QStringLiteral("fade-all");
+            << QStringLiteral("cue-forward") << QStringLiteral("fade-all")
+            << QStringLiteral("player-pause");
     return actions;
 }
 

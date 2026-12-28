@@ -137,6 +137,7 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 
 ## Control
 
+- **Música ⏯**: pausa y reanuda el reproductor de música del ordenador (Linux y Windows)
 - Atajos de teclado (más abajo)
 - **Control MIDI**: reproducir los botones y los jingles fijos, parar todo, cambiar de paleta o activar y desactivar
   los modos desde un teclado MIDI, un controlador de pads o una mesa de mezclas, configurado por aprendizaje;

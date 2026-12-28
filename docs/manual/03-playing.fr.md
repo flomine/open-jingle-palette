@@ -72,6 +72,16 @@ Chaque bouton peut aussi avoir son propre mode, quels que soient ces boutons
 Le curseur **Volume** règle le niveau de la sortie principale. Il ne change ni le volume
 propre à chaque bouton, ni la sortie auxiliaire (voir le [chapitre 8](08-settings.fr.md)).
 
+## La musique d'un autre programme
+
+**Musique ⏯** met en pause le lecteur de musique de l'ordinateur (Spotify, VLC, un
+navigateur…) et le relance, comme la touche multimédia d'un clavier : coupez la musique
+d'attente, lancez vos jingles, puis relancez-la. Le bouton ne choisit pas de morceau et ne
+règle pas le volume. Sous Linux, les lecteurs en cours sont mis en pause ; sous Windows, la
+touche multimédia est envoyée au lecteur que Windows choisit. Le bouton n'existe pas sous
+macOS et se masque dans l'onglet **Fonctions** des réglages. Un pad MIDI peut lui être
+affecté.
+
 ## Plusieurs sorties
 
 ![L'onglet Sorties du panneau latéral](images/fr/tab-outputs.png)

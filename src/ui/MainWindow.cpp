@@ -387,6 +387,13 @@ QWidget *MainWindow::buildControlBar()
     for (QPushButton *b : {m_autoMix, m_autoRepeat, m_touch, m_assign, m_preListen})
         layout->addWidget(b);
 
+    m_playerButton = new QPushButton(tr("Music ⏯"), bar);
+    m_playerButton->setObjectName(QStringLiteral("otherPlayer"));
+    m_playerButton->setFocusPolicy(Qt::NoFocus);
+    m_playerButton->setToolTip(tr("Pause or resume the music of another program (Spotify, VLC, a web browser…)"));
+    connect(m_playerButton, &QPushButton::clicked, this, &MainWindow::playPauseOtherPlayer);
+    layout->addWidget(m_playerButton);
+
     layout->addSpacing(16);
     layout->addWidget(new QLabel(tr("Volume"), bar));
     m_volume = new QSlider(Qt::Horizontal, bar);

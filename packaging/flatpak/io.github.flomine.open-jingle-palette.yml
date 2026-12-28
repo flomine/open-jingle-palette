@@ -16,6 +16,8 @@ finish-args:
   - --socket=wayland
   # Sound output.
   - --socket=pulseaudio
+  # Play / pause the music player of the computer.
+  - --talk-name=org.mpris.MediaPlayer2.*
   # Network streams (web radios) played from a URL.
   - --share=network
   # The jingles are files that the user keeps wherever they like, and the palettes

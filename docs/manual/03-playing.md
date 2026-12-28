@@ -66,6 +66,15 @@ The **Volume** slider sets the level of the main output. It does not change the
 individual volume of the buttons, nor the auxiliary output
 (see [chapter 8](08-settings.md)).
 
+## The music of another program
+
+**Music ⏯** pauses the music player of the computer (Spotify, VLC, a web browser…) and
+resumes it, like the media key of a keyboard: stop the waiting music, play your jingles, and
+start it again. It does not choose a track or change its volume. On Linux the players that
+are playing are paused; on Windows the media key is sent, to the player that Windows chooses.
+The button is not available on macOS, and can be hidden in the **Features** tab of the
+settings. A MIDI pad can be linked to it.
+
 ## Several outputs
 
 ![The Outputs tab of the side panel](images/en/tab-outputs.png)
