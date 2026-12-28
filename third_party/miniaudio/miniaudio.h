@@ -32310,8 +32310,15 @@ static ma_result ma_device_init__pulse(ma_device* pDevice, const ma_device_confi
             ss.channels = 32;
         }
 
-        /* Use a default channel map. */
-        ((ma_pa_channel_map_init_extend_proc)pDevice->pContext->pulse.pa_channel_map_init_extend)(&cmap, ss.channels, (ma_pa_channel_map_def_t)pConfig->pulse.channelMap);
+        /*
+        Use a default channel map.
+
+        Open Jingle Palette: keep the channel map of the sink when its own channel count is used.
+        With another map, PulseAudio mixes the channels of a multichannel sound card together.
+        */
+        if (pDescriptorPlayback->channels != 0) {
+            ((ma_pa_channel_map_init_extend_proc)pDevice->pContext->pulse.pa_channel_map_init_extend)(&cmap, ss.channels, (ma_pa_channel_map_def_t)pConfig->pulse.channelMap);
+        }
 
 
         /* Use the requested sample rate if one was specified. */
@@ -32639,6 +32646,14 @@ static ma_result ma_device_data_loop__pulse(ma_device* pDevice)
     while (ma_device_get_state(pDevice) == ma_device_state_started) {
         resultPA = ((ma_pa_mainloop_iterate_proc)pDevice->pContext->pulse.pa_mainloop_iterate)((ma_pa_mainloop*)pDevice->pulse.pMainLoop, 1, NULL);
         if (resultPA < 0) {
+            break;
+        }
+
+        /*
+        Open Jingle Palette: the server kills the stream when its sink is removed. Nothing would
+        ever wake the loop up again, and closing the device would wait for it for ever.
+        */
+        if (pDevice->pulse.pStreamPlayback != NULL && ((ma_pa_stream_get_state_proc)pDevice->pContext->pulse.pa_stream_get_state)((ma_pa_stream*)pDevice->pulse.pStreamPlayback) != MA_PA_STREAM_READY) {
             break;
         }
     }
@@ -44317,6 +44332,10 @@ MA_API void ma_device_uninit(ma_device* pDevice)
     /* Wake up the worker thread and wait for it to properly terminate. */
     if (!ma_context_is_backend_asynchronous(pDevice->pContext)) {
         ma_event_signal(&pDevice->wakeupEvent);
+        /* Open Jingle Palette: do not depend on a stalled PulseAudio server to leave its loop. */
+        if (pDevice->pContext->backend == ma_backend_pulseaudio && pDevice->pContext->callbacks.onDeviceDataLoopWakeup != NULL) {
+            pDevice->pContext->callbacks.onDeviceDataLoopWakeup(pDevice);
+        }
         ma_thread_wait(&pDevice->thread);
     }
 
