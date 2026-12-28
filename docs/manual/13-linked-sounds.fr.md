@@ -36,6 +36,8 @@ les boutons.
   propre volume, pendant une **durée de fondu** : une ambiance à −12 dB sous le tonnerre.
 - **Fondu de sortie puis arrêt** : le son disparaît en fondu, puis s'arrête.
 - **Relancer** : le son repart depuis son début.
+- **Terminer la partie répétée** : un son qui [répète une partie](04-adjusting-a-sound.fr.md#léditeur-de-forme-donde)
+  la joue jusqu'au bout, puis continue.
 
 Chaque bouton garde ses propres effets, son point de départ et ses fondus. Les sons lancés
 par un groupe mais dont le bouton est réglé sur *Ne pas interrompre* ne sont pas arrêtés par

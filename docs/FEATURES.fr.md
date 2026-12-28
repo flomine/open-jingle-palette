@@ -59,6 +59,13 @@ la [feuille de route](ROADMAP.fr.md).
   niveau, fondu de sortie, relance)
 - Atténuation automatique : une voix baisse les autres sons (tous, ceux de sa palette, ou les membres d'un groupe)
   pendant qu'elle joue, avec sa valeur et ses temps de descente et de retour
+- Conduite en plein écran : le repère suivant avec sa réplique et les notes en gros caractères (F11)
+- Reprise en répétition : repartir de n'importe quel repère, avec les ambiances qui devraient tourner
+- Partie répétée à l'intérieur d'un son, un nombre de fois donné ou jusqu'à ce qu'un repère la
+  laisse se terminer
+- Marqueurs dans un son, qui lancent un repère
+- Plusieurs sons sur un bouton : une liste de lecture avec fondu enchaîné au choix, ou un son tiré
+  au hasard à chaque appui
 - Éditeur de forme d'onde : zoom, curseur de lecture, et repères de début, fin, décalage et fondus à faire glisser
 - Curseur de volume sur chaque bouton, verrouillé par défaut (clic droit pour le
   déverrouiller) pour ne pas être déplacé par accident
@@ -167,6 +174,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 | C                             | Choisir le jingle joué après le signal horaire               |
 | L                             | Aller à l'adresse du flux                                    |
 | Page préc. / Page suiv.       | Palette précédente / suivante                                |
+| F11                           | Conduite en plein écran, oui / non                           |
 
 ## Fichiers et réglages
 

@@ -95,6 +95,18 @@ tudo a olho, em vez de digitar segundos:
 - a **roda** do mouse dá zoom em torno do ponteiro, **Shift + roda** rola, e os botões
   sob a forma de onda aumentam ou diminuem o zoom, mostram o som inteiro ou só a parte que é tocada.
 
+Sob a forma de onda:
+
+- **Repetir uma parte do som** adiciona duas marcas roxas. O que está entre elas é tocado quantas
+  vezes você indicar, e depois o som continua. Com **0**, a parte se repete até que algo a
+  termine: um cue ou um grupo com a ação *Terminar a parte repetida*, ou a mesma linha do menu do
+  botão. A volta em curso é terminada antes, então a música não sai do compasso. Uma introdução
+  pode durar o quanto os atores precisarem, e depois vem o final. A parte repetida toma o lugar
+  do *Loop*;
+- **Adicionar um marcador** põe um marcador onde o som está tocando. Dê a ele um tempo, um nome e
+  o **cue disparado**: quando o som chega nele, esse cue da [lista de cues](14-cue-list.pt.md)
+  começa sozinho. Um marcador sem cue é só uma referência.
+
 *Tocar / Parar* toca o botão nos fones, se estiverem configurados
 ([capítulo 8](08-settings.pt.md)), ou na saída principal; cada alteração é ouvida na hora, e um
 cursor branco acompanha a reprodução. *Cancel* restaura os valores anteriores. A forma de onda
@@ -153,6 +165,24 @@ não pode ser lido, fica inalterado.
 
 **Loop** (no menu) toca o som de novo e de novo até ser parado: ideal para
 ambientes e trilhas musicais. O botão mostra **⟳** e a tela mostra *LOOP*.
+
+## Vários sons em um botão
+
+![Os sons de um botão](images/pt/sound-list.png)
+
+**Vários sons…** no menu do botão põe mais de um som no botão. Um toque:
+
+- **toca todos, um depois do outro**: uma playlist, para a música antes do espetáculo ou durante o
+  intervalo. O **crossfade** sobrepõe o fim de cada som e o começo do seguinte; em *Nenhum* eles
+  se seguem sem buraco. Com *Loop*, a lista recomeça depois do último. O fade in e o fade out do
+  botão são os da lista inteira;
+- ou **toca um deles, sorteado**, nunca o mesmo duas vezes seguidas: passos, batidas na porta ou
+  risadas que não parecem gravados. Com *Loop*, o som sorteado se repete.
+
+O volume, os efeitos e as saídas do botão valem para todos os seus sons; o início, o fim, o
+deslocamento, a parte repetida e os marcadores pertencem ao primeiro. *Normalizar o nível* mede
+cada som. Um arquivo que falta ou não pode ser lido é pulado. O botão mostra **♫** (**?** para um
+sorteio) com o número de sons, e a tela mostra o nome do que está tocando.
 
 ## Modo de reprodução
 

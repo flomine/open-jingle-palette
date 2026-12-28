@@ -95,6 +95,19 @@ todo a ojo en lugar de teclear segundos:
 - la **rueda** del ratón hace zoom alrededor del puntero, **Mayús + rueda** desplaza, y los botones
   bajo la forma de onda acercan o alejan, muestran todo el sonido o solo la parte que se reproduce.
 
+Bajo la forma de onda:
+
+- **Repetir una parte del sonido** añade dos marcas violetas. Lo que hay entre ellas se reproduce
+  tantas veces como indique y después el sonido continúa. Con **0** se repite hasta que algo la
+  termine: un cue o un grupo con la acción *Terminar la parte repetida*, o la misma línea del
+  menú del botón. Primero se acaba la vuelta en curso, así que la música no pierde el compás. Una
+  introducción puede durar lo que necesiten los actores, y después llega el final. La parte
+  repetida ocupa el lugar del *Bucle*;
+- **Añadir un marcador** pone un marcador donde está sonando el sonido. Dele un tiempo, un nombre
+  y el **cue que lanza**: cuando el sonido llega a él, ese cue de la
+  [lista de cues](14-cue-list.es.md) empieza por sí solo. Un marcador sin cue es solo una
+  referencia.
+
 *Reproducir / Parar* reproduce el botón en los auriculares si están configurados
 ([capítulo 8](08-settings.es.md)) y, si no, en la salida principal; cada cambio se oye al instante y un
 cursor blanco sigue la reproducción. *Cancelar* restablece los valores anteriores. La forma de onda
@@ -153,6 +166,25 @@ no se puede leer, se deja sin cambios.
 
 **Bucle** (en el menú) reproduce el sonido una y otra vez hasta que se para: ideal para
 ambientes y fondos musicales. El botón muestra **⟳** y la pantalla muestra *LOOP*.
+
+## Varios sonidos en un botón
+
+![Los sonidos de un botón](images/es/sound-list.png)
+
+**Varios sonidos…** en el menú del botón pone más de un sonido en el botón. Una pulsación:
+
+- **los reproduce todos, uno tras otro**: una lista de reproducción, para la música antes de la
+  función o durante el intermedio. El **fundido cruzado** superpone el final de cada sonido y el
+  comienzo del siguiente; en *Ninguno* se suceden sin huecos. Con *Bucle*, la lista vuelve a
+  empezar después del último. Los fundidos de entrada y de salida del botón son los de toda la
+  lista;
+- o **reproduce uno, elegido al azar**, nunca el mismo dos veces seguidas: pasos, golpes en la
+  puerta o risas que no parecen grabados. Con *Bucle*, se repite el sonido elegido.
+
+El volumen, los efectos y las salidas del botón valen para todos sus sonidos; el inicio, el fin,
+el retraso, la parte repetida y los marcadores pertenecen al primero. *Normalizar el nivel* mide
+cada sonido. Un archivo que falta o no se puede leer se salta. El botón muestra **♫** (**?** si es
+al azar) con el número de sonidos, y la pantalla nombra el que suena.
 
 ## Modo de reproducción
 

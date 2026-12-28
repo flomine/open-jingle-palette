@@ -52,6 +52,12 @@ A complete list of what Open Jingle Palette can do. For what is planned, see the
   press, each with its own delay, volume and action (stop, fade to a level, fade out, restart)
 - Ducking: a voice lowers the other sounds (all, those of its palette, or the members of a group) while it plays,
   with its own amount, going-down and coming-back times
+- Full-screen cue view: the next cue with its line and the notes in large type (F11)
+- Rehearsal resume: start again from any cue, with the ambiences that should be running
+- Repeated part inside a sound, a set number of times or until a cue lets it finish (devamp)
+- Markers in a sound that fire a cue
+- Several sounds on a button: a playlist with an optional crossfade, or one drawn at random at
+  each press
 - Waveform editor: zoom, playback cursor, and draggable start, end, offset and fade markers
 - Volume slider on each button, locked by default (right-click to unlock) so that it
   cannot be moved by accident
@@ -157,6 +163,7 @@ Set for each button and heard live while adjusting them:
 | C                    | Pick the jingle played after the time signal         |
 | L                    | Go to the stream address                             |
 | Page Up / Page Down  | Previous / next palette                              |
+| F11                  | Cue list in full screen on/off                       |
 
 ## Files and settings
 

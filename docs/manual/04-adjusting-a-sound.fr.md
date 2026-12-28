@@ -105,6 +105,19 @@ l'œil plutôt qu'en saisissant des secondes :
 - la **molette** zoome autour du pointeur, **Maj + molette** fait défiler, et les boutons
   sous la forme d'onde zooment, affichent tout le son ou seulement la partie jouée.
 
+Sous la forme d'onde :
+
+- **Répéter une partie du son** ajoute deux repères violets. Ce qui est entre les deux est joué
+  autant de fois que vous l'indiquez, puis le son continue. Avec **0**, la partie est répétée
+  jusqu'à ce que quelque chose la termine : un repère de la conduite ou un groupe avec l'action
+  *Terminer la partie répétée*, ou la même ligne du menu du bouton. Le passage en cours est
+  d'abord joué jusqu'au bout : la musique reste en mesure. Une introduction peut ainsi durer
+  aussi longtemps que les acteurs en ont besoin, puis la fin s'enchaîne. La partie répétée
+  remplace *En boucle* ;
+- **Ajouter un marqueur** place un marqueur là où le son est lu. Donnez-lui un temps, un nom et
+  le **repère lancé** : quand le son y arrive, ce repère de la [conduite](14-cue-list.fr.md) part
+  tout seul. Un marqueur sans repère n'est qu'un point de référence.
+
 *Lecture / Arrêt* joue le bouton au casque s'il est réglé ([chapitre 8](08-settings.fr.md)),
 sinon sur la sortie principale ; chaque changement s'entend tout de suite, et un curseur blanc suit la lecture. *Annuler* remet les valeurs
 précédentes. La forme d'onde n'est disponible que pour les fichiers locaux.
@@ -164,6 +177,25 @@ illisible, reste inchangé.
 **En boucle** (dans le menu) rejoue le son sans fin jusqu'à ce qu'on l'arrête : idéal
 pour les ambiances et les fonds musicaux. Le bouton affiche **⟳** et l'afficheur
 *BOUCLE*.
+
+## Plusieurs sons sur un bouton
+
+![Les sons d'un bouton](images/fr/sound-list.png)
+
+**Plusieurs sons…** dans le menu du bouton met plus d'un son sur le bouton. Un appui :
+
+- **les joue tous, l'un après l'autre** : une liste de lecture, pour la musique avant le spectacle
+  ou pendant l'entracte. Le **fondu enchaîné** superpose la fin de chaque son et le début du
+  suivant ; sur *Aucun*, ils se suivent sans trou. Avec *En boucle*, la liste recommence après le
+  dernier. Les fondus d'entrée et de sortie du bouton sont ceux de la liste entière ;
+- ou **en joue un, tiré au hasard**, jamais deux fois de suite le même : des pas, des coups à la
+  porte ou des rires qui n'ont pas l'air enregistrés. Avec *En boucle*, c'est le son tiré qui se
+  répète.
+
+Le volume, les effets et les sorties du bouton valent pour tous ses sons ; le début, la fin, le
+décalage, la partie répétée et les marqueurs appartiennent au premier. *Normaliser le niveau*
+mesure chaque son. Un fichier absent ou illisible est sauté. Le bouton affiche **♫** (**?** pour
+un tirage au hasard) et le nombre de sons, et l'afficheur nomme celui qui joue.
 
 ## Mode de lecture
 

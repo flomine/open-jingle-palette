@@ -93,6 +93,18 @@ everything by eye instead of typing seconds:
 - the mouse **wheel** zooms around the pointer, **Shift + wheel** scrolls, and the buttons
   under the waveform zoom in or out, show the whole sound or only the part that is played.
 
+Under the waveform:
+
+- **Repeat a part of the sound** adds two violet markers. What is between them is played as many
+  times as you say, then the sound goes on. With **0**, it is repeated until something ends it:
+  a cue or a group with the action *Finish the repeated part*, or the same line in the menu of
+  the button. The part being played is finished first, so the music stays in time. An
+  introduction can last as long as the actors need, then the ending follows. The repeated part
+  takes the place of *Loop*;
+- **Add a marker** puts a marker where the sound is playing. Give it a time, a name and the
+  **cue it fires**: when the sound reaches it, that cue of the [cue list](14-cue-list.md) starts
+  by itself. A marker without a cue is only a reference mark.
+
 *Play / Stop* plays the button in the headphones if they are set up
 ([chapter 8](08-settings.md)), on the main output otherwise; every change is heard at once, and a
 white cursor follows the playback. *Cancel* puts back the previous values. The waveform
@@ -151,6 +163,24 @@ cannot be read, is left unchanged.
 
 **Loop** (in the menu) plays the sound again and again until it is stopped: ideal for
 ambiences and music beds. The button shows **⟳** and the display shows *LOOP*.
+
+## Several sounds on a button
+
+![The sounds of a button](images/en/sound-list.png)
+
+**Several sounds…** in the button menu puts more than one sound on the button. A press then:
+
+- **plays them all, one after the other**: a playlist, for the music before the show or during
+  the interval. **Crossfade** overlaps the end of each sound and the beginning of the next one;
+  at *None* they follow each other without a hole. With *Loop*, the list starts again after the
+  last one. The fade in and the fade out of the button are those of the whole list;
+- or **plays one of them, drawn at random**, never the same twice in a row: footsteps, knocks or
+  laughs that do not sound like a recording. With *Loop*, the sound that was drawn is repeated.
+
+The volume, the effects and the outputs of the button are for all its sounds; the start, the end,
+the offset, the repeated part and the markers belong to the first. *Normalise level* measures each
+sound. A file that is missing or cannot be read is skipped. The button shows **♫** (**?** for a
+random draw) with the number of sounds, and the display names the one that plays.
 
 ## Play mode
 

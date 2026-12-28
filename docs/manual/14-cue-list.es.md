@@ -19,9 +19,11 @@ y con el proyecto cuando hay uno.
 
 - un **número** (texto libre: *12*, *Q12*, *3A*), un **título**, la referencia al **guion** (página
   o línea) y una **nota** para el operador;
+- su **pie**: las palabras, o lo que ocurre en escena, que el cue espera. Se muestra en letra
+  grande en la vista a pantalla completa;
 - lo que **inicia**: o bien **un grupo** (vea [Sonidos enlazados](13-linked-sounds.es.md)) o
   **una lista de acciones sobre botones**. Una acción es *Reproducir*, *Parar*, *Fundir a un nivel*,
-  *Fundido de salida y parar* o *Reiniciar*, con su propio retraso, volumen o nivel y duración del fundido. Se puede usar
+  *Fundido de salida y parar*, *Reiniciar* o *Terminar la parte repetida*, con su propio retraso, volumen o nivel y duración del fundido. Se puede usar
   cualquier botón, de cualquier paleta o entre los jingles fijos; un cue sigue encontrando su
   botón cuando este se mueve, pero no cuando se vacía o se sustituye por una copia.
   *Fundir a un nivel* con una duración de fundido de 0 simplemente fija el volumen;
@@ -53,11 +55,36 @@ referencia al guion y su nota.
 
 *Parar todo* (Escape) también cancela los cues que estaban a punto de empezar.
 
+### A pantalla completa
+
+![La lista de cues a pantalla completa](images/es/cue-screen.png)
+
+**Pantalla completa** (o **F11**) muestra el siguiente cue en letra grande, con su pie, su
+referencia al guion y su nota, lo que está sonando y los cues que vienen después. Las teclas
+funcionan como siempre; F11 de nuevo, o *Cerrar*, vuelve a la ventana.
+
+### Los ensayos
+
+**Retomar aquí** vuelve a empezar desde el cue seleccionado: todo se detiene, el cursor va a ese
+cue y los sonidos sin fin que deberían oírse en ese momento (la lluvia iniciada tres cues antes,
+al nivel en que la dejaron los cues siguientes) empiezan al instante. Los sonidos que tienen un
+final no se inician.
+
+### Un sonido que lanza los cues
+
+Un [marcador](04-adjusting-a-sound.es.md#el-editor-de-forma-de-onda) en un sonido puede lanzar un
+cue cuando el sonido llega a él: un apagón en el último acorde, siempre en el mismo sitio. La
+lista de cues sigue entonces después de ese cue, pero nunca hacia atrás. Si antes lanza el cue
+con GO, el marcador no lo lanza de nuevo.
+
+Un cue con la acción *Terminar la parte repetida* hace que un sonido salga de la parte que repite:
+la música espera a los actores, y GO la lleva a su final.
+
 ## Desde y hacia una hoja de cálculo
 
 Muchos regidores preparan la lista en una hoja de cálculo. **Importar CSV…** lee un archivo CSV
 (de Excel, LibreOffice o Google Sheets; el separador se detecta solo) con las
-columnas *Número; Título; Guion; Nota; Inicio; Espera*. *Inicio* está vacío, o es `start` o `end`
+columnas *Número; Título; Guion; Nota; Inicio; Espera; Pie*. *Inicio* está vacío, o es `start` o `end`
 (después de que empiece o acabe el cue anterior) y *Espera* va en segundos; la línea de encabezado es
 opcional. Un cue cuyo número ya está en la lista recibe el texto nuevo pero conserva lo que
 hace; los demás se añaden al final. Los botones de un cue se eligen después con

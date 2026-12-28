@@ -54,6 +54,12 @@ Una lista completa de lo que puede hacer Open Jingle Palette. Para lo que está 
   pulsación, cada uno con su propio retardo, volumen y acción (parar, fundir a un nivel, fundido de salida, reiniciar)
 - Ducking: una voz baja el volumen de los demás sonidos (todos, los de su paleta o los miembros de un grupo) mientras suena,
   con su propia cantidad y sus propios tiempos de bajada y de recuperación
+- Lista de cues a pantalla completa: el siguiente cue con su pie y las notas en letra grande (F11)
+- Reanudar en ensayo: volver a empezar desde cualquier cue, con los ambientes que deberían sonar
+- Parte repetida dentro de un sonido, un número de veces o hasta que un cue la deje terminar
+- Marcadores en un sonido que lanzan un cue
+- Varios sonidos en un botón: una lista de reproducción con fundido cruzado opcional, o uno elegido
+  al azar en cada pulsación
 - Editor de forma de onda: zoom, cursor de reproducción y marcadores de inicio, fin, retraso y fundido que se pueden arrastrar
 - Control de volumen en cada botón, bloqueado por defecto (clic derecho para desbloquearlo) para que
   no se mueva por accidente
@@ -159,6 +165,7 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 | C                    | Elegir el jingle que suena tras la señal horaria     |
 | L                    | Ir a la dirección del stream                         |
 | Re Pág / Av Pág      | Paleta anterior / siguiente                          |
+| F11                  | Lista de cues a pantalla completa, sí / no           |
 
 ## Archivos y ajustes
 

@@ -17,9 +17,11 @@ and with the project when there is one.
 
 - a **number** (free text: *12*, *Q12*, *3A*), a **title**, the **script** reference (page
   or line) and a **note** for the operator;
+- its **cue line**: the words, or what happens on stage, that the cue waits for. It is shown in
+  large type in the full-screen view;
 - what it **starts**: either **a group** (see [Linked sounds](13-linked-sounds.md)) or
   **a list of actions on buttons**. An action is *Play*, *Stop*, *Fade to a level*,
-  *Fade out and stop* or *Restart*, with its own delay, volume or level and fade time. Any
+  *Fade out and stop*, *Restart* or *Finish the repeated part*, with its own delay, volume or level and fade time. Any
   button can be used, in any palette or among the hot jingles; a cue keeps finding its
   button when the button is moved, but not when it is cleared or replaced by a copy.
   *Fade to a level* with a fade time of 0 simply sets the volume;
@@ -51,11 +53,36 @@ script reference and its note.
 
 *Stop all* (Escape) also cancels the cues that were about to start.
 
+### Over the whole screen
+
+![The cue list in full screen](images/en/cue-screen.png)
+
+**Full screen** (or **F11**) shows the next cue in large type, with its line, its script
+reference and its note, what is playing, and the cues that come after. The keys work as usual;
+F11 again, or *Close*, goes back to the window.
+
+### Rehearsals
+
+**Resume here** starts again from the selected cue: everything stops, the cursor goes to that cue,
+and the sounds without end that should be heard at that point (the rain started three cues
+earlier, at the level the later cues left it) start at once. Sounds that have an end are not
+started.
+
+### A sound that calls the cues
+
+A [marker](04-adjusting-a-sound.md#the-waveform-editor) in a sound can fire a cue when the sound
+reaches it: a blackout on the last chord, always at the same place. The cue list then goes on
+after that cue, but never back. If you fire the cue with GO first, the marker does not fire it
+again.
+
+A cue with the action *Finish the repeated part* lets a sound leave the part it repeats: the music
+waits for the actors, and GO sends it to its ending.
+
 ## From and to a spreadsheet
 
 Many stage managers prepare the list in a spreadsheet. **Import CSV…** reads a CSV file
 (from Excel, LibreOffice or Google Sheets; the separator is found by itself) with the
-columns *Number; Title; Script; Note; Starts; Wait*. *Starts* is empty, `start` or `end`
+columns *Number; Title; Script; Note; Starts; Wait; Cue line*. *Starts* is empty, `start` or `end`
 (after the previous cue starts or ends) and *Wait* is in seconds; the header line is
 optional. A cue whose number is already in the list gets the new text but keeps what it
 does; the others are added at the end. The buttons of a cue are chosen afterwards with

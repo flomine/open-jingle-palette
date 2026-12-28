@@ -140,6 +140,9 @@ void writeDemoLibrary()
     b[5] = jingle("Footsteps", "Pas dans le couloir", "Pasos en el pasillo", "Passos", 14, 300);
     b[6] = jingle("Applause", "Applaudissements", "Aplausos", "Aplausos", 21, 500);
     b[6].gainDb = -4.5;
+    b[5].tracks = {{makeSound(t("Footsteps_2", "Pas_2", "Pasos_2", "Passos_2"), 11, 310), 0.0, QString(), QString()},
+                   {makeSound(t("Footsteps_3", "Pas_3", "Pasos_3", "Passos_3"), 12, 290), 0.0, QString(), QString()}};
+    b[5].listMode = Jingle::ListMode::Random;
     b[7] = jingle("Opening music", "Musique d'ouverture", "Música de apertura", "Abertura", 95, 440);
     b[7].color = QStringLiteral("#2e7d32");
     b[7].startSeconds = 2.5;
@@ -153,6 +156,10 @@ void writeDemoLibrary()
     b[10].loop = true;
     b[11] = jingle("Interval", "Entracte", "Intermedio", "Intervalo", 180, 392);
     b[11].color = QStringLiteral("#ef6c00");
+    b[11].tracks = {{makeSound(t("Slow_waltz", "Valse_lente", "Vals_lento", "Valsa_lenta"), 150, 330), 0.0, QString(), QString()},
+                    {makeSound(t("Cafe_tango", "Tango_du_cafe", "Tango_del_cafe", "Tango_do_cafe"), 160, 415), 0.0, QString(), QString()},
+                    {makeSound(t("Night_train", "Train_de_nuit", "Tren_nocturno", "Trem_noturno"), 140, 294), 0.0, QString(), QString()}};
+    b[11].crossfade = 4.0;
     b[12] = jingle("Final bow", "Salut final", "Saludo final", "Reverência", 64, 349);
     b[12].color = QStringLiteral("#c62828");
     b[13] = jingle("Crowd", "Foule", "Multitud", "Multidão", 30, 260);
@@ -861,6 +868,31 @@ int main(int argc, char *argv[])
         });
         emit button(7)->contextMenuRequested(7, button(7)->mapToGlobal(button(7)->rect().center()));
         wait(4000);
+    }
+
+    // --- The sounds of a button ------------------------------------------------------------
+    {
+        QTimer::singleShot(700, [&] {
+            QMenu *menu = activeMenu();
+            QAction *sounds = menu ? findAction(menu, tr("ojp::MainWindow", "Several sounds…")) : nullptr;
+            if (!sounds) {
+                std::fprintf(stderr, "sound list action not found\n");
+                if (menu)
+                    menu->close();
+                return;
+            }
+            QTimer::singleShot(500, [] {
+                if (QWidget *dialog = QApplication::activeModalWidget()) {
+                    save(dialog->grab().toImage(), QStringLiteral("sound-list"));
+                    if (auto *d = qobject_cast<QDialog *>(dialog))
+                        d->reject();
+                }
+            });
+            sounds->trigger();
+            menu->close();
+        });
+        emit button(11)->contextMenuRequested(11, button(11)->mapToGlobal(button(11)->rect().center()));
+        wait(2000);
     }
 
     // --- Play mode submenu ------------------------------------------------------------

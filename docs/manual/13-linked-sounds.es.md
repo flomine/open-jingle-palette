@@ -35,6 +35,8 @@ los botones.
   durante una **duración del fundido**: un ambiente que baja a −12 dB bajo el trueno.
 - **Fundido de salida y parar**: el sonido se atenúa y después se detiene.
 - **Reiniciar**: el sonido vuelve a empezar desde su principio.
+- **Terminar la parte repetida**: un sonido que [repite una parte](04-adjusting-a-sound.es.md#el-editor-de-forma-de-onda)
+  la reproduce hasta su final y después continúa.
 
 Cada botón conserva sus propios efectos, posición de inicio y fundidos. Los sonidos que arrancó
 un grupo pero cuyo botón está en *No interrumpir* no los detiene el grupo.

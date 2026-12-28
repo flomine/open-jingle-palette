@@ -19,9 +19,11 @@ e com o projeto, quando há um.
 
 - um **número** (texto livre: *12*, *Q12*, *3A*), um **título**, a referência ao **roteiro** (página
   ou linha) e uma **nota** para o operador;
+- a sua **deixa**: as palavras, ou o que acontece no palco, que o cue espera. Ela aparece em
+  letras grandes na tela cheia;
 - o que ele **inicia**: ou **um grupo** (veja [Sons vinculados](13-linked-sounds.pt.md)) ou
   **uma lista de ações em botões**. Uma ação é *Tocar*, *Parar*, *Fade para um nível*,
-  *Fade out e parar* ou *Reiniciar*, com o seu próprio atraso, volume ou nível e tempo de fade. Qualquer
+  *Fade out e parar*, *Reiniciar* ou *Terminar a parte repetida*, com o seu próprio atraso, volume ou nível e tempo de fade. Qualquer
   botão pode ser usado, em qualquer paleta ou entre os jingles fixos; um cue continua encontrando o seu
   botão quando o botão é movido, mas não quando ele é limpo ou substituído por uma cópia.
   *Fade para um nível* com um tempo de fade 0 apenas define o volume;
@@ -53,11 +55,35 @@ referência ao roteiro e a sua nota.
 
 *Parar tudo* (Escape) também cancela os cues que estavam prestes a começar.
 
+### Em tela cheia
+
+![A lista de cues em tela cheia](images/pt/cue-screen.png)
+
+**Tela cheia** (ou **F11**) mostra o próximo cue em letras grandes, com a sua deixa, a sua
+referência ao roteiro e a sua nota, o que está tocando e os cues que vêm depois. As teclas
+funcionam como sempre; F11 de novo, ou *Fechar*, volta para a janela.
+
+### Os ensaios
+
+**Retomar aqui** recomeça do cue selecionado: tudo para, o cursor vai para esse cue, e os sons sem
+fim que deveriam ser ouvidos nesse momento (a chuva iniciada três cues antes, no nível em que os
+cues seguintes a deixaram) começam na hora. Os sons que têm um fim não são iniciados.
+
+### Um som que dispara os cues
+
+Um [marcador](04-adjusting-a-sound.pt.md#o-editor-de-forma-de-onda) em um som pode disparar um cue
+quando o som chega nele: um blackout no último acorde, sempre no mesmo lugar. A lista de cues
+continua então depois desse cue, mas nunca volta. Se você disparar o cue com o GO antes, o
+marcador não o dispara de novo.
+
+Um cue com a ação *Terminar a parte repetida* faz um som sair da parte que ele repete: a música
+espera os atores, e o GO a leva para o final.
+
 ## De e para uma planilha
 
 Muitos contrarregras preparam a lista em uma planilha. **Importar CSV…** lê um arquivo CSV
 (do Excel, do LibreOffice ou do Google Planilhas; o separador é encontrado sozinho) com as
-colunas *Número; Título; Roteiro; Nota; Inicia; Espera*. *Inicia* fica vazio, `start` ou `end`
+colunas *Número; Título; Roteiro; Nota; Inicia; Espera; Deixa*. *Inicia* fica vazio, `start` ou `end`
 (depois que o cue anterior começa ou termina) e *Espera* é em segundos; a linha de cabeçalho é
 opcional. Um cue cujo número já está na lista recebe o novo texto, mas mantém o que
 faz; os outros são adicionados no fim. Os botões de um cue são escolhidos depois com

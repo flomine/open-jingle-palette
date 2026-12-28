@@ -54,6 +54,11 @@ Uma lista completa do que o Open Jingle Palette sabe fazer. Para o que está pla
   toque, cada um com seu próprio atraso, volume e ação (parar, fade para um nível, fade out, reiniciar)
 - Ducking: uma voz abaixa os outros sons (todos, os da sua paleta ou os membros de um grupo) enquanto toca,
   com sua própria quantidade e seus próprios tempos de descida e de volta
+- Lista de cues em tela cheia: o próximo cue com a sua deixa e as notas em letras grandes (F11)
+- Retomada no ensaio: recomeçar de qualquer cue, com os ambientes que deveriam estar tocando
+- Parte repetida dentro de um som, um número de vezes ou até que um cue a deixe terminar
+- Marcadores em um som que disparam um cue
+- Vários sons em um botão: uma playlist com crossfade opcional, ou um som sorteado a cada toque
 - Editor de forma de onda: zoom, cursor de reprodução e marcadores arrastáveis de início, fim, deslocamento e fade
 - Controle de volume em cada botão, travado por padrão (clique com o botão direito para destravar) para que
   não seja movido sem querer
@@ -159,6 +164,7 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 | C                    | Escolher o jingle tocado depois do sinal horário     |
 | L                    | Ir para o endereço do stream                         |
 | Page Up / Page Down  | Paleta anterior / próxima                            |
+| F11                  | Lista de cues em tela cheia, liga / desliga          |
 
 ## Arquivos e configurações
 

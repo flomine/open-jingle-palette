@@ -35,6 +35,8 @@ disserem os botões.
   durante um **tempo de fade**: um ambiente descendo até −12 dB sob o trovão.
 - **Fade out e parar**: o som faz fade out e depois para.
 - **Reiniciar**: o som recomeça do seu início.
+- **Terminar a parte repetida**: um som que [repete uma parte](04-adjusting-a-sound.pt.md#o-editor-de-forma-de-onda)
+  a toca até o fim e depois continua.
 
 Cada botão mantém os seus próprios efeitos, posição inicial e fades. Os sons que foram iniciados por
 um grupo, mas cujo botão está em *Continuar tocando*, não são parados pelo grupo.

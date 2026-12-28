@@ -20,9 +20,11 @@ chaque repère :
 
 - un **numéro** (texte libre : *12*, *Q12*, *3A*), un **titre**, la référence au **texte**
   (page ou ligne) et une **note** pour l'opérateur ;
+- sa **réplique** : les mots, ou ce qui se passe sur scène, que le repère attend. Elle s'affiche
+  en gros caractères dans la vue plein écran ;
 - ce qu'il **lance** : soit **un groupe** (voir [Les sons liés](13-linked-sounds.fr.md)), soit
   **une liste d'actions sur des boutons**. Une action est *Jouer*, *Arrêter*, *Baisser/monter à
-  un niveau*, *Fondu de sortie puis arrêt* ou *Relancer*, avec son délai, son volume ou son
+  un niveau*, *Fondu de sortie puis arrêt*, *Relancer* ou *Terminer la partie répétée*, avec son délai, son volume ou son
   niveau et sa durée de fondu. N'importe quel bouton convient, de n'importe quelle palette
   ou parmi les jingles permanents ; un repère retrouve son bouton quand on le déplace, mais
   pas quand on l'efface ou le remplace par une copie. *Baisser/monter à un niveau* avec une
@@ -56,11 +58,36 @@ Le panneau montre le repère joué en dernier (*En cours*) et celui que GO va la
 
 *Tout arrêter* (Échap) annule aussi les repères sur le point de partir.
 
+### Sur tout l'écran
+
+![La conduite en plein écran](images/fr/cue-screen.png)
+
+**Plein écran** (ou **F11**) montre le repère suivant en gros caractères, avec sa réplique, sa
+référence au texte et sa note, ce qui est en cours et les repères qui viennent ensuite. Les
+touches fonctionnent comme d'habitude ; F11 de nouveau, ou *Fermer*, revient à la fenêtre.
+
+### Les répétitions
+
+**Reprendre ici** repart du repère sélectionné : tout s'arrête, le curseur va sur ce repère, et les
+sons sans fin qu'on devrait entendre à ce moment (la pluie lancée trois repères plus tôt, au
+niveau où les repères suivants l'ont laissée) démarrent tout de suite. Les sons qui ont une fin ne
+sont pas lancés.
+
+### Un son qui lance les repères
+
+Un [marqueur](04-adjusting-a-sound.fr.md#léditeur-de-forme-donde) dans un son peut lancer un
+repère quand le son y arrive : un noir sur le dernier accord, toujours au même endroit. La
+conduite continue alors après ce repère, mais ne revient jamais en arrière. Si vous lancez le
+repère avec GO avant, le marqueur ne le relance pas.
+
+Un repère avec l'action *Terminer la partie répétée* fait sortir un son de la partie qu'il répète :
+la musique attend les acteurs, et GO l'envoie vers sa fin.
+
 ## Depuis et vers un tableur
 
 Beaucoup de régisseurs préparent la liste dans un tableur. **Importer CSV…** lit un fichier
 CSV (d'Excel, LibreOffice ou Google Sheets ; le séparateur est trouvé tout seul) avec les
-colonnes *Number ; Title ; Script ; Note ; Starts ; Wait* (le fichier exporté a cet en-tête en anglais ; *Numéro* est aussi reconnu). *Starts* est vide, `start` ou
+colonnes *Number ; Title ; Script ; Note ; Starts ; Wait ; Cue line* (le fichier exporté a cet en-tête en anglais ; *Numéro* est aussi reconnu). *Starts* est vide, `start` ou
 `end` (après le départ ou la fin du repère précédent) et *Wait* est en secondes ; la ligne
 d'en-tête est facultative. Un repère dont le numéro est déjà dans la liste reçoit le nouveau
 texte mais garde ce qu'il fait ; les autres sont ajoutés à la fin. Les boutons d'un repère se

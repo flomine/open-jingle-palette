@@ -32,6 +32,8 @@ of the side panel lists the groups with their number of buttons, and has *Start*
   over a **fade time**: an ambience down to −12 dB under the thunder.
 - **Fade out and stop**: the sound fades out, then stops.
 - **Restart**: the sound starts again from its beginning.
+- **Finish the repeated part**: a sound that [repeats a part](04-adjusting-a-sound.md#the-waveform-editor)
+  plays it to its end once more, then goes on.
 
 Each button keeps its own effects, start position and fades. Sounds that were started by
 a group but whose button is set to *Keep playing* are not stopped by the group.
