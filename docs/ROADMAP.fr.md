@@ -125,7 +125,7 @@ Un contrôle précis du début et de la fin de chaque son.
       que tous les sons partent au même niveau
 - [x] Panoramique (gauche / droite)
 - [x] Interface en **italien, espagnol, allemand, grec et hongrois**, en plus du français et de l'anglais
-- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.9)
+- [x] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.9)
 
 ---
 
@@ -267,14 +267,14 @@ Rien ne doit mal tourner pendant une représentation.
 
 ## 1.9 — Écoute et sorties
 
-- [ ] **Pré-écoute** au casque sur une seconde sortie, sans rien envoyer en salle
-- [ ] **Sorties multiples :** envoyer chaque bouton, groupe ou événement vers des sorties
+- [x] **Pré-écoute** au casque sur une seconde sortie, sans rien envoyer en salle
+- [x] **Sorties multiples :** envoyer chaque bouton, groupe ou événement vers des sorties
       ou des canaux choisis (façade, retours, enceinte en coulisse pour une sonnerie de
       téléphone « réelle »)
-- [ ] VU-mètre par sortie
-- [ ] Volume et limiteur par sortie
-- [ ] Si une carte son disparaît, ses sons vont à la sortie principale ou à une carte de secours
-- [ ] **Lecture / pause du lecteur de l'ordinateur :** un bouton qui fait ce que fait la
+- [x] VU-mètre par sortie
+- [x] Volume et limiteur par sortie
+- [x] Si une carte son disparaît, ses sons vont à la sortie principale ou à une carte de secours
+- [x] **Lecture / pause du lecteur de l'ordinateur :** un bouton qui fait ce que fait la
       touche multimédia d'un clavier, pour mettre en pause et relancer la musique d'un autre
       programme
 

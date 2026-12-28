@@ -119,7 +119,7 @@ Control preciso de cómo empieza y termina cada sonido.
       todos los sonidos empiecen al mismo nivel
 - [x] Panorama (izquierda / derecha)
 - [x] Interfaz en **italiano, español, alemán, griego y húngaro**, además de inglés y francés
-- [ ] Escucha previa dentro del editor en la salida de preescucha (vea 1.9)
+- [x] Escucha previa dentro del editor en la salida de preescucha (vea 1.9)
 
 ---
 
@@ -251,16 +251,16 @@ Nada debería fallar durante una función.
 
 ## 1.9 — Escucha y salidas
 
-- [ ] **Preescucha** con auriculares por una segunda salida, sin enviar nada
+- [x] **Preescucha** con auriculares por una segunda salida, sin enviar nada
       a la sala
-- [ ] **Varias salidas:** enviar cada botón, grupo o cue a salidas o
+- [x] **Varias salidas:** enviar cada botón, grupo o cue a salidas o
       canales elegidos (sala, monitores, un altavoz entre bastidores para un timbre de teléfono
       «real»)
-- [ ] Medidor de nivel por salida
-- [ ] Volumen y limitador por salida
-- [ ] Si una tarjeta de sonido desaparece, sus sonidos van a la salida principal o a una tarjeta
+- [x] Medidor de nivel por salida
+- [x] Volumen y limitador por salida
+- [x] Si una tarjeta de sonido desaparece, sus sonidos van a la salida principal o a una tarjeta
       de respaldo
-- [ ] **Reproducir / pausar el reproductor del ordenador:** un botón que hace lo mismo que la
+- [x] **Reproducir / pausar el reproductor del ordenador:** un botón que hace lo mismo que la
       tecla multimedia de un teclado, para pausar y reanudar la música de otro programa
 
 ---

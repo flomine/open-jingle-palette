@@ -117,7 +117,7 @@ Precise control over how each sound starts and ends.
       that all sounds start at the same level
 - [x] Pan (left / right)
 - [x] Interface in **Italian, Spanish, German, Greek and Hungarian**, besides English and French
-- [ ] Preview inside the editor on the pre-listen output (see 1.9)
+- [x] Preview inside the editor on the pre-listen output (see 1.9)
 
 ---
 
@@ -249,15 +249,15 @@ Nothing should go wrong during a performance.
 
 ## 1.9 — Listening and outputs
 
-- [ ] **Pre-listen** on headphones through a second output, without sending anything
+- [x] **Pre-listen** on headphones through a second output, without sending anything
       to the house
-- [ ] **Multiple outputs:** send each button, group or cue to chosen outputs or
+- [x] **Multiple outputs:** send each button, group or cue to chosen outputs or
       channels (front of house, monitors, a backstage speaker for a "real" phone
       ring)
-- [ ] Level meter per output
-- [ ] Volume and limiter per output
-- [ ] If a sound card disappears, its sounds go to the main output or to a backup card
-- [ ] **Play / pause the computer's player:** a button that does what the media key of a
+- [x] Level meter per output
+- [x] Volume and limiter per output
+- [x] If a sound card disappears, its sounds go to the main output or to a backup card
+- [x] **Play / pause the computer's player:** a button that does what the media key of a
       keyboard does, to pause and resume the music of another program
 
 ---

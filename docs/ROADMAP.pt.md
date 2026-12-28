@@ -119,7 +119,7 @@ Controle preciso de como cada som começa e termina.
       que todos os sons comecem no mesmo nível
 - [x] Pan (esquerda / direita)
 - [x] Interface em **italiano, espanhol, alemão, grego e húngaro**, além de inglês e francês
-- [ ] Pré-escuta dentro do editor na saída de pré-escuta (veja a 1.9)
+- [x] Pré-escuta dentro do editor na saída de pré-escuta (veja a 1.9)
 
 ---
 
@@ -251,15 +251,15 @@ Nada deve dar errado durante uma apresentação.
 
 ## 1.9 — Escuta e saídas
 
-- [ ] **Pré-escuta** em fones por uma segunda saída, sem enviar nada
+- [x] **Pré-escuta** em fones por uma segunda saída, sem enviar nada
       à plateia
-- [ ] **Várias saídas:** enviar cada botão, grupo ou cue a saídas ou canais escolhidos
+- [x] **Várias saídas:** enviar cada botão, grupo ou cue a saídas ou canais escolhidos
       (casa, retornos, um alto-falante na coxia para um toque de telefone «de verdade»)
-- [ ] Medidor de nível por saída
-- [ ] Volume e limitador por saída
-- [ ] Se uma placa de som desaparece, os seus sons vão para a saída principal ou para uma placa
+- [x] Medidor de nível por saída
+- [x] Volume e limitador por saída
+- [x] Se uma placa de som desaparece, os seus sons vão para a saída principal ou para uma placa
       de reserva
-- [ ] **Tocar / pausar o player do computador:** um botão que faz o mesmo que a tecla de
+- [x] **Tocar / pausar o player do computador:** um botão que faz o mesmo que a tecla de
       mídia de um teclado, para pausar e retomar a música de outro programa
 
 ---
