@@ -60,21 +60,27 @@ inline QVector<float> record(const QString &card, int milliseconds = 600)
     return left;
 }
 
-// The amplitude of one frequency in a recording (Goertzel).
+// The amplitude of one frequency in a recording (Goertzel). Measured a tenth of a second at
+// a time: an output on another card follows its clock by playing very slightly faster or
+// slower, which would cancel out over a longer measure.
 inline double amplitudeAt(const QVector<float> &samples, double frequency)
 {
-    if (samples.isEmpty())
-        return 0.0;
+    constexpr int kBlock = 4800;
     const double step = 2.0 * 3.14159265358979323846 * frequency / 48000.0;
     const double factor = 2.0 * std::cos(step);
-    double previous = 0.0, before = 0.0;
-    for (float sample : samples) {
-        const double value = sample + factor * previous - before;
-        before = previous;
-        previous = value;
+    double sum = 0.0;
+    int blocks = 0;
+    for (qsizetype start = 0; start + kBlock <= samples.size(); start += kBlock, ++blocks) {
+        double previous = 0.0, before = 0.0;
+        for (qsizetype i = start; i < start + kBlock; ++i) {
+            const double value = samples[i] + factor * previous - before;
+            before = previous;
+            previous = value;
+        }
+        const double power = previous * previous + before * before - factor * previous * before;
+        sum += 2.0 * std::sqrt(std::max(0.0, power)) / kBlock;
     }
-    const double power = previous * previous + before * before - factor * previous * before;
-    return 2.0 * std::sqrt(std::max(0.0, power)) / double(samples.size());
+    return blocks > 0 ? sum / blocks : 0.0;
 }
 
 // Takes a card away, as when it is unplugged.
