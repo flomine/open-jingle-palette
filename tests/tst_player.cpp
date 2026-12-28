@@ -719,6 +719,59 @@ private slots:
         player.stopAll();
     }
 
+    void aMarkerFiresItsCueOncePerPlay()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Markers"));
+        Jingle &song = palette.jingles[0];
+        song.path = m_long;
+        song.loopFrom = 0.0;
+        song.loopTo = 0.5;
+        palette.jingles[1].path = m_short;
+        makeCues(library, palette);
+        library.ensureCueIds();
+        const QString uid = library.palettes[0].jingles[1].uid;
+        for (int i = 1; i < 3; ++i) {
+            library.cues[i].steps = {CueStep{uid}};
+            library.cues[i].follow = CueFollow::None;
+        }
+        library.palettes[0].jingles[0].markers = {{0.3, QStringLiteral("hit"), library.cues[1].id}};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        player.press(0);
+        QTest::qWait(100);
+        QCOMPARE(player.lastCue(), -1);
+        QVERIFY(waitFor([&] { return player.lastCue() == 1; }, 1500));
+        QCOMPARE(player.cueCursor(), 2); // after the cue, though the first one was not played
+        QVERIFY(player.isSlotActive(1));
+        player.stopSlot(1);
+        QTest::qWait(900); // the part is repeated: the marker is met again, and does nothing
+        QCOMPARE(player.cueCursor(), 2);
+        QVERIFY(!player.isSlotActive(1));
+
+        // Another play fires it again, and the cursor does not go back.
+        player.stopAll();
+        player.setCueCursor(3);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.isSlotActive(1); }, 1500));
+        QCOMPARE(player.cueCursor(), 3);
+
+        // Fired by hand before the marker: not twice.
+        player.stopAll();
+        player.setCueCursor(1);
+        player.press(0);
+        QTest::qWait(60);
+        player.go();
+        player.stopSlot(1);
+        QTest::qWait(600);
+        QCOMPARE(player.cueCursor(), 2);
+        QVERIFY(!player.isSlotActive(1));
+        player.stopAll();
+    }
+
     void undoGoTakesBackTheLastCue()
     {
         Library library;

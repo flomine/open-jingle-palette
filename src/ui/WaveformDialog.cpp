@@ -6,16 +6,21 @@
 #include "Theme.h"
 
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDialogButtonBox>
+#include <QDoubleSpinBox>
 #include <QFileInfo>
 #include <QHBoxLayout>
+#include <QHeaderView>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
 #include <QScrollBar>
 #include <QSpinBox>
+#include <QTableWidget>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QWheelEvent>
@@ -149,6 +154,8 @@ double WaveformView::handleTime(Handle handle) const
         return m_jingle.loopFrom;
     case Handle::LoopTo:
         return m_jingle.loopTo;
+    case Handle::Marker:
+        return m_marker >= 0 && m_marker < m_jingle.markers.size() ? m_jingle.markers[m_marker].seconds : 0.0;
     case Handle::None:
         break;
     }
@@ -188,6 +195,11 @@ void WaveformView::moveHandle(Handle handle, double t)
     case Handle::LoopTo:
         m_jingle.loopTo = std::round(std::clamp(t, std::min(end, m_jingle.loopFrom + 2.0 * kMinRegion), end) * 100.0) / 100.0;
         break;
+    case Handle::Marker:
+        if (m_marker < 0 || m_marker >= m_jingle.markers.size())
+            return;
+        m_jingle.markers[m_marker].seconds = std::round(std::clamp(t, 0.0, total) * 100.0) / 100.0;
+        break;
     case Handle::None:
         return;
     }
@@ -219,6 +231,22 @@ WaveformView::Handle WaveformView::handleAt(const QPoint &pos) const
     consider(Handle::Start, true);
     consider(Handle::End, true);
     consider(Handle::Offset, !upper);
+    if (best == Handle::None && markerAt(pos) >= 0)
+        best = Handle::Marker;
+    return best;
+}
+
+int WaveformView::markerAt(const QPoint &pos) const
+{
+    int best = -1;
+    double bestDistance = kGrab + 1.0;
+    for (int i = 0; i < m_jingle.markers.size(); ++i) {
+        const double distance = std::abs(xAt(m_jingle.markers[i].seconds) - pos.x());
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            best = i;
+        }
+    }
     return best;
 }
 
@@ -227,6 +255,7 @@ void WaveformView::mousePressEvent(QMouseEvent *event)
     if (event->button() != Qt::LeftButton)
         return;
     m_dragging = handleAt(event->position().toPoint());
+    m_marker = m_dragging == Handle::Marker ? markerAt(event->position().toPoint()) : -1;
     if (m_dragging != Handle::None)
         moveHandle(m_dragging, timeAt(event->position().x()));
 }
@@ -243,8 +272,15 @@ void WaveformView::mouseMoveEvent(QMouseEvent *event)
 
 void WaveformView::mouseReleaseEvent(QMouseEvent *event)
 {
-    if (event->button() == Qt::LeftButton)
-        m_dragging = Handle::None;
+    if (event->button() != Qt::LeftButton)
+        return;
+    const bool marker = m_dragging == Handle::Marker;
+    m_dragging = Handle::None;
+    m_marker = -1;
+    if (marker) {
+        m_jingle.sortMarkers(); // only now: its place in the list may not change under the mouse
+        emit jingleEdited();
+    }
 }
 
 void WaveformView::wheelEvent(QWheelEvent *event)
@@ -352,7 +388,26 @@ void WaveformView::paintEvent(QPaintEvent *)
         painter.drawText(QPointF(x + 3.0, height() - 2.0), QString::number(t, 'f', step < 1.0 ? 2 : (step < 10.0 ? 1 : 0)));
     }
 
-    // Markers.
+    // The places that fire a cue: a flag in the middle of the height.
+    for (int i = 0; i < m_jingle.markers.size(); ++i) {
+        const Marker &marker = m_jingle.markers[i];
+        const double x = xAt(marker.seconds);
+        if (x < -2 || x > width() + 2)
+            continue;
+        const QColor color = marker.cueId.isEmpty() ? theme::kTextDim : QColor(0xff, 0x8a, 0x3d);
+        painter.setPen(QPen(color, 1.5, Qt::DashLine));
+        painter.drawLine(QPointF(x, 0), QPointF(x, height() - 14.0));
+        const double y = height() * 0.5 - 7.0;
+        painter.setBrush(color);
+        painter.setPen(Qt::NoPen);
+        painter.drawPolygon(QPolygonF({QPointF(x, y), QPointF(x + 10.0, y + 5.0), QPointF(x, y + 10.0)}));
+        painter.setPen(color);
+        const QString text = marker.name.isEmpty() ? QString::number(i + 1) : marker.name;
+        painter.drawText(QRectF(x + 13.0, y - 2.0, 120.0, 14.0), Qt::AlignLeft | Qt::AlignVCenter,
+                         painter.fontMetrics().elidedText(text, Qt::ElideRight, 120));
+    }
+
+    // Start, end, offset, fades and the repeated part.
     auto line = [&](Handle handle, const QColor &color, const QString &label, bool top) {
         const double x = xAt(handleTime(handle));
         if (x < -2 || x > width() + 2)
@@ -394,12 +449,13 @@ void WaveformView::paintEvent(QPaintEvent *)
 
 WaveformDialog::WaveformDialog(const Jingle &jingle, AnalysisQueue &analysis,
                                std::function<void(const Jingle &)> preview, std::function<void()> playToggle,
-                               std::function<double()> position, QWidget *parent)
+                               std::function<double()> position, const CueChoices &cues, QWidget *parent)
     : QDialog(parent)
     , m_analysis(analysis)
     , m_original(jingle)
     , m_preview(std::move(preview))
     , m_position(std::move(position))
+    , m_cues(cues)
 {
     setWindowTitle(tr("Waveform – %1").arg(jingle.caption()));
     auto *layout = new QVBoxLayout(this);
@@ -439,9 +495,33 @@ WaveformDialog::WaveformDialog(const Jingle &jingle, AnalysisQueue &analysis,
     connect(m_repeatCount, &QSpinBox::valueChanged, this, [this](int count) {
         Jingle edit = m_view->jingle();
         edit.loopCount = count;
-        m_view->setJingle(edit);
-        edited();
+        change(edit);
     });
+
+    auto *markers = new QHBoxLayout;
+    m_markers = new QTableWidget(0, 3, this);
+    m_markers->setHorizontalHeaderLabels({tr("Marker at"), tr("Name"), tr("Cue it fires")});
+    m_markers->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
+    m_markers->setColumnWidth(0, 110);
+    m_markers->setColumnWidth(1, 200);
+    m_markers->verticalHeader()->hide();
+    m_markers->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_markers->setFixedHeight(120);
+    markers->addWidget(m_markers, 1);
+    auto *markerButtons = new QVBoxLayout;
+    auto *add = new QPushButton(tr("Add a marker"), this);
+    add->setToolTip(tr("Where the sound is playing, or in the middle of what is shown"));
+    auto *remove = new QPushButton(tr("Remove"), this);
+    for (QPushButton *button : {add, remove}) {
+        button->setAutoDefault(false);
+        markerButtons->addWidget(button);
+    }
+    markerButtons->addStretch(1);
+    markers->addLayout(markerButtons);
+    layout->addLayout(markers);
+    connect(add, &QPushButton::clicked, this, &WaveformDialog::addMarker);
+    connect(remove, &QPushButton::clicked, this, &WaveformDialog::removeMarker);
+    fillMarkers();
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     auto addButton = [&](const QString &text, std::function<void()> action) {
@@ -477,7 +557,7 @@ WaveformDialog::WaveformDialog(const Jingle &jingle, AnalysisQueue &analysis,
 
     updateReadout();
     loadAnalysis();
-    resize(860, 420);
+    resize(860, 560);
 }
 
 void WaveformDialog::reject()
@@ -522,12 +602,91 @@ void WaveformDialog::setRepeats(bool on)
         const QSignalBlocker blocker(m_repeat);
         m_repeat->setChecked(on);
     }
-    m_view->setJingle(edit);
+    change(edit);
+}
+
+void WaveformDialog::change(const Jingle &jingle)
+{
+    m_view->setJingle(jingle);
     edited();
+}
+
+void WaveformDialog::addMarker()
+{
+    Jingle edit = m_view->jingle();
+    const double playing = m_position ? m_position() : -1.0;
+    const double at = playing >= 0.0 ? playing : m_view->viewStart() + m_view->viewLength() / 2.0;
+    edit.markers.append({std::round(at * 100.0) / 100.0, QString(), QString()});
+    edit.sortMarkers();
+    change(edit);
+}
+
+void WaveformDialog::removeMarker()
+{
+    Jingle edit = m_view->jingle();
+    const int row = m_markers->currentRow();
+    if (row < 0 || row >= edit.markers.size())
+        return;
+    edit.markers.removeAt(row);
+    change(edit);
+}
+
+// One line per marker. The lines are only made again when their number changes, so that the
+// one being edited is not taken away.
+void WaveformDialog::fillMarkers()
+{
+    const QVector<Marker> &list = m_view->jingle().markers;
+    const bool rebuild = m_markers->rowCount() != list.size();
+    if (rebuild)
+        m_markers->setRowCount(0);
+    for (int row = 0; row < list.size(); ++row) {
+        if (rebuild) {
+            m_markers->insertRow(row);
+            auto *time = new QDoubleSpinBox(m_markers);
+            time->setRange(0.0, 86400.0);
+            time->setDecimals(2);
+            time->setSingleStep(0.1);
+            time->setSuffix(tr(" s"));
+            time->setKeyboardTracking(false);
+            m_markers->setCellWidget(row, 0, time);
+            auto *name = new QLineEdit(m_markers);
+            m_markers->setCellWidget(row, 1, name);
+            auto *cue = new QComboBox(m_markers);
+            cue->addItem(tr("None"), QString());
+            for (const auto &[id, label] : m_cues)
+                cue->addItem(label, id);
+            m_markers->setCellWidget(row, 2, cue);
+            connect(time, &QDoubleSpinBox::valueChanged, this, [this, row](double value) {
+                Jingle edit = m_view->jingle();
+                edit.markers[row].seconds = value;
+                edit.sortMarkers();
+                change(edit);
+            });
+            connect(name, &QLineEdit::textEdited, this, [this, row](const QString &text) {
+                Jingle edit = m_view->jingle();
+                edit.markers[row].name = text;
+                change(edit);
+            });
+            connect(cue, &QComboBox::activated, this, [this, row, cue] {
+                Jingle edit = m_view->jingle();
+                edit.markers[row].cueId = cue->currentData().toString();
+                change(edit);
+            });
+        }
+        auto *time = qobject_cast<QDoubleSpinBox *>(m_markers->cellWidget(row, 0));
+        auto *name = qobject_cast<QLineEdit *>(m_markers->cellWidget(row, 1));
+        auto *cue = qobject_cast<QComboBox *>(m_markers->cellWidget(row, 2));
+        const QSignalBlocker block(time);
+        time->setValue(list[row].seconds);
+        if (name->text() != list[row].name)
+            name->setText(list[row].name);
+        cue->setCurrentIndex(std::max(0, cue->findData(list[row].cueId)));
+    }
 }
 
 void WaveformDialog::edited()
 {
+    fillMarkers();
     updateReadout();
     if (m_preview)
         m_preview(m_view->jingle());

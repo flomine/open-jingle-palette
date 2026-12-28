@@ -248,6 +248,9 @@ private:
         double duckLevelDb = 0.0; // current reduction, 0 or negative
         double duckPeakDb = 0.0;  // the deepest reduction since the sound was last at full level
         int duckBackMs = 1000;    // time to come back, from the sound that lowered it most
+        QVector<Marker> markers;  // those that fire a cue, in order of time
+        int nextMarker = 0;       // each fires once per play, even in a part that is repeated
+        qint64 startedMs = 0;
         bool duckSeen = false;    // the reduction has been decided since the sound started
     };
     // A member of a group, found in the library or in the current palettes.
@@ -285,6 +288,9 @@ private:
     void reportOutputs();
     void startMembers(QVector<Member> members, const QString &pendingKey);
     void fireCue(int index);
+    void fireMarkerCue(const QString &cueId, qint64 soundStartedMs);
+    void pollMarkers();
+    void rewindMarkers(Entry &entry);
     void armFollow();
     void pollCues();
     void pollVariation();
@@ -332,6 +338,7 @@ private:
     bool m_followEndSeen = false;
     qint64 m_followDueMs = 0;
     qint64 m_cueFiredMs = 0;
+    QHash<QString, qint64> m_cueTimes; // when each cue was last fired, by its id
     QStringList m_startOrder; // most recent last
     QString m_preListenKey;   // the button that is pre-listened to
     QString m_streamUrl;

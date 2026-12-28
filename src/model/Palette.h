@@ -67,6 +67,7 @@ enum class CueFollow {
 
 // One line of the cue list of a show.
 struct Cue {
+    QString id;      // made when a marker first refers to the cue
     QString number;  // "12", "Q12", "3A": free text, shown in front of the title
     QString title;
     QString note;    // for the operator
@@ -79,12 +80,20 @@ struct Cue {
     QString label() const { return number.isEmpty() ? title : number + QStringLiteral(" — ") + title; }
     bool operator==(const Cue &o) const
     {
-        return number == o.number && title == o.title && note == o.note && script == o.script
+        return id == o.id && number == o.number && title == o.title && note == o.note && script == o.script
                && groupId == o.groupId && steps == o.steps && follow == o.follow && followDelay == o.followDelay
                && outputs == o.outputs;
     }
     QJsonObject toJson() const;
     static Cue fromJson(const QJsonObject &object);
+};
+
+// A place in a sound. When playback reaches it, it fires a cue.
+struct Marker {
+    double seconds = 0.0; // position in the file
+    QString name;
+    QString cueId;        // see Cue::id; empty: the marker is only a landmark
+    bool operator==(const Marker &o) const { return seconds == o.seconds && name == o.name && cueId == o.cueId; }
 };
 
 // One button of a palette.
@@ -108,6 +117,8 @@ struct Jingle {
     bool hasLoopPart() const { return loopTo > loopFrom && !effects.reverse; }
     // The sound goes on until something stops it or lets it finish.
     bool isEndless() const { return hasLoopPart() ? loopCount == 0 : loop; }
+    QVector<Marker> markers; // in order of time
+    void sortMarkers();
     // Loudness normalisation: when on, the level of the sound is moved to the
     // target of the settings (see effectiveGainDb), on top of gainDb.
     bool normalize = false;
@@ -287,8 +298,12 @@ public:
     QString ensureUid(const QString &paletteId, int slot);
     // Every output chosen by a button, a group or a cue.
     OutputMask usedOutputs() const;
-    // Removes the steps of the cues that point at buttons that no longer exist.
+    // Removes the steps of the cues that point at buttons that no longer exist, and makes the
+    // markers forget the cues that no longer exist.
     void pruneCues();
+    // Gives an id to the cues that have none, so that markers can refer to them.
+    void ensureCueIds();
+    int indexOfCue(const QString &id) const; // -1 when there is none
 
     int indexOfId(const QString &id) const;
     int indexOfName(const QString &name) const;

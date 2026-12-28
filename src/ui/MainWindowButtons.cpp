@@ -447,6 +447,7 @@ void MainWindow::editWaveform(int slot)
         jingle.loopFrom = edited.loopFrom;
         jingle.loopTo = edited.loopTo;
         jingle.loopCount = edited.loopCount;
+        jingle.markers = edited.markers;
         jingle.effects.fadeIn = edited.effects.fadeIn;
         jingle.effects.fadeOut = edited.effects.fadeOut;
         paletteChanged();
@@ -458,7 +459,13 @@ void MainWindow::editWaveform(int slot)
         const bool sounding = info.state == Player::SlotState::Playing || info.state == Player::SlotState::Paused;
         return sounding ? info.position : -1.0;
     };
-    WaveformDialog dialog(jingleAt(slot), m_analysis, apply, [this, slot] { auditionToggle(slot); }, position, this);
+    CueChoices cues;
+    if (featureOn(feature::kCues) && !m_library.cues.isEmpty()) {
+        m_library.ensureCueIds();
+        for (const Cue &cue : std::as_const(m_library.cues))
+            cues.append({cue.id, cue.label()});
+    }
+    WaveformDialog dialog(jingleAt(slot), m_analysis, apply, [this, slot] { auditionToggle(slot); }, position, cues, this);
     if (dialog.exec() == QDialog::Accepted)
         apply(dialog.jingle());
     if (m_player.isPreListening(slot))

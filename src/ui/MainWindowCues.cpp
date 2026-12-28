@@ -255,6 +255,7 @@ void MainWindow::deleteCue()
         != QMessageBox::Yes)
         return;
     m_library.cues.removeAt(row);
+    m_library.pruneCues();
     m_player.setCueCursor(m_player.cueCursor() - (row < m_player.cueCursor() ? 1 : 0));
     refreshCues();
     scheduleSave();

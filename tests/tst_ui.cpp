@@ -8,7 +8,11 @@
 #include "ui/Theme.h"
 #include "ui/WaveformDialog.h"
 
+#include <QCheckBox>
+#include <QComboBox>
+#include <QPushButton>
 #include <QSignalSpy>
+#include <QTableWidget>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QWheelEvent>
@@ -236,6 +240,58 @@ private slots:
         QCOMPARE(previews.size(), 2);
         QCOMPARE(previews.last().endSeconds, 0.0); // the original values are back
         QCOMPARE(dialog.result(), static_cast<int>(QDialog::Rejected));
+    }
+
+    void waveformDialogAddsMarkersAndARepeatedPart()
+    {
+        QTemporaryDir dir;
+        const QString file = dir.filePath(QStringLiteral("a.wav"));
+        QVERIFY(test::writeSineWav(file, 3.0));
+        AnalysisQueue analysis;
+        const CueChoices cues = {{QStringLiteral("id1"), QStringLiteral("Q1 — One")},
+                                 {QStringLiteral("id2"), QStringLiteral("Q2 — Two")}};
+        double playing = 2.0;
+        WaveformDialog dialog(Jingle::fromPath(file), analysis, {}, {}, [&] { return playing; }, cues);
+        dialog.show();
+        auto *view = dialog.findChild<WaveformView *>();
+        QTRY_VERIFY(view->duration() > 2.9);
+        auto button = [&](const QString &text) {
+            for (QPushButton *b : dialog.findChildren<QPushButton *>()) {
+                if (b->text() == text)
+                    return b;
+            }
+            return static_cast<QPushButton *>(nullptr);
+        };
+        button(QStringLiteral("Add a marker"))->click();
+        playing = 1.0;
+        button(QStringLiteral("Add a marker"))->click();
+        QCOMPARE(dialog.jingle().markers.size(), 2);
+        QCOMPARE(dialog.jingle().markers[0].seconds, 1.0); // in order of time
+        auto *table = dialog.findChild<QTableWidget *>();
+        auto *cue = qobject_cast<QComboBox *>(table->cellWidget(1, 2));
+        cue->setCurrentIndex(2);
+        emit cue->activated(2);
+        QCOMPARE(dialog.jingle().markers[1].cueId, QStringLiteral("id2"));
+        // Dragged past the other one: they change places, each with its cue.
+        const int y = 150 < view->height() ? 100 : view->height() / 2;
+        const QPoint from(static_cast<int>(view->xAt(2.0)), y);
+        const QPoint to(static_cast<int>(view->xAt(0.5)), y);
+        QTest::mousePress(view, Qt::LeftButton, Qt::NoModifier, from);
+        QTest::mouseMove(view, to);
+        QTest::mouseRelease(view, Qt::LeftButton, Qt::NoModifier, to);
+        QCOMPARE(dialog.jingle().markers[0].cueId, QStringLiteral("id2"));
+        QCOMPARE(qobject_cast<QComboBox *>(table->cellWidget(0, 2))->currentIndex(), 2);
+        table->setCurrentCell(0, 0);
+        button(QStringLiteral("Remove"))->click();
+        QCOMPARE(dialog.jingle().markers.size(), 1);
+
+        auto *repeat = dialog.findChild<QCheckBox *>();
+        repeat->setChecked(true);
+        QCOMPARE(dialog.jingle().loopFrom, 1.0);
+        QCOMPARE(dialog.jingle().loopTo, 2.0);
+        dialog.grab(); // painting them does not crash
+        repeat->setChecked(false);
+        QVERIFY(!dialog.jingle().hasLoopPart());
     }
 
     void sliderIsLockedAtFirstAndIgnoresMouseAndWheel()

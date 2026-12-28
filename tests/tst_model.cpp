@@ -526,6 +526,37 @@ private slots:
         QCOMPARE(groupActionFromName(groupActionName(GroupAction::Devamp)), GroupAction::Devamp);
     }
 
+    void markersKeepTheirCue()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("P"));
+        palette.jingles[0].path = QStringLiteral("/a.wav");
+        library.palettes.append(palette);
+        Cue cue;
+        cue.number = QStringLiteral("Q1");
+        library.cues = {cue, cue};
+        library.ensureCueIds();
+        const QString first = library.cues[0].id;
+        const QString second = library.cues[1].id;
+        QVERIFY(!first.isEmpty() && first != second);
+        library.ensureCueIds();
+        QCOMPARE(library.cues[0].id, first); // given once
+        library.palettes[0].jingles[0].markers = {{4.0, QString(), second}, {1.5, QStringLiteral("drum"), first}};
+        library.palettes[0].jingles[0].sortMarkers();
+        Library back;
+        QVERIFY(back.fromJson(library.toJson()));
+        QVERIFY(back.palettes[0].jingles[0] == library.palettes[0].jingles[0]);
+        QCOMPARE(back.palettes[0].jingles[0].markers[0].name, QStringLiteral("drum"));
+        // The cue moves with its marker; without its cue the marker stays, as a landmark.
+        back.cues.swapItemsAt(0, 1);
+        QCOMPARE(back.indexOfCue(first), 1);
+        back.cues.removeAt(1);
+        back.pruneCues();
+        QCOMPARE(back.palettes[0].jingles[0].markers.size(), 2);
+        QVERIFY(back.palettes[0].jingles[0].markers[0].cueId.isEmpty());
+        QCOMPARE(back.palettes[0].jingles[0].markers[1].cueId, second);
+    }
+
     void outputsRoundTrip()
     {
         Library library;

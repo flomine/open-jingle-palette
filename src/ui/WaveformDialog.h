@@ -7,6 +7,8 @@
 #include "model/Palette.h"
 
 #include <QDialog>
+#include <QPair>
+#include <QVector>
 #include <QWidget>
 
 #include <functional>
@@ -15,9 +17,13 @@ class QCheckBox;
 class QLabel;
 class QScrollBar;
 class QSpinBox;
+class QTableWidget;
 class QTimer;
 
 namespace ojp {
+
+// The cues a marker can fire: their ids and what the user reads.
+using CueChoices = QVector<QPair<QString, QString>>;
 
 // The waveform of a sound with its markers: start and end of the played region,
 // offset, and the lengths of the fade in and fade out. Markers are dragged with
@@ -27,7 +33,7 @@ class WaveformView : public QWidget {
 public:
     explicit WaveformView(QWidget *parent = nullptr);
 
-    enum class Handle { None, Start, End, Offset, FadeIn, FadeOut, LoopFrom, LoopTo };
+    enum class Handle { None, Start, End, Offset, FadeIn, FadeOut, LoopFrom, LoopTo, Marker };
 
     void setAnalysis(const AnalysisQueue::Result &analysis);
     // The values being edited; the view never changes the jingle by itself.
@@ -53,6 +59,8 @@ public:
     // Moves a handle to a time, keeping the markers consistent.
     void moveHandle(Handle handle, double seconds);
     Handle handleAt(const QPoint &pos) const;
+    // The marker (see Jingle::markers) that the mouse would catch, or -1.
+    int markerAt(const QPoint &pos) const;
 
 signals:
     void jingleEdited();
@@ -76,6 +84,7 @@ private:
     double m_viewStart = 0.0;
     double m_viewLength = 1.0;
     Handle m_dragging = Handle::None;
+    int m_marker = -1; // the marker being dragged
 };
 
 // Edits the markers of one button on its waveform. Changes are applied at once
@@ -85,7 +94,8 @@ class WaveformDialog : public QDialog {
     Q_OBJECT
 public:
     WaveformDialog(const Jingle &jingle, AnalysisQueue &analysis, std::function<void(const Jingle &)> preview,
-                   std::function<void()> playToggle, std::function<double()> position, QWidget *parent = nullptr);
+                   std::function<void()> playToggle, std::function<double()> position, const CueChoices &cues = {},
+                   QWidget *parent = nullptr);
 
     const Jingle &jingle() const { return m_view->jingle(); }
 
@@ -96,6 +106,11 @@ private:
     void loadAnalysis();
     void edited();
     void setRepeats(bool on);
+    void addMarker();
+    void removeMarker();
+    void fillMarkers();
+    // Gives the jingle to the view and to the preview.
+    void change(const Jingle &jingle);
     void updateReadout();
     void updateScrollBar();
 
@@ -108,6 +123,8 @@ private:
     QLabel *m_readout = nullptr;
     QCheckBox *m_repeat = nullptr;
     QSpinBox *m_repeatCount = nullptr;
+    const CueChoices m_cues;
+    QTableWidget *m_markers = nullptr;
     QTimer *m_timer = nullptr;
     bool m_updatingScroll = false;
 };

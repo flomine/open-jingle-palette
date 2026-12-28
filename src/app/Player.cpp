@@ -274,7 +274,32 @@ void Player::applyJingle(Entry &entry, const Jingle &jingle)
     entry.voice->setEnd(jingle.endSeconds);
     entry.voice->setOffset(jingle.offsetSeconds);
     entry.voice->setLoopPart(jingle.loopFrom, jingle.loopTo, jingle.loopCount);
+    QVector<Marker> markers;
+    if (!jingle.effects.reverse) {
+        for (const Marker &marker : jingle.markers) {
+            if (!marker.cueId.isEmpty())
+                markers.append(marker);
+        }
+    }
+    if (markers != entry.markers) {
+        // Edited while the sound plays: those behind are not fired.
+        const double position = entry.voice->isActive() ? entry.voice->position() : 0.0;
+        entry.markers = markers;
+        entry.nextMarker = 0;
+        while (entry.nextMarker < markers.size() && markers[entry.nextMarker].seconds < position)
+            ++entry.nextMarker;
+    }
     sendEffects(entry);
+}
+
+// Markers before the place where the sound starts are not reached.
+void Player::rewindMarkers(Entry &entry)
+{
+    const double first = entry.voice->start() + entry.voice->offset();
+    entry.nextMarker = 0;
+    while (entry.nextMarker < entry.markers.size() && entry.markers[entry.nextMarker].seconds < first)
+        ++entry.nextMarker;
+    entry.startedMs = m_clock.elapsed();
 }
 
 void Player::sendEffects(Entry &entry)
@@ -565,6 +590,7 @@ void Player::startKey(const QString &key, bool fadeOthers, bool resetLevel)
         entry->voice->restart();
     else
         entry->voice->play();
+    rewindMarkers(*entry);
     entry->varyDue = true;
     noteStarted(key);
 }
@@ -638,6 +664,7 @@ void Player::press(int slot)
             return;
         if (mode == PlayMode::AutoRepeat) {
             voice.restart();
+            rewindMarkers(*entry);
             noteStarted(key);
         } else {
             voice.stop();
@@ -1290,6 +1317,8 @@ void Player::fireCue(int index)
     m_cueFinishing.clear();
     m_cueGroup = cue.groupId;
     m_cueFiredMs = m_clock.elapsed();
+    if (!cue.id.isEmpty())
+        m_cueTimes.insert(cue.id, m_cueFiredMs);
     QVector<Member> members;
     if (!cue.groupId.isEmpty()) {
         startGroup(cue.groupId, cue.outputs);
@@ -1333,6 +1362,42 @@ void Player::go()
     m_goUndoable = true;
     armFollow();
     emit cueChanged();
+}
+
+void Player::pollMarkers()
+{
+    // Firing a cue may add or remove sounds: the table is walked first.
+    QVector<QPair<QString, qint64>> reached;
+    for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
+        Entry &entry = it.value();
+        if (entry.nextMarker >= entry.markers.size() || !isJingleKey(it.key()) || !entry.voice || !entry.voice->isPlaying())
+            continue;
+        const double position = entry.voice->position();
+        while (entry.nextMarker < entry.markers.size() && entry.markers[entry.nextMarker].seconds <= position)
+            reached.append({entry.markers[entry.nextMarker++].cueId, entry.startedMs});
+    }
+    for (const auto &[cueId, startedMs] : std::as_const(reached))
+        fireMarkerCue(cueId, startedMs);
+}
+
+void Player::fireMarkerCue(const QString &cueId, qint64 soundStartedMs)
+{
+    const int index = m_library ? m_library->indexOfCue(cueId) : -1;
+    if (index < 0)
+        return;
+    // The operator was faster: the cue was fired by hand since the sound started.
+    if (const auto fired = m_cueTimes.constFind(cueId); fired != m_cueTimes.constEnd() && *fired >= soundStartedMs)
+        return;
+    log::detail(QStringLiteral("A marker fires the cue %1").arg(m_library->cues[index].label()));
+    // The cursor goes after the cue, but never back.
+    const int cursor = m_cueCursor;
+    m_cueCursor = index;
+    go();
+    if (cursor > m_cueCursor) {
+        m_cueCursor = cursor;
+        m_followArmed = m_goUndoable = false;
+        emit cueChanged();
+    }
 }
 
 bool Player::undoGo()
@@ -1424,6 +1489,7 @@ void Player::poll()
     }
     pollVariation();
     pollGroups();
+    pollMarkers();
     pollCues();
     pollAudioDevice();
 
