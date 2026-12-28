@@ -64,9 +64,9 @@ Palettes are no longer limited to 30 buttons, and buttons can be reorganised fre
       press plays at once, so the drag starts with **Shift** (move) or **Ctrl** (copy) held
 - [x] **Paste settings only:** apply volume, effects and colour of one button to
       others without changing their sounds
-- [ ] **Safety:** pasting over an assigned button asks for confirmation; nothing can
+- [x] **Safety:** pasting over an assigned button asks for confirmation; nothing can
       be changed while the button is on air or while show mode is on (see 1.8)
-- [ ] Undo for these operations (see 1.8)
+- [x] Undo for these operations (see 1.8)
 
 ### Interface
 
@@ -117,8 +117,7 @@ Precise control over how each sound starts and ends.
       that all sounds start at the same level
 - [x] Pan (left / right)
 - [x] Interface in **Italian, Spanish, German, Greek and Hungarian**, besides English and French
-- [ ] Preview inside the editor on the pre-listen output (see 1.9; until then the editor
-      plays on the main output)
+- [ ] Preview inside the editor on the pre-listen output (see 1.9)
 
 ---
 
@@ -256,30 +255,89 @@ Nothing should go wrong during a performance.
       channels (front of house, monitors, a backstage speaker for a "real" phone
       ring)
 - [ ] Level meter per output
-- [ ] **Sound library:** browse the folders of sound effects and ambiences, with
-      tags, favourites and instant search; drag a sound onto a button; preview on
-      the pre-listen output
+- [ ] Volume and limiter per output
+- [ ] If a sound card disappears, its sounds go to the main output or to a backup card
 - [ ] **Play / pause the computer's player:** a button that does what the media key of a
       keyboard does, to pause and resume the music of another program
 
 ---
 
-## 1.10 — Sharing and cloud
+## 1.10 — Advanced cue list
+
+- [ ] **Loop points** inside a sound, with a number of repeats
+- [ ] **Devamp:** at GO, the current loop finishes, then the sound carries on
+- [ ] **Markers** in a sound that fire a cue
+- [ ] **Rehearsal resume:** start again from any cue, with the ambiences that should be
+      running at that moment
+- [ ] **Full-screen cue view:** the cue line and the notes in large type
+- [ ] **Playlist** on a button, with a crossfade between the sounds
+- [ ] **Random draw** between several sounds on a button
+
+---
+
+## 1.11 — A new interface
+
+The windows are rewritten with a more modern toolkit (Qt Quick), with a new look. The part
+of the program that plays the sounds does not change, and projects open as they are. This
+version adds no other feature: everything that 1.10 does must first work in the new
+interface.
+
+- [ ] **Studio view:** the grid of buttons, the palettes as tabs and the cue list beside
+      them. The program opens on this view
+- [ ] **Show view (F11, optional):** the cue list in large type, with a very large GO
+      button, the sounds on air and the notes, to be read from a distance in the dark
+- [ ] **Buttons in relief**, which sink while they play, each with its small vertical
+      volume slider and its padlock
+- [ ] The green seven-segment display, the spectrum bars and the level meter are kept
+- [ ] Every window in the new look: waveform, effects, cues, projects, outputs, settings
+- [ ] **Ready for touch screens:** larger targets, and every menu can be reached without a
+      right click
+- [ ] Keyboard shortcuts, MIDI, languages, light and dark themes and show mode are kept
+- [ ] A beta version, offered next to the current interface before replacing it
+
+---
+
+## 1.12 — Android
+
+The program itself on a tablet, then on a phone: the sounds are played by the device, with
+no computer.
+
+- [ ] **Tablet:** the same interface, adapted to fingers
+- [ ] **Phone:** a simpler layout, with fewer buttons on the screen
+- [ ] Open on the tablet a show prepared on the computer, with all its sounds
+- [ ] Sounds keep playing with the screen off or with another application in front
+- [ ] Start latency measured on several devices, with the loudspeaker, headphones and a
+      USB sound card
+- [ ] Several outputs and pre-listening, where the device allows it
+
+---
+
+## 1.13 — Control, controllers and sharing
+
+The program sends commands to lighting and video software, and answers to more controllers.
+
+- [ ] **Send OSC and MIDI messages** from a button or a cue
+- [ ] **Ready-made templates** for QLC+ (lighting) and OBS (video)
+- [ ] **Stream Deck**, first through Bitfocus Companion
+- [ ] **OSC** control, for lighting desks and show controllers
+- [ ] **Keyboard shortcut per button**
+- [ ] USB foot pedal support (as a keyboard or MIDI device)
+- [ ] Optional MIDI feedback to light the pads of a controller
+
+### Sharing
 
 A show prepared once, then carried to every computer of the team. Sounds are always played
-from a local copy, so a performance does not depend on the network.
+from a local copy.
 
 - [ ] **Update from a shared folder:** bring a local copy of a project and its sounds up to
       date from a folder synchronised by another program (Google Drive, Dropbox, Nextcloud)
       or from a USB stick
 - [ ] **WebDAV:** the same from a WebDAV server (Nextcloud, many network drives)
 - [ ] **Import a project from a web address**, to hand out a ready-made show
-- [ ] **Search sounds on Freesound** and put them on a button, keeping the name of the
-      author and the licence
 
 ---
 
-## 1.11 — Remote control
+## 1.14 — Remote control and actors
 
 Sounds can be triggered away from the computer: by the operator from the wings,
 or by an actor on stage (a phone ring, a doorbell, a gunshot that must match the
@@ -297,7 +355,7 @@ gesture exactly).
       with a vibration when the sound starts
 - [ ] **Wireless remotes:** Bluetooth presentation clickers and camera shutter
       remotes send key presses; any key they send can be linked to a sound
-      (see the keyboard shortcuts below), so a remote hidden in a pocket or a prop
+      (see the keyboard shortcuts in 1.13), so a remote hidden in a pocket or a prop
       becomes a trigger
 - [ ] **DIY buttons:** a simple HTTP or OSC message (for example from an ESP32 Wi-Fi
       button built into a prop) can trigger a sound
@@ -309,12 +367,33 @@ gesture exactly).
   - triggers keep working in show mode, which only locks editing
   - access to the web pages is protected by a code shown on the operator's screen
 
-### Other controls
+---
 
-- [ ] **OSC** control, for lighting desks and show controllers
-- [ ] **Keyboard shortcut per button**
-- [ ] USB foot pedal support (as a keyboard or MIDI device)
-- [ ] Optional MIDI feedback to light the pads of a controller
+## 1.15 — Sound library and radio
+
+Find a sound quickly, and more automation on air.
+
+- [ ] **Sound library:** browse the folders of sound effects and ambiences, with
+      tags, favourites and instant search; drag a sound onto a button; preview on
+      the pre-listen output
+- [ ] **Search sounds on Freesound** and put them on a button, keeping the name of the
+      author and the licence
+- [ ] **Credits sheet:** the author and the licence of every sound of a show, ready to
+      export
+- [ ] **Schedule:** start any button at chosen times and days
+- [ ] **Segue point** in a sound: the next one starts a little before the end
+- [ ] **Broadcast log**, ready to export
+
+---
+
+## 1.16 — Simple pictures and video
+
+One screen for the audience, without complex effects.
+
+- [ ] Show a picture, a video or a text full screen on a second screen
+- [ ] Fade in, fade out and fade to black
+- [ ] Start from a button or a cue, with the sound sent to the chosen output
+- [ ] A black screen at rest, so that the audience never sees the desktop
 
 ---
 
@@ -330,6 +409,7 @@ These items are worked on alongside the versions above.
 - [ ] Packages: AUR, Flathub, Windows installer
 - [ ] macOS: test on real Macs and leave the beta, Intel build, signing by Apple
       (the Apple silicon disk image is already built for each version, in beta)
+- [ ] A demonstration project with free sounds
 
 ---
 
@@ -338,7 +418,6 @@ These items are worked on alongside the versions above.
 Not scheduled yet; feedback welcome.
 
 - Timecode (LTC / MIDI timecode) to follow a video or a light show
-- Video playback cues
 - Several operators on one show (shared project over the network)
 - Recording of the program output
 - **Animated pan and pitch over time** (a passing car, an aeroplane, the Doppler effect). It
@@ -347,3 +426,13 @@ Not scheduled yet; feedback welcome.
   (with a wide, low layout of its tabs) or float as a window of its own, for example on a
   second screen. It would need a way to find it again and put it back, and the position
   would be remembered between runs
+- Live microphone inputs, and recording into a button
+- Effect plugins (LV2, VST3, CLAP)
+- Surround sound (5.1, 7.1)
+- Text to speech, for provisional announcements
+- A second computer kept in step, ready to take over
+- Direct control of lights (Art-Net, DMX)
+- Several screens, video mapping, NDI
+- Show stopwatch, and a picture attached to a cue
+- Comparing two versions of a project
+- Quiz mode with buzzers

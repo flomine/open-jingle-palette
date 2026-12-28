@@ -66,9 +66,9 @@ Las paletas ya no se limitan a 30 botones, y los botones se pueden reorganizar l
       pulsación reproduce al instante, así que el arrastre empieza con **Mayús** (mover) o **Ctrl** (copiar) pulsada
 - [x] **Pegar solo los ajustes:** aplicar el volumen, los efectos y el color de un botón a
       otros sin cambiar sus sonidos
-- [ ] **Seguridad:** pegar sobre un botón asignado pide confirmación; no se puede
+- [x] **Seguridad:** pegar sobre un botón asignado pide confirmación; no se puede
       cambiar nada mientras el botón está en el aire ni mientras el modo espectáculo está activado (vea 1.8)
-- [ ] Deshacer para estas operaciones (vea 1.8)
+- [x] Deshacer para estas operaciones (vea 1.8)
 
 ### Interfaz
 
@@ -119,8 +119,7 @@ Control preciso de cómo empieza y termina cada sonido.
       todos los sonidos empiecen al mismo nivel
 - [x] Panorama (izquierda / derecha)
 - [x] Interfaz en **italiano, español, alemán, griego y húngaro**, además de inglés y francés
-- [ ] Escucha previa dentro del editor en la salida de preescucha (vea 1.9; hasta entonces el editor
-      reproduce en la salida principal)
+- [ ] Escucha previa dentro del editor en la salida de preescucha (vea 1.9)
 
 ---
 
@@ -258,31 +257,94 @@ Nada debería fallar durante una función.
       canales elegidos (sala, monitores, un altavoz entre bastidores para un timbre de teléfono
       «real»)
 - [ ] Medidor de nivel por salida
-- [ ] **Biblioteca de sonidos:** explorar las carpetas de efectos de sonido y ambientes, con
-      etiquetas, favoritos y búsqueda instantánea; arrastrar un sonido a un botón; escucha previa en
-      la salida de preescucha
+- [ ] Volumen y limitador por salida
+- [ ] Si una tarjeta de sonido desaparece, sus sonidos van a la salida principal o a una tarjeta
+      de respaldo
 - [ ] **Reproducir / pausar el reproductor del ordenador:** un botón que hace lo mismo que la
       tecla multimedia de un teclado, para pausar y reanudar la música de otro programa
 
 ---
 
-## 1.10 — Compartir y nube
+## 1.10 — Lista de cues avanzada
+
+- [ ] **Puntos de bucle** dentro de un sonido, con un número de repeticiones
+- [ ] **Salida del bucle:** con GO, el bucle en curso termina y el sonido continúa
+- [ ] **Marcadores** en un sonido que lanzan un cue
+- [ ] **Reanudar en ensayo:** volver a empezar desde cualquier cue, con los ambientes que
+      deberían estar sonando en ese momento
+- [ ] **Lista de cues a pantalla completa:** el pie y las notas en letra grande
+- [ ] **Lista de reproducción** en un botón, con fundido cruzado entre los sonidos
+- [ ] **Sorteo** entre varios sonidos en un botón
+
+---
+
+## 1.11 — Una nueva interfaz
+
+Las ventanas se reescriben con una herramienta más moderna (Qt Quick) y con un nuevo aspecto.
+La parte del programa que reproduce los sonidos no cambia, y los proyectos se abren tal cual.
+Esta versión no añade ninguna otra función: todo lo que hace la 1.10 debe funcionar primero
+en la nueva interfaz.
+
+- [ ] **Vista Estudio:** la cuadrícula de botones, las paletas en pestañas y la lista de cues
+      al lado. El programa se abre en esta vista
+- [ ] **Vista Espectáculo (F11, opcional):** la lista de cues en letra grande, con un botón GO
+      muy grande, los sonidos en curso y las notas, legible de lejos y a oscuras
+- [ ] **Botones en relieve**, que se hunden mientras suenan, cada uno con su pequeño control de
+      volumen vertical y su candado
+- [ ] Se conservan la pantalla verde de siete segmentos, las barras de espectro y el vúmetro
+- [ ] Todas las ventanas con el nuevo aspecto: forma de onda, efectos, cues, proyectos,
+      salidas, ajustes
+- [ ] **Lista para pantallas táctiles:** zonas de pulsación más grandes, y todos los menús
+      accesibles sin clic derecho
+- [ ] Se conservan los atajos de teclado, el MIDI, los idiomas, los temas claro y oscuro y el
+      modo espectáculo
+- [ ] Una versión beta, ofrecida junto a la interfaz actual antes de sustituirla
+
+---
+
+## 1.12 — Android
+
+El propio programa en una tableta y después en un teléfono: el dispositivo reproduce los
+sonidos, sin ordenador.
+
+- [ ] **Tableta:** la misma interfaz, adaptada a los dedos
+- [ ] **Teléfono:** una disposición más sencilla, con menos botones en pantalla
+- [ ] Abrir en la tableta un espectáculo preparado en el ordenador, con todos sus sonidos
+- [ ] Los sonidos continúan con la pantalla apagada o con otra aplicación en primer plano
+- [ ] Latencia de inicio medida en varios dispositivos, con altavoz, auriculares y tarjeta de
+      sonido USB
+- [ ] Varias salidas y preescucha, cuando el dispositivo lo permita
+
+---
+
+## 1.13 — Control, controladores y uso compartido
+
+El programa envía órdenes a los programas de iluminación y de vídeo, y responde a más
+controladores.
+
+- [ ] **Envío de mensajes OSC y MIDI** desde un botón o un cue
+- [ ] **Plantillas listas para usar** para QLC+ (iluminación) y OBS (vídeo)
+- [ ] **Stream Deck**, primero mediante Bitfocus Companion
+- [ ] Control **OSC**, para mesas de iluminación y controladores de espectáculos
+- [ ] **Atajo de teclado por botón**
+- [ ] Compatibilidad con pedales USB (como teclado o dispositivo MIDI)
+- [ ] Retroalimentación MIDI opcional para iluminar los pads de un controlador
+
+### Uso compartido
 
 Un espectáculo preparado una vez y llevado a todos los ordenadores del equipo. Los sonidos se
-reproducen siempre desde una copia local: una función no depende de la red.
+reproducen siempre desde una copia local.
 
 - [ ] **Actualizar desde una carpeta compartida:** poner al día la copia local de un proyecto y
       sus sonidos desde una carpeta sincronizada por otro programa (Google Drive, Dropbox,
       Nextcloud) o desde una memoria USB
 - [ ] **WebDAV:** lo mismo desde un servidor WebDAV (Nextcloud, muchos discos de red)
 - [ ] **Importar un proyecto desde una dirección web**, para distribuir un espectáculo ya
-      preparado
-- [ ] **Buscar sonidos en Freesound** y ponerlos en un botón, conservando el nombre del autor
-      y la licencia
+  preparado
 
 ---
 
-## 1.11 — Control remoto
+## 1.14 — Control remoto y actores
 
 Los sonidos se pueden lanzar lejos del ordenador: por el operador desde bambalinas,
 o por un actor en el escenario (el timbre de un teléfono, un timbre de puerta, un disparo que debe coincidir
@@ -300,7 +362,7 @@ exactamente con el gesto).
       con una vibración cuando empieza el sonido
 - [ ] **Mandos inalámbricos:** los mandos Bluetooth para presentaciones y los disparadores remotos de cámara
       envían pulsaciones de tecla; cualquier tecla que envíen se puede enlazar a un sonido
-      (vea los atajos de teclado más abajo), de modo que un mando escondido en un bolsillo o en un accesorio
+      (vea los atajos de teclado de la 1.13), de modo que un mando escondido en un bolsillo o en un accesorio
       se convierte en un disparador
 - [ ] **Botones caseros:** un sencillo mensaje HTTP u OSC (por ejemplo desde un botón Wi-Fi ESP32
       integrado en un accesorio) puede disparar un sonido
@@ -312,12 +374,33 @@ exactamente con el gesto).
   - los disparadores siguen funcionando en el modo espectáculo, que solo bloquea la edición
   - el acceso a las páginas web está protegido por un código que se muestra en la pantalla del operador
 
-### Otros controles
+---
 
-- [ ] Control **OSC**, para mesas de iluminación y controladores de espectáculos
-- [ ] **Atajo de teclado por botón**
-- [ ] Compatibilidad con pedales USB (como teclado o dispositivo MIDI)
-- [ ] Retroalimentación MIDI opcional para iluminar los pads de un controlador
+## 1.15 — Biblioteca de sonidos y radio
+
+Encontrar un sonido rápidamente y automatizar más la emisión.
+
+- [ ] **Biblioteca de sonidos:** explorar las carpetas de efectos de sonido y ambientes, con
+      etiquetas, favoritos y búsqueda instantánea; arrastrar un sonido a un botón; escucha previa en
+      la salida de preescucha
+- [ ] **Buscar sonidos en Freesound** y ponerlos en un botón, conservando el nombre del autor
+      y la licencia
+- [ ] **Ficha de créditos:** el autor y la licencia de cada sonido de un espectáculo, lista
+      para exportar
+- [ ] **Programación horaria:** lanzar cualquier botón a las horas y los días elegidos
+- [ ] **Punto de enlace** en un sonido: el siguiente empieza un poco antes del final
+- [ ] **Registro de emisión**, listo para exportar
+
+---
+
+## 1.16 — Imágenes y vídeo sencillos
+
+Una sola pantalla para el público, sin efectos complejos.
+
+- [ ] Mostrar una imagen, un vídeo o un texto a pantalla completa en una segunda pantalla
+- [ ] Fundido de entrada, de salida y a negro
+- [ ] Inicio desde un botón o un cue, con el sonido enviado a la salida elegida
+- [ ] Una pantalla negra en reposo, para que el público nunca vea el escritorio
 
 ---
 
@@ -333,6 +416,7 @@ Se trabaja en estos puntos junto con las versiones anteriores.
 - [ ] Paquetes: AUR, Flathub, instalador de Windows
 - [ ] macOS: probar en Mac reales y salir de la beta, compilación para Intel, firma de Apple
       (la imagen de disco para Apple silicon ya se genera con cada versión, en beta)
+- [ ] Un proyecto de demostración con sonidos libres
 
 ---
 
@@ -341,7 +425,6 @@ Se trabaja en estos puntos junto con las versiones anteriores.
 Aún sin fecha; se agradecen comentarios.
 
 - Código de tiempo (LTC / código de tiempo MIDI) para seguir un vídeo o un espectáculo de luces
-- Cues de reproducción de vídeo
 - Varios operadores en un mismo espectáculo (proyecto compartido por la red)
 - Grabación de la salida del programa
 - **Panorama y tono animados en el tiempo** (un coche que pasa, un avión, el efecto Doppler). Necesita
@@ -350,3 +433,13 @@ Aún sin fecha; se agradecen comentarios.
   (con una disposición ancha y baja de sus pestañas) o flotar como una ventana propia, por ejemplo en una
   segunda pantalla. Necesitaría una forma de encontrarlo de nuevo y volver a colocarlo, y la posición
   se recordaría entre ejecuciones
+- Entradas de micrófono en directo y grabación en un botón
+- Plugins de efectos (LV2, VST3, CLAP)
+- Sonido multicanal (5.1, 7.1)
+- Síntesis de voz, para anuncios provisionales
+- Un segundo ordenador sincronizado, listo para tomar el relevo
+- Control directo de la iluminación (Art-Net, DMX)
+- Varias pantallas, mapping de vídeo, NDI
+- Cronómetro del espectáculo y foto adjunta a un cue
+- Comparación de dos versiones de un proyecto
+- Modo concurso con pulsadores

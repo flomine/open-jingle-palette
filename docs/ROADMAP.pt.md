@@ -66,9 +66,9 @@ As paletas deixam de ser limitadas a 30 botões, e os botões podem ser reorgani
       toque toca na hora, então o arrasto começa com **Shift** (mover) ou **Ctrl** (copiar) pressionado
 - [x] **Colar só as configurações:** aplicar volume, efeitos e cor de um botão a
       outros sem mudar os seus sons
-- [ ] **Segurança:** colar sobre um botão atribuído pede confirmação; nada pode
+- [x] **Segurança:** colar sobre um botão atribuído pede confirmação; nada pode
       ser alterado enquanto o botão está no ar ou enquanto o modo de espetáculo está ligado (veja a 1.8)
-- [ ] Desfazer para essas operações (veja a 1.8)
+- [x] Desfazer para essas operações (veja a 1.8)
 
 ### Interface
 
@@ -119,8 +119,7 @@ Controle preciso de como cada som começa e termina.
       que todos os sons comecem no mesmo nível
 - [x] Pan (esquerda / direita)
 - [x] Interface em **italiano, espanhol, alemão, grego e húngaro**, além de inglês e francês
-- [ ] Pré-escuta dentro do editor na saída de pré-escuta (veja a 1.9; até lá o editor
-      toca na saída principal)
+- [ ] Pré-escuta dentro do editor na saída de pré-escuta (veja a 1.9)
 
 ---
 
@@ -257,30 +256,92 @@ Nada deve dar errado durante uma apresentação.
 - [ ] **Várias saídas:** enviar cada botão, grupo ou cue a saídas ou canais escolhidos
       (casa, retornos, um alto-falante na coxia para um toque de telefone «de verdade»)
 - [ ] Medidor de nível por saída
-- [ ] **Biblioteca de sons:** navegar pelas pastas de efeitos sonoros e ambientes, com
-      etiquetas, favoritos e busca instantânea; arrastar um som para um botão; pré-escuta na
-      saída de pré-escuta
+- [ ] Volume e limitador por saída
+- [ ] Se uma placa de som desaparece, os seus sons vão para a saída principal ou para uma placa
+      de reserva
 - [ ] **Tocar / pausar o player do computador:** um botão que faz o mesmo que a tecla de
       mídia de um teclado, para pausar e retomar a música de outro programa
 
 ---
 
-## 1.10 — Compartilhamento e nuvem
+## 1.10 — Lista de cues avançada
+
+- [ ] **Pontos de loop** dentro de um som, com um número de repetições
+- [ ] **Saída do loop:** no GO, o loop em curso termina e o som continua
+- [ ] **Marcadores** em um som que disparam um cue
+- [ ] **Retomada no ensaio:** recomeçar de qualquer cue, com os ambientes que deveriam estar
+      tocando naquele momento
+- [ ] **Lista de cues em tela cheia:** a deixa e as notas em letras grandes
+- [ ] **Playlist** em um botão, com crossfade entre os sons
+- [ ] **Sorteio** entre vários sons em um botão
+
+---
+
+## 1.11 — Uma nova interface
+
+As janelas são reescritas com uma ferramenta mais moderna (Qt Quick) e com um novo visual. A
+parte do programa que toca os sons não muda, e os projetos abrem como estão. Esta versão não
+adiciona nenhum outro recurso: tudo o que a 1.10 faz precisa primeiro funcionar na nova
+interface.
+
+- [ ] **Visão Estúdio:** a grade de botões, as paletas em abas e a lista de cues ao lado. O
+      programa abre nesta visão
+- [ ] **Visão Espetáculo (F11, opcional):** a lista de cues em letras grandes, com um botão GO
+      muito grande, os sons no ar e as notas, legível de longe e no escuro
+- [ ] **Botões em relevo**, que afundam enquanto tocam, cada um com seu pequeno controle de
+      volume vertical e seu cadeado
+- [ ] O display verde de sete segmentos, as barras de espectro e o medidor de nível são
+      mantidos
+- [ ] Todas as janelas com o novo visual: forma de onda, efeitos, cues, projetos, saídas,
+      configurações
+- [ ] **Pronta para telas sensíveis ao toque:** alvos maiores, e todos os menus acessíveis sem
+      clique direito
+- [ ] Os atalhos de teclado, o MIDI, os idiomas, os temas claro e escuro e o modo de espetáculo
+      são mantidos
+- [ ] Uma versão beta, oferecida ao lado da interface atual antes de substituí-la
+
+---
+
+## 1.12 — Android
+
+O próprio programa em um tablet e depois em um celular: o aparelho toca os sons, sem
+computador.
+
+- [ ] **Tablet:** a mesma interface, adaptada aos dedos
+- [ ] **Celular:** um layout mais simples, com menos botões na tela
+- [ ] Abrir no tablet um show preparado no computador, com todos os seus sons
+- [ ] Os sons continuam com a tela apagada ou com outro aplicativo em primeiro plano
+- [ ] Latência de início medida em vários aparelhos, com alto-falante, fones e placa de som USB
+- [ ] Várias saídas e pré-escuta, quando o aparelho permitir
+
+---
+
+## 1.13 — Controle, controladores e compartilhamento
+
+O programa envia comandos a softwares de luz e de vídeo e responde a mais controladores.
+
+- [ ] **Envio de mensagens OSC e MIDI** a partir de um botão ou de um cue
+- [ ] **Modelos prontos** para QLC+ (luz) e OBS (vídeo)
+- [ ] **Stream Deck**, primeiro pelo Bitfocus Companion
+- [ ] Controle **OSC**, para mesas de luz e controladores de show
+- [ ] **Atalho de teclado por botão**
+- [ ] Suporte a pedal USB (como teclado ou dispositivo MIDI)
+- [ ] Retorno MIDI opcional para acender os pads de um controlador
+
+### Compartilhamento
 
 Um show preparado uma vez e levado a todos os computadores da equipe. Os sons são sempre
-tocados a partir de uma cópia local: uma apresentação não depende da rede.
+tocados a partir de uma cópia local.
 
 - [ ] **Atualizar a partir de uma pasta compartilhada:** atualizar a cópia local de um projeto
       e seus sons a partir de uma pasta sincronizada por outro programa (Google Drive, Dropbox,
       Nextcloud) ou de um pen drive
 - [ ] **WebDAV:** o mesmo a partir de um servidor WebDAV (Nextcloud, muitos discos de rede)
 - [ ] **Importar um projeto de um endereço web**, para distribuir um show pronto
-- [ ] **Buscar sons no Freesound** e colocá-los em um botão, mantendo o nome do autor e a
-      licença
 
 ---
 
-## 1.11 — Controle remoto
+## 1.14 — Controle remoto e atores
 
 Os sons podem ser disparados longe do computador: pelo operador, da coxia,
 ou por um ator no palco (um toque de telefone, uma campainha, um tiro que deve coincidir
@@ -298,7 +359,7 @@ exatamente com o gesto).
       com uma vibração quando o som começa
 - [ ] **Controles remotos sem fio:** apresentadores Bluetooth e disparadores de câmera
       enviam toques de tecla; qualquer tecla que enviem pode ser vinculada a um som
-      (veja os atalhos de teclado abaixo), de modo que um controle escondido no bolso ou em um
+      (veja os atalhos de teclado da 1.13), de modo que um controle escondido no bolso ou em um
       adereço vire um gatilho
 - [ ] **Botões feitos em casa:** uma simples mensagem HTTP ou OSC (por exemplo de um botão Wi-Fi
       ESP32 embutido em um adereço) pode disparar um som
@@ -310,12 +371,32 @@ exatamente com o gesto).
   - os gatilhos continuam funcionando no modo de espetáculo, que só trava a edição
   - o acesso às páginas web é protegido por um código exibido na tela do operador
 
-### Outros controles
+---
 
-- [ ] Controle **OSC**, para mesas de luz e controladores de show
-- [ ] **Atalho de teclado por botão**
-- [ ] Suporte a pedal USB (como teclado ou dispositivo MIDI)
-- [ ] Retorno MIDI opcional para acender os pads de um controlador
+## 1.15 — Biblioteca de sons e rádio
+
+Encontrar um som rapidamente e automatizar mais a transmissão.
+
+- [ ] **Biblioteca de sons:** navegar pelas pastas de efeitos sonoros e ambientes, com
+      etiquetas, favoritos e busca instantânea; arrastar um som para um botão; pré-escuta na
+      saída de pré-escuta
+- [ ] **Buscar sons no Freesound** e colocá-los em um botão, mantendo o nome do autor e a
+      licença
+- [ ] **Ficha de créditos:** o autor e a licença de cada som de um show, pronta para exportar
+- [ ] **Programação por horário:** disparar qualquer botão nas horas e nos dias escolhidos
+- [ ] **Ponto de emenda** em um som: o próximo começa um pouco antes do fim
+- [ ] **Registro de transmissão**, pronto para exportar
+
+---
+
+## 1.16 — Imagens e vídeo simples
+
+Uma única tela para o público, sem efeitos complexos.
+
+- [ ] Mostrar uma imagem, um vídeo ou um texto em tela cheia em uma segunda tela
+- [ ] Fade de entrada, de saída e para preto
+- [ ] Início a partir de um botão ou de um cue, com o som enviado para a saída escolhida
+- [ ] Uma tela preta em repouso, para que o público nunca veja a área de trabalho
 
 ---
 
@@ -331,6 +412,7 @@ Estes itens são trabalhados junto com as versões acima.
 - [ ] Pacotes: AUR, Flathub, instalador para Windows
 - [ ] macOS: testar em Macs de verdade e sair do beta, versão para Intel, assinatura pela Apple
       (a imagem de disco para Apple silicon já é gerada a cada versão, em beta)
+- [ ] Um projeto de demonstração com sons livres
 
 ---
 
@@ -339,7 +421,6 @@ Estes itens são trabalhados junto com as versões acima.
 Ainda não agendadas; sugestões são bem-vindas.
 
 - Timecode (LTC / MIDI timecode) para acompanhar um vídeo ou um show de luz
-- Cues de reprodução de vídeo
 - Vários operadores em um show (projeto compartilhado pela rede)
 - Gravação da saída do programa
 - **Pan e tom animados ao longo do tempo** (um carro passando, um avião, o efeito Doppler). Isso
@@ -348,3 +429,13 @@ Ainda não agendadas; sugestões são bem-vindas.
   (com um layout largo e baixo das suas abas) ou flutuar como uma janela própria, por exemplo em uma
   segunda tela. Seria preciso um jeito de achá-lo de novo e recolocá-lo, e a posição
   seria lembrada entre as execuções
+- Entradas de microfone ao vivo e gravação em um botão
+- Plugins de efeitos (LV2, VST3, CLAP)
+- Som multicanal (5.1, 7.1)
+- Síntese de voz, para anúncios provisórios
+- Um segundo computador sincronizado, pronto para assumir
+- Controle direto da luz (Art-Net, DMX)
+- Várias telas, video mapping, NDI
+- Cronômetro do show e foto anexada a um cue
+- Comparação de duas versões de um projeto
+- Modo quiz com botões de resposta

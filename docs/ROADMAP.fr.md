@@ -71,10 +71,10 @@ Les palettes ne sont plus limitées à 30 boutons, et les boutons se réorganise
       **Maj** (déplacer) ou **Ctrl** (copier) maintenu
 - [x] **Coller les réglages seulement :** appliquer le volume, les effets et la couleur
       d'un bouton à d'autres sans changer leurs sons
-- [ ] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
+- [x] **Sécurité :** coller sur un bouton déjà affecté demande une confirmation ; rien ne
       peut être modifié pendant que le bouton est à l'antenne ou que le mode spectacle
       est actif (voir 1.8)
-- [ ] Annulation de ces opérations (voir 1.8)
+- [x] Annulation de ces opérations (voir 1.8)
 
 ### Interface
 
@@ -125,8 +125,7 @@ Un contrôle précis du début et de la fin de chaque son.
       que tous les sons partent au même niveau
 - [x] Panoramique (gauche / droite)
 - [x] Interface en **italien, espagnol, allemand, grec et hongrois**, en plus du français et de l'anglais
-- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.9 ; d'ici là, l'éditeur
-      joue sur la sortie principale)
+- [ ] Écoute dans l'éditeur sur la sortie de pré-écoute (voir 1.9)
 
 ---
 
@@ -273,19 +272,83 @@ Rien ne doit mal tourner pendant une représentation.
       ou des canaux choisis (façade, retours, enceinte en coulisse pour une sonnerie de
       téléphone « réelle »)
 - [ ] VU-mètre par sortie
-- [ ] **Bibliothèque de sons :** parcourir les dossiers de bruitages et d'ambiances, avec
-      mots-clés, favoris et recherche instantanée ; glisser un son sur un bouton ;
-      l'écouter sur la sortie de pré-écoute
+- [ ] Volume et limiteur par sortie
+- [ ] Si une carte son disparaît, ses sons vont à la sortie principale ou à une carte de secours
 - [ ] **Lecture / pause du lecteur de l'ordinateur :** un bouton qui fait ce que fait la
       touche multimédia d'un clavier, pour mettre en pause et relancer la musique d'un autre
       programme
 
 ---
 
-## 1.10 — Partage et cloud
+## 1.10 — Conduite avancée
+
+- [ ] **Points de boucle** à l'intérieur d'un son, avec un nombre de répétitions
+- [ ] **Sortie de boucle :** au GO, la boucle en cours se termine, puis le son continue
+- [ ] **Marqueurs** dans un son, qui lancent un repère
+- [ ] **Reprise en répétition :** repartir de n'importe quel repère, avec les ambiances qui
+      devraient tourner à ce moment-là
+- [ ] **Conduite en plein écran :** la réplique et les notes en gros caractères
+- [ ] **Liste de lecture** sur un bouton, avec un fondu enchaîné entre les sons
+- [ ] **Tirage au hasard** entre plusieurs sons sur un bouton
+
+---
+
+## 1.11 — Une nouvelle interface
+
+Les fenêtres sont réécrites avec un outil plus moderne (Qt Quick), avec un nouveau look. La
+partie du programme qui joue les sons ne change pas, et les projets s'ouvrent tels quels.
+Cette version n'ajoute aucune autre fonction : tout ce que fait la 1.10 doit d'abord
+marcher dans la nouvelle interface.
+
+- [ ] **Vue Régie :** la grille de boutons, les palettes en onglets et la conduite à côté.
+      Le programme s'ouvre sur cette vue
+- [ ] **Vue Spectacle (F11, facultative) :** la conduite en gros caractères, avec un très
+      grand bouton GO, les sons en lecture et les notes, lisible de loin et dans le noir
+- [ ] **Boutons en relief**, qui s'enfoncent pendant la lecture, chacun avec son petit
+      curseur de volume vertical et son cadenas
+- [ ] L'afficheur vert à sept segments, les barres de spectre et le vumètre sont conservés
+- [ ] Toutes les fenêtres dans le nouveau look : forme d'onde, effets, conduite, projets,
+      sorties, réglages
+- [ ] **Prête pour les écrans tactiles :** des cibles plus grandes, et tous les menus
+      accessibles sans clic droit
+- [ ] Les raccourcis clavier, le MIDI, les langues, les thèmes clair et sombre et le mode
+      spectacle sont conservés
+- [ ] Une version bêta, proposée à côté de l'interface actuelle avant de la remplacer
+
+---
+
+## 1.12 — Android
+
+Le programme lui-même sur une tablette, puis sur un téléphone : c'est l'appareil qui joue
+les sons, sans ordinateur.
+
+- [ ] **Tablette :** la même interface, adaptée aux doigts
+- [ ] **Téléphone :** une disposition plus simple, avec moins de boutons à l'écran
+- [ ] Ouvrir sur la tablette un spectacle préparé sur l'ordinateur, avec tous ses sons
+- [ ] Les sons continuent écran éteint ou quand une autre application est au premier plan
+- [ ] Délai au déclenchement mesuré sur plusieurs appareils, en haut-parleur, au casque et
+      avec une carte son USB
+- [ ] Sorties multiples et pré-écoute, quand l'appareil le permet
+
+---
+
+## 1.13 — Pilotage, contrôleurs et partage
+
+Le programme envoie des ordres aux logiciels de lumière et de vidéo, et répond à davantage
+de contrôleurs.
+
+- [ ] **Envoi de messages OSC et MIDI** depuis un bouton ou un repère
+- [ ] **Modèles prêts à l'emploi** pour QLC+ (lumière) et OBS (vidéo)
+- [ ] **Stream Deck**, d'abord par Bitfocus Companion
+- [ ] Pilotage **OSC**, pour les consoles lumière et les contrôleurs de spectacle
+- [ ] **Raccourci clavier par bouton**
+- [ ] Prise en charge d'une pédale USB (comme clavier ou périphérique MIDI)
+- [ ] Retour MIDI facultatif pour allumer les pads d'un contrôleur
+
+### Partage
 
 Un spectacle préparé une fois, puis porté sur tous les ordinateurs de l'équipe. Les sons sont
-toujours joués depuis une copie locale : une représentation ne dépend pas du réseau.
+toujours joués depuis une copie locale.
 
 - [ ] **Actualiser depuis un dossier partagé :** mettre à jour la copie locale d'un projet et
       de ses sons depuis un dossier synchronisé par un autre programme (Google Drive, Dropbox,
@@ -293,12 +356,10 @@ toujours joués depuis une copie locale : une représentation ne dépend pas du 
 - [ ] **WebDAV :** la même chose depuis un serveur WebDAV (Nextcloud, de nombreux disques
       réseau)
 - [ ] **Importer un projet depuis une adresse web**, pour distribuer une régie toute prête
-- [ ] **Chercher des sons sur Freesound** et les placer sur un bouton, en conservant le nom de
-      l'auteur et la licence
 
 ---
 
-## 1.11 — Pilotage à distance
+## 1.14 — Télécommande et comédiens
 
 Les sons peuvent être déclenchés loin de l'ordinateur : par le régisseur depuis les
 coulisses, ou par un comédien sur scène (une sonnerie de téléphone, une sonnette, un coup
@@ -316,7 +377,7 @@ de feu qui doit coïncider exactement avec le geste).
       regarder l'écran, avec une vibration quand le son part
 - [ ] **Télécommandes sans fil :** les télécommandes de présentation Bluetooth et les
       déclencheurs photo envoient des touches de clavier ; chaque touche peut être liée à
-      un son (voir les raccourcis clavier ci-dessous), si bien qu'une télécommande cachée
+      un son (voir les raccourcis clavier de la 1.13), si bien qu'une télécommande cachée
       dans une poche ou un accessoire devient un déclencheur
 - [ ] **Boutons bricolés :** un simple message HTTP ou OSC (par exemple envoyé par un
       bouton Wi-Fi ESP32 caché dans un accessoire) peut déclencher un son
@@ -330,12 +391,34 @@ de feu qui doit coïncider exactement avec le geste).
     modification
   - l'accès aux pages web est protégé par un code affiché chez le régisseur
 
-### Autres commandes
+---
 
-- [ ] Pilotage **OSC**, pour les consoles lumière et les contrôleurs de spectacle
-- [ ] **Raccourci clavier par bouton**
-- [ ] Prise en charge d'une pédale USB (comme clavier ou périphérique MIDI)
-- [ ] Retour MIDI facultatif pour allumer les pads d'un contrôleur
+## 1.15 — Bibliothèque et antenne
+
+Trouver un son rapidement, et automatiser davantage l'antenne.
+
+- [ ] **Bibliothèque de sons :** parcourir les dossiers de bruitages et d'ambiances, avec
+      mots-clés, favoris et recherche instantanée ; glisser un son sur un bouton ;
+      l'écouter sur la sortie de pré-écoute
+- [ ] **Chercher des sons sur Freesound** et les placer sur un bouton, en conservant le nom de
+      l'auteur et la licence
+- [ ] **Fiche des crédits :** l'auteur et la licence de chaque son d'un spectacle, à
+      exporter
+- [ ] **Programmation horaire :** lancer n'importe quel bouton aux heures et aux jours
+      choisis
+- [ ] **Point d'enchaînement** dans un son : le suivant démarre un peu avant la fin
+- [ ] **Journal de diffusion**, à exporter
+
+---
+
+## 1.16 — Image et vidéo simples
+
+Un seul écran pour le public, sans effets complexes.
+
+- [ ] Afficher une image, une vidéo ou un texte en plein écran sur un second écran
+- [ ] Fondu d'entrée, de sortie et au noir
+- [ ] Lancement depuis un bouton ou un repère, avec le son envoyé sur la sortie choisie
+- [ ] Un écran noir au repos, pour que le public ne voie jamais le bureau
 
 ---
 
@@ -352,6 +435,7 @@ Ces points avancent en parallèle des versions ci-dessus.
 - [ ] Paquets : AUR, Flathub, installeur Windows
 - [ ] macOS : tester sur de vrais Mac et sortir de la bêta, version Intel, signature par Apple
       (l'image disque Apple silicon est déjà produite à chaque version, en bêta)
+- [ ] Un projet de démonstration avec des sons libres
 
 ---
 
@@ -360,7 +444,6 @@ Ces points avancent en parallèle des versions ci-dessus.
 Pas encore planifiées ; vos retours sont les bienvenus.
 
 - Timecode (LTC / MIDI timecode) pour suivre une vidéo ou un spectacle lumière
-- Événements de lecture vidéo
 - Plusieurs régisseurs sur un même spectacle (projet partagé sur le réseau)
 - **Panneau latéral déplaçable** : un panneau ancré qui peut aussi se placer en haut ou en bas
   de la fenêtre (avec une disposition large et basse de ses onglets) ou flotter dans sa propre
@@ -369,3 +452,13 @@ Pas encore planifiées ; vos retours sont les bienvenus.
 - Enregistrement de la sortie programme
 - **Panoramique et hauteur animés dans le temps** (une voiture qui passe, un avion, l'effet
   Doppler). Il faudrait un éditeur de courbes dans le temps, qui n'existe pas encore
+- Entrées micro en direct, et enregistrement dans un bouton
+- Plugins d'effets (LV2, VST3, CLAP)
+- Son multicanal (5.1, 7.1)
+- Synthèse vocale, pour des annonces provisoires
+- Un second ordinateur synchronisé, prêt à prendre le relais
+- Pilotage direct de la lumière (Art-Net, DMX)
+- Plusieurs écrans, mapping vidéo, NDI
+- Chronomètre du spectacle, et photo attachée à un repère
+- Comparaison de deux versions d'un projet
+- Mode quiz avec buzzers
