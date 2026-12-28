@@ -22,7 +22,7 @@ namespace ojp {
 
 namespace {
 
-enum class Badge { Loop, Stop, Repeat, Hold, Keep, Cue, Volume, Level, Effects, Duck };
+enum class Badge { Loop, Stop, Repeat, Hold, Keep, Cue, Volume, Level, Effects, Duck, Output };
 
 // Draws one indicator icon in the unit square, in the pen and brush already set.
 void drawBadgeIcon(QPainter &painter, Badge badge, const QRectF &rect)
@@ -103,6 +103,13 @@ void drawBadgeIcon(QPainter &painter, Badge badge, const QRectF &rect)
         painter.drawPolygon(QPolygonF{QPointF(0.22, 0.46), QPointF(0.78, 0.46), QPointF(0.5, 0.78)});
         painter.setPen(QPen(ink, 0.12, Qt::SolidLine, Qt::RoundCap));
         painter.drawLine(QPointF(0.2, 0.9), QPointF(0.8, 0.9));
+        break;
+    case Badge::Output:
+        // An arrow that leaves a box: the sound goes to another output.
+        painter.drawPolyline(QPolygonF{QPointF(0.5, 0.16), QPointF(0.16, 0.16), QPointF(0.16, 0.84), QPointF(0.5, 0.84)});
+        painter.drawLine(QPointF(0.4, 0.5), QPointF(0.66, 0.5));
+        filled();
+        painter.drawPolygon(QPolygonF{QPointF(0.62, 0.26), QPointF(0.94, 0.5), QPointF(0.62, 0.74)});
         break;
     case Badge::Effects:
         // A sparkle.
@@ -190,6 +197,7 @@ void JingleButton::setView(const View &view)
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
                          || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects || view.duck != m_view.duck || view.normalized != m_view.normalized
                          || view.gainDb != m_view.gainDb || view.groupName != m_view.groupName
+                         || view.outputs != m_view.outputs
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -415,6 +423,8 @@ void JingleButton::paintEvent(QPaintEvent *)
             icons << Badge::Effects;
         if (m_view.duck)
             icons << Badge::Duck;
+        if (!m_view.outputs.isEmpty())
+            icons << Badge::Output;
         if (m_view.loop)
             icons << Badge::Loop;
         if (!icons.isEmpty()) {
@@ -452,6 +462,8 @@ void JingleButton::paintEvent(QPaintEvent *)
             badges << QStringLiteral("FX");
         if (m_view.duck)
             badges << tr("DUCK");
+        if (!m_view.outputs.isEmpty())
+            badges << QStringLiteral("→") + m_view.outputs;
         if (m_view.loop)
             badges << QStringLiteral("⟳");
         if (!badges.isEmpty())

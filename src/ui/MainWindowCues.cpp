@@ -217,7 +217,7 @@ void MainWindow::addCue()
         if (!digits.isEmpty())
             cue.number = previous.left(previous.size() - digits.size()) + QString::number(digits.toInt() + 1);
     }
-    CueDialog dialog(m_library, cue, this);
+    CueDialog dialog(m_library, cue, outputChoices(), this);
     if (dialog.exec() != QDialog::Accepted)
         return;
     m_library.cues.insert(at, dialog.result());
@@ -236,7 +236,7 @@ void MainWindow::editCue()
     const int row = m_cueList->currentRow();
     if (row < 0 || row >= m_library.cues.size())
         return;
-    CueDialog dialog(m_library, m_library.cues[row], this);
+    CueDialog dialog(m_library, m_library.cues[row], outputChoices(), this);
     if (dialog.exec() != QDialog::Accepted)
         return;
     m_library.cues[row] = dialog.result();

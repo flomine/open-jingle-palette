@@ -15,6 +15,7 @@
 #include "model/Project.h"
 #include "ui/DisplayPanel.h"
 #include "ui/JingleButton.h"
+#include "ui/OutputMenu.h"
 #include "ui/ShowModeButton.h"
 
 #include <QDateTime>
@@ -43,6 +44,7 @@ namespace ojp {
 
 class MidiInput;
 class Settings;
+class OutputsPanel;
 class VuMeter;
 
 class MainWindow : public QMainWindow {
@@ -127,6 +129,7 @@ private:
     void addColorMenu(QMenu &menu, int slot, const Jingle &jingle);
     void addCutHereActions(QMenu &menu, int slot, double here);
     void addGroupMenu(QMenu &menu, int slot, const Jingle &jingle);
+    void addOutputMenu(QMenu &menu, int slot, const Jingle &jingle);
     void addPlayModeMenu(QMenu &menu, int slot, const Jingle &jingle);
     void addClipboardActions(QMenu &menu, int slot, const Jingle &jingle, bool active);
     void addGridMenus(QMenu &menu, int slot);
@@ -178,6 +181,11 @@ private:
     void newGroup();
     void renameGroup();
     void deleteGroup();
+    void editGroupOutputs();
+    // Outputs
+    void applyOutputs();
+    OutputChoices outputChoices() const; // the main output and those that are set up
+    void updateOutputsPanel();
     void toggleNormalize(int slot);
     // Switches normalisation on for every sound of the current palette, or off
     // if they all have it already.
@@ -264,6 +272,8 @@ private:
     DisplayPanel *m_display = nullptr;
     QPushButton *m_midiButton = nullptr;
     VuMeter *m_vu = nullptr;
+    OutputsPanel *m_outputsPanel = nullptr;
+    QPushButton *m_groupOutputs = nullptr;
     Spectrum m_spectrum;                // bars of the display
     std::vector<float> m_spectrumLevels; // analysis of the last tick
     QVector<float> m_bandShown;          // with attack and release

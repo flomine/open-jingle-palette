@@ -136,6 +136,12 @@ add_library(ojp_ui STATIC
     src/ui/DisplayPanel.h
     src/ui/EffectsDialog.cpp
     src/ui/EffectsDialog.h
+    src/ui/OutputMenu.cpp
+    src/ui/OutputMenu.h
+    src/ui/OutputsPage.cpp
+    src/ui/OutputsPage.h
+    src/ui/OutputsPanel.cpp
+    src/ui/OutputsPanel.h
     src/ui/Features.h
     src/ui/FeaturesDialog.cpp
     src/ui/FeaturesDialog.h

@@ -36,6 +36,7 @@ public:
         bool effects = false;
         bool duck = false;       // lowers the other sounds while it plays
         double gainDb = 0.0;     // volume of the button, shown by its slider
+        QString outputs;         // numbers of the outputs it goes to, when they were chosen
         QString groupName;       // name of the linked group, if any
         bool normalized = false; // loudness normalisation is on
         QString modeBadge;      // short text for a per-button play mode

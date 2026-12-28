@@ -4,6 +4,7 @@
 #pragma once
 
 #include "JingleButton.h"
+#include "app/OutputSetup.h"
 
 #include <QColor>
 #include <QSettings>
@@ -37,6 +38,12 @@ public:
     void setAuxDevice(const QString &name);
     double auxLevel() const;
     void setAuxLevel(double db);
+    // Every output; the first one holds the device and the volume of the main output.
+    OutputSetups outputs() const;
+    void setOutputs(const OutputSetups &outputs);
+    void setOutputVolume(int output, int percent);
+    QString backupDevice() const; // used when the main device is missing; empty: the default one
+    void setBackupDevice(const QString &name);
     int masterVolume() const;
     void setMasterVolume(int percent);
     int fadeMilliseconds() const;

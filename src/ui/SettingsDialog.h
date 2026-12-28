@@ -19,6 +19,7 @@ class QSpinBox;
 namespace ojp {
 
 class FeaturesPage;
+class OutputsPage;
 class Settings;
 
 class SettingsDialog : public QDialog {
@@ -37,6 +38,7 @@ private:
     Settings &m_settings;
     QComboBox *m_device = nullptr;
     QComboBox *m_auxDevice = nullptr;
+    OutputsPage *m_outputs = nullptr;
     QDoubleSpinBox *m_auxLevel = nullptr;
     QSpinBox *m_fade = nullptr;
     QKeySequenceEdit *m_goKey = nullptr;

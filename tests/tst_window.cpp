@@ -21,6 +21,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QSlider>
 #include <QTemporaryDir>
 #include <QTabWidget>
 #include <QScopeGuard>
@@ -462,6 +463,39 @@ private slots:
         const Palette palette = readLibrary().palettes[0];
         QVERIFY(!palette.jingles[0].isEmpty());
         QVERIFY(palette.jingles[3].isEmpty());
+    }
+
+    void theOutputOfAButtonIsChosenInItsMenu()
+    {
+        writeLibrary(2, 3, {0});
+        {
+            // With the main output alone there is nothing to choose.
+            auto app = open();
+            QVERIFY(!app->window->findChild<QSlider *>(QStringLiteral("outputVolume2")));
+            chooseInMenu({QStringLiteral("Output"), QStringLiteral("2 ")});
+            emit gridButton(app->window.get(), 0)->contextMenuRequested(0, QPoint(10, 10));
+            QCOMPARE(app->window->player().jingleAt(0).outputs, OutputMask(0));
+        }
+        Settings settings;
+        OutputSetups outputs = settings.outputs();
+        outputs[1].name = QStringLiteral("Backstage");
+        outputs[1].device = QStringLiteral("USB card");
+        outputs[1].firstChannel = 2;
+        outputs[1].volume = 50;
+        settings.setOutputs(outputs);
+        const auto cleanUp = qScopeGuard([] { Settings().setOutputs(OutputSetups()); });
+        auto app = open();
+        QCOMPARE(app->settings.outputs()[1].firstChannel, 2);
+        auto *slider = app->window->findChild<QSlider *>(QStringLiteral("outputVolume2"));
+        QVERIFY(slider);
+        QCOMPARE(slider->value(), 50);
+        slider->setValue(80);
+        QCOMPARE(app->settings.outputs()[1].volume, 80);
+        chooseInMenu({QStringLiteral("Output"), QStringLiteral("2 — Backstage")});
+        emit gridButton(app->window.get(), 0)->contextMenuRequested(0, QPoint(10, 10));
+        QCOMPARE(app->window->player().jingleAt(0).outputs, OutputMask(0b10));
+        waitForSave();
+        QCOMPARE(readLibrary().palettes[0].jingles[0].outputs, OutputMask(0b10));
     }
 
     void theGoKeyFiresTheCuesOneByOne()

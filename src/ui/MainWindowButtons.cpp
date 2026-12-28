@@ -153,6 +153,8 @@ void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
         loop->setEnabled(!active);
         if (featureOn(feature::kGroups))
             addGroupMenu(menu, slot, jingle);
+        if (featureOn(feature::kOutputs))
+            addOutputMenu(menu, slot, jingle);
         QAction *ducking = menu.addAction(tr("Ducking…"), this, [this, slot] { editDucking(slot); });
         ducking->setCheckable(true);
         ducking->setChecked(jingle.duck);
@@ -245,6 +247,18 @@ void MainWindow::addGroupMenu(QMenu &menu, int slot, const Jingle &jingle)
         ->setEnabled(!jingle.groupId.isEmpty());
     groups->addAction(tr("No group"), this, [this, slot] { setGroup(slot, QString()); })
         ->setEnabled(!jingle.groupId.isEmpty());
+}
+
+void MainWindow::addOutputMenu(QMenu &menu, int slot, const Jingle &jingle)
+{
+    const OutputChoices choices = outputChoices();
+    if (choices.size() < 2 && jingle.outputs == 0)
+        return; // only the main output: nothing to choose
+    fillOutputMenu(menu.addMenu(tr("Output")), jingle.outputs, choices, tr("Main output, or those of the group"),
+                   [this, slot](OutputMask mask) {
+                       jingleAt(slot).outputs = mask;
+                       paletteChanged();
+                   });
 }
 
 void MainWindow::addPlayModeMenu(QMenu &menu, int slot, const Jingle &jingle)

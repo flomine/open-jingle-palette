@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "OutputMenu.h"
 #include "model/Palette.h"
 
 #include <QDialog>
@@ -22,7 +23,7 @@ class CueDialog : public QDialog {
 public:
     // `library` gives the buttons that can be chosen; it is only changed (buttons
     // get an identity) when the dialog is accepted.
-    CueDialog(Library &library, const Cue &cue, QWidget *parent = nullptr);
+    CueDialog(Library &library, const Cue &cue, const OutputChoices &outputs = {}, QWidget *parent = nullptr);
 
     // The edited cue; call after exec() returned Accepted.
     Cue result();
@@ -45,6 +46,7 @@ private:
     QLineEdit *m_script = nullptr;
     QPlainTextEdit *m_note = nullptr;
     QComboBox *m_target = nullptr; // "actions" or a group
+    OutputPicker *m_outputs = nullptr; // absent when there is only the main output
     QTableWidget *m_steps = nullptr;
     QWidget *m_stepsPanel = nullptr;
     QComboBox *m_follow = nullptr;

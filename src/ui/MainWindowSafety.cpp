@@ -166,6 +166,15 @@ void MainWindow::preShowCheck()
         problems << QStringLiteral("• %1: %2").arg(problem.where, problem.message);
     if (m_player.audioDeviceLost())
         problems << tr("• Audio output: the device does not answer.");
+    const OutputMask used = m_library.usedOutputs();
+    for (int i = 1; i < Engine::kBuses; ++i) {
+        const bool configured = m_player.isOutputConfigured(i);
+        if (configured && !m_player.isOutputReady(i))
+            problems << tr("• %1: its sound card is not connected.").arg(m_player.outputName(i));
+        else if (!configured && i < Engine::kOutputs && (used & (1u << i)))
+            problems << tr("• %1 is used but is not set up on this computer: its sounds go to the main output.")
+                            .arg(m_player.outputName(i));
+    }
     QString summary = tr("%n sound(s) checked on %1 button(s)", nullptr, result.sounds).arg(result.buttons);
     if (result.streams > 0)
         summary += QStringLiteral("\n") + tr("%n stream(s) cannot be checked in advance.", nullptr, result.streams);

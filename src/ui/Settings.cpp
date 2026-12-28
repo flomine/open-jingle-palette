@@ -10,6 +10,8 @@
 #include <QFile>
 #include <QStandardPaths>
 
+#include <algorithm>
+
 namespace ojp {
 
 namespace {
@@ -26,8 +28,9 @@ QString iniFile() { return dataFile(QStringLiteral("openjp.ini")); }
 // data folder remembers them for each one.
 bool isDeviceKey(const QString &key)
 {
-    return key == QLatin1String("audio/device") || key == QLatin1String("audio/auxDevice")
-           || key == QLatin1String("midi/port");
+    return key == QLatin1String("midi/port")
+           || (key.startsWith(QLatin1String("audio/"))
+               && (key.endsWith(QLatin1String("device"), Qt::CaseInsensitive) || key.endsWith(QLatin1String("/channel"))));
 }
 
 QString deviceKey(const QString &key)
@@ -41,6 +44,16 @@ QString deviceKey(const QString &key)
 #else
     return key + QLatin1String("-linux");
 #endif
+}
+
+// "audio/device" for the main output, "audio/output2/device", "audio/prelisten/device".
+QString outputKey(int output, const char *name)
+{
+    if (output == Engine::kMainOutput)
+        return QStringLiteral("audio/") + QLatin1String(name);
+    if (output == Engine::kPreListen)
+        return QStringLiteral("audio/prelisten/") + QLatin1String(name);
+    return QStringLiteral("audio/output%1/%2").arg(output + 1).arg(QLatin1String(name));
 }
 } // namespace
 
@@ -98,6 +111,44 @@ QString Settings::auxDevice() const { return m_settings.value(deviceKey("audio/a
 void Settings::setAuxDevice(const QString &name) { m_settings.setValue(deviceKey("audio/auxDevice"), name); }
 double Settings::auxLevel() const { return m_settings.value("audio/auxLevel", 0.0).toDouble(); }
 void Settings::setAuxLevel(double db) { m_settings.setValue("audio/auxLevel", db); }
+OutputSetups Settings::outputs() const
+{
+    OutputSetups outputs;
+    for (int i = 0; i < Engine::kBuses; ++i) {
+        OutputSetup &setup = outputs[static_cast<size_t>(i)];
+        setup.name = m_settings.value(outputKey(i, "name")).toString();
+        setup.device = m_settings.value(deviceKey(outputKey(i, "device"))).toString();
+        setup.firstChannel = std::max(0, m_settings.value(deviceKey(outputKey(i, "channel")), 0).toInt());
+        setup.fallback = m_settings.value(outputKey(i, "fallback"), true).toBool();
+        setup.ceilingDb = std::clamp(m_settings.value(outputKey(i, "ceiling"), -0.1).toDouble(), -24.0, 0.0);
+        setup.volume = i == Engine::kMainOutput ? masterVolume() : m_settings.value(outputKey(i, "volume"), 100).toInt();
+    }
+    return outputs;
+}
+
+void Settings::setOutputs(const OutputSetups &outputs)
+{
+    for (int i = 0; i < Engine::kBuses; ++i) {
+        const OutputSetup &setup = outputs[static_cast<size_t>(i)];
+        m_settings.setValue(outputKey(i, "name"), setup.name);
+        m_settings.setValue(deviceKey(outputKey(i, "device")), setup.device);
+        m_settings.setValue(deviceKey(outputKey(i, "channel")), setup.firstChannel);
+        m_settings.setValue(outputKey(i, "fallback"), setup.fallback);
+        m_settings.setValue(outputKey(i, "ceiling"), setup.ceilingDb);
+        setOutputVolume(i, setup.volume);
+    }
+}
+
+void Settings::setOutputVolume(int output, int percent)
+{
+    if (output == Engine::kMainOutput)
+        setMasterVolume(percent);
+    else
+        m_settings.setValue(outputKey(output, "volume"), percent);
+}
+
+QString Settings::backupDevice() const { return m_settings.value(deviceKey("audio/backupDevice")).toString(); }
+void Settings::setBackupDevice(const QString &name) { m_settings.setValue(deviceKey("audio/backupDevice"), name); }
 int Settings::masterVolume() const { return m_settings.value("audio/masterVolume", 100).toInt(); }
 void Settings::setMasterVolume(int percent) { m_settings.setValue("audio/masterVolume", percent); }
 double Settings::normalizeTarget() const { return m_settings.value("audio/normalizeTarget", -23.0).toDouble(); }

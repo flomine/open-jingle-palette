@@ -34,7 +34,7 @@ QDoubleSpinBox *spin(double minimum, double maximum, double value, const QString
 
 } // namespace
 
-CueDialog::CueDialog(Library &library, const Cue &cue, QWidget *parent)
+CueDialog::CueDialog(Library &library, const Cue &cue, const OutputChoices &outputs, QWidget *parent)
     : QDialog(parent)
     , m_library(library)
     , m_cue(cue)
@@ -79,6 +79,10 @@ CueDialog::CueDialog(Library &library, const Cue &cue, QWidget *parent)
     m_target->setCurrentIndex(groupIndex >= 0 && !cue.groupId.isEmpty() ? groupIndex : 0);
     auto *targetForm = new QFormLayout;
     targetForm->addRow(tr("The cue starts:"), m_target);
+    if (outputs.size() > 1 || cue.outputs != 0) {
+        m_outputs = new OutputPicker(cue.outputs, outputs, tr("Those of the buttons or of the group"), this);
+        targetForm->addRow(tr("Outputs:"), m_outputs);
+    }
     layout->addLayout(targetForm);
 
     m_stepsPanel = new QWidget(this);
@@ -174,6 +178,8 @@ Cue CueDialog::result()
     cue.script = m_script->text().trimmed();
     cue.note = m_note->toPlainText().trimmed();
     cue.groupId = m_target->currentData().toString();
+    if (m_outputs)
+        cue.outputs = m_outputs->mask();
     cue.steps.clear();
     if (cue.groupId.isEmpty()) {
         for (int row = 0; row < m_steps->rowCount(); ++row) {

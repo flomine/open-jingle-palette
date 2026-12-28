@@ -10,6 +10,7 @@
 #include "Features.h"
 #include "JingleButton.h"
 #include "MainWindowSupport.h"
+#include "OutputsPanel.h"
 #include "Settings.h"
 #include "Theme.h"
 #include "VuMeter.h"
@@ -95,6 +96,7 @@ MainWindow::MainWindow(Settings &settings, QWidget *parent)
     buildUi();
     buildShortcuts();
 
+    applyOutputs();
     QString message;
     if (!m_player.startAudio(m_settings.outputDevice(), &message) && !message.isEmpty())
         showMessage(message, 15000);
@@ -222,6 +224,16 @@ void MainWindow::buildUi()
     m_tabs->addTab(buildProjectTab(), tr("Project"));
     m_tabs->addTab(buildGroupsTab(), tr("Groups"));
     m_tabs->addTab(buildCuesTab(), tr("Cues"));
+    m_outputsPanel = new OutputsPanel;
+    connect(m_outputsPanel, &OutputsPanel::volumeChanged, this, [this](int output, int percent) {
+        if (output == Engine::kMainOutput) {
+            m_volume->setValue(percent); // the slider of the control bar does the rest
+            return;
+        }
+        m_player.setOutputVolume(output, percent);
+        m_settings.setOutputVolume(output, percent);
+    });
+    m_tabs->addTab(m_outputsPanel, tr("Outputs"));
     m_tabs->setCurrentIndex(std::clamp(m_settings.sideTab(), 0, m_tabs->count() - 1));
     connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) { m_settings.setSideTab(index); });
     middle->addWidget(m_tabs);
@@ -380,6 +392,7 @@ QWidget *MainWindow::buildControlBar()
         m_player.setMasterVolume(value);
         m_settings.setMasterVolume(value);
         m_volumeLabel->setText(QStringLiteral("%1 %").arg(value));
+        m_outputsPanel->setVolume(Engine::kMainOutput, value);
     });
     layout->addWidget(m_volume, 1);
     layout->addWidget(m_volumeLabel);

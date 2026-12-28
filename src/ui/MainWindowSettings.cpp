@@ -8,6 +8,7 @@
 #include "Features.h"
 #include "FeaturesDialog.h"
 #include "JingleButton.h"
+#include "OutputsPanel.h"
 #include "Settings.h"
 #include "SettingsDialog.h"
 #include "Theme.h"
@@ -61,11 +62,13 @@ QMap<QString, QString> MainWindow::featureNotes() const
 void MainWindow::applyFeatures()
 {
     // The side tabs keep their place (their index is saved and used by the keys): they are hidden.
-    constexpr int kTimeTab = 1, kStreamTab = 2, kGroupsTab = 4, kCuesTab = 5;
+    constexpr int kTimeTab = 1, kStreamTab = 2, kGroupsTab = 4, kCuesTab = 5, kOutputsTab = 6;
     m_tabs->setTabVisible(kTimeTab, featureOn(feature::kTime));
     m_tabs->setTabVisible(kStreamTab, featureOn(feature::kStream));
     m_tabs->setTabVisible(kGroupsTab, featureOn(feature::kGroups));
     m_tabs->setTabVisible(kCuesTab, featureOn(feature::kCues));
+    m_tabs->setTabVisible(kOutputsTab, featureOn(feature::kOutputs));
+    m_groupOutputs->setVisible(featureOn(feature::kOutputs));
     if (!m_tabs->isTabVisible(m_tabs->currentIndex()))
         m_tabs->setCurrentIndex(0);
     if (!featureOn(feature::kTime))
@@ -122,6 +125,43 @@ void MainWindow::askAboutFeatures()
     applyFeatures();
 }
 
+void MainWindow::applyOutputs()
+{
+    m_player.setBackupDevice(m_settings.backupDevice());
+    m_player.setOutputs(m_settings.outputs());
+    QVector<OutputsPanel::Line> lines;
+    for (int i = 0; i < Engine::kBuses; ++i) {
+        if (m_player.isOutputConfigured(i))
+            lines.append({i, m_player.outputName(i), m_settings.outputs()[static_cast<size_t>(i)].volume});
+    }
+    m_outputsPanel->setLines(lines);
+}
+
+OutputChoices MainWindow::outputChoices() const
+{
+    OutputChoices choices;
+    if (!featureOn(feature::kOutputs))
+        return choices;
+    for (int i = 0; i < Engine::kOutputs; ++i) {
+        if (m_player.isOutputConfigured(i))
+            choices.append({i, m_player.outputName(i)});
+    }
+    return choices;
+}
+
+void MainWindow::updateOutputsPanel()
+{
+    for (int i = 1; i < Engine::kBuses; ++i) {
+        if (!m_player.isOutputConfigured(i))
+            continue;
+        float left = 0.0f;
+        float right = 0.0f;
+        m_player.takeOutputPeak(i, left, right);
+        m_outputsPanel->addPeaks(i, left, right);
+        m_outputsPanel->setReady(i, m_player.isOutputReady(i));
+    }
+}
+
 void MainWindow::applySettings()
 {
     m_timeFormat = m_settings.timeFormat();
@@ -169,6 +209,7 @@ void MainWindow::openSettings()
         return;
     dialog.apply();
     m_player.setAuxLevel(m_settings.auxLevel());
+    applyOutputs();
     if (m_settings.outputDevice() != previousDevice) {
         QString message;
         m_player.startAux(m_settings.auxDevice()); // reopened together with the main device

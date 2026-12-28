@@ -6,6 +6,7 @@
 #include "DisplayPanel.h"
 #include "Features.h"
 #include "JingleButton.h"
+#include "OutputsPanel.h"
 #include "Settings.h"
 #include "Theme.h"
 #include "VuMeter.h"
@@ -51,6 +52,8 @@ void MainWindow::onTick()
     float right = 0.0f;
     m_player.takeMasterPeak(left, right);
     m_vu->addPeaks(left, right);
+    m_outputsPanel->addPeaks(Engine::kMainOutput, left, right);
+    updateOutputsPanel();
 }
 
 void MainWindow::updateButtons(bool blink)
@@ -88,6 +91,8 @@ JingleButton::View MainWindow::buttonView(int slot, bool blink, const QColor &mo
     view.gainDb = jingle.gainDb;
     view.effects = !jingle.effects.isNeutral();
     view.duck = jingle.duck;
+    if (jingle.outputs && featureOn(feature::kOutputs))
+        view.outputs = outputNumbers(jingle.outputs);
     view.normalized = jingle.normalize;
     if (!jingle.groupId.isEmpty()) {
         if (const Group *group = m_library.findGroup(jingle.groupId))

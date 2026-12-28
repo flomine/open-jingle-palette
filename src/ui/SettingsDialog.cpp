@@ -5,6 +5,7 @@
 
 #include "Features.h"
 #include "FeaturesDialog.h"
+#include "OutputsPage.h"
 #include "Settings.h"
 #include "app/DataFolder.h"
 #include "audio/Engine.h"
@@ -57,11 +58,11 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
     // Audio
     auto *audio = new QGroupBox(tr("Audio"), this);
     auto *audioForm = new QFormLayout(audio);
-    const std::vector<std::string> devices = Engine::playbackDevices();
+    const std::vector<Engine::PlaybackDevice> devices = Engine::playbackDeviceInfos();
     auto fillDevices = [&](QComboBox *combo, const QString &firstItem, const QString &current) {
         combo->addItem(firstItem, QString());
-        for (const std::string &name : devices) {
-            const QString device = QString::fromStdString(name);
+        for (const Engine::PlaybackDevice &known : devices) {
+            const QString device = QString::fromStdString(known.name);
             combo->addItem(device, device);
         }
         int index = combo->findData(current);
@@ -123,6 +124,17 @@ SettingsDialog::SettingsDialog(Settings &settings, const QMap<QString, QString> 
     connect(m_preload, &QCheckBox::toggled, m_preloadMb, &QWidget::setEnabled);
     m_preloadMb->setEnabled(settings.preload());
     addPage(audio, tr("Audio"));
+
+    // Outputs
+    m_outputs = new OutputsPage(settings.outputs(), settings.backupDevice(), devices, this);
+    connect(m_device, &QComboBox::currentIndexChanged, m_outputs,
+            [this] { m_outputs->setMainDevice(m_device->currentData().toString()); });
+    addPage(m_outputs, tr("Outputs"));
+    m_outputs->setEnabled(enabled.value(feature::kOutputs, true));
+    connect(m_featuresPage, &FeaturesPage::toggled, m_outputs, [this](const QString &id, bool on) {
+        if (id == feature::kOutputs)
+            m_outputs->setEnabled(on);
+    });
 
     // Cue list
     auto *cues = new QGroupBox(tr("Cue list"), this);
@@ -325,6 +337,8 @@ void SettingsDialog::updateColorButton()
 
 void SettingsDialog::apply()
 {
+    m_settings.setOutputs(m_outputs->values());
+    m_settings.setBackupDevice(m_outputs->backupDevice());
     m_settings.setOutputDevice(m_device->currentData().toString());
     m_settings.setAuxDevice(m_auxDevice->currentData().toString());
     m_settings.setAuxLevel(m_auxLevel->value());

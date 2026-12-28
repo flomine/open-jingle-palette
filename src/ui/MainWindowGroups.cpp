@@ -6,6 +6,7 @@
 #include "app/Log.h"
 #include "DisplayPanel.h"
 #include "GroupRoleDialog.h"
+#include "OutputMenu.h"
 #include "VuMeter.h"
 
 #ifdef OJP_HAVE_MIDI
@@ -14,6 +15,7 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCursor>
 #include <QDialog>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -22,6 +24,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QListWidgetItem>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QShortcut>
@@ -117,6 +120,11 @@ QWidget *MainWindow::buildGroupsTab()
     add(tr("New"), tr("Create an empty group"), 1, 0, [this] { newGroup(); });
     add(tr("Rename"), tr("Rename the selected group"), 1, 1, [this] { renameGroup(); });
     add(tr("Delete"), tr("Delete the selected group; its buttons stay where they are"), 2, 0, [this] { deleteGroup(); });
+    m_groupOutputs = new QPushButton(tr("Outputs…"), page);
+    m_groupOutputs->setToolTip(tr("The outputs the sounds of the selected group go to when it is started"));
+    m_groupOutputs->setFocusPolicy(Qt::NoFocus);
+    connect(m_groupOutputs, &QPushButton::clicked, this, &MainWindow::editGroupOutputs);
+    actions->addWidget(m_groupOutputs, 2, 1);
     layout->addLayout(actions);
     refreshGroupList();
     return page;
@@ -136,8 +144,10 @@ void MainWindow::refreshGroupList()
     const QSignalBlocker blocker(m_groupList);
     m_groupList->clear();
     for (const Group &group : std::as_const(m_library.groups)) {
-        auto *item = new QListWidgetItem(tr("%1 (%n button(s))", nullptr, m_library.memberCount(group.id)).arg(group.name),
-                                         m_groupList);
+        QString text = tr("%1 (%n button(s))", nullptr, m_library.memberCount(group.id)).arg(group.name);
+        if (group.outputs)
+            text += QStringLiteral(" → ") + outputNumbers(group.outputs);
+        auto *item = new QListWidgetItem(text, m_groupList);
         item->setData(Qt::UserRole, group.id);
         if (group.id == selected)
             m_groupList->setCurrentItem(item);
@@ -174,6 +184,28 @@ void MainWindow::renameGroup()
     m_library.groups[index].name.clear(); // so that its own name does not count as taken
     m_library.groups[index].name = m_library.uniqueGroupName(name);
     paletteChanged();
+}
+
+void MainWindow::editGroupOutputs()
+{
+    if (refuseIfLocked())
+        return;
+    const QString id = selectedGroup();
+    const Group *group = m_library.findGroup(id);
+    if (!group) {
+        showMessage(tr("Select a group first."));
+        return;
+    }
+    QMenu menu(this);
+    fillOutputMenu(&menu, group->outputs, outputChoices(), tr("Those of the buttons"), [this, id](OutputMask mask) {
+        const int index = m_library.indexOfGroup(id);
+        if (index < 0)
+            return;
+        m_library.groups[index].outputs = mask;
+        paletteChanged();
+        refreshGroupList();
+    });
+    menu.exec(QCursor::pos());
 }
 
 void MainWindow::deleteGroup()

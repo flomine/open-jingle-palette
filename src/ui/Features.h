@@ -20,6 +20,7 @@ inline const QString kTime = QStringLiteral("time");
 inline const QString kHot = QStringLiteral("hot");
 inline const QString kEffects = QStringLiteral("effects");
 inline const QString kMidi = QStringLiteral("midi");
+inline const QString kOutputs = QStringLiteral("outputs");
 inline const QString kShow = QStringLiteral("show");
 
 // What the Features tab says about each part. To add a part: give it an identifier above and a line
@@ -47,6 +48,8 @@ inline const QList<Info> &list()
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The “Volume and effects” window of a button")},
         {kMidi, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "MIDI"),
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Control from a MIDI keyboard, pad or console")},
+        {kOutputs, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Several outputs"),
+         QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The Outputs tab and the Output menu of the buttons")},
         {kShow, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Show mode"),
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The button that locks every editing action during a performance")},
     };
