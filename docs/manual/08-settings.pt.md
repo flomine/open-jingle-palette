@@ -4,7 +4,7 @@
 
 [English](08-settings.md) | [Français](08-settings.fr.md) | [Español](08-settings.es.md) | Português (Brasil) · [Sumário](README.pt.md) · Anterior: [Controle MIDI](07-midi.pt.md) · Próximo: [Vindo do Jingle Palette](09-coming-from-jingle-palette.pt.md)
 
-Clique em **Configurações** no canto inferior direito. A janela tem seis abas: **Funções**, **Áudio**,
+Clique em **Configurações** no canto inferior direito. A janela tem sete abas: **Funções**, **Áudio**, **Saídas**,
 **Lista de cues**, **Modo show**, **Exibição** e **Botões de jingle**.
 
 ![A janela de configurações](images/pt/settings.png)
@@ -13,7 +13,7 @@ Clique em **Configurações** no canto inferior direito. A janela tem seis abas:
 
 A primeira aba da janela de configurações, **Funções**, lista as partes do programa
 que podem ser ocultadas: a lista de cues, os sons vinculados, o stream, a hora certa, os
-jingles fixos, a janela de volume e efeitos de um botão o MIDI e o modo show. Desmarque o que você não usa.
+jingles fixos, as saídas e a pré-escuta, a janela de volume e efeitos de um botão, o MIDI e o modo show. Desmarque o que você não usa.
 
 - Uma parte oculta some da janela, e suas teclas e ações MIDI deixam de funcionar, de modo
   que uma tecla nunca inicie algo que você não vê.
@@ -37,6 +37,29 @@ Na primeiríssima inicialização, o programa pergunta se deve mostrar tudo ou d
 - **Fade da mixagem automática**: quanto tempo a mixagem automática leva para fazer fade out dos outros sons.
 - **Meta de normalização**: o volume, em LUFS, ao qual os botões normalizados são levados
   (−23 por padrão).
+
+## Saídas
+
+![A aba Saídas](images/pt/settings-outputs.png)
+
+Uma saída é um par de canais de uma placa de som. Além da saída principal, escolhida na aba
+*Áudio*, é possível configurar até sete outras: um alto-falante nos bastidores para um telefone
+que toca em cena, os retornos, o saguão… A última linha é a dos **fones**, usados na
+[pré-escuta](03-playing.pt.md#os-modos).
+
+- **Nome**: o nome mostrado nos menus. É livre: *Bastidores*, *Saguão*.
+- **Placa de som** e **Canais**: onde a saída está ligada. Uma placa com quatro ou oito saídas
+  pode servir a várias linhas, cada uma no seu par de canais.
+- **Limitador**: nenhum som sai acima deste nível. Vem ajustado em −0,1 dB, o suficiente para
+  evitar a distorção de vários sons fortes ao mesmo tempo. 0 dB o desativa.
+- **Reserva: principal**: quando a placa de som desta saída não está conectada, os seus sons vão
+  para a saída principal em vez de se perderem.
+- **Reserva da saída principal**: a placa de som que assume se a da saída principal for
+  desconectada durante um show, até ela voltar.
+
+Estas configurações pertencem ao computador, não ao projeto. Um projeto guarda apenas os números
+das saídas que os seus botões usam: em outro computador, configure os mesmos números com as
+placas de som que houver lá.
 
 ## Lista de cues
 

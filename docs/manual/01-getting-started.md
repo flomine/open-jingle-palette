@@ -32,7 +32,7 @@ palette called *My palette*.
    [chapter 5](05-palettes-and-hot-jingles.md)). The number is in the top-left
    corner, the length or the time left in the bottom-right corner.
 5. **Side panel**: the list of palettes, the time announce and the network stream.
-6. **Modes**: *Auto mix*, *Auto repeat*, *Touch play* and *Assign*
+6. **Modes**: *Auto mix*, *Auto repeat*, *Touch play*, *Assign* and *Pre-listen*
    (see [chapter 3](03-playing.md)).
 7. **Volume**: the master volume of the main output.
 8. **Stop all**: stops every sound at once (key **Esc**). Next to it: *MIDI*,

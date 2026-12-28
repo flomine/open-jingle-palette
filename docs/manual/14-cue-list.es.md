@@ -25,6 +25,8 @@ y con el proyecto cuando hay uno.
   cualquier botón, de cualquier paleta o entre los jingles fijos; un cue sigue encontrando su
   botón cuando este se mueve, pero no cuando se vacía o se sustituye por una copia.
   *Fundir a un nivel* con una duración de fundido de 0 simplemente fija el volumen;
+- las **salidas** a las que van sus sonidos, solo para este cue; si no, las del grupo o las de los
+  botones (vea [Varias salidas](03-playing.es.md#varias-salidas));
 - cuándo **empieza**: *solo cuando pulso GO*, *después de que empiece el cue anterior* o *después de que
   acabe el cue anterior*, con una espera. Un cue que sigue a otro se marca con **↪** en la lista.
 

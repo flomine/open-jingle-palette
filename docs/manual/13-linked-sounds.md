@@ -18,6 +18,9 @@ Every button of a group shows the name of the group at its bottom left. The **Gr
 of the side panel lists the groups with their number of buttons, and has *Start*, *Stop*,
 *New*, *Rename* and *Delete* (deleting a group keeps its buttons and their sounds).
 
+**Outputs…** in the same tab sends all the sounds of the group to chosen
+[outputs](03-playing.md#several-outputs) when the group is started, whatever the buttons say.
+
 ## What each button does
 
 **Group › Role in the group…** sets what a button does when the group starts:

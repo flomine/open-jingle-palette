@@ -4,7 +4,7 @@
 
 [English](08-settings.md) | Français | [Español](08-settings.es.md) | [Português (Brasil)](08-settings.pt.md) · [Sommaire](README.fr.md) · Précédent : [Pilotage MIDI](07-midi.fr.md) · Suivant : [Venir de Jingle Palette](09-coming-from-jingle-palette.fr.md)
 
-Cliquez sur **Réglages** en bas à droite. La fenêtre a six onglets : **Fonctions**, **Audio**,
+Cliquez sur **Réglages** en bas à droite. La fenêtre a sept onglets : **Fonctions**, **Audio**, **Sorties**,
 **Conduite**, **Mode spectacle**, **Affichage** et **Boutons de jingles**.
 
 ![La fenêtre Réglages](images/fr/settings.png)
@@ -13,7 +13,7 @@ Cliquez sur **Réglages** en bas à droite. La fenêtre a six onglets : **Foncti
 
 Le premier onglet de la fenêtre des réglages, **Fonctions**, liste les parties du programme
 que l'on peut masquer : la conduite, les sons liés, le flux, l'annonce de l'heure, les
-jingles permanents, la fenêtre de volume et d'effets d'un bouton, le MIDI et le mode spectacle. Décochez ce
+jingles permanents, les sorties et la pré-écoute, la fenêtre de volume et d'effets d'un bouton, le MIDI et le mode spectacle. Décochez ce
 dont vous ne vous servez pas.
 
 - Une partie masquée disparaît de la fenêtre, et ses touches et ses actions MIDI cessent de
@@ -41,6 +41,29 @@ choisir.
 - **Fondu du mixage auto** : le temps que met le mixage auto pour baisser les autres sons.
 - **Cible de normalisation** : le niveau sonore, en LUFS, auquel sont amenés les boutons
   normalisés (−23 par défaut).
+
+## Sorties
+
+![L'onglet Sorties](images/fr/settings-outputs.png)
+
+Une sortie est une paire de canaux d'une carte son. En plus de la sortie principale, choisie
+dans l'onglet *Audio*, on peut en régler jusqu'à sept : un haut-parleur en coulisses pour un
+téléphone qui sonne sur scène, les retours, le hall… La dernière ligne est celle du
+**casque**, qui sert à la [pré-écoute](03-playing.fr.md#les-modes).
+
+- **Nom** : le nom affiché dans les menus. Il est libre : *Coulisses*, *Hall*.
+- **Carte son** et **Canaux** : où la sortie est branchée. Une carte à quatre ou huit
+  sorties peut servir à plusieurs lignes, chacune sur sa paire de canaux.
+- **Limiteur** : aucun son ne sort au-dessus de ce niveau. Il est réglé sur −0,1 dB, juste
+  de quoi éviter la distorsion de plusieurs sons forts joués ensemble. 0 dB le désactive.
+- **Secours principal** : quand la carte son de cette sortie n'est pas connectée, ses sons
+  vont à la sortie principale au lieu d'être perdus.
+- **Secours de la sortie principale** : la carte son qui prend le relais si celle de la
+  sortie principale est débranchée pendant un spectacle, jusqu'à son retour.
+
+Ces réglages appartiennent à l'ordinateur, pas au projet. Un projet ne retient que les
+numéros des sorties utilisées par ses boutons : sur un autre ordinateur, réglez les mêmes
+numéros avec les cartes son qui s'y trouvent.
 
 ## Conduite
 

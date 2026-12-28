@@ -95,7 +95,8 @@ todo a ojo en lugar de teclear segundos:
 - la **rueda** del ratón hace zoom alrededor del puntero, **Mayús + rueda** desplaza, y los botones
   bajo la forma de onda acercan o alejan, muestran todo el sonido o solo la parte que se reproduce.
 
-*Reproducir / Parar* reproduce el botón en la salida principal; cada cambio se oye al instante y un
+*Reproducir / Parar* reproduce el botón en los auriculares si están configurados
+([capítulo 8](08-settings.es.md)) y, si no, en la salida principal; cada cambio se oye al instante y un
 cursor blanco sigue la reproducción. *Cancelar* restablece los valores anteriores. La forma de onda
 solo está disponible para archivos locales.
 

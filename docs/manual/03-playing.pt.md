@@ -41,7 +41,7 @@ tela pisca em vermelho e o botão ganha um contorno vermelho: é hora de deixar 
 
 ## Os modos
 
-Os quatro botões no canto inferior esquerdo mudam a maneira como os botões reagem. O atalho de teclado
+Os cinco botões no canto inferior esquerdo mudam a maneira como os botões reagem. O atalho de teclado
 de cada um aparece na sua dica.
 
 - **Mixagem automática** (tecla **M**): iniciar um som faz fade out dos que já estão tocando. O
@@ -54,6 +54,10 @@ de cada um aparece na sua dica.
   uma campainha. A repetição automática e o toque para tocar se excluem mutuamente.
 - **Atribuir** (tecla **A**): o próximo clique escolhe o arquivo de um botão
   (veja o [capítulo 2](02-filling-a-palette.pt.md)).
+- **Pré-escuta** (tecla **P**): os botões tocam só nos fones, e nada é enviado ao ar. Os sons
+  que já estão no ar continuam. Clique de novo no botão para pará-lo e aperte **P** outra vez
+  para voltar ao normal. **Pré-escuta** no menu de um botão faz o mesmo com um único som. Os
+  fones são escolhidos na aba **Saídas** das configurações, na última linha.
 
 Cada botão também pode ter o seu próprio modo, independentemente do que estes botões indicam
 (veja o [capítulo 4](04-adjusting-a-sound.pt.md)).
@@ -63,3 +67,18 @@ Cada botão também pode ter o seu próprio modo, independentemente do que estes
 O controle **Volume** define o nível da saída principal. Ele não altera o
 volume individual dos botões, nem a saída auxiliar
 (veja o [capítulo 8](08-settings.pt.md)).
+
+## Várias saídas
+
+![A aba Saídas do painel lateral](images/pt/tab-outputs.png)
+
+Um som pode ir para um alto-falante diferente dos outros: um telefone que toca em cena, a chuva
+nos retornos. Configure as saídas nas configurações ([capítulo 8](08-settings.pt.md)), depois
+escolha **Saída** no menu de um botão e marque uma ou várias. Uma pequena seta com o número da
+saída aparece no botão. Um botão deixado em *Saída principal* toca como antes.
+
+Um [grupo](13-linked-sounds.pt.md) e um [cue](14-cue-list.pt.md) também podem escolher as saídas;
+a escolha do cue vem antes da do grupo, que vem antes da do botão.
+
+A aba **Saídas** do painel lateral mostra um medidor de nível e um volume para cada saída,
+inclusive os fones.

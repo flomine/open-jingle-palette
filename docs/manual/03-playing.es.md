@@ -41,7 +41,7 @@ pantalla parpadea en rojo y el botón se rodea de un contorno rojo: es hora de p
 
 ## Los modos
 
-Los cuatro botones de la parte inferior izquierda cambian la forma en que reaccionan los botones. Su atajo de teclado
+Los cinco botones de la parte inferior izquierda cambian la forma en que reaccionan los botones. Su atajo de teclado
 aparece en su ayuda emergente.
 
 - **Mezcla auto** (tecla **M**): al lanzar un sonido se atenúan los que ya están sonando. El
@@ -54,6 +54,11 @@ aparece en su ayuda emergente.
   un timbre. La repetición auto y la reproducción al pulsar se excluyen mutuamente.
 - **Asignar** (tecla **A**): el siguiente clic elige el archivo de un botón
   (vea el [capítulo 2](02-filling-a-palette.es.md)).
+- **Preescucha** (tecla **P**): los botones suenan solo en los auriculares y no se envía nada a
+  antena. Los sonidos que ya están en antena continúan. Haga clic otra vez en el botón para
+  pararlo y pulse **P** de nuevo para volver a lo normal. **Preescucha** en el menú de un botón
+  hace lo mismo con un solo sonido. Los auriculares se eligen en la pestaña **Salidas** de los
+  ajustes, en la última línea.
 
 Cada botón también puede tener su propio modo, sea cual sea el de estos botones
 (vea el [capítulo 4](04-adjusting-a-sound.es.md)).
@@ -63,3 +68,18 @@ Cada botón también puede tener su propio modo, sea cual sea el de estos botone
 El control **Volumen** fija el nivel de la salida principal. No cambia el
 volumen individual de los botones ni la salida auxiliar
 (vea el [capítulo 8](08-settings.es.md)).
+
+## Varias salidas
+
+![La pestaña Salidas del panel lateral](images/es/tab-outputs.png)
+
+Un sonido puede ir a un altavoz distinto de los demás: un teléfono que suena en escena, la lluvia
+en los monitores. Configure las salidas en los ajustes ([capítulo 8](08-settings.es.md)), luego
+elija **Salida** en el menú de un botón y marque una o varias. En el botón aparece una pequeña
+flecha con el número de la salida. Un botón que se deja en *Salida principal* suena como antes.
+
+Un [grupo](13-linked-sounds.es.md) y un [cue](14-cue-list.es.md) también pueden elegir las
+salidas; la elección del cue pasa antes que la del grupo, que pasa antes que la del botón.
+
+La pestaña **Salidas** del panel lateral muestra un medidor de nivel y un volumen para cada
+salida, incluidos los auriculares.

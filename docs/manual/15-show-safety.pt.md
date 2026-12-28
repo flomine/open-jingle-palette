@@ -36,7 +36,8 @@ ser carregados. Um som alterado no disco é lido de novo.
 Na aba *Projeto*, **Verificação pré-show…** abre todos os sons do projeto, lê o início de
 cada um e informa o que está errado: um arquivo ausente ou danificado, uma posição inicial
 além do fim do som, um grupo ou um cue que aponta para um botão que não existe mais, e uma
-saída de áudio que não responde. Streams não podem ser verificados antecipadamente. Faça-a
+saída de áudio que não responde. Ela também cita as saídas usadas pelo projeto que não estão
+configuradas neste computador ou cuja placa de som não está conectada. Streams não podem ser verificados antecipadamente. Faça-a
 antes de ir ao ar.
 
 Se mesmo assim um som não puder tocar durante o show (um grupo ou um cue o inicia), uma
@@ -49,6 +50,10 @@ de status avisa e o programa tenta, a cada poucos segundos, abrir a saída de no
 a placa volta, a reprodução é retomada nela **sem reiniciar o programa**; os sons que
 tocavam são mantidos. O mesmo acontece quando a placa escolhida é conectada depois de o
 programa ter iniciado em outra. Cada evento é gravado no registro.
+
+Enquanto isso, o som não precisa parar: escolha uma **Reserva da saída principal** na aba *Saídas*
+das [configurações](08-settings.pt.md#saídas) e ela assume; deixe **Reserva: principal** marcada
+para que os sons de outra saída vão para a principal enquanto a placa dela estiver ausente.
 
 ## Depois de uma falha
 

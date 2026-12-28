@@ -2,7 +2,7 @@
 
 English | [Français](08-settings.fr.md) | [Español](08-settings.es.md) | [Português (Brasil)](08-settings.pt.md) · [Contents](README.md) · Previous: [MIDI control](07-midi.md) · Next: [Coming from Jingle Palette](09-coming-from-jingle-palette.md)
 
-Click **Settings** at the bottom right. The window has six tabs: **Features**, **Audio**,
+Click **Settings** at the bottom right. The window has seven tabs: **Features**, **Audio**, **Outputs**,
 **Cue list**, **Show mode**, **Display** and **Jingle buttons**.
 
 ![The settings window](images/en/settings.png)
@@ -11,7 +11,7 @@ Click **Settings** at the bottom right. The window has six tabs: **Features**, *
 
 The first tab of the settings window, **Features**, lists the parts of the program
 that can be hidden: the cue list, linked sounds, the stream, the time announce, the hot
-jingles, the volume and effects window of a button, MIDI, and show mode. Untick what you do not use.
+jingles, the outputs and pre-listening, the volume and effects window of a button, MIDI, and show mode. Untick what you do not use.
 
 - A hidden part disappears from the window, and its keys and MIDI actions stop working, so
   that a key never starts something you cannot see.
@@ -35,6 +35,30 @@ On the very first start, the program asks whether to show everything or to let y
 - **Auto mix fade**: how long auto mix takes to fade out the other sounds.
 - **Normalisation target**: the loudness, in LUFS, that normalised buttons are brought to
   (−23 by default).
+
+## Outputs
+
+![The Outputs tab](images/en/settings-outputs.png)
+
+An output is a pair of channels of a sound card. Besides the main output, chosen in the
+*Audio* tab, up to seven more can be set up: a loudspeaker backstage for a telephone that
+rings on stage, the monitors, the foyer… The last line is for the **headphones** used to
+[pre-listen](03-playing.md#the-modes).
+
+- **Name**: the name shown in the menus. It is free: *Backstage*, *Foyer*.
+- **Sound card** and **Channels**: where the output is plugged. A card with four or eight
+  outputs can serve several lines, each on its own pair of channels.
+- **Limiter**: no sound leaves the output above this level. It is set to −0.1 dB, just
+  enough to avoid the harsh distortion of several loud sounds played together. 0 dB turns
+  it off.
+- **Main if missing**: when the sound card of this output is not connected, its sounds go to
+  the main output instead of being lost.
+- **Backup of the main output**: the sound card that takes over if that of the main output
+  is unplugged during a show, until it is back.
+
+These settings belong to the computer, not to the project. A project remembers only the
+numbers of the outputs its buttons use: on another computer, set up the same numbers with
+the sound cards found there.
 
 ## Cue list
 

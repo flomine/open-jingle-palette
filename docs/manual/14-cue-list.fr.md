@@ -27,6 +27,8 @@ chaque repère :
   ou parmi les jingles permanents ; un repère retrouve son bouton quand on le déplace, mais
   pas quand on l'efface ou le remplace par une copie. *Baisser/monter à un niveau* avec une
   durée de 0 règle simplement le volume ;
+- les **sorties** où vont ses sons, pour ce repère seulement ; sinon celles du groupe ou des
+  boutons (voir [Plusieurs sorties](03-playing.fr.md#plusieurs-sorties)) ;
 - **quand il part** : *seulement quand j'appuie sur GO*, *après le départ du repère
   précédent* ou *après la fin du repère précédent*, avec une attente. Un repère qui en suit
   un autre est marqué **↪** dans la liste.

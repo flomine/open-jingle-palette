@@ -45,7 +45,7 @@ préparer le son suivant.
 
 ## Les modes
 
-Les quatre boutons en bas à gauche changent la façon dont les boutons réagissent. Leur
+Les cinq boutons en bas à gauche changent la façon dont les boutons réagissent. Leur
 raccourci clavier est indiqué dans leur info-bulle.
 
 - **Mixage auto** (touche **M**) : lancer un son baisse en fondu ceux qui jouent déjà.
@@ -58,6 +58,11 @@ raccourci clavier est indiqué dans leur info-bulle.
   maintenu, comme un bouton de sonnette. Relance auto et lecture maintenue s'excluent.
 - **Affecter** (touche **A**) : le prochain clic choisit le fichier d'un bouton
   (voir le [chapitre 2](02-filling-a-palette.fr.md)).
+- **Pré-écoute** (touche **P**) : les boutons jouent au casque seulement, et rien n'est envoyé
+  à l'antenne ni en salle. Les sons déjà à l'antenne continuent. Un nouveau clic sur le bouton
+  l'arrête, et **P** encore une fois revient à la normale. **Pré-écoute** dans le menu d'un
+  bouton fait la même chose pour un seul son. Le casque se choisit dans l'onglet **Sorties**
+  des réglages, à la dernière ligne.
 
 Chaque bouton peut aussi avoir son propre mode, quels que soient ces boutons
 (voir le [chapitre 4](04-adjusting-a-sound.fr.md)).
@@ -66,3 +71,19 @@ Chaque bouton peut aussi avoir son propre mode, quels que soient ces boutons
 
 Le curseur **Volume** règle le niveau de la sortie principale. Il ne change ni le volume
 propre à chaque bouton, ni la sortie auxiliaire (voir le [chapitre 8](08-settings.fr.md)).
+
+## Plusieurs sorties
+
+![L'onglet Sorties du panneau latéral](images/fr/tab-outputs.png)
+
+Un son peut aller vers un autre haut-parleur que les autres : un téléphone qui sonne sur scène,
+la pluie dans les retours. Réglez les sorties dans les réglages
+([chapitre 8](08-settings.fr.md)), puis choisissez **Sortie** dans le menu d'un bouton et cochez
+une ou plusieurs d'entre elles. Une petite flèche avec le numéro de la sortie apparaît sur le
+bouton. Un bouton laissé sur *Sortie principale* joue comme avant.
+
+Un [groupe](13-linked-sounds.fr.md) et un [repère](14-cue-list.fr.md) peuvent aussi choisir les
+sorties ; le choix du repère passe avant celui du groupe, qui passe avant celui du bouton.
+
+L'onglet **Sorties** du panneau latéral montre un vumètre et un volume pour chaque sortie,
+casque compris.

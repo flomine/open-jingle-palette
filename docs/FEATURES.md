@@ -96,7 +96,7 @@ Set for each button and heard live while adjusting them:
 
 ## Features
 
-- Every part of the program can be hidden in the Features tab of the settings (cue list, linked sounds, stream, time announce, hot jingles, volume and effects window, MIDI, show mode), with its keys and MIDI actions; nothing is deleted and what a hidden part holds is kept; the options of a hidden part are greyed out
+- Every part of the program can be hidden in the Features tab of the settings (cue list, linked sounds, stream, time announce, hot jingles, outputs, volume and effects window, MIDI, show mode), with its keys and MIDI actions; nothing is deleted and what a hidden part holds is kept; the options of a hidden part are greyed out
 - On the first start, a question: show everything, or choose the features
 
 ## Display
@@ -125,6 +125,13 @@ Set for each button and heard live while adjusting them:
 - **Auxiliary output**: a copy of the jingles on a second device, with its own level and
   unaffected by the main volume, for example to feed a streaming encoder through a
   virtual audio cable
+- **Several outputs**: up to seven outputs besides the main one, each on a pair of channels of
+  any sound card; a button, a group or a cue chooses the ones it plays on
+- **Pre-listening** on headphones: a button, or the waveform and effects windows, heard without
+  sending anything on air
+- Level meter, volume and limiter for each output
+- If a sound card disappears, its sounds go to the main output or to a backup card, and come
+  back with it
 
 ## Control
 
@@ -143,6 +150,7 @@ Set for each button and heard live while adjusting them:
 | R                    | Auto repeat on/off                                   |
 | H                    | Touch play on/off                                    |
 | A                    | Assign mode: click a button to choose its file       |
+| P                    | Pre-listen on/off: the buttons play in the headphones |
 | E                    | New palette                                          |
 | N                    | Time announce on/off                                 |
 | C                    | Pick the jingle played after the time signal         |

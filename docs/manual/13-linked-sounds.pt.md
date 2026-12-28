@@ -20,6 +20,10 @@ Cada botão de um grupo mostra o nome do grupo no canto inferior esquerdo. A aba
 do painel lateral lista os grupos com o seu número de botões, e tem *Iniciar*, *Parar*,
 *Novo*, *Renomear* e *Excluir* (excluir um grupo mantém os seus botões e os seus sons).
 
+**Saídas…** na mesma aba envia todos os sons do grupo para as
+[saídas](03-playing.pt.md#várias-saídas) escolhidas quando o grupo é iniciado, digam o que
+disserem os botões.
+
 ## O que cada botão faz
 
 **Grupo › Papel no grupo…** define o que um botão faz quando o grupo inicia:

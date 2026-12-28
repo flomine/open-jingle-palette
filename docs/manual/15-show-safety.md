@@ -33,7 +33,8 @@ changed on the disk is read again.
 In the *Project* tab, **Pre-show check…** opens every sound of the project, reads the
 beginning of it, and reports what is wrong: a file that is missing or damaged, a start
 position beyond the end of the sound, a group or a cue that points to a button that no
-longer exists, and an audio output that does not answer. Streams cannot be checked in
+longer exists, and an audio output that does not answer. It also names the outputs used by the
+project that are not set up on this computer or whose sound card is not connected. Streams cannot be checked in
 advance. Run it before going on air.
 
 If a sound still cannot play during the show (a group or a cue starts it), a message in
@@ -46,6 +47,10 @@ bar says so and the program tries every few seconds to open the output again. As
 card is back, playback resumes on it **without restarting the program**; the sounds that
 were playing are kept. The same happens when the card you chose is plugged in after the
 program started on another one. Each event is written in the log.
+
+In the meantime, the sounds need not stop: choose a **Backup of the main output** in the
+*Outputs* tab of the [settings](08-settings.md#outputs) and it takes over, and leave **Main if
+missing** ticked so that the sounds of another output go to the main one while its card is away.
 
 ## After a crash
 

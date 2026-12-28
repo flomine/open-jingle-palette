@@ -98,7 +98,7 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 
 ## Funciones
 
-- Cada parte del programa se puede ocultar en la pestaña Funciones de los ajustes (lista de cues, sonidos enlazados, stream, señal horaria, jingles fijos, ventana de volumen y efectos, MIDI, modo show), con sus teclas y acciones MIDI; no se elimina nada y lo que contiene una parte oculta se conserva; las opciones de una parte oculta aparecen atenuadas
+- Cada parte del programa se puede ocultar en la pestaña Funciones de los ajustes (lista de cues, sonidos enlazados, stream, señal horaria, jingles fijos, salidas, ventana de volumen y efectos, MIDI, modo show), con sus teclas y acciones MIDI; no se elimina nada y lo que contiene una parte oculta se conserva; las opciones de una parte oculta aparecen atenuadas
 - En el primer arranque, una pregunta: mostrar todo o elegir las funciones
 
 ## Pantalla
@@ -127,6 +127,13 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 - **Salida auxiliar**: una copia de los jingles en un segundo dispositivo, con su propio nivel y
   sin verse afectada por el volumen principal, por ejemplo para alimentar un codificador de streaming mediante un
   cable de audio virtual
+- **Varias salidas**: hasta siete salidas además de la principal, cada una en un par de canales de
+  cualquier tarjeta de sonido; un botón, un grupo o un cue elige en cuáles suena
+- **Preescucha** con auriculares: un botón, o las ventanas de forma de onda y de efectos, sin enviar
+  nada a antena
+- Medidor de nivel, volumen y limitador para cada salida
+- Si una tarjeta de sonido desaparece, sus sonidos van a la salida principal o a una tarjeta de
+  respaldo, y vuelven con ella
 
 ## Control
 
@@ -145,6 +152,7 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 | R                    | Repetición auto sí/no                                |
 | H                    | Reproducción al pulsar sí/no                         |
 | A                    | Modo de asignación: haga clic en un botón para elegir su archivo |
+| P                    | Preescucha sí/no: los botones suenan en los auriculares |
 | E                    | Nueva paleta                                         |
 | N                    | Señal horaria sí/no                                  |
 | C                    | Elegir el jingle que suena tras la señal horaria     |

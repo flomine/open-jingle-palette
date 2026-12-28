@@ -25,6 +25,8 @@ e com o projeto, quando há um.
   botão pode ser usado, em qualquer paleta ou entre os jingles fixos; um cue continua encontrando o seu
   botão quando o botão é movido, mas não quando ele é limpo ou substituído por uma cópia.
   *Fade para um nível* com um tempo de fade 0 apenas define o volume;
+- as **saídas** para onde vão os seus sons, só para este cue; senão, as do grupo ou as dos botões
+  (veja [Várias saídas](03-playing.pt.md#várias-saídas));
 - quando ele **começa**: *somente quando eu apertar GO*, *depois que o cue anterior começar* ou *depois que
   o cue anterior terminar*, com uma espera. Um cue que segue outro é marcado com **↪** na lista.
 

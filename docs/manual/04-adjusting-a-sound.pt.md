@@ -95,7 +95,8 @@ tudo a olho, em vez de digitar segundos:
 - a **roda** do mouse dá zoom em torno do ponteiro, **Shift + roda** rola, e os botões
   sob a forma de onda aumentam ou diminuem o zoom, mostram o som inteiro ou só a parte que é tocada.
 
-*Tocar / Parar* toca o botão na saída principal; cada alteração é ouvida na hora, e um
+*Tocar / Parar* toca o botão nos fones, se estiverem configurados
+([capítulo 8](08-settings.pt.md)), ou na saída principal; cada alteração é ouvida na hora, e um
 cursor branco acompanha a reprodução. *Cancel* restaura os valores anteriores. A forma de onda
 só está disponível para arquivos locais.
 

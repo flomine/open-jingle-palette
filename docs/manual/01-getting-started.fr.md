@@ -37,7 +37,7 @@ puis la fenêtre affiche une palette vide appelée *Ma palette*.
    voir le [chapitre 5](05-palettes-and-hot-jingles.fr.md)). Le numéro est en haut à gauche,
    la durée ou le temps restant en bas à droite.
 5. **Panneau latéral** : la liste des palettes, le top horaire et le flux réseau.
-6. **Modes** : *Mixage auto*, *Relance auto*, *Lecture maintenue* et *Affecter*
+6. **Modes** : *Mixage auto*, *Relance auto*, *Lecture maintenue*, *Affecter* et *Pré-écoute*
    (voir le [chapitre 3](03-playing.fr.md)).
 7. **Volume** : le volume général de la sortie principale.
 8. **Tout arrêter** : arrête tous les sons d'un coup (touche **Échap**). À côté : *MIDI*,

@@ -36,7 +36,9 @@ cargar. Un sonido modificado en el disco se vuelve a leer.
 En la pestaña *Proyecto*, **Comprobación previa al show…** abre todos los sonidos del
 proyecto, lee el principio de cada uno e informa de lo que falla: un archivo ausente o
 dañado, una posición de inicio más allá del final del sonido, un grupo o un cue que apunta a
-un botón que ya no existe, y una salida de audio que no responde. Los streams no se pueden
+un botón que ya no existe, y una salida de audio que no responde. También nombra las salidas que
+usa el proyecto y que no están configuradas en este ordenador o cuya tarjeta de sonido no está
+conectada. Los streams no se pueden
 comprobar de antemano. Pásala antes de salir al aire.
 
 Si aun así un sonido no se puede reproducir durante el show (lo inicia un grupo o un cue),
@@ -50,6 +52,10 @@ de estado lo indica y el programa intenta cada pocos segundos abrir de nuevo la 
 cuanto la tarjeta vuelve, la reproducción se reanuda en ella **sin reiniciar el programa**;
 los sonidos que sonaban se conservan. Ocurre lo mismo cuando la tarjeta elegida se conecta
 después de que el programa arrancara en otra. Cada evento se anota en el registro.
+
+Mientras tanto, el sonido no tiene por qué pararse: elija un **Respaldo de la salida principal** en
+la pestaña *Salidas* de los [ajustes](08-settings.es.md#salidas) y tomará el relevo; deje marcado
+**Respaldo** para que los sonidos de otra salida vayan a la principal mientras falte su tarjeta.
 
 ## Después de un fallo
 

@@ -38,7 +38,9 @@ chargés. Un son modifié sur le disque est relu.
 Dans l'onglet *Projet*, **Vérification avant spectacle…** ouvre chaque son du projet, en
 lit le début, et signale ce qui ne va pas : un fichier absent ou abîmé, une position de
 départ au-delà de la fin du son, un groupe ou une conduite qui pointe vers un bouton qui
-n'existe plus, une sortie audio qui ne répond pas. Les flux ne peuvent pas être vérifiés
+n'existe plus, une sortie audio qui ne répond pas. Elle nomme aussi les sorties
+utilisées par le projet qui ne sont pas réglées sur cet ordinateur ou dont la carte son n'est
+pas connectée. Les flux ne peuvent pas être vérifiés
 à l'avance. Lancez-la avant de passer à l'antenne.
 
 Si un son ne peut quand même pas jouer pendant le spectacle (un groupe ou une conduite le
@@ -52,6 +54,11 @@ barre d'état le dit et le programme essaie toutes les quelques secondes de rouv
 Dès que la carte est de retour, la lecture reprend dessus **sans redémarrer le programme** ;
 les sons qui jouaient sont conservés. Il en va de même quand la carte choisie est branchée
 après le démarrage du programme sur une autre. Chaque événement est écrit dans le journal.
+
+En attendant, le son n'est pas obligé de s'arrêter : choisissez un **Secours de la sortie
+principale** dans l'onglet *Sorties* des [réglages](08-settings.fr.md#sorties) et il prend le
+relais ; laissez **Secours principal** coché pour que les sons d'une autre sortie aillent à la
+principale tant que sa carte est absente.
 
 ## Après un plantage
 

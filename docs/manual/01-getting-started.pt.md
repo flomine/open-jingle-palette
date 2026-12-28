@@ -34,7 +34,7 @@ paleta vazia chamada *Minha paleta*.
    [capítulo 5](05-palettes-and-hot-jingles.pt.md)). O número fica no canto superior esquerdo,
    e a duração ou o tempo restante no canto inferior direito.
 5. **Painel lateral**: a lista de paletas, a hora certa e o stream de rede.
-6. **Modos**: *Mixagem automática*, *Repetição automática*, *Toque para tocar* e *Atribuir*
+6. **Modos**: *Mixagem automática*, *Repetição automática*, *Toque para tocar*, *Atribuir* e *Pré-escuta*
    (veja o [capítulo 3](03-playing.pt.md)).
 7. **Volume**: o volume geral da saída principal.
 8. **Parar tudo**: para todos os sons de uma vez (tecla **Esc**). Ao lado: *MIDI*,

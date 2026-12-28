@@ -23,6 +23,8 @@ and with the project when there is one.
   button can be used, in any palette or among the hot jingles; a cue keeps finding its
   button when the button is moved, but not when it is cleared or replaced by a copy.
   *Fade to a level* with a fade time of 0 simply sets the volume;
+- the **outputs** its sounds go to, for this cue only; otherwise those of the group or of the
+  buttons (see [Several outputs](03-playing.md#several-outputs));
 - when it **starts**: *only when I press GO*, *after the previous cue starts* or *after
   the previous cue ends*, with a wait. A cue that follows is marked **↪** in the list.
 

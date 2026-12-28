@@ -21,6 +21,10 @@ panneau latéral liste les groupes avec leur nombre de boutons, et propose *Dém
 *Arrêter*, *Nouveau*, *Renommer* et *Supprimer* (supprimer un groupe garde ses boutons et
 leurs sons).
 
+**Sorties…** dans le même onglet envoie tous les sons du groupe vers les
+[sorties](03-playing.fr.md#plusieurs-sorties) choisies quand le groupe est lancé, quoi que disent
+les boutons.
+
 ## Ce que fait chaque bouton
 
 **Groupe › Rôle dans le groupe…** règle ce que fait un bouton quand le groupe démarre :

@@ -39,7 +39,7 @@ display blinks red and the button gets a red outline: time to get the next sound
 
 ## The modes
 
-The four buttons at the bottom left change how buttons react. Their keyboard shortcut
+The five buttons at the bottom left change how buttons react. Their keyboard shortcut
 is shown in their tooltip.
 
 - **Auto mix** (key **M**): starting a sound fades out those already playing. The
@@ -52,6 +52,10 @@ is shown in their tooltip.
   a bell push. Auto repeat and touch play exclude each other.
 - **Assign** (key **A**): the next click chooses the file of a button
   (see [chapter 2](02-filling-a-palette.md)).
+- **Pre-listen** (key **P**): the buttons play in the headphones only, and nothing is sent on
+  air. The sounds already on air carry on. Click the button again to stop it, and press **P**
+  again to go back to normal. **Pre-listen** in the menu of a button does the same for one
+  sound. The headphones are chosen in the **Outputs** tab of the settings, on the last line.
 
 Each button can also have its own mode, whatever these buttons say
 (see [chapter 4](04-adjusting-a-sound.md)).
@@ -61,3 +65,18 @@ Each button can also have its own mode, whatever these buttons say
 The **Volume** slider sets the level of the main output. It does not change the
 individual volume of the buttons, nor the auxiliary output
 (see [chapter 8](08-settings.md)).
+
+## Several outputs
+
+![The Outputs tab of the side panel](images/en/tab-outputs.png)
+
+A sound can go to another loudspeaker than the others: a telephone that rings on stage, rain
+in the monitors. Set up the outputs in the settings ([chapter 8](08-settings.md)), then choose
+**Output** in the menu of a button and tick one or several of them. A small arrow with the
+number of the output appears on the button. A button left on *Main output* plays as before.
+
+A [group](13-linked-sounds.md) and a [cue](14-cue-list.md) can choose the outputs too; the
+choice of the cue comes before that of the group, which comes before that of the button.
+
+The **Outputs** tab of the side panel shows a level meter and a volume for each output,
+headphones included.

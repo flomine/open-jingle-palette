@@ -93,7 +93,8 @@ everything by eye instead of typing seconds:
 - the mouse **wheel** zooms around the pointer, **Shift + wheel** scrolls, and the buttons
   under the waveform zoom in or out, show the whole sound or only the part that is played.
 
-*Play / Stop* plays the button on the main output; every change is heard at once, and a
+*Play / Stop* plays the button in the headphones if they are set up
+([chapter 8](08-settings.md)), on the main output otherwise; every change is heard at once, and a
 white cursor follows the playback. *Cancel* puts back the previous values. The waveform
 is only available for local files.
 

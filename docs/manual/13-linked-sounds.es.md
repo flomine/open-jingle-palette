@@ -20,6 +20,10 @@ Cada botón de un grupo muestra el nombre del grupo en su parte inferior izquier
 del panel lateral lista los grupos con su número de botones y tiene *Iniciar*, *Parar*,
 *Nuevo*, *Renombrar* y *Eliminar* (eliminar un grupo conserva sus botones y sus sonidos).
 
+**Salidas…** en la misma pestaña envía todos los sonidos del grupo a las
+[salidas](03-playing.es.md#varias-salidas) elegidas cuando se inicia el grupo, digan lo que digan
+los botones.
+
 ## Qué hace cada botón
 
 **Grupo › Papel en el grupo…** fija lo que hace un botón cuando arranca el grupo:

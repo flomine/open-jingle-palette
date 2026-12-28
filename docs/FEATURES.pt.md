@@ -98,7 +98,7 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 
 ## Funções
 
-- Cada parte do programa pode ser ocultada na aba Funções das configurações (lista de cues, sons vinculados, stream, hora certa, jingles fixos, janela de volume e efeitos, MIDI, modo show), com suas teclas e ações MIDI; nada é apagado e o que uma parte oculta contém é mantido; as opções de uma parte oculta ficam esmaecidas
+- Cada parte do programa pode ser ocultada na aba Funções das configurações (lista de cues, sons vinculados, stream, hora certa, jingles fixos, saídas, janela de volume e efeitos, MIDI, modo show), com suas teclas e ações MIDI; nada é apagado e o que uma parte oculta contém é mantido; as opções de uma parte oculta ficam esmaecidas
 - Na primeira inicialização, uma pergunta: mostrar tudo ou escolher as funções
 
 ## Exibição
@@ -127,6 +127,13 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 - **Saída auxiliar**: uma cópia dos jingles em um segundo dispositivo, com seu próprio nível e
   sem ser afetada pelo volume principal, por exemplo para alimentar um encoder de streaming por meio de um
   cabo de áudio virtual
+- **Várias saídas**: até sete saídas além da principal, cada uma em um par de canais de qualquer
+  placa de som; um botão, um grupo ou um cue escolhe em quais toca
+- **Pré-escuta** nos fones: um botão, ou as janelas de forma de onda e de efeitos, sem enviar nada
+  ao ar
+- Medidor de nível, volume e limitador para cada saída
+- Se uma placa de som desaparece, os seus sons vão para a saída principal ou para uma placa de
+  reserva, e voltam com ela
 
 ## Controle
 
@@ -145,6 +152,7 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 | R                    | Repetição automática ligada/desligada                |
 | H                    | Toque para tocar ligado/desligado                    |
 | A                    | Modo de atribuição: clique em um botão para escolher o seu arquivo |
+| P                    | Pré-escuta ligada/desligada: os botões tocam nos fones |
 | E                    | Nova paleta                                          |
 | N                    | Hora certa ligada/desligada                          |
 | C                    | Escolher o jingle tocado depois do sinal horário     |

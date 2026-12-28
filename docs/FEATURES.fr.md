@@ -104,7 +104,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 
 ## Fonctions
 
-- Chaque partie du programme peut être masquée dans l'onglet Fonctions des réglages (conduite, sons liés, flux, annonce de l'heure, jingles permanents, fenêtre de volume et d'effets, MIDI, mode spectacle), avec ses touches et ses actions MIDI ; rien n'est supprimé et ce qu'une partie masquée contient est conservé ; ses options sont grisées
+- Chaque partie du programme peut être masquée dans l'onglet Fonctions des réglages (conduite, sons liés, flux, annonce de l'heure, jingles permanents, sorties, fenêtre de volume et d'effets, MIDI, mode spectacle), avec ses touches et ses actions MIDI ; rien n'est supprimé et ce qu'une partie masquée contient est conservé ; ses options sont grisées
 - Au premier démarrage, une question : tout afficher, ou choisir les fonctions
 
 ## Affichage
@@ -133,6 +133,14 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 - **Sortie auxiliaire** : une copie des jingles sur un second périphérique, avec son
   propre niveau et sans dépendre du volume principal, par exemple pour alimenter un
   encodeur de diffusion par un câble audio virtuel
+- **Plusieurs sorties** : jusqu'à sept sorties en plus de la principale, chacune sur une paire de
+  canaux de n'importe quelle carte son ; un bouton, un groupe ou un repère choisit celles où il
+  joue
+- **Pré-écoute** au casque : un bouton, ou les fenêtres de forme d'onde et d'effets, écoutés sans
+  rien envoyer à l'antenne
+- Vumètre, volume et limiteur pour chaque sortie
+- Si une carte son disparaît, ses sons vont à la sortie principale ou à une carte de secours, et
+  reviennent avec elle
 
 ## Pilotage
 
@@ -152,6 +160,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 | R                             | Relance auto marche/arrêt                                    |
 | H                             | Lecture maintenue marche/arrêt                               |
 | A                             | Mode affectation : cliquer sur un bouton pour choisir son fichier |
+| P                             | Pré-écoute marche/arrêt : les boutons jouent au casque       |
 | E                             | Nouvelle palette                                             |
 | N                             | Top horaire marche/arrêt                                     |
 | C                             | Choisir le jingle joué après le signal horaire               |

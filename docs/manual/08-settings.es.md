@@ -4,7 +4,7 @@
 
 [English](08-settings.md) | [Français](08-settings.fr.md) | Español | [Português (Brasil)](08-settings.pt.md) · [Contenido](README.es.md) · Anterior: [Control MIDI](07-midi.es.md) · Siguiente: [Si viene de Jingle Palette](09-coming-from-jingle-palette.es.md)
 
-Haga clic en **Ajustes**, abajo a la derecha. La ventana tiene seis pestañas: **Funciones**, **Audio**,
+Haga clic en **Ajustes**, abajo a la derecha. La ventana tiene siete pestañas: **Funciones**, **Audio**, **Salidas**,
 **Lista de cues**, **Modo show**, **Pantalla** y **Botones de jingle**.
 
 ![La ventana de ajustes](images/es/settings.png)
@@ -13,7 +13,7 @@ Haga clic en **Ajustes**, abajo a la derecha. La ventana tiene seis pestañas: *
 
 La primera pestaña de la ventana de ajustes, **Funciones**, lista las partes del programa
 que se pueden ocultar: la lista de cues, los sonidos enlazados, el stream, la señal horaria, los jingles
-fijos, la ventana de volumen y efectos de un botón, MIDI y modo show. Desmarque lo que no use.
+fijos, las salidas y la preescucha, la ventana de volumen y efectos de un botón, MIDI y modo show. Desmarque lo que no use.
 
 - Una parte oculta desaparece de la ventana, y sus teclas y acciones MIDI dejan de funcionar, de modo
   que una tecla nunca lance algo que no se ve.
@@ -37,6 +37,29 @@ En el primerísimo arranque, el programa pregunta si se muestra todo o si quiere
 - **Fundido de la mezcla auto**: cuánto tarda la mezcla auto en atenuar los demás sonidos.
 - **Objetivo de normalización**: la sonoridad, en LUFS, a la que se llevan los botones normalizados
   (−23 por defecto).
+
+## Salidas
+
+![La pestaña Salidas](images/es/settings-outputs.png)
+
+Una salida es un par de canales de una tarjeta de sonido. Además de la salida principal, elegida
+en la pestaña *Audio*, se pueden configurar hasta siete más: un altavoz entre bastidores para un
+teléfono que suena en escena, los monitores, el vestíbulo… La última línea es la de los
+**auriculares**, que sirven para la [preescucha](03-playing.es.md#los-modos).
+
+- **Nombre**: el nombre que aparece en los menús. Es libre: *Bastidores*, *Vestíbulo*.
+- **Tarjeta de sonido** y **Canales**: dónde está conectada la salida. Una tarjeta con cuatro u
+  ocho salidas puede servir para varias líneas, cada una en su par de canales.
+- **Limitador**: ningún sonido sale por encima de este nivel. Está en −0,1 dB, lo justo para
+  evitar la distorsión de varios sonidos fuertes a la vez. 0 dB lo desactiva.
+- **Respaldo**: cuando la tarjeta de sonido de esta salida no está conectada, sus
+  sonidos van a la salida principal en lugar de perderse.
+- **Respaldo de la salida principal**: la tarjeta de sonido que toma el relevo si la de la
+  salida principal se desconecta durante una función, hasta que vuelva.
+
+Estos ajustes pertenecen al ordenador, no al proyecto. Un proyecto solo recuerda los números de
+las salidas que usan sus botones: en otro ordenador, configure los mismos números con las
+tarjetas de sonido que haya allí.
 
 ## Lista de cues
 

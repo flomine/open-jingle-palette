@@ -105,8 +105,8 @@ l'œil plutôt qu'en saisissant des secondes :
 - la **molette** zoome autour du pointeur, **Maj + molette** fait défiler, et les boutons
   sous la forme d'onde zooment, affichent tout le son ou seulement la partie jouée.
 
-*Lecture / Arrêt* joue le bouton sur la sortie principale ; chaque changement s'entend
-tout de suite, et un curseur blanc suit la lecture. *Annuler* remet les valeurs
+*Lecture / Arrêt* joue le bouton au casque s'il est réglé ([chapitre 8](08-settings.fr.md)),
+sinon sur la sortie principale ; chaque changement s'entend tout de suite, et un curseur blanc suit la lecture. *Annuler* remet les valeurs
 précédentes. La forme d'onde n'est disponible que pour les fichiers locaux.
 
 ## Point de départ
