@@ -27,6 +27,7 @@ Eles controlam a janela inteira com o mouse e o teclado, e escutam o que chega �
 - sair enquanto um som está no ar;
 - conduzir uma peça pela lista de cues, e desfazer um GO;
 - o modo espetáculo;
+- a pré-escuta nos fones enquanto um som está no ar;
 - um arquivo de som ausente;
 - uma placa de som desconectada e reconectada durante o espetáculo;
 - uma longa série de cliques e teclas apressados.

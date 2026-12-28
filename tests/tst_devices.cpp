@@ -7,6 +7,7 @@
 // Skipped unless run through tools/testing/with-virtual-cards.sh.
 
 #include "TestUtils.h"
+#include "VirtualCards.h"
 #include "app/Player.h"
 #include "audio/Engine.h"
 #include "model/Palette.h"
@@ -19,16 +20,10 @@
 #include <algorithm>
 
 using namespace ojp;
+using ojp::test::plug;
+using ojp::test::unplug;
 
 namespace {
-
-QString pactl(const QStringList &arguments)
-{
-    QProcess process;
-    process.start(QStringLiteral("pactl"), arguments);
-    process.waitForFinished(5000);
-    return QString::fromUtf8(process.readAllStandardOutput()).trimmed();
-}
 
 // The loudest sample that reaches a card, listened to for a moment: on all its channels,
 // or on the stereo pair that starts at `firstChannel` of a card of eight channels.
@@ -74,28 +69,6 @@ bool hasCard(const char *name)
 {
     const auto devices = Engine::playbackDevices();
     return std::find(devices.begin(), devices.end(), name) != devices.end();
-}
-
-// Takes a card away, as when it is unplugged.
-bool unplug(const QString &card)
-{
-    const QStringList modules = pactl({QStringLiteral("list"), QStringLiteral("short"), QStringLiteral("modules")})
-                                    .split(QLatin1Char('\n'));
-    for (const QString &line : modules) {
-        if (line.contains(QStringLiteral("sink_name=") + card + QLatin1Char(' '))) {
-            pactl({QStringLiteral("unload-module"), line.section(QLatin1Char('\t'), 0, 0)});
-            return true;
-        }
-    }
-    return false;
-}
-
-bool plug(const QString &card)
-{
-    return !pactl({QStringLiteral("load-module"), QStringLiteral("module-null-sink"),
-                   QStringLiteral("sink_name=") + card, QStringLiteral("norewinds=1"),
-                   QStringLiteral("sink_properties=device.description=") + card})
-                .isEmpty();
 }
 
 } // namespace

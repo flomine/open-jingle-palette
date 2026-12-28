@@ -63,6 +63,7 @@ private:
     std::unique_ptr<QTemporaryDir> m_home;
     std::unique_ptr<Settings> m_settings;
     std::unique_ptr<MainWindow> m_window;
+    OutputSetups m_outputs; // those of the settings of the next start
 
     QString sound(int frequency) const
     {
@@ -73,6 +74,7 @@ private:
     {
         m_settings = std::make_unique<Settings>();
         m_settings->setFeaturesAsked(true);
+        m_settings->setOutputs(m_outputs); // first: it includes the main output
         m_settings->setOutputDevice(kHall);
         m_window = std::make_unique<MainWindow>(*m_settings);
         m_window->show();
@@ -90,6 +92,14 @@ private:
         m_window->close();
         m_window.reset();
         m_settings.reset();
+    }
+
+    // Plugs back a card that a failed scenario left unplugged.
+    static void plugBack(const QString &card)
+    {
+        const auto devices = Engine::playbackDevices();
+        if (std::find(devices.begin(), devices.end(), card.toStdString()) == devices.end())
+            QVERIFY(test::plug(card));
     }
 
     // A show already prepared: two palettes, a hot jingle and two cues.
@@ -180,6 +190,7 @@ private slots:
 
     void init()
     {
+        m_outputs = OutputSetups();
         m_home = std::make_unique<QTemporaryDir>();
         DataFolder::use(m_home->path());
         QVERIFY(QDir(m_home->path()).mkpath(QStringLiteral("sounds")));
@@ -190,6 +201,7 @@ private slots:
     void cleanup()
     {
         quit();
+        plugBack(kHall);
         DataFolder::use(QString());
         m_home.reset();
     }
@@ -344,6 +356,23 @@ private slots:
         QVERIFY(hears({}));
         click(1);
         QVERIFY(hears({kDoor}));
+    }
+
+    void aSoundIsCheckedInTheHeadphonesBeforeGoingOnAir()
+    {
+        m_outputs[Engine::kPreListen].device = kHeadphones;
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        click(0); // on air
+        QTRY_VERIFY(m_window->player().isOutputReady(Engine::kPreListen));
+        key(Qt::Key_P);
+        click(1); // in the headphones only
+        QVERIFY(hears({kRain}));
+        QVERIFY(hears({kDoor}, kHeadphones));
+        key(Qt::Key_P);
+        QVERIFY(hears({}, kHeadphones));
+        QVERIFY(hears({kRain}));
     }
 
     void theSoundCardIsUnpluggedDuringTheShow()

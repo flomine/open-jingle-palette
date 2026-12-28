@@ -27,6 +27,7 @@ sonido ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - salir mientras suena algo;
 - llevar una obra con la lista de cues, y deshacer un GO;
 - el modo espectáculo;
+- la preescucha en los auriculares mientras suena algo;
 - un archivo de sonido que falta;
 - una tarjeta de sonido desconectada y reconectada durante el espectáculo;
 - una larga serie de clics y teclas apresurados.

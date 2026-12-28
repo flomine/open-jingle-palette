@@ -27,6 +27,7 @@ sound card ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - quitting while a sound is on air;
 - running a play from the cue list, and taking back a GO;
 - show mode;
+- pre-listening in the headphones while a sound is on air;
 - a missing sound file;
 - a sound card unplugged and plugged back during the show;
 - a long series of hasty clicks and keys.

@@ -486,8 +486,8 @@ Player::SlotInfo Player::slotInfo(int slot) const
 
 bool Player::isAnythingOnAir() const
 {
-    for (const Entry &entry : m_entries) {
-        if (entry.voice && entry.voice->isActive())
+    for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
+        if (it.key() != kPreListenKey && it->voice && it->voice->isActive())
             return true;
     }
     return streamState() == StreamState::Playing;

@@ -14,7 +14,7 @@ ojp_add_test(tst_audio)
 ojp_add_test(tst_player)
 
 # Against virtual sound cards: skipped outside tools/testing/with-virtual-cards.sh.
-add_executable(tst_devices tst_devices.cpp TestUtils.h)
+add_executable(tst_devices tst_devices.cpp TestUtils.h VirtualCards.h)
 target_link_libraries(tst_devices PRIVATE ojp_core Qt6::Test)
 add_test(NAME tst_devices COMMAND tst_devices)
 
