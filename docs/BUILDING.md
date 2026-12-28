@@ -114,3 +114,5 @@ build/openjp --self-test                             # also on an installed pack
 On GitHub, every package is started with `--self-test` on a clean machine, and a `v*` tag
 only publishes a release when all of this passes. `tools/testing/with-virtual-cards.sh` uses a
 private sound server: the sound of the computer is not touched.
+
+The whole procedure before a release is in [RELEASING.md](RELEASING.md).

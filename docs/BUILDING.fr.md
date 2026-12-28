@@ -118,3 +118,5 @@ build/openjp --self-test                             # aussi sur un paquet insta
 Sur GitHub, chaque paquet est lancé avec `--self-test` sur une machine propre, et un tag `v*`
 ne publie une version que si tout réussit. `tools/testing/with-virtual-cards.sh` utilise un
 serveur audio privé : le son de l'ordinateur n'est pas touché.
+
+La procédure complète avant une version est dans [RELEASING.fr.md](RELEASING.fr.md).

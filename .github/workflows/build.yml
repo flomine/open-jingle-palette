@@ -47,7 +47,9 @@ jobs:
       - name: Test
         run: ctest --test-dir build --output-on-failure
       - name: Test with virtual sound cards
-        run: tools/testing/with-virtual-cards.sh build/tests/tst_devices
+        run: |
+          tools/testing/with-virtual-cards.sh build/tests/tst_devices
+          tools/testing/with-virtual-cards.sh build/tests/tst_scenarios
 
   appimage:
     runs-on: ubuntu-24.04

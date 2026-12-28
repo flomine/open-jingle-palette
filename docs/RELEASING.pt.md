@@ -1,0 +1,53 @@
+# Publicar uma versão
+
+[English](RELEASING.md) | [Français](RELEASING.fr.md) | [Español](RELEASING.es.md) | Português (Brasil)
+
+Uma versão só é publicada quando as verificações automáticas e manuais abaixo passam.
+
+## 1. Verificações automáticas
+
+No Linux, com o necessário para [compilar](BUILDING.pt.md):
+
+```sh
+tools/release_tests.sh vX.Y.Z
+```
+
+O comando compila do zero, recusa avisos do compilador, executa todos os testes, verifica as
+versões, as traduções, a documentação e o site, e depois faz o programa tocar em placas de
+som virtuais. O som do computador não é alterado.
+
+## 2. O que os cenários de usuário cobrem
+
+Eles controlam a janela inteira com o mouse e o teclado, e escutam o que chega à placa de som
+([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
+
+- montar um espetáculo arrastando arquivos, e reencontrá-lo depois de reiniciar;
+- vários sons juntos, auto mix, som enquanto o botão está pressionado, volume geral;
+- mudar de paleta e tocar jingles permanentes enquanto um som está no ar;
+- sair enquanto um som está no ar;
+- conduzir uma peça pela lista de cues, e desfazer um GO;
+- o modo espetáculo;
+- um arquivo de som ausente;
+- uma placa de som desconectada e reconectada durante o espetáculo;
+- uma longa série de cliques e teclas apressados.
+
+O controlador MIDI tem o seu próprio teste ([tests/tst_midi.cpp](../tests/tst_midi.cpp)), assim
+como as placas de som ([tests/tst_devices.cpp](../tests/tst_devices.cpp)).
+
+## 3. Verificações manuais
+
+Nenhum teste ouve, olha ou clica como uma pessoa. Antes de publicar, verifique:
+
+- [ ] uma placa de som real: o som é limpo, sem estalos nem cortes;
+- [ ] um controlador MIDI real;
+- [ ] Windows: instalador e versão portátil, um espetáculo do começo ao fim;
+- [ ] macOS: o aplicativo abre e toca;
+- [ ] o AppImage a partir de um pendrive;
+- [ ] a janela em uma tela pequena e em uma de alta densidade;
+- [ ] as novidades da versão, em cada sistema.
+
+## 4. Publicar
+
+Escreva `docs/release-notes/vX.Y.Z.md`, execute novamente as verificações automáticas com a
+tag e envie a tag. O GitHub compila cada pacote, inicia-o com `--self-test` em uma máquina
+limpa e só publica a versão se tudo passar.

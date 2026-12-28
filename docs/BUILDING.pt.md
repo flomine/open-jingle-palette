@@ -116,3 +116,5 @@ build/openjp --self-test                             # também em um pacote inst
 No GitHub, cada pacote é iniciado com `--self-test` em uma máquina limpa, e uma tag `v*`
 só publica uma versão se tudo passar. `tools/testing/with-virtual-cards.sh` usa um servidor
 de som privado: o som do computador não é tocado.
+
+O procedimento completo antes de uma versão está em [RELEASING.pt.md](RELEASING.pt.md).
