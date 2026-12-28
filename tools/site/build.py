@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import markdown
+from markdown.extensions.toc import slugify_unicode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import releases  # noqa: E402
@@ -428,7 +429,9 @@ def render_partial_download(lang: str, dest: str, mapping: dict, release) -> str
 def render_page(source: str, lang: str, dest: str, mapping: dict, assets: dict, sizes: dict, release, index: list) -> str:
     text = (ROOT / source).read_text(encoding="utf-8")
     converter = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
-                                  extension_configs={"toc": {"permalink": False}})
+                                  # Anchors keep the accents, as on GitHub: the links between
+                                  # pages are written for both.
+                                  extension_configs={"toc": {"permalink": False, "slugify": slugify_unicode}})
     body = converter.convert(text)
     body = rewrite_links(body, source, dest, mapping, assets)
     body = size_images(body, dest, sizes)
