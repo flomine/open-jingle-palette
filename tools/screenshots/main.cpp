@@ -121,6 +121,7 @@ void writeDemoLibrary()
     b[2].color = QStringLiteral("#00838f");
     b[3] = jingle("Phone ring", "Telephone", "Teléfono", "Telefone", 12, 880);
     b[3].label = t("Phone ring", "Téléphone", "Teléfono", "Telefone");
+    b[3].outputs = 0b100; // the loudspeaker hidden in the phone
     b[4] = jingle("Door slam", "Porte qui claque", "Portazo", "Porta batendo", 3, 150);
     b[5] = jingle("Footsteps", "Pas dans le couloir", "Pasos en el pasillo", "Passos", 14, 300);
     b[6] = jingle("Applause", "Applaudissements", "Aplausos", "Aplausos", 21, 500);
@@ -356,6 +357,16 @@ int main(int argc, char *argv[])
     }
     settings.setRemainingWarning(3);
     writeDemoLibrary();
+    OutputSetups outputs = settings.outputs();
+    outputs[1].name = t("Backstage", "Coulisses", "Bastidores", "Bastidores");
+    outputs[1].device = QStringLiteral("USB Audio 4 ch");
+    outputs[1].volume = 80;
+    outputs[2].name = t("Stage phone", "Téléphone sur scène", "Teléfono en escena", "Telefone no palco");
+    outputs[2].device = QStringLiteral("USB Audio 4 ch");
+    outputs[2].firstChannel = 2;
+    outputs[Engine::kPreListen].name = t("Headphones", "Casque", "Auriculares", "Fones");
+    outputs[Engine::kPreListen].device = QStringLiteral("Headset");
+    settings.setOutputs(outputs);
 
     MainWindow window(settings);
     window.resize(1280, 760);
@@ -590,11 +601,20 @@ int main(int argc, char *argv[])
             save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-cues"));
         }
     }
+    tabs->setCurrentIndex(tabs->count() - 1); // outputs
+    wait(300);
+    save(grabWindow(&window).copy(rectIn(tabs, &window, 2)), QStringLiteral("tab-outputs"));
     tabs->setCurrentIndex(0);
 
     // --- Dialogs -----------------------------------------------------------------------
     whileModal([&] { pushButton("settings")->click(); },
-               [](QWidget *dialog) { save(dialog->grab().toImage(), QStringLiteral("settings")); });
+               [](QWidget *dialog) {
+                   save(dialog->grab().toImage(), QStringLiteral("settings"));
+                   auto *pages = dialog->findChild<QTabWidget *>();
+                   pages->setCurrentIndex(2);
+                   wait(100);
+                   save(dialog->grab().toImage(), QStringLiteral("settings-outputs"));
+               });
     if (QPushButton *midi = pushButton("midi")) {
         whileModal([midi] { midi->click(); },
                    [](QWidget *dialog) { save(dialog->grab().toImage(), QStringLiteral("midi")); });

@@ -90,6 +90,14 @@
     </message>
 </context>
 <context>
+    <name>OutputMenu</name>
+    <message>
+        <location filename="../src/ui/OutputMenu.cpp" line="39"/>
+        <source>Output %1 (not set up on this computer)</source>
+        <translation>%1. kimenet (ezen a gépen nincs beállítva)</translation>
+    </message>
+</context>
+<context>
     <name>ShowCheck</name>
     <message>
         <location filename="../src/app/ShowCheck.cpp" line="32"/>
@@ -299,99 +307,109 @@
         <translation>A cue indul:</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <location filename="../src/ui/CueDialog.cpp" line="83"/>
+        <source>Those of the buttons or of the group</source>
+        <translation>A gomboké vagy a csoporté</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="84"/>
+        <source>Outputs:</source>
+        <translation>Kimenetek:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CueDialog.cpp" line="92"/>
         <source>Button</source>
         <translation>Gomb</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <location filename="../src/ui/CueDialog.cpp" line="92"/>
         <source>Action</source>
         <translation>Művelet</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <location filename="../src/ui/CueDialog.cpp" line="92"/>
         <source>Delay</source>
         <translation>Késleltetés</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <location filename="../src/ui/CueDialog.cpp" line="92"/>
         <source>Level / volume</source>
         <translation>Szint / hangerő</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="88"/>
+        <location filename="../src/ui/CueDialog.cpp" line="92"/>
         <source>Fade</source>
         <translation>Áttűnés</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="94"/>
+        <location filename="../src/ui/CueDialog.cpp" line="98"/>
         <source>Add an action</source>
         <translation>Művelet hozzáadása</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="95"/>
+        <location filename="../src/ui/CueDialog.cpp" line="99"/>
         <source>Remove</source>
         <translation>Eltávolítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="111"/>
+        <location filename="../src/ui/CueDialog.cpp" line="115"/>
         <source>Only when I press GO</source>
         <translation>Csak ha megnyomom a GO-t</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="112"/>
+        <location filename="../src/ui/CueDialog.cpp" line="116"/>
         <source>After the previous cue starts</source>
         <translation>Az előző cue indulása után</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="113"/>
+        <location filename="../src/ui/CueDialog.cpp" line="117"/>
         <source>After the previous cue ends</source>
         <translation>Az előző cue vége után</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="115"/>
+        <location filename="../src/ui/CueDialog.cpp" line="119"/>
         <source>Starts:</source>
         <translation>Indítás:</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="116"/>
-        <location filename="../src/ui/CueDialog.cpp" line="161"/>
-        <location filename="../src/ui/CueDialog.cpp" line="163"/>
+        <location filename="../src/ui/CueDialog.cpp" line="120"/>
+        <location filename="../src/ui/CueDialog.cpp" line="165"/>
+        <location filename="../src/ui/CueDialog.cpp" line="167"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="117"/>
+        <location filename="../src/ui/CueDialog.cpp" line="121"/>
         <source>Wait:</source>
         <translation>Várakozás:</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="154"/>
+        <location filename="../src/ui/CueDialog.cpp" line="158"/>
         <source>Play</source>
         <translation>Lejátszás</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="155"/>
+        <location filename="../src/ui/CueDialog.cpp" line="159"/>
         <source>Stop</source>
         <translation>Leállítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="156"/>
+        <location filename="../src/ui/CueDialog.cpp" line="160"/>
         <source>Fade to a level</source>
         <translation>Elhalkítás egy szintre</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="157"/>
+        <location filename="../src/ui/CueDialog.cpp" line="161"/>
         <source>Fade out and stop</source>
         <translation>Kihalkítás és leállítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="158"/>
+        <location filename="../src/ui/CueDialog.cpp" line="162"/>
         <source>Restart</source>
         <translation>Újraindítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/CueDialog.cpp" line="162"/>
+        <location filename="../src/ui/CueDialog.cpp" line="166"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
@@ -1053,82 +1071,92 @@
         <translation>Válassza ki a program azon részeit, amelyeket használ. Amit elrejt, eltűnik az ablakból a billentyűivel és MIDI-műveleteivel együtt; semmi sem törlődik, és bármikor visszahozhatja itt.</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="36"/>
+        <location filename="../src/ui/Features.h" line="37"/>
         <source>Cue list</source>
         <translation>Cue-lista</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="37"/>
+        <location filename="../src/ui/Features.h" line="38"/>
         <source>The Cues tab, the GO button, its keys and the display of the next cue</source>
         <translation>A Cue fül, a GO gomb, a billentyűi és a következő cue kijelzése</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="38"/>
+        <location filename="../src/ui/Features.h" line="39"/>
         <source>Linked sounds</source>
         <translation>Összekapcsolt hangok</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="39"/>
+        <location filename="../src/ui/Features.h" line="40"/>
         <source>The Groups tab and the Group menu of the buttons</source>
         <translation>A Csoportok fül és a gombok Csoport menüje</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="40"/>
+        <location filename="../src/ui/Features.h" line="41"/>
         <source>Stream</source>
         <translation>Adás</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="41"/>
+        <location filename="../src/ui/Features.h" line="42"/>
         <source>Playing an internet radio stream</source>
         <translation>Internetes rádió lejátszása</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="42"/>
+        <location filename="../src/ui/Features.h" line="43"/>
         <source>Time announce</source>
         <translation>Idő bemondása</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="43"/>
+        <location filename="../src/ui/Features.h" line="44"/>
         <source>The Time tab and the time signals</source>
         <translation>Az Idő fül és az időjelzések</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="44"/>
+        <location filename="../src/ui/Features.h" line="45"/>
         <source>Hot jingles</source>
         <translation>Állandó jinglék</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="45"/>
+        <location filename="../src/ui/Features.h" line="46"/>
         <source>The row of jingles available whatever the palette</source>
         <translation>A paletta bármelyikén elérhető jinglék sora</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="46"/>
+        <location filename="../src/ui/Features.h" line="47"/>
         <source>Volume and effects</source>
         <translation>Hangerő és effektek</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="47"/>
+        <location filename="../src/ui/Features.h" line="48"/>
         <source>The “Volume and effects” window of a button</source>
         <translation>A gomb „Hangerő és effektek” ablaka</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="48"/>
+        <location filename="../src/ui/Features.h" line="49"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="49"/>
+        <location filename="../src/ui/Features.h" line="50"/>
         <source>Control from a MIDI keyboard, pad or console</source>
         <translation>Vezérlés MIDI-billentyűzetről, padról vagy keverőpultról</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="50"/>
+        <location filename="../src/ui/Features.h" line="51"/>
+        <source>Several outputs</source>
+        <translation>Több kimenet</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Features.h" line="52"/>
+        <source>The Outputs tab, the Output menu of the buttons and pre-listening on headphones</source>
+        <translation>A Kimenetek fül, a gombok Kimenet menüje és az előhallgatás fejhallgatón</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Features.h" line="53"/>
         <source>Show mode</source>
         <translation>Show mód</translation>
     </message>
     <message>
-        <location filename="../src/ui/Features.h" line="51"/>
+        <location filename="../src/ui/Features.h" line="54"/>
         <source>The button that locks every editing action during a performance</source>
         <translation>A gomb, amely egy előadás alatt zárolja az összes szerkesztést</translation>
     </message>
@@ -1225,27 +1253,27 @@
 <context>
     <name>ojp::JingleButton</name>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="444"/>
+        <location filename="../src/ui/JingleButton.cpp" line="454"/>
         <source>KEEP</source>
         <translation>ŐRZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="446"/>
+        <location filename="../src/ui/JingleButton.cpp" line="456"/>
         <source>CUE</source>
         <translation>KEZD</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="454"/>
+        <location filename="../src/ui/JingleButton.cpp" line="464"/>
         <source>DUCK</source>
         <translation>HALK</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="517"/>
+        <location filename="../src/ui/JingleButton.cpp" line="548"/>
         <source>file not found</source>
         <translation>hiányzik</translation>
     </message>
     <message>
-        <location filename="../src/ui/JingleButton.cpp" line="517"/>
+        <location filename="../src/ui/JingleButton.cpp" line="548"/>
         <source>cannot be played</source>
         <translation>nem játszható le</translation>
     </message>
@@ -1266,233 +1294,238 @@
         <translation>Minden fájl</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="57"/>
+        <location filename="../src/ui/MainWindow.cpp" line="58"/>
         <location filename="../src/ui/MainWindowProject.cpp" line="249"/>
         <source>Open Jingle Palette</source>
         <translation>Open Jingle Palette</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="68"/>
+        <location filename="../src/ui/MainWindow.cpp" line="69"/>
         <source>Loading the sounds into memory… %1 / %2</source>
         <translation>Hangok betöltése a memóriába… %1 / %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="73"/>
+        <location filename="../src/ui/MainWindow.cpp" line="74"/>
         <source>%n sound(s) loaded in memory (%1 MB).</source>
         <translation>
             <numerusform>%n hang betöltve a memóriába (%1 MB).</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="75"/>
+        <location filename="../src/ui/MainWindow.cpp" line="76"/>
         <source>%1 sound(s) loaded in memory; %2 could not be (they play from the disk).</source>
         <translation>%1 hang betöltve a memóriába; %2 nem sikerült (ezek a lemezről szólnak).</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="90"/>
+        <location filename="../src/ui/MainWindow.cpp" line="91"/>
         <source>Measuring loudness… %n sound(s) left</source>
         <translation>
             <numerusform>Hangosság mérése… még %n hang van hátra</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="139"/>
+        <location filename="../src/ui/MainWindow.cpp" line="141"/>
         <source>&lt;a href=&quot;%1&quot;&gt;Version %2 is available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;%1&quot;&gt;Elérhető a(z) %2 verzió&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="203"/>
+        <location filename="../src/ui/MainWindow.cpp" line="205"/>
         <source>Hot jingles: available whatever the palette</source>
         <translation>Állandó jinglék: a palettától függetlenül elérhetők</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="219"/>
+        <location filename="../src/ui/MainWindow.cpp" line="221"/>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="255"/>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="302"/>
         <source>Palettes</source>
         <translation>Paletták</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="220"/>
+        <location filename="../src/ui/MainWindow.cpp" line="222"/>
         <source>Time</source>
         <translation>Idő</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="221"/>
+        <location filename="../src/ui/MainWindow.cpp" line="223"/>
         <source>Stream</source>
         <translation>Adás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="222"/>
+        <location filename="../src/ui/MainWindow.cpp" line="224"/>
         <source>Project</source>
         <translation>Projekt</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="223"/>
+        <location filename="../src/ui/MainWindow.cpp" line="225"/>
         <source>Groups</source>
         <translation>Csoportok</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="224"/>
+        <location filename="../src/ui/MainWindow.cpp" line="226"/>
         <source>Cues</source>
         <translation>Cue-k</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="249"/>
+        <location filename="../src/ui/MainWindow.cpp" line="236"/>
+        <source>Outputs</source>
+        <translation>Kimenetek</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="261"/>
         <source>Previous palette (Page Up)</source>
         <translation>Előző paletta (Page Up)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="250"/>
+        <location filename="../src/ui/MainWindow.cpp" line="262"/>
         <source>Next palette (Page Down)</source>
         <translation>Következő paletta (Page Down)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="268"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="117"/>
+        <location filename="../src/ui/MainWindow.cpp" line="280"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="120"/>
         <source>New</source>
         <translation>Új</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="268"/>
+        <location filename="../src/ui/MainWindow.cpp" line="280"/>
         <source>Create an empty palette (E)</source>
         <translation>Üres paletta létrehozása (E)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="269"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="118"/>
+        <location filename="../src/ui/MainWindow.cpp" line="281"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="121"/>
         <source>Rename</source>
         <translation>Átnevezés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="269"/>
+        <location filename="../src/ui/MainWindow.cpp" line="281"/>
         <source>Rename the current palette</source>
         <translation>A jelenlegi paletta átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="270"/>
+        <location filename="../src/ui/MainWindow.cpp" line="282"/>
         <source>Duplicate</source>
         <translation>Kettőzés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="270"/>
+        <location filename="../src/ui/MainWindow.cpp" line="282"/>
         <source>Copy the current palette</source>
         <translation>A jelenlegi paletta másolása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="271"/>
+        <location filename="../src/ui/MainWindow.cpp" line="283"/>
         <location filename="../src/ui/MainWindowCues.cpp" line="113"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="119"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="122"/>
         <source>Delete</source>
         <translation>Törlés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="271"/>
+        <location filename="../src/ui/MainWindow.cpp" line="283"/>
         <source>Delete the current palette</source>
         <translation>A jelenlegi paletta törlése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="272"/>
+        <location filename="../src/ui/MainWindow.cpp" line="284"/>
         <source>Import…</source>
         <translation>Importálás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="272"/>
+        <location filename="../src/ui/MainWindow.cpp" line="284"/>
         <source>Import palettes from Jingle Palette (palette.ini) or from a backup</source>
         <translation>Paletták importálása a Jingle Palette-ből (palette.ini) vagy biztonsági mentésből</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="274"/>
+        <location filename="../src/ui/MainWindow.cpp" line="286"/>
         <source>Export…</source>
         <translation>Exportálás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="274"/>
+        <location filename="../src/ui/MainWindow.cpp" line="286"/>
         <source>Save all palettes to a backup file</source>
         <translation>Az összes paletta mentése biztonsági mentés fájlba</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="278"/>
+        <location filename="../src/ui/MainWindow.cpp" line="290"/>
         <source>↶ Undo</source>
         <translation>↶ Visszavonás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="279"/>
+        <location filename="../src/ui/MainWindow.cpp" line="291"/>
         <source>Undo the last change (Ctrl+Z)</source>
         <translation>Az utolsó módosítás visszavonása (Ctrl+Z)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="280"/>
+        <location filename="../src/ui/MainWindow.cpp" line="292"/>
         <source>↷ Redo</source>
         <translation>↷ Újra</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="281"/>
+        <location filename="../src/ui/MainWindow.cpp" line="293"/>
         <source>Redo the change that was undone (Ctrl+Shift+Z)</source>
         <translation>A visszavont módosítás újbóli végrehajtása (Ctrl+Shift+Z)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="282"/>
+        <location filename="../src/ui/MainWindow.cpp" line="294"/>
         <source>Backups…</source>
         <translation>Biztonsági mentések…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="283"/>
+        <location filename="../src/ui/MainWindow.cpp" line="295"/>
         <source>Open the folder of automatic backups; a backup can be brought back with Import</source>
         <translation>Megnyitja az automatikus mentések mappáját; egy mentés az Importálással állítható vissza</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="294"/>
+        <location filename="../src/ui/MainWindow.cpp" line="306"/>
         <source>Normalise the palette</source>
         <translation>A paletta normalizálása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="296"/>
+        <location filename="../src/ui/MainWindow.cpp" line="308"/>
         <source>Bring every sound of the palette to the same loudness (EBU R128). Click again to switch it off.</source>
         <translation>A paletta minden hangját ugyanarra a hangosságra hozza (EBU R128). Újabb kattintásra kikapcsol.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="301"/>
+        <location filename="../src/ui/MainWindow.cpp" line="313"/>
         <source>Grid</source>
         <translation>Rács</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="305"/>
+        <location filename="../src/ui/MainWindow.cpp" line="317"/>
         <source>+ row</source>
         <translation>+ sor</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="306"/>
+        <location filename="../src/ui/MainWindow.cpp" line="318"/>
         <source>Add a row at the bottom of the palette</source>
         <translation>Sor hozzáadása a paletta aljához</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="307"/>
+        <location filename="../src/ui/MainWindow.cpp" line="319"/>
         <source>− row</source>
         <translation>− sor</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="308"/>
+        <location filename="../src/ui/MainWindow.cpp" line="320"/>
         <source>Delete the last row of the palette (it must be empty)</source>
         <translation>A paletta utolsó sorának törlése (üresnek kell lennie)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="309"/>
+        <location filename="../src/ui/MainWindow.cpp" line="321"/>
         <source>+ column</source>
         <translation>+ oszlop</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="310"/>
+        <location filename="../src/ui/MainWindow.cpp" line="322"/>
         <source>Add a column on the right of the palette</source>
         <translation>Oszlop hozzáadása a paletta jobb oldalához</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="311"/>
+        <location filename="../src/ui/MainWindow.cpp" line="323"/>
         <source>− column</source>
         <translation>− oszlop</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="312"/>
+        <location filename="../src/ui/MainWindow.cpp" line="324"/>
         <source>Delete the last column of the palette (it must be empty)</source>
         <translation>A paletta utolsó oszlopának törlése (üresnek kell lennie)</translation>
     </message>
@@ -1682,82 +1715,93 @@
     </message>
     <message>
         <location filename="../src/ui/MainWindowAnnounce.cpp" line="138"/>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="196"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="204"/>
         <source>Not connected</source>
         <translation>Nincs kapcsolat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="334"/>
+        <location filename="../src/ui/MainWindow.cpp" line="346"/>
         <source>Auto mix</source>
         <translation>Automatikus keverés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="347"/>
         <source>Fade out the playing jingles when another one starts (M)</source>
         <translation>A szóló jinglék elhalkítása, amikor egy másik elindul (M)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="336"/>
+        <location filename="../src/ui/MainWindow.cpp" line="348"/>
         <source>Auto repeat</source>
         <translation>Automatikus ismétlés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="337"/>
+        <location filename="../src/ui/MainWindow.cpp" line="349"/>
         <source>Pressing a playing button restarts it instead of stopping it (R)</source>
         <translation>Egy szóló gomb megnyomása újraindítja a hangot, ahelyett hogy leállítaná (R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="338"/>
+        <location filename="../src/ui/MainWindow.cpp" line="350"/>
         <source>Touch play</source>
         <translation>Érintéses lejátszás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="339"/>
+        <location filename="../src/ui/MainWindow.cpp" line="351"/>
         <source>Jingles play only while the button is held down (H)</source>
         <translation>A jinglék csak addig szólnak, amíg a gombot nyomva tartják (H)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="340"/>
+        <location filename="../src/ui/MainWindow.cpp" line="352"/>
         <source>Assign</source>
         <translation>Hozzárendelés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="353"/>
         <source>Click a button to choose its audio file (A)</source>
         <translation>Kattintson egy gombra, hogy kiválassza a hangfájlját (A)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="368"/>
+        <location filename="../src/ui/MainWindow.cpp" line="354"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="238"/>
+        <source>Pre-listen</source>
+        <translation>Előhallgatás</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="355"/>
+        <source>The buttons play in the headphones only, not on air (P)</source>
+        <translation>A gombok csak a fejhallgatóban szólnak, adásban nem (P)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="388"/>
         <source>Volume</source>
         <translation>Hangerő</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="385"/>
+        <location filename="../src/ui/MainWindow.cpp" line="406"/>
         <source>Stop all</source>
         <translation>Mindent leállít</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="387"/>
+        <location filename="../src/ui/MainWindow.cpp" line="408"/>
         <source>Stop every jingle at once (Esc)</source>
         <translation>Az összes jingle leállítása egyszerre (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="395"/>
+        <location filename="../src/ui/MainWindow.cpp" line="416"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="399"/>
+        <location filename="../src/ui/MainWindow.cpp" line="420"/>
         <source>Control the jingles from a MIDI keyboard, pad or console</source>
         <translation>A jinglék vezérlése MIDI billentyűzetről, padról vagy keverőpultról</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="402"/>
+        <location filename="../src/ui/MainWindow.cpp" line="423"/>
         <source>Settings</source>
         <translation>Beállítások</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="406"/>
+        <location filename="../src/ui/MainWindow.cpp" line="427"/>
         <source>About</source>
         <translation>Névjegy</translation>
     </message>
@@ -1969,32 +2013,42 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
         <source>• Audio output: the device does not answer.</source>
         <translation>• Hangkimenet: az eszköz nem válaszol.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="173"/>
+        <source>• %1: its sound card is not connected.</source>
+        <translation>• %1: a hangkártyája nincs csatlakoztatva.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="175"/>
+        <source>• %1 is used but is not set up on this computer: its sounds go to the main output.</source>
+        <translation>• %1: használatban van, de ezen a gépen nincs beállítva; hangjai a fő kimenetre mennek.</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowSafety.cpp" line="169"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="178"/>
         <source>%n sound(s) checked on %1 button(s)</source>
         <translation>
             <numerusform>%n hang ellenőrizve %1 gombon</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowSafety.cpp" line="171"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="180"/>
         <source>%n stream(s) cannot be checked in advance.</source>
         <translation>
             <numerusform>%n stream előre nem ellenőrizhető.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSafety.cpp" line="174"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="183"/>
         <source>Pre-show check</source>
         <translation>Show előtti ellenőrzés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSafety.cpp" line="174"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="183"/>
         <source>Everything is ready.</source>
         <translation>Minden készen áll.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowSafety.cpp" line="174"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="183"/>
         <source>%n problem(s) found.</source>
         <translation>
             <numerusform>%n probléma található.</numerusform>
@@ -2002,7 +2056,7 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
     </message>
     <message>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="309"/>
-        <location filename="../src/ui/MainWindowSafety.cpp" line="201"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="210"/>
         <source>The palettes could not be saved: %1</source>
         <translation>A palettákat nem lehetett menteni: %1</translation>
     </message>
@@ -2023,7 +2077,7 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
         <translation>Paletta átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="170"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="180"/>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="193"/>
         <source>New name:</source>
         <translation>Új név:</translation>
@@ -2084,310 +2138,340 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
         <translation>A paletták exportálva ide: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="72"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="91"/>
         <source>Click the button to assign a file to.</source>
         <translation>Kattintson arra a gombra, amelyhez fájlt rendel.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="74"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="93"/>
         <source>Click the jingle to play after the time signal.</source>
         <translation>Kattintson az időjelzés után lejátszandó jinglére.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="84"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="126"/>
         <source>Button %1 is on air and cannot be changed now.</source>
         <translation>A(z) %1. gomb szól, ezért most nem módosítható.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="106"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="148"/>
         <source>Button %1: file not found: %2</source>
         <translation>%1. gomb: a fájl nem található: %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="111"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="153"/>
         <source>Button %1 cannot be played: %2</source>
         <translation>A(z) %1. gomb nem játszható le: %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="182"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="113"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="231"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="116"/>
         <source>Stop</source>
         <translation>Leállítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="183"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="232"/>
         <source>Resume</source>
         <translation>Folytatás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="183"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="232"/>
         <source>Pause</source>
         <translation>Szünet</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="186"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="235"/>
         <source>Play</source>
         <translation>Lejátszás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="132"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="179"/>
         <source>Assign a file…</source>
         <translation>Fájl hozzárendelése…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="135"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="63"/>
+        <source>Choose the sound card of the headphones first: Settings, Outputs tab, last line.</source>
+        <translation>Előbb válassza ki a fejhallgató hangkártyáját: Beállítások, Kimenetek fül, utolsó sor.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="95"/>
+        <source>Pre-listen: the buttons play in the headphones only.</source>
+        <translation>Előhallgatás: a gombok csak a fejhallgatóban szólnak.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="110"/>
+        <source>The headphones are not connected: nothing will be heard.</source>
+        <translation>A fejhallgató nincs csatlakoztatva: semmi sem fog hallatszani.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="182"/>
         <source>Label…</source>
         <translation>Felirat…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="193"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="238"/>
+        <source>Stop pre-listening</source>
+        <translation>Előhallgatás leállítása</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="246"/>
         <source>Colour</source>
         <translation>Szín</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="195"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="248"/>
         <source>Red</source>
         <translation>Piros</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="195"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="248"/>
         <source>Orange</source>
         <translation>Narancs</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="196"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="249"/>
         <source>Yellow</source>
         <translation>Sárga</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="196"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="249"/>
         <source>Green</source>
         <translation>Zöld</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="197"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="250"/>
         <source>Teal</source>
         <translation>Pávakék</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="197"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="250"/>
         <source>Blue</source>
         <translation>Kék</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="198"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="251"/>
         <source>Purple</source>
         <translation>Lila</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="198"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="251"/>
         <source>Pink</source>
         <translation>Rózsaszín</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="199"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="252"/>
         <source>Brown</source>
         <translation>Barna</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="199"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="252"/>
         <source>White</source>
         <translation>Fehér</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="210"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="263"/>
         <source>Other…</source>
         <translation>Más…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="213"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="266"/>
         <source>Button colour</source>
         <translation>A gomb színe</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="217"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="270"/>
         <source>No colour</source>
         <translation>Nincs szín</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="138"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="185"/>
         <source>Volume and effects…</source>
         <translation>Hangerő és effektek…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="139"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="186"/>
         <source>Waveform…</source>
         <translation>Hullámforma…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="141"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="188"/>
         <source>Start position…</source>
         <translation>Kezdőpont…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="142"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="189"/>
         <source>End position…</source>
         <translation>Végpont…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="143"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="190"/>
         <source>Offset…</source>
         <translation>Eltolás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="144"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="191"/>
         <source>Normalise level</source>
         <translation>Szint normalizálása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="147"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="194"/>
         <source>Bring the sound to the loudness set in the settings (EBU R128)</source>
         <translation>A hangot a beállításokban megadott hangosságra hozza (EBU R128)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="223"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="276"/>
         <source>Start here (%1)</source>
         <translation>Kezdés innen (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="227"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="280"/>
         <source>Stop here (%1)</source>
         <translation>Leállás itt (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="150"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="197"/>
         <source>Loop</source>
         <translation>Ismétlés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="235"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="62"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="153"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="288"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="65"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="163"/>
         <source>Group</source>
         <translation>Csoport</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="243"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="296"/>
         <source>New group…</source>
         <translation>Új csoport…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="244"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="297"/>
         <source>Role in the group…</source>
         <translation>Szerep a csoportban…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="246"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="299"/>
         <source>No group</source>
         <translation>Nincs csoport</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="156"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="205"/>
         <source>Ducking…</source>
         <translation>Halkítás (ducking)…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="159"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="208"/>
         <source>Lower the other sounds while this one plays</source>
         <translation>A többi hang halkítása, amíg ez szól</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="252"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="317"/>
         <source>Play mode</source>
         <translation>Lejátszási mód</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="254"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="319"/>
         <source>Follow the main buttons</source>
         <translation>A fő gombok beállítását követi</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="255"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="320"/>
         <source>Press again to stop</source>
         <translation>Újabb megnyomásra leáll</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="256"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="321"/>
         <source>Press again to restart</source>
         <translation>Újabb megnyomásra újraindul</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="257"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="322"/>
         <source>Play while held down</source>
         <translation>Lejátszás, amíg nyomva tartják</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="265"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="330"/>
         <source>Keep playing (ignore presses and auto mix)</source>
         <translation>Tovább szól (figyelmen kívül hagyja a megnyomásokat és az automatikus keverést)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="161"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="210"/>
         <source>Play after the time signal</source>
         <translation>Lejátszás az időjelzés után</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="163"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="212"/>
         <source>Clear</source>
         <translation>Törlés</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="273"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="308"/>
+        <source>Output</source>
+        <translation>Kimenet</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="308"/>
+        <source>Main output, or those of the group</source>
+        <translation>Fő kimenet, vagy a csoporté</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="338"/>
         <source>Copy	Ctrl+C</source>
         <translation>Másolás	Ctrl+C</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="275"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="340"/>
         <source>Paste	Ctrl+V</source>
         <translation>Beillesztés	Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="277"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="342"/>
         <source>Paste settings only	Ctrl+Shift+V</source>
         <translation>Csak a beállítások beillesztése	Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="279"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="344"/>
         <source>Volume, effects and colour only; the sound stays the same</source>
         <translation>Csak a hangerő, az effektek és a szín; a hang ugyanaz marad</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="287"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="352"/>
         <source>Row %1</source>
         <translation>%1. sor</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="288"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="353"/>
         <source>Insert a row above</source>
         <translation>Sor beszúrása fölé</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="289"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="354"/>
         <source>Insert a row below</source>
         <translation>Sor beszúrása alá</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="290"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="355"/>
         <source>Delete this row</source>
         <translation>Sor törlése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="292"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="357"/>
         <source>Column %1</source>
         <translation>%1. oszlop</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="293"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="358"/>
         <source>Insert a column on the left</source>
         <translation>Oszlop beszúrása balra</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="294"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="359"/>
         <source>Insert a column on the right</source>
         <translation>Oszlop beszúrása jobbra</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="296"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="361"/>
         <source>Delete this column</source>
         <translation>Oszlop törlése</translation>
     </message>
@@ -2450,24 +2534,24 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="309"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="374"/>
         <source>Assign to button %1</source>
         <translation>Hozzárendelés a(z) %1. gombhoz</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="341"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="406"/>
         <source>Not enough free buttons: %1 of %2 files assigned.</source>
         <translation>Nincs elég szabad gomb: %1 / %2 fájl hozzárendelve.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="61"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="152"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="64"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="162"/>
         <source>New group</source>
         <translation>Új csoport</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="61"/>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="152"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="64"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="162"/>
         <source>Name of the new group:</source>
         <translation>Az új csoport neve:</translation>
     </message>
@@ -2633,7 +2717,7 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
     </message>
     <message>
         <location filename="../src/ui/MainWindowCues.cpp" line="175"/>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="138"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="146"/>
         <source>End of the cue list</source>
         <translation>A cue-lista vége</translation>
     </message>
@@ -2704,141 +2788,161 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
         <translation>%1 cue hozzáadva, %2 frissítve</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="92"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="95"/>
         <source>A group links buttons, even from other palettes or the hot jingles: pressing one that plays starts them all, each after its own delay. Add a button to a group from its menu.</source>
         <translation>A csoport gombokat kapcsol össze, akár más paletták vagy az állandó jinglék közül is: egy lejátszó gomb megnyomása mindet elindítja, mindegyiket a saját késleltetésével. Gombot a menüjéből adhat a csoporthoz.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="109"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="112"/>
         <source>Start</source>
         <translation>Indítás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="109"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="112"/>
         <source>Start the selected group</source>
         <translation>A kijelölt csoport indítása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="113"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="116"/>
         <source>Stop the selected group, with the sounds still waiting</source>
         <translation>A kijelölt csoport leállítása, a még várakozó hangokkal együtt</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="117"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="120"/>
         <source>Create an empty group</source>
         <translation>Üres csoport létrehozása</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="118"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="121"/>
         <source>Rename the selected group</source>
         <translation>A kijelölt csoport átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="119"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="122"/>
         <source>Delete the selected group; its buttons stay where they are</source>
         <translation>A kijelölt csoport törlése; a gombjai a helyükön maradnak</translation>
     </message>
+    <message>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="123"/>
+        <source>Outputs…</source>
+        <translation>Kimenetek…</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="124"/>
+        <source>The outputs the sounds of the selected group go to when it is started</source>
+        <translation>A kimenetek, ahová a kiválasztott csoport hangjai indításkor mennek</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowGroups.cpp" line="139"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="147"/>
         <source>%1 (%n button(s))</source>
         <translation>
             <numerusform>%1 (%n gomb)</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="170"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="180"/>
         <source>Rename the group</source>
         <translation>A csoport átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowGroups.cpp" line="187"/>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="196"/>
+        <source>Select a group first.</source>
+        <translation>Előbb válasszon ki egy csoportot.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="200"/>
+        <source>Those of the buttons</source>
+        <translation>A gomboké</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowGroups.cpp" line="219"/>
         <source>Delete the group “%1”? Its buttons are kept.</source>
         <translation>Törli a(z) „%1” csoportot? A gombjai megmaradnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="416"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="487"/>
         <source>Start position</source>
         <translation>Kezdőpont</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="417"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="488"/>
         <source>Start “%1” after this many seconds (loops also come back here):</source>
         <translation>A(z) „%1” indítása ennyi másodperc után (a hurkok is ide térnek vissza):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="434"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="505"/>
         <source>End position</source>
         <translation>Végpont</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="435"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="506"/>
         <source>Stop “%1” at this many seconds from the beginning of the file (0: play to the end):</source>
         <translation>A(z) „%1” leállítása a fájl elejétől számított ennyi másodpercnél (0: lejátszás a végéig):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="441"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="512"/>
         <source>The end position must come after the start position.</source>
         <translation>A végpontnak a kezdőpont után kell lennie.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="456"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="527"/>
         <source>Offset</source>
         <translation>Eltolás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="457"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="528"/>
         <source>Start “%1” this many seconds after its start position the first time (0: no offset). Loops still go back to the start position:</source>
         <translation>A(z) „%1” indítása a kezdőpontja után ennyi másodperccel az első alkalommal (0: nincs eltolás). A hurkok továbbra is a kezdőpontra térnek vissza:</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="524"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="595"/>
         <source>Could not measure the loudness of %1</source>
         <translation>A(z) %1 hangosságát nem sikerült megmérni</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="526"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="597"/>
         <source>%1 is silent: its level is left unchanged</source>
         <translation>A(z) %1 néma: a szintje változatlan marad</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="547"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="618"/>
         <source>Label</source>
         <translation>Felirat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="548"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="619"/>
         <source>Text shown on the button (leave empty to show the file name):</source>
         <translation>A gombon megjelenő szöveg (hagyja üresen a fájlnév megjelenítéséhez):</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="630"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="701"/>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="458"/>
         <source>Replace “%1” on this button with “%2”?</source>
         <translation>Lecseréli a gombon a(z) „%1” hangot erre: „%2”?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="605"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="676"/>
         <source>Nothing to copy: button %1 is empty.</source>
         <translation>Nincs mit másolni: a(z) %1. gomb üres.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="610"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="681"/>
         <source>“%1” copied.</source>
         <translation>„%1” másolva.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="620"/>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="645"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="691"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="716"/>
         <source>Nothing to paste: copy a button first.</source>
         <translation>Nincs mit beilleszteni: előbb másoljon egy gombot.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="649"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="720"/>
         <source>Button %1 is empty: there is no sound to apply the settings to.</source>
         <translation>A(z) %1. gomb üres: nincs hang, amelyre a beállítások alkalmazhatók.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowButtons.cpp" line="669"/>
+        <location filename="../src/ui/MainWindowButtons.cpp" line="740"/>
         <source>“%1” will play after the time signal.</source>
         <translation>A(z) „%1” az időjelzés után fog szólni.</translation>
     </message>
@@ -2854,7 +2958,7 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
     </message>
     <message>
         <location filename="../src/ui/MainWindowAnnounce.cpp" line="197"/>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="156"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="164"/>
         <source>Time signal on air</source>
         <translation>Időjelzés szól</translation>
     </message>
@@ -2864,22 +2968,22 @@ A show úgy nyílt meg újra, ahogy volt: minden módosítás azonnal mentésre 
         <translation>Adja meg az adatfolyam címét, például http://example.org:8000/live</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="50"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="51"/>
         <source>The project holds %1 cues; they are kept.</source>
         <translation>A projekt %1 cue-t tartalmaz; ezek megmaradnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="52"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="53"/>
         <source>The project holds %1 groups; they are kept and still work.</source>
         <translation>A projekt %1 csoportot tartalmaz; ezek megmaradnak és tovább működnek.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="57"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="58"/>
         <source>The project holds %1 hot jingles; they are kept.</source>
         <translation>A projekt %1 állandó jinglét tartalmaz; ezek megmaradnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="104"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="110"/>
         <source>Which parts of the program do you want to see?
 
 You can change this at any time in Settings, in the Features tab.</source>
@@ -2888,93 +2992,93 @@ You can change this at any time in Settings, in the Features tab.</source>
 Ezt bármikor megváltoztathatja a Beállításokban, a Funkciók lapon.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="107"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="113"/>
         <source>Show everything</source>
         <translation>Mindent megjelenít</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="108"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="114"/>
         <source>I choose the features</source>
         <translation>Magam választom ki a funkciókat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="192"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="238"/>
         <source>The new language will be used after a restart.</source>
         <translation>Az új nyelv újraindítás után lép életbe.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSafety.cpp" line="211"/>
-        <location filename="../src/ui/MainWindowSafety.cpp" line="229"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="220"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="238"/>
         <source>Show mode: editing is locked.</source>
         <translation>Show mód: a szerkesztés zárolva van.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSafety.cpp" line="229"/>
+        <location filename="../src/ui/MainWindowSafety.cpp" line="238"/>
         <source>Editing unlocked.</source>
         <translation>A szerkesztés feloldva.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="102"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="109"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="105"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="112"/>
         <source>REP</source>
         <translation>ISM</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="108"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="115"/>
         <source>HOLD</source>
         <translation>TART</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="138"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="146"/>
         <source>GO: %1</source>
         <translation>GO: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="147"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="155"/>
         <source>Week %1</source>
         <translation>%1. hét</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="153"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="161"/>
         <source>Time signal at %1</source>
         <translation>Időjelzés ekkor: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="203"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="211"/>
         <source>Connecting…</source>
         <translation>Kapcsolódás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="204"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="212"/>
         <source>Stream: connecting…</source>
         <translation>Adatfolyam: kapcsolódás…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="207"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="215"/>
         <source>Playing</source>
         <translation>Lejátszás</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="208"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="216"/>
         <source>Stream on air</source>
         <translation>Adatfolyam szól</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="211"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="219"/>
         <source>Connection failed: %1</source>
         <translation>A kapcsolat sikertelen: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowDisplay.cpp" line="212"/>
+        <location filename="../src/ui/MainWindowDisplay.cpp" line="220"/>
         <source>Stream error</source>
         <translation>Adatfolyam-hiba</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="494"/>
+        <location filename="../src/ui/MainWindow.cpp" line="519"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Hang szól. Mégis kilép?</translation>
     </message>
@@ -3152,50 +3256,191 @@ Ezt bármikor megváltoztathatja a Beállításokban, a Funkciók lapon.</transl
     </message>
 </context>
 <context>
+    <name>ojp::OutputsPage</name>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="32"/>
+        <source>An output is a pair of channels of a sound card: the monitors of the studio, a loudspeaker backstage, the headphones... The menu of a button, of a group and of a cue says which outputs its sounds go to.</source>
+        <translation>Egy kimenet egy hangkártya csatornapárja: a stúdió monitorai, egy hangszóró a színfalak mögött, a fejhallgató... Egy gomb, egy csoport és egy cue menüje mondja meg, mely kimenetekre mennek a hangjai.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="42"/>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="43"/>
+        <source>Sound card</source>
+        <translation>Hangkártya</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="44"/>
+        <source>Channels</source>
+        <translation>Csatornák</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="45"/>
+        <source>Limiter</source>
+        <translation>Határoló</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="46"/>
+        <source>Main if missing</source>
+        <translation>Pótlás: fő</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="47"/>
+        <source>When the sound card is unplugged, the sounds of this output go to the main one</source>
+        <translation>Ha a hangkártyát kihúzták, e kimenet hangjai a fő kimenetre mennek</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <source>Main output</source>
+        <translation>Fő kimenet</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <source>Pre-listen</source>
+        <translation>Előhallgatás</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <source>Output %1</source>
+        <translation>%1. kimenet</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
+        <source>See the Audio tab</source>
+        <translation>Lásd a Hang fület</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="65"/>
+        <source>Not used</source>
+        <translation>Nincs használatban</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="79"/>
+        <source> dB</source>
+        <translation> dB</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="81"/>
+        <source>No sound leaves this output above this level. 0 dB turns the limiter off.</source>
+        <translation>E szint fölött semmilyen hang nem hagyja el ezt a kimenetet. 0 dB kikapcsolja a határolót.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="96"/>
+        <source>System default</source>
+        <translation>Rendszer alapértelmezett</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="97"/>
+        <source>Used when the sound card of the main output is unplugged, until it is back</source>
+        <translation>Akkor használatos, ha a fő kimenet hangkártyáját kihúzták, amíg vissza nem tér</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="98"/>
+        <source>Backup of the main output:</source>
+        <translation>A fő kimenet tartaléka:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="121"/>
+        <source>%1 (not connected)</source>
+        <translation>%1 (nincs csatlakoztatva)</translation>
+    </message>
+</context>
+<context>
+    <name>ojp::OutputsPanel</name>
+    <message>
+        <location filename="../src/ui/OutputsPanel.cpp" line="69"/>
+        <source>The outputs are set up in Settings, Outputs tab. The menu of a button says which ones its sound goes to.</source>
+        <translation>A kimenetek a Beállítások Kimenetek fülén állíthatók be. Egy gomb menüje mondja meg, melyekre megy a hangja.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPanel.cpp" line="135"/>
+        <source>%1 (missing)</source>
+        <translation>%1 (hiányzik)</translation>
+    </message>
+</context>
+<context>
     <name>ojp::Player</name>
     <message>
-        <location filename="../src/app/Player.cpp" line="59"/>
+        <location filename="../src/app/Player.cpp" line="67"/>
         <source>No audio device could be opened; running without sound.</source>
         <translation>Nem sikerült hangeszközt megnyitni; hang nélkül fut.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="60"/>
+        <location filename="../src/app/Player.cpp" line="68"/>
         <source>The selected audio device is not available; using the default device.</source>
         <translation>A kiválasztott hangeszköz nem érhető el; az alapértelmezettet használja.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="65"/>
-        <location filename="../src/app/Player.cpp" line="83"/>
+        <location filename="../src/app/Player.cpp" line="73"/>
+        <location filename="../src/app/Player.cpp" line="91"/>
         <source>The auxiliary output device is not available.</source>
         <translation>A kiegészítő kimeneti eszköz nem érhető el.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="268"/>
+        <location filename="../src/app/Player.cpp" line="153"/>
+        <source>Main output</source>
+        <translation>Fő kimenet</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="155"/>
+        <source>Pre-listen</source>
+        <translation>Előhallgatás</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="156"/>
+        <source>Output %1</source>
+        <translation>%1. kimenet</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="330"/>
         <source>Too many sounds are loaded at the same time.</source>
         <translation>Túl sok hang van egyszerre betöltve.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="889"/>
+        <location filename="../src/app/Player.cpp" line="1005"/>
         <source>“%1” cannot play: %2</source>
         <translation>„%1” nem játszható le: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="892"/>
+        <location filename="../src/app/Player.cpp" line="1008"/>
         <source>the file was not found</source>
         <translation>a fájl nem található</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1021"/>
+        <location filename="../src/app/Player.cpp" line="1140"/>
         <source>The audio device was lost. Trying to reconnect…</source>
         <translation>Az audioeszköz elveszett. Újracsatlakozás megkísérlése…</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1028"/>
+        <location filename="../src/app/Player.cpp" line="1149"/>
         <source>The audio device is back: playback continues on %1.</source>
         <translation>Az audioeszköz visszatért: a lejátszás folytatódik ezen: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1251"/>
+        <location filename="../src/app/Player.cpp" line="1151"/>
+        <source>The audio device was lost: playback continues on %1 until it is back.</source>
+        <translation>A hangeszköz eltűnt: a lejátszás itt folytatódik, amíg vissza nem tér: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="1169"/>
+        <source>%1 is back.</source>
+        <translation>%1: újra elérhető.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="1171"/>
+        <source>%1 is missing: its sounds go to the main output.</source>
+        <translation>%1: hiányzik, hangjai a fő kimenetre mennek.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="1173"/>
+        <source>%1 is missing: its sounds are not heard.</source>
+        <translation>%1: hiányzik, hangjai nem hallatszanak.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Player.cpp" line="1396"/>
         <source>The stream has ended.</source>
         <translation>Az adatfolyam véget ért.</translation>
     </message>
@@ -3309,409 +3554,414 @@ Ezt bármikor megváltoztathatja a Beállításokban, a Funkciók lapon.</transl
 <context>
     <name>ojp::SettingsDialog</name>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="37"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="38"/>
         <source>Settings</source>
         <translation>Beállítások</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="58"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="59"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="126"/>
         <source>Audio</source>
         <translation>Hang</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="69"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="70"/>
         <source>%1 (not connected)</source>
         <translation>%1 (nincs csatlakoztatva)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="75"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="76"/>
         <source>System default</source>
         <translation>Rendszer alapértelmezett</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="76"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="77"/>
         <source>Output device:</source>
         <translation>Kimeneti eszköz:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="79"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="300"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="80"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="312"/>
         <source>None</source>
         <translation>Nincs</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="80"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="81"/>
         <source>Sends a copy of the jingles to a second device, for example a virtual cable feeding a streaming encoder. The main volume does not affect it.</source>
         <translation>A jingle-ök másolatát egy második eszközre küldi, például egy virtuális kábelre, amely egy közvetítő kódolót táplál. A főhangerő nem befolyásolja.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="82"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="83"/>
         <source>Auxiliary output:</source>
         <translation>Kiegészítő kimenet:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="87"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="88"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="92"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="93"/>
         <source>Auxiliary level:</source>
         <translation>Kiegészítő szint:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="97"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="98"/>
         <source> ms</source>
         <translation> ms</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="99"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="100"/>
         <source>Fade-out time used by automatic mixing.</source>
         <translation>Az automatikus keverés által használt elhalkulási idő.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="100"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="101"/>
         <source>Auto mix fade:</source>
         <translation>Automatikus keverés áttűnése:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="106"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="107"/>
         <source> LUFS</source>
         <translation> LUFS</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="108"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="109"/>
         <source>Loudness that normalised buttons are brought to. -23 LUFS is the EBU R128 broadcast standard.</source>
         <translation>A hangosság, amelyre a normalizált gombok kerülnek. A -23 LUFS az EBU R128 műsorszórási szabvány.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="110"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="111"/>
         <source>Normalisation target:</source>
         <translation>Normalizálási cél:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="168"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="251"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="180"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="263"/>
         <source>Display</source>
         <translation>Megjelenítés</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="172"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="184"/>
         <source> s</source>
         <translation> mp</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="55"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="56"/>
         <source>Features</source>
         <translation>Funkciók</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="112"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="113"/>
         <source>Load the sounds of the project into memory</source>
         <translation>A projekt hangjainak betöltése a memóriába</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="114"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="115"/>
         <source>Nothing is read from the disk while playing. Uses memory: about 23 MB per minute of sound.</source>
         <translation>Lejátszás közben semmit sem olvas a lemezről. Memóriát használ: hangperceként körülbelül 23 MB.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="119"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="120"/>
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="121"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="122"/>
         <source>Sounds that do not fit are still played from the disk.</source>
         <translation>A be nem férő hangok továbbra is a lemezről szólnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="122"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="123"/>
         <source>Memory limit:</source>
         <translation>Memóriakorlát:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="128"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="144"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="132"/>
+        <source>Outputs</source>
+        <translation>Kimenetek</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="156"/>
         <source>Cue list</source>
         <translation>Cue-lista</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="131"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
         <source>The key that fires the next cue (GO). It is only used when the project has cues.</source>
         <translation>A billentyű, amely a következő cue-t indítja (GO). Csak akkor használatos, ha a projektben vannak cue-k.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="132"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="144"/>
         <source>GO key:</source>
         <translation>GO billentyű:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="134"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="146"/>
         <source>The key that takes back the last GO. It is only used when the project has cues.</source>
         <translation>A billentyű, amely visszavonja az utolsó GO-t. Csak akkor használatos, ha a projektben vannak cue-k.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="135"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="147"/>
         <source>Undo GO key:</source>
         <translation>GO visszavonása billentyű:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="142"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="154"/>
         <source>How long “Fade all” takes to bring everything down.</source>
         <translation>Mennyi idő alatt halkít le mindent a „Mindent elhalkít”.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="155"/>
         <source>Fade all duration:</source>
         <translation>A „Mindent elhalkít” időtartama:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="160"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="164"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="172"/>
         <source>Show mode</source>
         <translation>Show mód</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="156"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="168"/>
         <source>none: hold the button to unlock</source>
         <translation>nincs: a feloldáshoz tartsa nyomva a gombot</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="157"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="169"/>
         <source>a code is set; type a new one to change it</source>
         <translation>be van állítva egy kód; új beírásával megváltoztatható</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="158"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="170"/>
         <source>Code asked to unlock editing. Leave empty to unlock with a long press instead.</source>
         <translation>A szerkesztés feloldásához kért kód. Hagyja üresen, ha hosszú nyomással szeretne feloldani.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="159"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="171"/>
         <source>Unlock code:</source>
         <translation>Feloldó kód:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="174"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="186"/>
         <source>Warn when less than this time remains. 0 disables the warning.</source>
         <translation>Figyelmeztetés, ha ennél kevesebb idő van hátra. A 0 kikapcsolja a figyelmeztetést.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="175"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="187"/>
         <source>End warning:</source>
         <translation>Befejezés előtti figyelmeztetés:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="180"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="192"/>
         <source>Warning colour</source>
         <translation>Figyelmeztetés színe</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="187"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="199"/>
         <source>Warning colour:</source>
         <translation>Figyelmeztetés színe:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="200"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="212"/>
         <source>Time format:</source>
         <translation>Időformátum:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="213"/>
         <source>Date format:</source>
         <translation>Dátumformátum:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="214"/>
         <source>Preview:</source>
         <translation>Előnézet:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="204"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="216"/>
         <source>Show the sound spectrum in the display</source>
         <translation>A hang spektrumának megjelenítése a kijelzőn</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="208"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="220"/>
         <source>Keep the window above the others</source>
         <translation>Az ablak a többi fölött marad</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="213"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="225"/>
         <source>System language</source>
         <translation>Rendszernyelv</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="223"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="235"/>
         <source>Language:</source>
         <translation>Nyelv:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="225"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="237"/>
         <source>Dark</source>
         <translation>Sötét</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="226"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="238"/>
         <source>Light</source>
         <translation>Világos</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="228"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="240"/>
         <source>Colour scheme:</source>
         <translation>Színséma:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="230"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="242"/>
         <source>Right</source>
         <translation>Jobb</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="231"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="243"/>
         <source>Left</source>
         <translation>Bal</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="233"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="245"/>
         <source>Side of the window where the tabs (palettes, time, stream, project, groups) are</source>
         <translation>Az ablak azon oldala, ahol a fülek (paletták, idő, adatfolyam, projekt, csoportok) vannak</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="234"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="246"/>
         <source>Side panel:</source>
         <translation>Oldalpanel:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="235"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="247"/>
         <source>Detailed log (every press of a button)</source>
         <translation>Részletes napló (minden gombnyomás)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="237"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="249"/>
         <source>The log file records problems and useful events in any case. This also records every button pressed, to find a problem that happened during a show. Nothing is sent anywhere.</source>
         <translation>A naplófájl minden esetben rögzíti a problémákat és a fontos eseményeket. Ez minden megnyomott gombot is rögzít, hogy az előadás közben történt problémát meg lehessen találni. Semmi sem kerül elküldésre.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="239"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="251"/>
         <source>Check for a new version at startup</source>
         <translation>Új verzió keresése indításkor</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="241"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="253"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Megkérdezi a GitHubot a legújabb kiadásról. Semmi más nem kerül elküldésre.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="249"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="261"/>
         <source>Settings kept in:</source>
         <translation>A beállítások helye:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="255"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="306"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="267"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="318"/>
         <source>Jingle buttons</source>
         <translation>Jingle-gombok</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="258"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="270"/>
         <source>Default</source>
         <translation>Alapértelmezett</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="267"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="279"/>
         <source>Label font:</source>
         <translation>Feliratbetűtípus:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="268"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="280"/>
         <source>Bold</source>
         <translation>Félkövér</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="273"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="285"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="275"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="287"/>
         <source>Labels shrink to fit small buttons but never grow beyond this size.</source>
         <translation>A feliratok a kis gombokhoz igazodva zsugorodnak, de ennél nagyobbra soha nem nőnek.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="276"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="288"/>
         <source>Largest label size:</source>
         <translation>Legnagyobb feliratméret:</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="277"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="289"/>
         <source>Show button numbers</source>
         <translation>Gombszámok megjelenítése</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="279"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="291"/>
         <source>Show the length of idle jingles</source>
         <translation>A tétlen jinglék hosszának megjelenítése</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="283"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="295"/>
         <source>Show the indicators of the buttons as icons</source>
         <translation>A gombok jelzéseinek megjelenítése ikonként</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="285"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="297"/>
         <source>Loop, play mode, start position, volume, normalisation, effects and keep-playing are shown as small icons instead of letters.</source>
         <translation>Az ismétlés, lejátszási mód, kezdőpont, hangerő, normalizálás, effektek és a „tovább szól” jelzése betűk helyett kis ikonokkal jelenik meg.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="287"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="299"/>
         <source>Raised buttons (3D look)</source>
         <translation>Domború gombok (3D megjelenés)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="289"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="301"/>
         <source>A gradient, a light edge and a shadow give the buttons some relief. Turn it off for flat buttons.</source>
         <translation>Az átmenet, a világos él és az árnyék térhatást ad a gomboknak. Kikapcsolva a gombok laposak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="291"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="303"/>
         <source>Show the volume of each button in % instead of dB</source>
         <translation>Az egyes gombok hangerejének megjelenítése dB helyett %-ban</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="293"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="305"/>
         <source>100 % is the original level of the file (0 dB).</source>
         <translation>A 100 % a fájl eredeti szintje (0 dB).</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="295"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="307"/>
         <source>Show a volume slider on each button</source>
         <translation>Hangerő-csúszka megjelenítése minden gombon</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="297"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="309"/>
         <source>The slider is locked at first: right-click it to unlock it, and again to lock it.</source>
         <translation>A csúszka eleinte zárolt: jobb kattintással oldható fel, és újabb jobb kattintással zárolható.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="301"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="313"/>
         <source>One row (6 buttons)</source>
         <translation>Egy sor (6 gomb)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="302"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="314"/>
         <source>Two rows (12 buttons)</source>
         <translation>Két sor (12 gomb)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="304"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="316"/>
         <source>Hot jingles stay available whatever the palette shown.</source>
         <translation>Az állandó jinglék a megjelenített palettától függetlenül elérhetők maradnak.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="305"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="317"/>
         <source>Hot jingles:</source>
         <translation>Állandó jinglék:</translation>
     </message>
