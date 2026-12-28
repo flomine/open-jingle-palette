@@ -63,6 +63,8 @@ void MainWindow::updateButtons(bool blink)
         modeColor = theme::kModeAssign;
     else if (m_mode == Mode::PickAnnounceJingle)
         modeColor = theme::kModeAnnounce;
+    else if (m_mode == Mode::PreListen)
+        modeColor = theme::kModePreListen;
 
     const Palette &palette = currentPalette();
     for (int index = 0; index < palette.size() + visibleHotSlots(); ++index) {
@@ -116,8 +118,9 @@ JingleButton::View MainWindow::buttonView(int slot, bool blink, const QColor &mo
     view.blinkOn = blink && info.state == Player::SlotState::Paused; // only a paused button blinks
     view.warning = info.state == Player::SlotState::Playing && !jingle.loop && m_warningSeconds > 0
                    && info.duration > 0.0 && info.remaining < m_warningSeconds && !info.fadingOut;
-    if (m_mode == Mode::Assign || (m_mode == Mode::PickAnnounceJingle && !jingle.isEmpty()))
+    if (m_mode == Mode::Assign || (m_mode != Mode::Normal && !jingle.isEmpty()))
         view.modeColor = modeColor;
+    view.preListen = m_player.isPreListening(slot);
     if (!jingle.isEmpty()) {
         view.toolTip = QDir::toNativeSeparators(jingle.path);
         if (!info.error.isEmpty())

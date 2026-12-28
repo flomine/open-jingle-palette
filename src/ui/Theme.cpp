@@ -110,6 +110,7 @@ void apply(QApplication &app, Scheme scheme)
         "QPushButton#automix:checked { background: #3cc8c8; border-color: #8fe5e5; }"
         "QPushButton#autorepeat:checked { background: #e6d23a; border-color: #f3e88e; }"
         "QPushButton#touch:checked { background: #46c95a; border-color: #95e59f; }"
+        "QPushButton#prelisten:checked { background: #2a9d8a; border-color: #6fe0cd; }"
         "QPushButton#assign:checked { background: #d06ce0; border-color: #e8aef0; }"
         "QPushButton#announce:checked { background: #7f9cff; border-color: #b9c9ff; }"
         "QPushButton#stopall { background: #8e2b2b; border-color: #c25555; font-weight: bold; }"

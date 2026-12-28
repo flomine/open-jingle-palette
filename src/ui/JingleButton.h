@@ -42,6 +42,7 @@ public:
         QString modeBadge;      // short text for a per-button play mode
         PlayMode mode = PlayMode::Global; // the same mode, for the icon
         bool noStop = false;
+        bool preListen = false; // playing in the headphones
         bool warning = false;   // close to the end
         bool blinkOn = false;   // blinking phase for paused buttons
         QColor modeColor;       // outline shown while a selection mode is active

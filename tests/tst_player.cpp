@@ -905,6 +905,54 @@ private slots:
         player.stopAll();
     }
 
+    void preListeningIsOnlyHeardInTheHeadphones()
+    {
+        Palette palette = m_palette;
+        palette.jingles[1].duck = true;
+        OutputSetups setups;
+        setups[Engine::kPreListen].device = QStringLiteral("Headphones");
+        Player player;
+        QVERIFY(!player.canPreListen());
+        player.setOutputs(setups);
+        QVERIFY(player.canPreListen());
+        player.startAudio(QString());
+        player.setPalette(palette);
+        player.setAutoMix(true);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
+
+        player.togglePreListen(1);
+        QVERIFY(player.isPreListening(1) && !player.isPreListening(0));
+        QVERIFY(waitFor([&] { return player.preListenPosition() > 0.05; }));
+        QCOMPARE(player.slotInfo(1).state, Player::SlotState::Ready); // the button itself is idle
+        QVERIFY(peakOn(player, Engine::kPreListen) > 0.1f);
+        QCOMPARE(peakOn(player, Engine::kMainOutput), 0.0f);
+        QVERIFY(!player.displayInfo().active);
+
+        // On air, another sound is neither lowered nor faded, and starting it changes nothing
+        // in the headphones.
+        player.press(0);
+        QTest::qWait(400);
+        QVERIFY(player.isSlotActive(0) && player.isPreListening(1));
+        QCOMPARE(player.duckLevelDb(0), 0.0);
+        player.togglePreListen(0);
+        QVERIFY(player.isPreListening(0) && player.isSlotActive(0));
+        QVERIFY(!player.slotInfo(0).fadingOut);
+        // An edit is followed: here the volume.
+        palette.jingles[0].gainDb = -60.0;
+        player.setPalette(palette);
+        QVERIFY(peakOn(player, Engine::kPreListen) < 0.05f);
+
+        player.togglePreListen(0);
+        QCOMPARE(player.preListenPosition(), -1.0);
+        QVERIFY(player.isSlotActive(0));
+        // It ends by itself, and Stop all stops it.
+        player.togglePreListen(2);
+        QVERIFY(waitFor([&] { return !player.isPreListening(2); }));
+        player.togglePreListen(1);
+        player.stopAll();
+        QVERIFY(waitFor([&] { return !player.isPreListening(1); }));
+    }
+
     void audioDeviceLossIsReportedAndRecovered()
     {
         Player player;

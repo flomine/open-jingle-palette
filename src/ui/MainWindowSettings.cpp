@@ -69,6 +69,9 @@ void MainWindow::applyFeatures()
     m_tabs->setTabVisible(kCuesTab, featureOn(feature::kCues));
     m_tabs->setTabVisible(kOutputsTab, featureOn(feature::kOutputs));
     m_groupOutputs->setVisible(featureOn(feature::kOutputs));
+    m_preListen->setVisible(featureOn(feature::kOutputs));
+    if (!featureOn(feature::kOutputs))
+        m_preListen->setChecked(false);
     if (!m_tabs->isTabVisible(m_tabs->currentIndex()))
         m_tabs->setCurrentIndex(0);
     if (!featureOn(feature::kTime))
@@ -135,6 +138,8 @@ void MainWindow::applyOutputs()
             lines.append({i, m_player.outputName(i), m_settings.outputs()[static_cast<size_t>(i)].volume});
     }
     m_outputsPanel->setLines(lines);
+    if (m_mode == Mode::PreListen && !m_player.canPreListen())
+        setMode(Mode::Normal);
 }
 
 OutputChoices MainWindow::outputChoices() const

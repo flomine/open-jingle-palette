@@ -23,6 +23,7 @@ const QString kHotPrefix = QStringLiteral("hot:");
 const QString kSignalKey = QStringLiteral("announce:signal");
 const QString kAnnounceJingleKey = QStringLiteral("announce:jingle");
 const QString kStreamKey = QStringLiteral("stream");
+const QString kPreListenKey = QStringLiteral("prelisten");
 
 bool isLocalPath(const QString &path)
 {
@@ -431,6 +432,17 @@ void Player::syncPalette()
     }
     for (const QString &key : unused)
         releaseEntry(key);
+
+    // Edits are heard at once in the headphones too.
+    if (Entry *entry = entryFor(kPreListenKey)) {
+        const int at = m_preListenKey.lastIndexOf(QLatin1Char(':')) + 1;
+        const QString prefix = m_preListenKey.left(at);
+        const Palette &palette = prefix == kHotPrefix ? m_hot : m_palette;
+        const int slot = QStringView(m_preListenKey).mid(at).toInt();
+        if ((prefix == kHotPrefix || prefix == currentPrefix) && slot < palette.size()
+            && palette.jingles[slot].path == entry->source)
+            applyJingle(*entry, palette.jingles[slot]);
+    }
 }
 
 Player::SlotInfo Player::slotInfo(int slot) const
@@ -667,6 +679,39 @@ void Player::stopAll()
     }
     if (m_announceState == AnnounceState::Signal || m_announceState == AnnounceState::Jingle)
         finishAnnounce();
+}
+
+void Player::togglePreListen(int slot)
+{
+    const bool same = isPreListening(slot);
+    stopPreListen();
+    if (same || !isValidSlot(slot) || jingleAt(slot).isEmpty())
+        return;
+    Entry *entry = ensureEntry(kPreListenKey, jingleAt(slot));
+    if (!entry->voice)
+        return;
+    m_preListenKey = keyFor(slot);
+    entry->outputsOverride = 1u << Engine::kPreListen;
+    applyOutputs(*entry);
+    entry->voice->play();
+}
+
+void Player::stopPreListen()
+{
+    releaseEntry(kPreListenKey);
+    m_preListenKey.clear();
+}
+
+bool Player::isPreListening(int slot) const
+{
+    const Entry *entry = entryFor(kPreListenKey);
+    return entry && entry->voice && entry->voice->isActive() && keyFor(slot) == m_preListenKey;
+}
+
+double Player::preListenPosition() const
+{
+    const Entry *entry = entryFor(kPreListenKey);
+    return entry && entry->voice && entry->voice->isActive() ? entry->voice->position() : -1.0;
 }
 
 Player::DisplayInfo Player::displayInfo() const
@@ -1038,7 +1083,7 @@ void Player::pollDucking(qint64 now)
     }
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
         Entry &entry = it.value();
-        if (!entry.voice || entry.duck || it.key() == kSignalKey)
+        if (!entry.voice || entry.duck || it.key() == kSignalKey || it.key() == kPreListenKey)
             continue;
         if (!entry.voice->isActive()) {
             if (entry.duckLevelDb != 0.0) {
@@ -1056,7 +1101,7 @@ void Player::pollDucking(qint64 now)
         if (anyDucker) {
             for (auto other = m_entries.constBegin(); other != m_entries.constEnd(); ++other) {
                 const Entry &ducker = other.value();
-                if (!ducker.duck || !ducker.voice || other.key() == it.key() || !ducker.voice->isActive()
+                if (!ducker.duck || !ducker.voice || other.key() == it.key() || other.key() == kPreListenKey || !ducker.voice->isActive()
                     || ducker.voice->isPaused() || ducker.voice->isFadingOut())
                     continue;
                 if (!ducker.duckGroupId.isEmpty()) {
@@ -1331,7 +1376,7 @@ void Player::fadeAll(double seconds)
     m_followArmed = false;
     const int ms = std::max(1, static_cast<int>(seconds * 1000.0));
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
-        if (it.key() == kStreamKey || !it->voice)
+        if (it.key() == kStreamKey || it.key() == kPreListenKey || !it->voice)
             continue;
         if (it->voice->isActive() && !it->voice->isFadingOut())
             it->voice->fadeOutAndStop(ms);
@@ -1361,6 +1406,9 @@ void Player::poll()
         log::warning(QStringLiteral("The stream ended: %1").arg(m_streamUrl));
         releaseEntry(kStreamKey);
     }
+
+    if (const Entry *entry = entryFor(kPreListenKey); entry && !(entry->voice && entry->voice->isActive()))
+        stopPreListen(); // it reached its end
 
     // Keep the "recently started" list short.
     while (m_startOrder.size() > 64)

@@ -49,7 +49,7 @@ inline const QList<Info> &list()
         {kMidi, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "MIDI"),
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Control from a MIDI keyboard, pad or console")},
         {kOutputs, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Several outputs"),
-         QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The Outputs tab and the Output menu of the buttons")},
+         QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The Outputs tab, the Output menu of the buttons and pre-listening on headphones")},
         {kShow, QT_TRANSLATE_NOOP("ojp::FeaturesPage", "Show mode"),
          QT_TRANSLATE_NOOP("ojp::FeaturesPage", "The button that locks every editing action during a performance")},
     };

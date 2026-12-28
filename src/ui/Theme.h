@@ -61,6 +61,7 @@ inline QColor kText(0xe8, 0xea, 0xed);
 inline QColor kTextDim(0x8a, 0x91, 0x9c);
 inline QColor kAccent(0x4f, 0xa3, 0xff);
 inline const QColor kModeAssign(0xd0, 0x6c, 0xe0);
+inline const QColor kModePreListen(0x3d, 0xc9, 0xb0);
 inline const QColor kModeAnnounce(0x7f, 0x9c, 0xff);
 // The clock and the level meter: dark in the dark scheme, grey in the light one.
 inline QColor kDisplay(0x0d, 0x12, 0x10);

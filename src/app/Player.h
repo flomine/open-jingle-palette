@@ -163,6 +163,16 @@ public:
     void stopSlot(int slot);
     void stopAll();
 
+    // --- Pre-listen ---
+    // Plays the sound of a button on the pre-listen output only, whatever the button is doing on
+    // air; again: stops it. It counts for nothing else: no auto mix, no ducking, no countdown.
+    void togglePreListen(int slot);
+    void stopPreListen();
+    bool isPreListening(int slot) const;
+    // Position in the sound, or -1 when nothing is pre-listened to.
+    double preListenPosition() const;
+    bool canPreListen() const { return m_engine.isOutputConfigured(Engine::kPreListen); }
+
     // How much ducking lowers the sound of a button right now, in dB (0 or negative).
     double duckLevelDb(int slot) const;
     // The random variation picked for the last play of a button: volume in dB, pitch in semitones.
@@ -318,6 +328,7 @@ private:
     qint64 m_followDueMs = 0;
     qint64 m_cueFiredMs = 0;
     QStringList m_startOrder; // most recent last
+    QString m_preListenKey;   // the button that is pre-listened to
     QString m_streamUrl;
     QString m_streamError;
 

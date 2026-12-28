@@ -63,7 +63,7 @@ protected:
     void closeEvent(QCloseEvent *event) override;
 
 private:
-    enum class Mode { Normal, Assign, PickAnnounceJingle };
+    enum class Mode { Normal, Assign, PickAnnounceJingle, PreListen };
 
     // Construction
     void buildUi();
@@ -124,6 +124,10 @@ private:
     // Buttons
     void onButtonPressed(int slot);
     void onButtonReleased(int slot);
+    void preListen(int slot);
+    // For the windows that edit a sound: plays it in the headphones when there are some, or else
+    // on air like a press of the button.
+    void auditionToggle(int slot);
     void showButtonMenu(int slot, const QPoint &globalPos);
     void addPlaybackActions(QMenu &menu, int slot, const Jingle &jingle, const Player::SlotInfo &info, bool active);
     void addColorMenu(QMenu &menu, int slot, const Jingle &jingle);
@@ -319,6 +323,7 @@ private:
     QPushButton *m_autoRepeat = nullptr;
     QPushButton *m_touch = nullptr;
     QPushButton *m_assign = nullptr;
+    QPushButton *m_preListen = nullptr;
     QSlider *m_volume = nullptr;
     QLabel *m_volumeLabel = nullptr;
 

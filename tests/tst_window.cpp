@@ -22,6 +22,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSlider>
+#include <QStatusBar>
 #include <QTemporaryDir>
 #include <QTabWidget>
 #include <QScopeGuard>
@@ -496,6 +497,36 @@ private slots:
         QCOMPARE(app->window->player().jingleAt(0).outputs, OutputMask(0b10));
         waitForSave();
         QCOMPARE(readLibrary().palettes[0].jingles[0].outputs, OutputMask(0b10));
+    }
+
+    void preListenNeedsHeadphonesAndNeverGoesOnAir()
+    {
+        writeLibrary(2, 3, {0});
+        const auto cleanUp = qScopeGuard([] { Settings().setOutputs(OutputSetups()); });
+        {
+            auto app = open();
+            QPushButton *toggle = pushButton(app->window.get(), QStringLiteral("Pre-listen"));
+            click(toggle);
+            QVERIFY(!toggle->isChecked()); // refused: no headphones
+            QVERIFY(app->window->statusBar()->currentMessage().contains(QStringLiteral("headphones")));
+        }
+        Settings settings;
+        OutputSetups outputs = settings.outputs();
+        outputs[Engine::kPreListen].device = QStringLiteral("Headphones");
+        settings.setOutputs(outputs);
+        auto app = open();
+        Player &player = app->window->player();
+        QVERIFY(QTest::qWaitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        QPushButton *toggle = pushButton(app->window.get(), QStringLiteral("Pre-listen"));
+        click(toggle);
+        QVERIFY(toggle->isChecked());
+        QTest::mouseClick(gridButton(app->window.get(), 0), Qt::LeftButton);
+        QVERIFY(player.isPreListening(0) && !player.isSlotActive(0));
+        QTest::keyClick(app->window.get(), Qt::Key_P); // back to normal: the headphones stop
+        QVERIFY(!toggle->isChecked() && !player.isPreListening(0));
+        QTest::mouseClick(gridButton(app->window.get(), 0), Qt::LeftButton);
+        QVERIFY(player.isSlotActive(0));
+        player.stopAll();
     }
 
     void theGoKeyFiresTheCuesOneByOne()

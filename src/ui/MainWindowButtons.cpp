@@ -24,6 +24,7 @@
 #include <QColor>
 #include <QColorDialog>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QDialog>
 #include <QDir>
 #include <QFileDialog>
@@ -55,11 +56,29 @@ namespace ojp {
 
 using namespace window_support;
 
+namespace {
+// Never on air instead: that is what pre-listening is meant to avoid.
+QString noPreListenText()
+{
+    return QCoreApplication::translate("ojp::MainWindow",
+                                       "Choose the sound card of the headphones first: Settings, Outputs tab, last line.");
+}
+} // namespace
+
 void MainWindow::setMode(Mode mode)
 {
-    if (m_showMode && mode != Mode::Normal)
+    if (m_showMode && mode != Mode::Normal && mode != Mode::PreListen)
         mode = Mode::Normal;
+    const bool refused = mode == Mode::PreListen && !m_player.canPreListen();
+    if (refused)
+        mode = Mode::Normal;
+    if (m_mode == Mode::PreListen && mode != Mode::PreListen)
+        m_player.stopPreListen();
     m_mode = mode;
+    {
+        const QSignalBlocker c(m_preListen);
+        m_preListen->setChecked(mode == Mode::PreListen);
+    }
     {
         const QSignalBlocker a(m_assign);
         m_assign->setChecked(mode == Mode::Assign);
@@ -72,9 +91,32 @@ void MainWindow::setMode(Mode mode)
         showMessage(tr("Click the button to assign a file to."));
     else if (mode == Mode::PickAnnounceJingle)
         showMessage(tr("Click the jingle to play after the time signal."));
+    else if (mode == Mode::PreListen)
+        showMessage(tr("Pre-listen: the buttons play in the headphones only."), 0);
+    else if (refused)
+        showMessage(noPreListenText(), 10000);
     else
         statusBar()->clearMessage();
     onTick();
+}
+
+void MainWindow::preListen(int slot)
+{
+    if (!m_player.canPreListen()) {
+        showMessage(noPreListenText(), 10000);
+        return;
+    }
+    if (!m_player.isOutputReady(Engine::kPreListen))
+        showMessage(tr("The headphones are not connected: nothing will be heard."));
+    m_player.togglePreListen(slot);
+}
+
+void MainWindow::auditionToggle(int slot)
+{
+    if (featureOn(feature::kOutputs) && m_player.canPreListen())
+        preListen(slot);
+    else
+        m_player.press(slot);
 }
 
 bool MainWindow::refuseIfOnAir(int slot)
@@ -111,12 +153,17 @@ void MainWindow::onButtonPressed(int slot)
         showMessage(tr("Button %1 cannot be played: %2").arg(slot + 1).arg(info.error));
         return;
     }
+    if (m_mode == Mode::PreListen) {
+        preListen(slot);
+        return;
+    }
     m_player.press(slot);
 }
 
 void MainWindow::onButtonReleased(int slot)
 {
-    m_player.release(slot);
+    if (m_mode != Mode::PreListen)
+        m_player.release(slot);
 }
 
 void MainWindow::showButtonMenu(int slot, const QPoint &globalPos)
@@ -186,6 +233,10 @@ void MainWindow::addPlaybackActions(QMenu &menu, int slot, const Jingle &jingle,
                        [this, slot] { m_player.togglePause(slot); });
     } else {
         menu.addAction(tr("Play"), this, [this, slot] { m_player.press(slot); });
+    }
+    if (featureOn(feature::kOutputs)) {
+        menu.addAction(m_player.isPreListening(slot) ? tr("Stop pre-listening") : tr("Pre-listen"), this,
+                       [this, slot] { preListen(slot); });
     }
     menu.addSeparator();
 }
@@ -370,10 +421,12 @@ void MainWindow::editEffects(int slot)
         jingle.effects = edited.effects;
         paletteChanged();
     };
-    EffectsDialog dialog(jingleAt(slot), apply, [this, slot] { m_player.press(slot); },
+    EffectsDialog dialog(jingleAt(slot), apply, [this, slot] { auditionToggle(slot); },
                          m_settings.buttonAppearance().volumeInPercent, this);
     if (dialog.exec() == QDialog::Accepted)
         apply(dialog.jingle());
+    if (m_player.isPreListening(slot))
+        m_player.stopPreListen();
 }
 
 void MainWindow::editWaveform(int slot)
@@ -394,13 +447,17 @@ void MainWindow::editWaveform(int slot)
         paletteChanged();
     };
     auto position = [this, slot] {
+        if (m_player.isPreListening(slot))
+            return m_player.preListenPosition();
         const Player::SlotInfo info = m_player.slotInfo(slot);
         const bool sounding = info.state == Player::SlotState::Playing || info.state == Player::SlotState::Paused;
         return sounding ? info.position : -1.0;
     };
-    WaveformDialog dialog(jingleAt(slot), m_analysis, apply, [this, slot] { m_player.press(slot); }, position, this);
+    WaveformDialog dialog(jingleAt(slot), m_analysis, apply, [this, slot] { auditionToggle(slot); }, position, this);
     if (dialog.exec() == QDialog::Accepted)
         apply(dialog.jingle());
+    if (m_player.isPreListening(slot))
+        m_player.stopPreListen();
 }
 
 void MainWindow::editDucking(int slot)

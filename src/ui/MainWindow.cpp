@@ -354,6 +354,14 @@ QWidget *MainWindow::buildControlBar()
                          tr("Jingles play only while the button is held down (H)"), bar);
     m_assign = makeToggle(tr("Assign"), QStringLiteral("assign"),
                           tr("Click a button to choose its audio file (A)"), bar);
+    m_preListen = makeToggle(tr("Pre-listen"), QStringLiteral("prelisten"),
+                             tr("The buttons play in the headphones only, not on air (P)"), bar);
+    connect(m_preListen, &QPushButton::toggled, this, [this](bool on) {
+        if (on)
+            setMode(Mode::PreListen);
+        else if (m_mode == Mode::PreListen)
+            setMode(Mode::Normal);
+    });
     connect(m_autoMix, &QPushButton::toggled, this, [this](bool on) {
         m_player.setAutoMix(on);
         m_settings.setAutoMix(on);
@@ -376,7 +384,7 @@ QWidget *MainWindow::buildControlBar()
         else if (m_mode == Mode::Assign)
             setMode(Mode::Normal);
     });
-    for (QPushButton *b : {m_autoMix, m_autoRepeat, m_touch, m_assign})
+    for (QPushButton *b : {m_autoMix, m_autoRepeat, m_touch, m_assign, m_preListen})
         layout->addWidget(b);
 
     layout->addSpacing(16);
@@ -466,6 +474,10 @@ void MainWindow::buildShortcuts()
     shortcut(Qt::Key_R, [this] { m_autoRepeat->toggle(); });
     shortcut(Qt::Key_H, [this] { m_touch->toggle(); });
     shortcut(Qt::Key_A, [this] { m_assign->toggle(); });
+    shortcut(Qt::Key_P, [this] {
+        if (featureOn(feature::kOutputs))
+            m_preListen->toggle();
+    });
     shortcut(Qt::Key_E, [this] { newPalette(); });
     shortcut(Qt::Key_N, [this] {
         if (!featureOn(feature::kTime))

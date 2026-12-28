@@ -197,7 +197,7 @@ void JingleButton::setView(const View &view)
                          || std::abs(view.position - m_view.position) > 0.04 || view.duration != m_view.duration
                          || view.start != m_view.start || view.end != m_view.end || view.effects != m_view.effects || view.duck != m_view.duck || view.normalized != m_view.normalized
                          || view.gainDb != m_view.gainDb || view.groupName != m_view.groupName
-                         || view.outputs != m_view.outputs
+                         || view.outputs != m_view.outputs || view.preListen != m_view.preListen
                          || std::abs(view.remaining - m_view.remaining) > 0.04 || view.length != m_view.length;
     if (view.toolTip != m_view.toolTip)
         setToolTip(view.toolTip);
@@ -476,6 +476,25 @@ void JingleButton::paintEvent(QPaintEvent *)
         painter.drawText(corner, Qt::AlignRight | Qt::AlignBottom, formatRemaining(m_view.length).mid(1));
     }
 
+    if (m_view.preListen) {
+        // Headphones, at the top: this sound is heard by the operator only.
+        const double size = small * 2.2;
+        const QRectF disc(box.center().x() - size / 2.0, box.top() + 3.0, size, size);
+        painter.save();
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(theme::kModePreListen);
+        painter.drawEllipse(disc);
+        painter.translate(disc.topLeft());
+        painter.scale(size, size);
+        painter.setPen(QPen(QColor(0x10, 0x20, 0x1e), 0.09, Qt::SolidLine, Qt::RoundCap));
+        painter.setBrush(Qt::NoBrush);
+        painter.drawArc(QRectF(0.24, 0.22, 0.52, 0.56), 0, 180 * 16);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(QColor(0x10, 0x20, 0x1e));
+        painter.drawRoundedRect(QRectF(0.18, 0.48, 0.17, 0.28), 0.06, 0.06);
+        painter.drawRoundedRect(QRectF(0.65, 0.48, 0.17, 0.28), 0.06, 0.06);
+        painter.restore();
+    }
     if (!m_view.groupName.isEmpty()) {
         // Linked sounds: the name of the group, bottom left.
         painter.setFont(smallFont);
