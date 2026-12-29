@@ -192,7 +192,8 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           OJP_NULL_AUDIO: "1"
-        run: ctest --test-dir build --output-on-failure
+        # The timings of these shared machines vary too much for the performance tests.
+        run: ctest --test-dir build --output-on-failure -LE perf
       - name: Package
         run: |
           if [ "${GITHUB_REF#refs/tags/v}" != "$GITHUB_REF" ]; then
