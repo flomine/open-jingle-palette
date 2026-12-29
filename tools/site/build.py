@@ -393,7 +393,8 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 </div>
 <figure class="demo"><video autoplay muted loop playsinline controls preload="metadata" poster="{pictures}demo{suffix}.webp" width="1440" height="810" aria-label="{alt}">
 <source src="{pictures}demo{suffix}.mp4" type="video/mp4"><img src="{pictures}demo{suffix}.webp" alt="{alt}"></video>
-<figcaption>{html.escape(t['demo_caption'])}</figcaption></figure>
+<figcaption>{html.escape(t['demo_caption'])}<br>
+<a href="{video}">{html.escape(t['demo_more'])}</a></figcaption></figure>
 </section>
 <h2>{html.escape(t['who'])}</h2>
 <div class="cards usages">{cards}</div>
