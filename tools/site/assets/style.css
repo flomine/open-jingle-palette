@@ -2,7 +2,7 @@
 /* The look of a studio, after the program itself. Dark when the visitor's system is, and
    always on the home page. */
 @media (prefers-color-scheme:dark){:root{--bg:#15181e;--bg2:#1f242d;--fg:#e8ebf0;--muted:#9fabbb;--line:#2f3743;--accent:#4f9dff;--accent-dark:#245a9e;--accent-fg:#08111f;--key:#2c3340;--key-edge:#0b0e13;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.6)}}
-:root:has(.home){color-scheme:dark;--bg:#15181e;--bg2:#1f242d;--fg:#e8ebf0;--muted:#9fabbb;--line:#2f3743;--accent:#4f9dff;--accent-dark:#245a9e;--accent-fg:#08111f;--key:#2c3340;--key-edge:#0b0e13;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.6);--done:#4cc26a;--wip:#6aa9ff}
+:root:has(.home),:root:has(.featlist){color-scheme:dark;--bg:#15181e;--bg2:#1f242d;--fg:#e8ebf0;--muted:#9fabbb;--line:#2f3743;--accent:#4f9dff;--accent-dark:#245a9e;--accent-fg:#08111f;--key:#2c3340;--key-edge:#0b0e13;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.6);--done:#4cc26a;--wip:#6aa9ff}
 *{box-sizing:border-box}
 html{scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -136,6 +136,34 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
   background:linear-gradient(90deg,#e53935 25%,#1e88e5 0 50%,#2e9e47 0 75%,#fb8c00 0)}
 /* The title glows like the display of the program */
 .hero h1{color:#6dff9e;text-shadow:0 0 18px rgba(80,255,140,.35)}
+
+/* Features: one card per topic, in columns */
+.featlist h1{color:#6dff9e;text-shadow:0 0 18px rgba(80,255,140,.35);font-size:clamp(2rem,5vw,2.8rem);margin:1.5rem 0 .4rem}
+.jumps{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 2rem}
+.jumps a{padding:.3rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);text-decoration:none;font-weight:700;font-size:.9rem}
+.jumps a:hover{border-color:var(--accent)}
+.topics{columns:22rem;column-gap:1.2rem}
+.part{margin:2.4rem 0 .8rem;font-size:1.6rem}
+.part::after{content:"";display:block;width:3.5rem;height:5px;border-radius:3px;margin-top:.4rem;
+  background:linear-gradient(90deg,#e53935 25%,#1e88e5 0 50%,#2e9e47 0 75%,#fb8c00 0)}
+.uses{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+.uses .topic{margin:0;display:flex;flex-direction:column}
+.uses .more{margin:auto 0 0;padding:.6rem 0 .2rem;border-top:1px solid var(--line);font-weight:700}
+.uses .more a{text-decoration:none}
+.uses .topic:nth-child(4n+2){--hue:#1e88e5}
+.topic h3:first-child{margin:0 0 .8rem;font-size:1.15rem}
+.topic{--hue:#e53935;break-inside:avoid;margin:0 0 1.4rem;padding:1.1rem 1.2rem .6rem;border-radius:12px;border:1px solid var(--key-edge);border-top:5px solid var(--hue);
+  background:var(--key);box-shadow:0 4px 0 var(--key-edge),0 8px 16px rgba(0,0,0,.35)}
+.topic:nth-child(4n+2){--hue:#1e88e5}
+.topic:nth-child(4n+3){--hue:#2e9e47}
+.topic:nth-child(4n){--hue:#fb8c00}
+.topic h2{margin:0 0 .8rem;font-size:1.2rem}
+.topic h3{font-size:1rem;margin:1rem 0 .4rem}
+.topic ul{list-style:none;margin:0;padding:0}
+.topic li{position:relative;padding:.45rem 0 .45rem 1.1rem;border-top:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.topic li:first-child{border-top:0}
+.topic li::before{content:"";position:absolute;left:0;top:.95rem;width:.45rem;height:.45rem;border-radius:2px;background:var(--hue)}
+.topic table{font-size:.88rem}
 
 /* Roadmap */
 :root{--done:#2e9e47;--wip:#1565c0;--later:#7b8494}

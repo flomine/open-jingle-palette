@@ -23,6 +23,7 @@ from markdown.extensions.toc import slugify_unicode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import releases  # noqa: E402
+import features
 import roadmap  # noqa: E402
 from strings import LANGS, OS_NAMES, TEXT, UI_LANGUAGES  # noqa: E402
 
@@ -467,7 +468,9 @@ def render_page(source: str, lang: str, dest: str, mapping: dict, assets: dict, 
     index.extend(search_entries(body, dest, page_title))
     toc = toc_html(converter.toc_tokens) if converter.toc_tokens else ""
     t = TEXT[lang]
-    if toc:
+    if destination_is(dest, "features.html"):
+        content = f'<main>{features.transform(body, t)}</main>'
+    elif toc:
         aside = f'<aside class="toc"><details open><summary>{html.escape(t["on_this_page"])}</summary>{toc}</details></aside>'
         content = f'<main><div class="doc with-toc"><article>{body}</article>{aside}</div></main>'
     else:
