@@ -40,5 +40,10 @@ for lang in en fr es pt_BR; do
     OJP_SCREENSHOT_CLEAN=1 QT_QPA_PLATFORMTHEME=generic OJP_VIDEO="$video" QT_QPA_PLATFORM=xcb \
         xvfb-run -a -s "-screen 0 1920x1080x24" "$BUILD_DIR/openjp_screenshots" "$lang" "$tmp"
     ffmpeg -y -loglevel error -ss 6 -i "$video" -frames:v 1 "$SOURCE_DIR/docs/images/demo$suffix.png"
+    # Two pictures of the home page, cut out of the video.
+    ffmpeg -y -loglevel error -ss 15 -i "$video" -frames:v 1 -vf crop=534:612:453:98 \
+        "$SOURCE_DIR/docs/images/feature-effects$suffix.png"
+    ffmpeg -y -loglevel error -ss 30.5 -i "$video" -frames:v 1 -vf crop=858:405:291:201 \
+        "$SOURCE_DIR/docs/images/feature-waveform$suffix.png"
     rm -rf "$tmp"
 done

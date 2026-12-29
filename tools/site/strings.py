@@ -5,7 +5,6 @@ LANGS = ("en", "fr", "es", "pt", "hu")  # the order of the language links
 
 TEXT = {
     "en": {
-        "more_card": ("And much more", "Fades and loops, pan, linked sounds, PDF export of the cue list, CSV import…", "See the full list of features"),
         "rm_released": "Released", "rm_progress": "In progress", "rm_planned": "Planned", "rm_details": "Details",
         "rm_done": "done", "rm_todo": "planned",
         "effects_title": "Effects",
@@ -17,13 +16,6 @@ TEXT = {
         "issue_link": "Open an issue",
         "translate_link": "contribute a translation",
         "effects": ["Equalizer", "Filters", "Reverb", "Echo", "Compressor", "Limiter", "Distortion", "Bit crusher", "Pitch", "Tempo", "Pan", "Fades", "Presets"],
-        "extra_points": [
-            ('Waveform editor', 'Zoom in, drag the start, end and fade markers, and hear the result.'),
-            ('Automatic ducking', 'A voice lowers the music under it, then lets it back up.'),
-            ('Time, streams and output', 'Time signal at the minute you choose, internet radio, and a second output for your encoder.'),
-            ('MIDI control', 'Play from a keyboard, a pad controller or a mixing console, set up by learning.'),
-            ('A clear display', 'Big countdown with an end warning, spectrum bars and level meters.'),
-        ],
         "support": "Support and discussions",
         "lang": "en", "locale": "en_US", "name": "English",
         "home": "Home", "manual": "User guide", "features": "Features", "roadmap": "Roadmap",
@@ -45,7 +37,6 @@ TEXT = {
         "video_button": "▶ Watch the presentation",
         "safety_title": 'Built not to let you down on stage',
         "safety": [('Show mode', 'Nothing can be moved or erased by mistake.'), ('Crash recovery', 'The show reopens where it was.'), ('Pre-show check', 'Every sound is verified before the audience arrives.'), ('Sound card unplugged', 'Playback comes back when it does.')],
-        "outputs": ('Several outputs and pre-listen', 'Send each sound to the house, the monitors or backstage, and hear it in the headphones first.'),
         "yours_title": 'Do you use it?',
         "yours_text": 'Show us your studio or your booth: a photo and two lines on what you do with it help others decide.',
         "yours_button": 'Tell your story',
@@ -55,20 +46,34 @@ TEXT = {
             ('🏆', 'Sport and events', 'The right sound at the right moment.', ['Walk-on music, buzzers and applause on large buttons', 'Touch screen or MIDI pads', 'A button that pauses the background music of the computer']),
             ('🎙️', 'Podcasts and live video', 'Your sound desk next to the microphone.', ['Jingles and beds that fade into one another', 'Listen in the headphones before sending', 'A voice lowers the music under it']),
         ],
-        "highlights": "What it does",
-        "points": [
-            ("Large buttons", "Palettes of large buttons that work with a mouse, a keyboard, a touch screen "
-                              "or a MIDI controller."),
-            ("Instant start", "Almost any audio format, sounds keep playing across palettes, "
-                              "auto mix, auto repeat and touch play."),
-            ("Effects heard live", "Volume, equalizer, filters, echo, reverb, compressor, distortion, "
-                                   "tempo and pitch, for each button."),
-            ("Cue list and projects", "Run a show with one GO button, start a whole scene with linked sounds, "
-                                      "keep one project file per show with its sounds."),
-            ("Only what you need", "Hide the parts of the program you do not use, in the settings."),
-            ("Imports Jingle Palette", "Palettes made with the original Jingle Palette open as they are. "
-                                       "Eight interface languages."),
+        "highlights": 'What it does',
+        "showcase": [
+            ('Change a sound without leaving the show', 'Each button has its own effects, heard live while you tune them. A voice on the telephone or a cathedral is one click away.'),
+            ('Keep only the good part', 'Drag the start, the end and the fades on the waveform, and hear the result at once.'),
+            ('A whole show on one button', 'Write the cues with their place in the script, then press GO. Too early? Take it back.'),
+            ('House, backstage, headphones: each its own sound', 'Send each button to the outputs you choose, set their levels, and listen first in the headphones.'),
         ],
+        "groups": [
+            ('Play', [
+                ('🔘', 'Big buttons, sure hand', 'Mouse, keyboard, touch screen or MIDI.'),
+                ('⚡', 'The sound starts at once', 'Sounds are kept ready in memory.'),
+                ('🔁', 'It chains by itself', 'Auto mix, auto repeat, loops and touch play.'),
+                ('⏱️', 'You see the end coming', 'Big countdown, spectrum and level meters.'),
+            ]),
+            ('Prepare', [
+                ('📥', 'Drop your files on the buttons', 'Almost any audio format.'),
+                ('🔗', 'One click, a whole scene', 'Linked sounds start together.'),
+                ('📦', 'A show in one file', 'Its sounds travel with it.'),
+                ('🕰️', 'Your old palettes come along', 'Jingle Palette palettes open as they are.'),
+            ]),
+            ('Broadcast', [
+                ('🎙️', 'The music makes way for the voice', 'Automatic ducking.'),
+                ('🕛', 'On time to the minute', 'Time signal when you want it.'),
+                ('📡', 'Feed your stream', 'A second output for your encoder, and internet radio.'),
+                ('🧹', 'Only what you need', 'Hide the parts you do not use.'),
+            ]),
+        ],
+        "all_features": 'See the full list of features',
         "screens": "Light and dark colour schemes",
         "languages": "Interface languages",
         "languages_text": "The program starts in the language of the system, or in the one chosen in the settings.",
@@ -86,7 +91,6 @@ TEXT = {
         "not_found": "Page not found", "not_found_text": "This page does not exist. Go back to the home page.",
     },
     "fr": {
-        "more_card": ("Et bien d'autres encore", "Fondus et boucles, panoramique, sons liés, export PDF de la conduite, import CSV…", "Voir la liste complète des fonctions"),
         "rm_released": "Publiée", "rm_progress": "En cours", "rm_planned": "Prévue", "rm_details": "Détails",
         "rm_done": "fait", "rm_todo": "prévu",
         "effects_title": "Effets",
@@ -98,13 +102,6 @@ TEXT = {
         "issue_link": "Ouvrez un ticket",
         "translate_link": "proposez une traduction",
         "effects": ["Égaliseur", "Filtres", "Réverbération", "Écho", "Compresseur", "Limiteur", "Distorsion", "Bit crusher", "Hauteur", "Tempo", "Panoramique", "Fondus", "Préréglages"],
-        "extra_points": [
-            ("Éditeur de forme d'onde", 'Zoomez, faites glisser les repères de début, de fin et de fondu, et écoutez le résultat.'),
-            ('Atténuation automatique', 'Une voix baisse la musique en dessous, puis la laisse remonter.'),
-            ('Heure, flux et sortie', 'Signal horaire à la minute voulue, webradios, et une seconde sortie pour votre encodeur.'),
-            ('Contrôle MIDI', 'Jouez depuis un clavier, des pads ou une console de mixage, réglés par apprentissage.'),
-            ('Un afficheur lisible', 'Grand compte à rebours avec alerte de fin, barres de spectre et vumètres.'),
-        ],
         "support": "Support et discussions",
         "lang": "fr", "locale": "fr_FR", "name": "Français",
         "home": "Accueil", "manual": "Mode d'emploi", "features": "Fonctions", "roadmap": "Feuille de route",
@@ -126,7 +123,6 @@ TEXT = {
         "video_button": "▶ Voir la présentation en vidéo",
         "safety_title": 'Fait pour ne pas vous lâcher en plein spectacle',
         "safety": [('Mode spectacle', 'Rien ne peut être déplacé ni effacé par erreur.'), ('Reprise après plantage', 'Le spectacle se rouvre là où il en était.'), ('Vérification avant spectacle', "Chaque son est contrôlé avant l'arrivée du public."), ('Carte son débranchée', "La lecture reprend dès qu'elle revient.")],
-        "outputs": ('Sorties multiples et pré-écoute', "Envoyez chaque son en salle, dans les retours ou en coulisses, après l'avoir écouté au casque."),
         "yours_title": "Vous l'utilisez ?",
         "yours_text": 'Montrez-nous votre studio ou votre régie : une photo et deux lignes sur ce que vous en faites aident les autres à se décider.',
         "yours_button": 'Racontez-nous',
@@ -137,20 +133,33 @@ TEXT = {
             ('🎙️', 'Podcasts et directs vidéo', 'Votre table à jingles à côté du micro.', ["Jingles et tapis qui s'enchaînent en fondu", "Écoutez au casque avant d'envoyer", 'Une voix baisse la musique en dessous']),
         ],
         "highlights": "Ce qu'il fait",
-        "points": [
-            ("De grands boutons", "Des palettes de grands boutons, utilisables à la souris, au clavier, "
-                                  "à l'écran tactile ou avec un contrôleur MIDI."),
-            ("Départ immédiat", "Presque tous les formats audio, les sons continuent de jouer quand on change "
-                                "de palette, enchaînement et répétition automatiques."),
-            ("Des effets entendus en direct", "Volume, égaliseur, filtres, écho, réverbération, compresseur, "
-                                              "distorsion, tempo et hauteur, pour chaque bouton."),
-            ("Conduite et projets", "Jouer un spectacle avec un seul bouton GO, lancer toute une scène avec "
-                                    "les sons liés, un fichier de projet par spectacle avec ses sons."),
-            ("Seulement ce qu'il vous faut", "Masquez dans les réglages les parties du programme "
-                                             "que vous n'utilisez pas."),
-            ("Importe Jingle Palette", "Les palettes de l'original Jingle Palette s'ouvrent telles quelles. "
-                                       "Interface en huit langues."),
+        "showcase": [
+            ('Transformez un son sans quitter le spectacle', 'Chaque bouton a ses effets, entendus en direct pendant le réglage. Une voix au téléphone ou une cathédrale sont à un clic.'),
+            ('Ne gardez que le bon passage', "Faites glisser le début, la fin et les fondus sur la forme d'onde, et écoutez aussitôt."),
+            ('Tout un spectacle avec un seul bouton', 'Écrivez la conduite avec les repères du texte, puis appuyez sur GO. Trop tôt ? Annulez.'),
+            ('La salle, les coulisses, votre casque : chacun son son', "Envoyez chaque bouton vers les sorties voulues, réglez leurs niveaux et écoutez d'abord au casque."),
         ],
+        "groups": [
+            ('Jouer', [
+                ('🔘', 'De grands boutons, sans se tromper', 'Souris, clavier, écran tactile ou MIDI.'),
+                ('⚡', 'Le son part tout de suite', 'Les sons sont prêts en mémoire.'),
+                ('🔁', "Tout s'enchaîne seul", 'Mixage et relance auto, boucles, lecture maintenue.'),
+                ('⏱️', 'Vous voyez la fin arriver', 'Grand compte à rebours, spectre et vumètres.'),
+            ]),
+            ('Préparer', [
+                ('📥', 'Déposez vos fichiers sur les boutons', 'Presque tous les formats audio.'),
+                ('🔗', 'Un clic, toute une scène', 'Les sons liés partent ensemble.'),
+                ('📦', 'Un spectacle dans un fichier', 'Ses sons le suivent.'),
+                ('🕰️', 'Vos anciennes palettes reprennent du service', "Celles de Jingle Palette s'ouvrent telles quelles."),
+            ]),
+            ('Diffuser', [
+                ('🎙️', "La musique s'efface devant la voix", 'Atténuation automatique.'),
+                ('🕛', "À l'heure, à la minute près", 'Signal horaire quand vous le voulez.'),
+                ('📡', 'Alimentez votre antenne', "Une seconde sortie pour l'encodeur, et les webradios."),
+                ('🧹', "Seulement ce qu'il vous faut", "Masquez ce que vous n'utilisez pas."),
+            ]),
+        ],
+        "all_features": 'Voir la liste complète des fonctions',
         "screens": "Thèmes clair et sombre",
         "languages": "Langues de l'interface",
         "languages_text": "Le programme démarre dans la langue du système, ou dans celle choisie dans les réglages.",
@@ -168,7 +177,6 @@ TEXT = {
         "not_found": "Page introuvable", "not_found_text": "Cette page n'existe pas. Retournez à l'accueil.",
     },
     "es": {
-        "more_card": ("Y mucho más", "Fundidos y bucles, panorama, sonidos enlazados, exportación a PDF de la lista de cues, importación CSV…", "Ver la lista completa de funciones"),
         "rm_released": "Publicada", "rm_progress": "En curso", "rm_planned": "Prevista", "rm_details": "Detalles",
         "rm_done": "hecho", "rm_todo": "previsto",
         "effects_title": "Efectos",
@@ -180,13 +188,6 @@ TEXT = {
         "issue_link": "Abra una incidencia",
         "translate_link": "aporte una traducción",
         "effects": ["Ecualizador", "Filtros", "Reverberación", "Eco", "Compresor", "Limitador", "Distorsión", "Bit crusher", "Tono", "Tempo", "Panorama", "Fundidos", "Preajustes"],
-        "extra_points": [
-            ('Editor de forma de onda', 'Amplíe, arrastre los marcadores de inicio, fin y fundido, y escuche el resultado.'),
-            ('Atenuación automática', 'Una voz baja la música que hay debajo y luego la deja volver.'),
-            ('Hora, streams y salida', 'Señal horaria en el minuto que elija, radio por internet y una segunda salida para su codificador.'),
-            ('Control MIDI', 'Toque desde un teclado, unos pads o una mesa de mezclas, configurado por aprendizaje.'),
-            ('Una pantalla clara', 'Gran cuenta atrás con aviso de final, barras de espectro y medidores de nivel.'),
-        ],
         "support": "Soporte y debates",
         "lang": "es", "locale": "es_ES", "name": "Español",
         "home": "Inicio", "manual": "Guía de uso", "features": "Funciones", "roadmap": "Hoja de ruta",
@@ -208,7 +209,6 @@ TEXT = {
         "video_button": "▶ Ver la presentación (en inglés)",
         "safety_title": 'Hecho para no fallarle en plena función',
         "safety": [('Modo espectáculo', 'Nada se mueve ni se borra por error.'), ('Recuperación tras un fallo', 'El espectáculo se reabre donde estaba.'), ('Comprobación previa', 'Cada sonido se verifica antes de que llegue el público.'), ('Tarjeta de sonido desconectada', 'La reproducción vuelve cuando ella vuelve.')],
-        "outputs": ('Varias salidas y preescucha', 'Envíe cada sonido a la sala, a los monitores o a bastidores, tras oírlo en los auriculares.'),
         "yours_title": '¿Lo utiliza?',
         "yours_text": 'Enséñenos su estudio o su cabina: una foto y dos líneas sobre lo que hace con él ayudan a otros a decidirse.',
         "yours_button": 'Cuéntenoslo',
@@ -218,20 +218,34 @@ TEXT = {
             ('🏆', 'Deporte y eventos', 'El sonido justo en el momento justo.', ['Entradas de equipos, bocinas y aplausos en botones grandes', 'Pantalla táctil o pads MIDI', 'Un botón pausa la música de fondo del ordenador']),
             ('🎙️', 'Pódcast y directos de vídeo', 'Su mesa de jingles junto al micrófono.', ['Jingles y fondos que se encadenan con fundidos', 'Escuche en los auriculares antes de enviar', 'Una voz baja la música que suena debajo']),
         ],
-        "highlights": "Qué hace",
-        "points": [
-            ("Botones grandes", "Paletas de botones grandes que se usan con ratón, teclado, pantalla "
-                                "táctil o un controlador MIDI."),
-            ("Inicio inmediato", "Casi cualquier formato de audio, los sonidos siguen sonando al cambiar "
-                                 "de paleta, mezcla y repetición automáticas."),
-            ("Efectos en directo", "Volumen, ecualizador, filtros, eco, reverberación, compresor, "
-                                   "distorsión, tempo y tono, para cada botón."),
-            ("Lista de cues y proyectos", "Llevar un show con un solo botón GO, lanzar toda una escena con "
-                                          "sonidos enlazados, un archivo de proyecto por show con sus sonidos."),
-            ("Solo lo que necesita", "Oculte en los ajustes las partes del programa que no usa."),
-            ("Importa Jingle Palette", "Las paletas del Jingle Palette original se abren tal cual. "
-                                       "Interfaz en ocho idiomas."),
+        "highlights": 'Qué hace',
+        "showcase": [
+            ('Transforme un sonido sin salir del espectáculo', 'Cada botón tiene sus efectos, que se oyen en directo al ajustarlos. Una voz al teléfono o una catedral están a un clic.'),
+            ('Quédese solo con lo bueno', 'Arrastre el inicio, el final y los fundidos sobre la forma de onda, y escúchelo al momento.'),
+            ('Todo un espectáculo con un solo botón', 'Escriba la lista de cues con sus referencias al texto y pulse GO. ¿Demasiado pronto? Deshágalo.'),
+            ('Sala, bastidores, auriculares: cada uno su sonido', 'Envíe cada botón a las salidas que quiera, ajuste sus niveles y escuche antes en los auriculares.'),
         ],
+        "groups": [
+            ('Tocar', [
+                ('🔘', 'Botones grandes, sin equivocarse', 'Ratón, teclado, pantalla táctil o MIDI.'),
+                ('⚡', 'El sonido sale al instante', 'Los sonidos están listos en memoria.'),
+                ('🔁', 'Todo se encadena solo', 'Mezcla y repetición automáticas, bucles.'),
+                ('⏱️', 'Vea llegar el final', 'Gran cuenta atrás, espectro y vúmetros.'),
+            ]),
+            ('Preparar', [
+                ('📥', 'Suelte sus archivos en los botones', 'Casi cualquier formato de audio.'),
+                ('🔗', 'Un clic, toda una escena', 'Los sonidos enlazados salen juntos.'),
+                ('📦', 'Un espectáculo en un archivo', 'Sus sonidos van con él.'),
+                ('🕰️', 'Sus antiguas paletas vuelven', 'Las de Jingle Palette se abren tal cual.'),
+            ]),
+            ('Emitir', [
+                ('🎙️', 'La música deja paso a la voz', 'Atenuación automática.'),
+                ('🕛', 'En hora, al minuto', 'Señal horaria cuando usted quiera.'),
+                ('📡', 'Alimente su emisión', 'Una segunda salida para el codificador, y radios por internet.'),
+                ('🧹', 'Solo lo que necesita', 'Oculte lo que no usa.'),
+            ]),
+        ],
+        "all_features": 'Ver la lista completa de funciones',
         "screens": "Esquemas de color claro y oscuro",
         "languages": "Idiomas de la interfaz",
         "languages_text": "El programa arranca en el idioma del sistema, o en el elegido en los ajustes.",
@@ -249,7 +263,6 @@ TEXT = {
         "not_found": "Página no encontrada", "not_found_text": "Esta página no existe. Vuelva al inicio.",
     },
     "pt": {
-        "more_card": ("E muito mais", "Fades e loops, panorama, sons vinculados, exportação em PDF da lista de cues, importação CSV…", "Ver a lista completa de funções"),
         "rm_released": "Publicada", "rm_progress": "Em andamento", "rm_planned": "Prevista", "rm_details": "Detalhes",
         "rm_done": "concluído", "rm_todo": "planejado",
         "effects_title": "Efeitos",
@@ -261,13 +274,6 @@ TEXT = {
         "issue_link": "Abra uma issue",
         "translate_link": "contribua com uma tradução",
         "effects": ["Equalizador", "Filtros", "Reverb", "Eco", "Compressor", "Limitador", "Distorção", "Bit crusher", "Tom", "Tempo", "Panorama", "Fades", "Predefinições"],
-        "extra_points": [
-            ('Editor de forma de onda', 'Amplie, arraste os marcadores de início, fim e fade, e ouça o resultado.'),
-            ('Redução automática', 'Uma voz abaixa a música por baixo e depois a deixa voltar.'),
-            ('Hora, streams e saída', 'Hora certa no minuto que você escolher, rádio na internet e uma segunda saída para o seu codificador.'),
-            ('Controle MIDI', 'Toque de um teclado, de pads ou de uma mesa de som, configurado por aprendizado.'),
-            ('Um visor claro', 'Grande contagem regressiva com aviso de fim, barras de espectro e medidores de nível.'),
-        ],
         "support": "Suporte e discussões",
         "lang": "pt-BR", "locale": "pt_BR", "name": "Português (Brasil)",
         "home": "Início", "manual": "Guia de uso", "features": "Funções", "roadmap": "Roteiro",
@@ -289,7 +295,6 @@ TEXT = {
         "video_button": "▶ Ver a apresentação (em inglês)",
         "safety_title": 'Feito para não deixar você na mão no palco',
         "safety": [('Modo espetáculo', 'Nada é movido ou apagado por engano.'), ('Recuperação após falha', 'O espetáculo reabre de onde parou.'), ('Verificação antes do show', 'Cada som é conferido antes de o público chegar.'), ('Placa de som desconectada', 'A reprodução volta quando ela volta.')],
-        "outputs": ('Várias saídas e pré-escuta', 'Envie cada som para a plateia, os retornos ou os bastidores, depois de ouvi-lo no fone.'),
         "yours_title": 'Você usa?',
         "yours_text": 'Mostre o seu estúdio ou a sua cabine: uma foto e duas linhas sobre o que você faz com ele ajudam outras pessoas a decidir.',
         "yours_button": 'Conte para nós',
@@ -299,20 +304,34 @@ TEXT = {
             ('🏆', 'Esporte e eventos', 'O som certo na hora certa.', ['Entradas de times, buzinas e aplausos em botões grandes', 'Tela sensível ao toque ou pads MIDI', 'Um botão pausa a música ambiente do computador']),
             ('🎙️', 'Podcasts e lives', 'A sua mesa de vinhetas ao lado do microfone.', ['Vinhetas e trilhas que se encadeiam com fades', 'Ouça no fone antes de enviar', 'Uma voz abaixa a música por baixo']),
         ],
-        "highlights": "O que ele faz",
-        "points": [
-            ("Botões grandes", "Paletas de botões grandes que funcionam com mouse, teclado, tela "
-                               "sensível ao toque ou um controlador MIDI."),
-            ("Início imediato", "Quase qualquer formato de áudio, os sons continuam tocando ao trocar de "
-                                "paleta, mixagem e repetição automáticas."),
-            ("Efeitos ouvidos ao vivo", "Volume, equalizador, filtros, eco, reverb, compressor, distorção, "
-                                        "tempo e tom, para cada botão."),
-            ("Lista de cues e projetos", "Conduza um show com um único botão GO, dispare uma cena inteira "
-                                         "com sons vinculados, um arquivo de projeto por show com seus sons."),
-            ("Só o que você precisa", "Oculte nas configurações as partes do programa que você não usa."),
-            ("Importa o Jingle Palette", "As paletas do Jingle Palette original abrem como estão. "
-                                         "Interface em oito idiomas."),
+        "highlights": 'O que ele faz',
+        "showcase": [
+            ('Transforme um som sem sair do espetáculo', 'Cada botão tem seus efeitos, ouvidos ao vivo durante o ajuste. Uma voz ao telefone ou uma catedral estão a um clique.'),
+            ('Fique só com o trecho bom', 'Arraste o início, o fim e os fades na forma de onda, e ouça na hora.'),
+            ('Um espetáculo inteiro em um só botão', 'Escreva o roteiro com as marcas do texto e aperte GO. Cedo demais? Desfaça.'),
+            ('Plateia, bastidores, fone: cada um com seu som', 'Envie cada botão às saídas que quiser, ajuste os níveis e ouça antes no fone.'),
         ],
+        "groups": [
+            ('Tocar', [
+                ('🔘', 'Botões grandes, sem errar', 'Mouse, teclado, tela de toque ou MIDI.'),
+                ('⚡', 'O som sai na hora', 'Os sons ficam prontos na memória.'),
+                ('🔁', 'Tudo se encadeia sozinho', 'Mixagem e repetição automáticas, loops.'),
+                ('⏱️', 'Veja o fim chegando', 'Grande contagem regressiva, espectro e medidores.'),
+            ]),
+            ('Preparar', [
+                ('📥', 'Solte seus arquivos nos botões', 'Quase qualquer formato de áudio.'),
+                ('🔗', 'Um clique, uma cena inteira', 'Os sons vinculados saem juntos.'),
+                ('📦', 'Um espetáculo em um arquivo', 'Os sons vão junto.'),
+                ('🕰️', 'Suas paletas antigas voltam', 'As do Jingle Palette abrem como estão.'),
+            ]),
+            ('Transmitir', [
+                ('🎙️', 'A música dá lugar à voz', 'Atenuação automática.'),
+                ('🕛', 'Na hora certa, no minuto', 'Sinal horário quando você quiser.'),
+                ('📡', 'Alimente sua transmissão', 'Uma segunda saída para o codificador, e rádios na internet.'),
+                ('🧹', 'Só o que você precisa', 'Oculte o que não usa.'),
+            ]),
+        ],
+        "all_features": 'Ver a lista completa de funções',
         "screens": "Esquemas de cores claro e escuro",
         "languages": "Idiomas da interface",
         "languages_text": "O programa inicia no idioma do sistema, ou no escolhido nas configurações.",
@@ -330,7 +349,6 @@ TEXT = {
         "not_found": "Página não encontrada", "not_found_text": "Esta página não existe. Volte ao início.",
     },
     "hu": {
-        "more_card": ("És még sok más", "Ki- és beúsztatás, ismétlés, panoráma, kapcsolt hangok, a műsorlista PDF-exportja, CSV-import…", "A funkciók teljes listája"),
         "rm_released": "Kiadva", "rm_progress": "Folyamatban", "rm_planned": "Tervezett", "rm_details": "Részletek",
         "rm_done": "kész", "rm_todo": "tervezett",
         "effects_title": "Effektek",
@@ -342,13 +360,6 @@ TEXT = {
         "issue_link": "Nyisson egy hibajegyet",
         "translate_link": "készítsen fordítást",
         "effects": ["Hangszínszabályzó", "Szűrők", "Zengetés", "Visszhang", "Kompresszor", "Limiter", "Torzítás", "Bit crusher", "Hangmagasság", "Tempó", "Panoráma", "Ki- és beúsztatás", "Előbeállítások"],
-        "extra_points": [
-            ('Hullámforma-szerkesztő', 'Nagyítson, húzza a kezdő-, záró- és áttűnésjelzőket, és hallgassa meg az eredményt.'),
-            ('Automatikus halkítás', 'Egy hang lehalkítja alatta a zenét, majd visszaengedi.'),
-            ('Pontos idő, stream és kimenet', 'Pontos idő jelzése a választott percben, internetrádió és második kimenet a kódolójának.'),
-            ('MIDI-vezérlés', 'Játsszon billentyűzetről, padekről vagy keverőpultról, tanítással beállítva.'),
-            ('Áttekinthető kijelző', 'Nagy visszaszámláló záró figyelmeztetéssel, spektrumsávok és szintmérők.'),
-        ],
         "support": "Támogatás és beszélgetések",
         "lang": "hu", "locale": "hu_HU", "name": "Magyar", "partial": True,
         "home": "Kezdőlap", "manual": "Útmutató", "features": "Funkciók", "roadmap": "Útiterv",
@@ -372,7 +383,6 @@ TEXT = {
         "video_button": "▶ Bemutató videó (angolul)",
         "safety_title": 'Úgy készült, hogy előadás közben se hagyja cserben',
         "safety": [('Előadás mód', 'Semmit sem lehet véletlenül elmozdítani vagy törölni.'), ('Helyreállítás összeomlás után', 'Az előadás ott nyílik meg, ahol tartott.'), ('Előadás előtti ellenőrzés', 'Minden hangot ellenőriz, mielőtt a közönség megérkezik.'), ('Kihúzott hangkártya', 'A lejátszás visszatér, amint a kártya is.')],
-        "outputs": ('Több kimenet és előhallgatás', 'Küldje a hangot a nézőtérre, a monitorokra vagy a kulisszák mögé, miután fejhallgatón meghallgatta.'),
         "yours_title": 'Ön is használja?',
         "yours_text": 'Mutassa meg a stúdióját vagy a keverőfülkéjét: egy fénykép és két sor arról, mire használja, másoknak is segít dönteni.',
         "yours_button": 'Írja meg nekünk',
@@ -382,20 +392,34 @@ TEXT = {
             ('🏆', 'Sport és rendezvények', 'A megfelelő hang a megfelelő pillanatban.', ['Bevonuló zene, duda és taps nagy gombokon', 'Érintőképernyő vagy MIDI-pad', 'Egy gomb megállítja a számítógép háttérzenéjét']),
             ('🎙️', 'Podcast és élő videó', 'Hangpult a mikrofon mellett.', ['Egymásba úsztatott jingle-ök és háttérzenék', 'Meghallgatás fejhallgatón, mielőtt kimegy', 'A beszéd lehalkítja alatta a zenét']),
         ],
-        "highlights": "Mit tud?",
-        "points": [
-            ("Nagy gombok", "Nagy gombokból álló paletták, amelyek egérrel, billentyűzettel, "
-                            "érintőképernyővel vagy MIDI-vezérlővel is használhatók."),
-            ("Azonnali indítás", "Szinte minden hangformátum, a hangok palettaváltáskor is tovább szólnak, "
-                                 "automatikus átúsztatás, ismétlés és érintéses lejátszás."),
-            ("Élőben hallható effektek", "Hangerő, hangszínszabályzó, szűrők, visszhang, zengetés, "
-                                         "kompresszor, torzítás, tempó és hangmagasság, gombonként."),
-            ("Műsorlista és projektek", "Egy műsor vezérlése egyetlen GO gombbal, egy egész jelenet indítása "
-                                        "kapcsolt hangokkal, műsoronként egy projektfájl a hangjaival együtt."),
-            ("Csak amire szüksége van", "A beállításokban elrejthetők a program nem használt részei."),
-            ("Átveszi a Jingle Palette-et", "Az eredeti Jingle Palette paletták változtatás nélkül "
-                                            "megnyílnak. Nyolc felületi nyelv."),
+        "highlights": 'Mit tud?',
+        "showcase": [
+            ('Alakítsa át a hangot előadás közben is', 'Minden gombnak saját effektjei vannak, amelyeket beállítás közben élőben hall. A telefonhang vagy a katedrális egy kattintás.'),
+            ('Csak a jó részt tartsa meg', 'Húzza a kezdetet, a véget és az úsztatásokat a hullámformán, és azonnal hallgassa meg.'),
+            ('Egy egész előadás egyetlen gombbal', 'Írja fel a jeleneteket a szöveg helyeivel, majd nyomja meg a GO gombot. Korán volt? Vonja vissza.'),
+            ('Nézőtér, kulisszák, fejhallgató: mindenhol a maga hangja', 'Küldje a gombokat a kívánt kimenetekre, állítsa be a szintjüket, és előbb hallgassa meg fejhallgatón.'),
         ],
+        "groups": [
+            ('Lejátszás', [
+                ('🔘', 'Nagy gombok, biztos kéz', 'Egér, billentyűzet, érintőképernyő vagy MIDI.'),
+                ('⚡', 'A hang azonnal indul', 'A hangok készen állnak a memóriában.'),
+                ('🔁', 'Magától fűződik össze', 'Automatikus keverés és ismétlés, hurkok.'),
+                ('⏱️', 'Látja, mikor lesz vége', 'Nagy visszaszámláló, spektrum és szintmérők.'),
+            ]),
+            ('Előkészítés', [
+                ('📥', 'Húzza a fájlokat a gombokra', 'Szinte bármilyen hangformátum.'),
+                ('🔗', 'Egy kattintás, egy egész jelenet', 'A kapcsolt hangok együtt indulnak.'),
+                ('📦', 'Egy előadás egy fájlban', 'A hangjai vele mennek.'),
+                ('🕰️', 'A régi paletták is megnyílnak', 'A Jingle Palette palettái változtatás nélkül.'),
+            ]),
+            ('Adás', [
+                ('🎙️', 'A zene helyet ad a beszédnek', 'Automatikus halkítás.'),
+                ('🕛', 'Percre pontosan', 'Időjel, amikor csak szeretné.'),
+                ('📡', 'Táplálja az adást', 'Második kimenet a kódolónak, és internetrádiók.'),
+                ('🧹', 'Csak amire szüksége van', 'Rejtse el, amit nem használ.'),
+            ]),
+        ],
+        "all_features": 'A funkciók teljes listája',
         "screens": "Világos és sötét színséma",
         "languages": "Felületi nyelvek",
         "languages_text": "A program a rendszer nyelvén indul, vagy azon, amelyet a beállításokban választ.",
