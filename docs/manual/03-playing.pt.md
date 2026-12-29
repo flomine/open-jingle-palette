@@ -77,7 +77,7 @@ players que estiverem tocando; no Windows a tecla de mídia é enviada ao player
 escolher. O botão não existe no macOS e pode ser ocultado na aba **Funções** das
 configurações. Um pad MIDI pode ser ligado a ele.
 
-No Ubuntu, um Firefox instalado como snap recusa um programa iniciado pelo gerenciador de arquivos: inicie o Open Jingle Palette por um terminal ou pelo menu de aplicativos.
+No Ubuntu, um Firefox instalado como snap recusa um programa iniciado pelo gerenciador de arquivos. O botão então passa o pedido pelo gerenciador de sessão do sistema (`systemd-run`), somente para saber se o player está tocando e para pausá-lo ou retomá-lo.
 
 ## Várias saídas
 

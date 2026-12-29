@@ -82,7 +82,7 @@ touche multimédia est envoyée au lecteur que Windows choisit. Le bouton n'exis
 macOS et se masque dans l'onglet **Fonctions** des réglages. Un pad MIDI peut lui être
 affecté.
 
-Sous Ubuntu, un Firefox installé en « snap » refuse un programme lancé depuis le gestionnaire de fichiers : lancez Open Jingle Palette depuis un terminal ou le menu des applications.
+Sous Ubuntu, un Firefox installé en « snap » refuse un programme lancé depuis le gestionnaire de fichiers. Le bouton fait alors passer sa demande par le gestionnaire de session du système (`systemd-run`), uniquement pour lire si le lecteur joue et pour le mettre en pause ou le relancer.
 
 ## Plusieurs sorties
 

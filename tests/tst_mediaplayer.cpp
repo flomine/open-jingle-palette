@@ -9,6 +9,8 @@
 #include <QAtomicInt>
 #include <QDBusAbstractAdaptor>
 #include <QDBusConnection>
+#include <QFile>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QThread>
 
@@ -59,6 +61,18 @@ private:
         }
     };
 
+    // Stands for "systemd-run", so that no test goes through the real session manager.
+    QTemporaryDir m_tools;
+    void fakeSystemdRun(const QByteArray &script)
+    {
+        QFile file(m_tools.filePath(QStringLiteral("systemd-run")));
+        QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        file.write("#!/bin/sh\n" + script + "\n");
+        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        file.close();
+        qputenv("PATH", m_tools.path().toLocal8Bit() + ":/usr/bin:/bin");
+    }
+
 private slots:
     void initTestCase()
     {
@@ -75,12 +89,30 @@ private slots:
     void aPlayerThatDoesNotAnswerIsReported()
     {
         // A name on the bus with nothing behind it answers like a player that refuses.
+        fakeSystemdRun("exit 1");
         QDBusConnection bus = QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("mute"));
         QVERIFY(bus.registerService(QStringLiteral("org.mpris.MediaPlayer2.ojpMute")));
         MediaPlayer media;
         QVERIFY(!media.playPause());
         QVERIFY(media.refused());
         QDBusConnection::disconnectFromBus(QStringLiteral("mute"));
+    }
+
+    void aPlayerThatRefusesIsReachedThroughTheSessionManager()
+    {
+        const QString asked = m_tools.filePath(QStringLiteral("asked"));
+        fakeSystemdRun("echo \"$@\" >> '" + asked.toLocal8Bit() + "'\necho 's \"Playing\"'");
+        QDBusConnection bus = QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("snap"));
+        QVERIFY(bus.registerService(QStringLiteral("org.mpris.MediaPlayer2.ojpSnap")));
+        MediaPlayer media;
+        QVERIFY(media.playPause());
+        QDBusConnection::disconnectFromBus(QStringLiteral("snap"));
+        QFile file(asked);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        const QList<QByteArray> requests = file.readAll().trimmed().split('\n');
+        QCOMPARE(requests.size(), 2);
+        QVERIFY(requests.at(0).contains("get-property org.mpris.MediaPlayer2.ojpSnap"));
+        QVERIFY(requests.at(1).endsWith(" Pause"));
     }
 
     void thePlayingPlayerIsPausedThenResumed()
