@@ -268,7 +268,7 @@ def head_tags(lang: str, dest: str, title: str, description: str, mapping: dict,
         f'<meta name="description" content="{html.escape(description, quote=True)}">',
         f'<link rel="canonical" href="{page_url(dest)}">',
         f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">',
-        '<meta name="theme-color" content="#1565c0">',
+        '<meta name="theme-color" content="#15181e">',
     ]
     for other, target in same.items():
         tags.append(f'<link rel="alternate" hreflang="{TEXT[other]["lang"]}" href="{page_url(target)}">')

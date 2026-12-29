@@ -1,5 +1,8 @@
 :root{color-scheme:light dark;--bg:#fff;--bg2:#f4f6f9;--fg:#1f2430;--muted:#5d6675;--line:#d9dde4;--accent:#1565c0;--accent-dark:#0b3d80;--accent-fg:#fff;--key:#e9edf2;--key-edge:#b4bcc8;--code:#f1f3f6;--shadow:0 1px 3px rgba(20,30,50,.12)}
-@media (prefers-color-scheme:dark){:root{--bg:#161a20;--bg2:#1d222a;--fg:#e6e9ee;--muted:#9aa6b6;--line:#2e3540;--accent:#6aa9ff;--accent-dark:#3a6db3;--accent-fg:#0d1117;--key:#2b323c;--key-edge:#10141a;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.5)}}
+/* The look of a studio, after the program itself. Dark when the visitor's system is, and
+   always on the home page. */
+@media (prefers-color-scheme:dark){:root{--bg:#15181e;--bg2:#1f242d;--fg:#e8ebf0;--muted:#9fabbb;--line:#2f3743;--accent:#4f9dff;--accent-dark:#245a9e;--accent-fg:#08111f;--key:#2c3340;--key-edge:#0b0e13;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.6)}}
+:root:has(.home){color-scheme:dark;--bg:#15181e;--bg2:#1f242d;--fg:#e8ebf0;--muted:#9fabbb;--line:#2f3743;--accent:#4f9dff;--accent-dark:#245a9e;--accent-fg:#08111f;--key:#2c3340;--key-edge:#0b0e13;--code:#222831;--shadow:0 1px 3px rgba(0,0,0,.6);--done:#4cc26a;--wip:#6aa9ff}
 *{box-sizing:border-box}
 html{scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -94,10 +97,10 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
 .usage .icon{float:right;font-size:2rem;line-height:1}
 .usage ul{margin:.7rem 0 0;padding-left:1.1rem}
 .usage li{margin:.2rem 0}
-.safety{margin:3rem 0 0;padding:1.6rem 1.8rem;border-radius:14px;background:linear-gradient(135deg,#0d1420,#203e68);color:#f2f5f9}
+.safety{margin:3rem 0 0;padding:1.6rem 1.8rem;border-radius:14px;background:#0c1a12;border:1px solid #1f5a37}
 .safety h2{margin:0 0 1rem}
 .safety>div{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
-.safety h3{margin:0 0 .2rem;font-size:1.05rem;color:#6aa9ff}
+.safety h3{margin:0 0 .2rem;font-size:1.05rem;color:#6dff9e}
 .safety p{margin:0}
 .yours{margin-top:3rem;text-align:center;padding:1rem 1.5rem 1.4rem;border:2px dashed var(--line);border-radius:14px}
 .yours h2{margin-top:.5rem}
@@ -112,6 +115,27 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
 
 .chips{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .chips li{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.2rem .9rem}
+
+/* The colours of the program's buttons, one after the other */
+.home .card{--hue:#e53935;border-top:5px solid var(--hue);
+  box-shadow:0 4px 0 var(--key-edge),0 8px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.home .card:nth-child(4n+2){--hue:#1e88e5}
+.home .card:nth-child(4n+3){--hue:#2e9e47}
+.home .card:nth-child(4n){--hue:#fb8c00}
+.home .card:hover,.home .card.pressed{box-shadow:0 1px 0 var(--key-edge),0 0 18px color-mix(in srgb,var(--hue) 55%,transparent)}
+.home .button{box-shadow:0 4px 0 var(--key-edge),0 7px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.home .button.primary{box-shadow:0 4px 0 var(--accent-dark),0 7px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.home .button:hover,.home .button:focus-visible,.home .button.pressed{box-shadow:0 1px 0 var(--key-edge),inset 0 3px 6px rgba(0,0,0,.4)}
+.home .button.primary:hover,.home .button.primary:focus-visible,.home .button.primary.pressed{box-shadow:0 1px 0 var(--accent-dark),inset 0 3px 6px rgba(0,0,0,.35)}
+.home .button:active{box-shadow:0 0 0 var(--key-edge),inset 0 4px 8px rgba(0,0,0,.5)}
+.home .chips li:nth-child(4n+1){border-color:#e53935}
+.home .chips li:nth-child(4n+2){border-color:#1e88e5}
+.home .chips li:nth-child(4n+3){border-color:#2e9e47}
+.home .chips li:nth-child(4n){border-color:#fb8c00}
+.home h2::after{content:"";display:block;width:3.5rem;height:5px;border-radius:3px;margin-top:.4rem;
+  background:linear-gradient(90deg,#e53935 25%,#1e88e5 0 50%,#2e9e47 0 75%,#fb8c00 0)}
+/* The title glows like the display of the program */
+.hero h1{color:#6dff9e;text-shadow:0 0 18px rgba(80,255,140,.35)}
 
 /* Roadmap */
 :root{--done:#2e9e47;--wip:#1565c0;--later:#7b8494}
