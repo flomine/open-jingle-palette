@@ -40,7 +40,7 @@ AboutDialog::AboutDialog(QWidget *parent)
     text->setWordWrap(true);
     text->setText(
         tr("<h2>Open Jingle Palette %1</h2>"
-           "<p>An instant jingle player for radio studios, for Linux and Windows.</p>"
+           "<p>An instant jingle player for radio studios, for Linux, Windows and macOS (beta).</p>"
            "<p>A free rewrite of <a href=\"https://github.com/nagyrobi/Jingle_Palette\">Jingle Palette</a> "
            "4.4.5, whose source code was published under the GNU General Public License.</p>"
            "<p>This program is free software: you can redistribute it and/or modify it under the terms of the "

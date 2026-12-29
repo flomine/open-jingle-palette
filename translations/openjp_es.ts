@@ -175,8 +175,8 @@
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="42"/>
-        <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux and Windows.&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.&lt;/p&gt;&lt;p&gt;Website and manual: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Source code: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Un reproductor instantáneo de jingles para estudios de radio, para Linux y Windows.&lt;/p&gt;&lt;p&gt;Una reescritura libre de &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, cuyo código fuente se publicó bajo la Licencia Pública General de GNU.&lt;/p&gt;&lt;p&gt;Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General de GNU publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia o (a su elección) cualquier versión posterior. Se distribuye SIN NINGUNA GARANTÍA.&lt;/p&gt;&lt;p&gt;Creado con Qt %2, FFmpeg (%3), SoundTouch y miniaudio %4.&lt;/p&gt;&lt;p&gt;Sitio web y manual: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Código fuente: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;An instant jingle player for radio studios, for Linux, Windows and macOS (beta).&lt;/p&gt;&lt;p&gt;A free rewrite of &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, whose source code was published under the GNU General Public License.&lt;/p&gt;&lt;p&gt;This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.&lt;/p&gt;&lt;p&gt;Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.&lt;/p&gt;&lt;p&gt;Website and manual: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Source code: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h2&gt;Open Jingle Palette %1&lt;/h2&gt;&lt;p&gt;Un reproductor instantáneo de jingles para estudios de radio, para Linux, Windows y macOS (beta).&lt;/p&gt;&lt;p&gt;Una reescritura libre de &lt;a href=&quot;https://github.com/nagyrobi/Jingle_Palette&quot;&gt;Jingle Palette&lt;/a&gt; 4.4.5, cuyo código fuente se publicó bajo la Licencia Pública General de GNU.&lt;/p&gt;&lt;p&gt;Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General de GNU publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia o (a su elección) cualquier versión posterior. Se distribuye SIN NINGUNA GARANTÍA.&lt;/p&gt;&lt;p&gt;Creado con Qt %2, FFmpeg (%3), SoundTouch y miniaudio %4.&lt;/p&gt;&lt;p&gt;Sitio web y manual: &lt;a href=&quot;https://flomine.github.io/open-jingle-palette/&quot;&gt;flomine.github.io/open-jingle-palette&lt;/a&gt;&lt;br&gt;Código fuente: &lt;a href=&quot;https://github.com/flomine/open-jingle-palette&quot;&gt;github.com/flomine/open-jingle-palette&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="66"/>
@@ -1298,14 +1298,14 @@
     <message>
         <location filename="../src/ui/MainWindowCues.cpp" line="325"/>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="255"/>
-        <location filename="../src/ui/MainWindowProject.cpp" line="306"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="302"/>
         <location filename="../src/ui/MainWindowSupport.h" line="35"/>
         <source>All files</source>
         <translation>Todos los archivos</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="58"/>
-        <location filename="../src/ui/MainWindowProject.cpp" line="249"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="245"/>
         <source>Open Jingle Palette</source>
         <translation>Open Jingle Palette</translation>
     </message>
@@ -1487,57 +1487,57 @@
         <translation>Abre la carpeta de copias automáticas; una copia se puede recuperar con Importar</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="306"/>
+        <location filename="../src/ui/MainWindow.cpp" line="309"/>
         <source>Normalise the palette</source>
         <translation>Normalizar la paleta</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="308"/>
+        <location filename="../src/ui/MainWindow.cpp" line="311"/>
         <source>Bring every sound of the palette to the same loudness (EBU R128). Click again to switch it off.</source>
         <translation>Lleva todos los sonidos de la paleta al mismo volumen (EBU R128). Haga clic de nuevo para desactivarlo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="313"/>
+        <location filename="../src/ui/MainWindow.cpp" line="316"/>
         <source>Grid</source>
         <translation>Cuadrícula</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="317"/>
+        <location filename="../src/ui/MainWindow.cpp" line="320"/>
         <source>+ row</source>
         <translation>+ fila</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="318"/>
+        <location filename="../src/ui/MainWindow.cpp" line="321"/>
         <source>Add a row at the bottom of the palette</source>
         <translation>Añade una fila al final de la paleta</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="319"/>
+        <location filename="../src/ui/MainWindow.cpp" line="322"/>
         <source>− row</source>
         <translation>− fila</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="320"/>
+        <location filename="../src/ui/MainWindow.cpp" line="323"/>
         <source>Delete the last row of the palette (it must be empty)</source>
         <translation>Elimina la última fila de la paleta (debe estar vacía)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="321"/>
+        <location filename="../src/ui/MainWindow.cpp" line="324"/>
         <source>+ column</source>
         <translation>+ columna</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="322"/>
+        <location filename="../src/ui/MainWindow.cpp" line="325"/>
         <source>Add a column on the right of the palette</source>
         <translation>Añade una columna a la derecha de la paleta</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="323"/>
+        <location filename="../src/ui/MainWindow.cpp" line="326"/>
         <source>− column</source>
         <translation>− columna</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="324"/>
+        <location filename="../src/ui/MainWindow.cpp" line="327"/>
         <source>Delete the last column of the palette (it must be empty)</source>
         <translation>Elimina la última columna de la paleta (debe estar vacía)</translation>
     </message>
@@ -1732,98 +1732,98 @@
         <translation>No conectado</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="346"/>
+        <location filename="../src/ui/MainWindow.cpp" line="349"/>
         <source>Auto mix</source>
         <translation>Mezcla auto</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="347"/>
+        <location filename="../src/ui/MainWindow.cpp" line="350"/>
         <source>Fade out the playing jingles when another one starts (M)</source>
         <translation>Atenúa los jingles en reproducción cuando empieza otro (M)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="348"/>
+        <location filename="../src/ui/MainWindow.cpp" line="351"/>
         <source>Auto repeat</source>
         <translation>Repetición auto</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="349"/>
+        <location filename="../src/ui/MainWindow.cpp" line="352"/>
         <source>Pressing a playing button restarts it instead of stopping it (R)</source>
         <translation>Pulsar un botón en reproducción lo reinicia en lugar de pararlo (R)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="350"/>
+        <location filename="../src/ui/MainWindow.cpp" line="353"/>
         <source>Touch play</source>
         <translation>Reproducción al pulsar</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="351"/>
+        <location filename="../src/ui/MainWindow.cpp" line="354"/>
         <source>Jingles play only while the button is held down (H)</source>
         <translation>Los jingles suenan solo mientras se mantiene pulsado el botón (H)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="352"/>
+        <location filename="../src/ui/MainWindow.cpp" line="355"/>
         <source>Assign</source>
         <translation>Asignar</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="353"/>
+        <location filename="../src/ui/MainWindow.cpp" line="356"/>
         <source>Click a button to choose its audio file (A)</source>
         <translation>Haga clic en un botón para elegir su archivo de audio (A)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="354"/>
+        <location filename="../src/ui/MainWindow.cpp" line="357"/>
         <location filename="../src/ui/MainWindowButtons.cpp" line="238"/>
         <source>Pre-listen</source>
         <translation>Preescucha</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="355"/>
+        <location filename="../src/ui/MainWindow.cpp" line="358"/>
         <source>The buttons play in the headphones only, not on air (P)</source>
         <translation>Los botones suenan solo en los auriculares, no en antena (P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="387"/>
+        <location filename="../src/ui/MainWindow.cpp" line="390"/>
         <source>Music ⏯</source>
         <translation>Música ⏯</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="390"/>
+        <location filename="../src/ui/MainWindow.cpp" line="393"/>
         <source>Pause or resume the music of another program (Spotify, VLC, a web browser…)</source>
         <translation>Pausar o reanudar la música de otro programa (Spotify, VLC, un navegador…)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="395"/>
+        <location filename="../src/ui/MainWindow.cpp" line="398"/>
         <source>Volume</source>
         <translation>Volumen</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="413"/>
+        <location filename="../src/ui/MainWindow.cpp" line="416"/>
         <source>Stop all</source>
         <translation>Parar todo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="415"/>
+        <location filename="../src/ui/MainWindow.cpp" line="418"/>
         <source>Stop every jingle at once (Esc)</source>
         <translation>Para todos los jingles a la vez (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="423"/>
+        <location filename="../src/ui/MainWindow.cpp" line="426"/>
         <source>MIDI</source>
         <translation>MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="427"/>
+        <location filename="../src/ui/MainWindow.cpp" line="430"/>
         <source>Control the jingles from a MIDI keyboard, pad or console</source>
         <translation>Controle los jingles con un teclado, un pad o una consola MIDI</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="430"/>
+        <location filename="../src/ui/MainWindow.cpp" line="433"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="434"/>
+        <location filename="../src/ui/MainWindow.cpp" line="437"/>
         <source>About</source>
         <translation>Acerca de</translation>
     </message>
@@ -1845,43 +1845,43 @@
     <message>
         <location filename="../src/ui/MainWindowPalettes.cpp" line="242"/>
         <location filename="../src/ui/MainWindowProject.cpp" line="194"/>
-        <location filename="../src/ui/MainWindowProject.cpp" line="321"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="317"/>
         <location filename="../src/ui/MainWindowSafety.cpp" line="133"/>
         <source>My palette</source>
         <translation>Mi paleta</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="216"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="212"/>
         <source>Stop the sounds that are on air first.</source>
         <translation>Pare primero los sonidos que están en el aire.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="248"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="244"/>
         <source>%1 – Open Jingle Palette</source>
         <translation>%1 – Open Jingle Palette</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="251"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="247"/>
         <source>Default palettes (no project)</source>
         <translation>Paletas predeterminadas (sin proyecto)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="253"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="249"/>
         <source>Use “Save as…” to keep these palettes in a project file.</source>
         <translation>Use «Guardar como…» para conservar estas paletas en un archivo de proyecto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="255"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="251"/>
         <source>None: sounds keep their full path</source>
         <translation>Ninguna: los sonidos conservan su ruta completa</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="278"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="274"/>
         <source>The project %1 could not be opened: %2</source>
         <translation>No se pudo abrir el proyecto %1: %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowProject.cpp" line="294"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="290"/>
         <source>%n sound(s) of this project cannot be found. See “Missing sounds…” in the Project tab.</source>
         <translation>
             <numerusform>No se encuentra %n sonido de este proyecto. Vea «Sonidos que faltan…» en la pestaña Proyecto.</numerusform>
@@ -1889,50 +1889,50 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="305"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="301"/>
         <source>Open a project</source>
         <translation>Abrir un proyecto</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindowProject.cpp" line="58"/>
-        <location filename="../src/ui/MainWindowProject.cpp" line="306"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="302"/>
         <source>Projects</source>
         <translation>Proyectos</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="317"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="313"/>
         <source>New project</source>
         <translation>Nuevo proyecto</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="317"/>
-        <location filename="../src/ui/MainWindowProject.cpp" line="337"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="313"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="333"/>
         <source>My show</source>
         <translation>Mi espectáculo</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="327"/>
-        <location filename="../src/ui/MainWindowProject.cpp" line="348"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="323"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="344"/>
         <source>The project could not be saved: %1</source>
         <translation>No se pudo guardar el proyecto: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="339"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="335"/>
         <source>Save the project as</source>
         <translation>Guardar el proyecto como</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="356"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="352"/>
         <source>Project saved as %1</source>
         <translation>Proyecto guardado como %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="378"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="374"/>
         <source>All the sounds of the project were found.</source>
         <translation>Se encontraron todos los sonidos del proyecto.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowProject.cpp" line="390"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="386"/>
         <source>%n button(s) relinked.</source>
         <translation>
             <numerusform>%n botón reenlazado.</numerusform>
@@ -1940,22 +1940,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="399"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="395"/>
         <source>Save the palettes as a project first (“Save as…”): the sounds are gathered next to the project file.</source>
         <translation>Guarde primero las paletas como proyecto («Guardar como…»): los sonidos se reúnen junto al archivo de proyecto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="408"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="404"/>
         <source>This project has no sound file to collect.</source>
         <translation>Este proyecto no tiene ningún archivo de sonido que reunir.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="414"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="410"/>
         <source>There is not enough free space for the %1 to copy (%2 available).</source>
         <translation>No hay espacio libre suficiente para los %1 que se van a copiar (%2 disponibles).</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowProject.cpp" line="419"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="415"/>
         <source>Copy %n sound(s) (%1) into %2? The sounds already there are not copied again, and the original files are left in place.</source>
         <translation>
             <numerusform>¿Copiar %n sonido (%1) en %2? Los sonidos que ya están allí no se copian de nuevo y los archivos originales se quedan donde están.</numerusform>
@@ -1963,7 +1963,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowProject.cpp" line="423"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="419"/>
         <source>%n sound(s) cannot be found and will stay as they are.</source>
         <translation>
             <numerusform>%n sonido no se encuentra y se quedará como está.</numerusform>
@@ -1971,18 +1971,18 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="428"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="424"/>
         <source>Copying the sounds…</source>
         <translation>Copiando los sonidos…</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="428"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="424"/>
         <location filename="../src/ui/MainWindowSafety.cpp" line="148"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowProject.cpp" line="438"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="434"/>
         <source>Collecting stopped: %n file(s) copied, the project was not changed.</source>
         <translation>
             <numerusform>Recopilación detenida: %n archivo copiado, el proyecto no se modificó.</numerusform>
@@ -1990,12 +1990,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="443"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="439"/>
         <source>These files could not be copied, so the project was not changed:</source>
         <translation>No se pudieron copiar estos archivos, así que el proyecto no se modificó:</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindowProject.cpp" line="450"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="446"/>
         <source>%n button(s) now use the sounds of the project folder.</source>
         <translation>
             <numerusform>%n botón usa ahora los sonidos de la carpeta del proyecto.</numerusform>
@@ -2003,7 +2003,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowProject.cpp" line="460"/>
+        <location filename="../src/ui/MainWindowProject.cpp" line="456"/>
         <source>Sound folder of the project</source>
         <translation>Carpeta de sonidos del proyecto</translation>
     </message>
@@ -3045,7 +3045,12 @@ Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</tra
         <translation>El nuevo idioma se usará tras reiniciar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindowSettings.cpp" line="245"/>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="246"/>
+        <source>The system refused to let the program control the music player.</source>
+        <translation>El sistema no ha permitido que el programa controle el reproductor de música.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindowSettings.cpp" line="247"/>
         <source>No music player was found on this computer.</source>
         <translation>No se ha encontrado ningún reproductor de música en este ordenador.</translation>
     </message>
@@ -3121,7 +3126,7 @@ Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</tra
         <translation>Error del stream</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="526"/>
+        <location filename="../src/ui/MainWindow.cpp" line="525"/>
         <source>Sound is on air. Quit anyway?</source>
         <translation>Hay un sonido en el aire. ¿Salir de todos modos?</translation>
     </message>
@@ -3448,47 +3453,47 @@ Puedes cambiarlo en cualquier momento en Ajustes, en la pestaña Funciones.</tra
         <translation>Hay demasiados sonidos cargados a la vez.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1005"/>
+        <location filename="../src/app/Player.cpp" line="1014"/>
         <source>“%1” cannot play: %2</source>
         <translation>“%1” no se puede reproducir: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1008"/>
+        <location filename="../src/app/Player.cpp" line="1017"/>
         <source>the file was not found</source>
         <translation>no se encontró el archivo</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1140"/>
+        <location filename="../src/app/Player.cpp" line="1149"/>
         <source>The audio device was lost. Trying to reconnect…</source>
         <translation>Se perdió el dispositivo de audio. Intentando reconectar…</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1149"/>
+        <location filename="../src/app/Player.cpp" line="1158"/>
         <source>The audio device is back: playback continues on %1.</source>
         <translation>El dispositivo de audio ha vuelto: la reproducción continúa en %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1151"/>
+        <location filename="../src/app/Player.cpp" line="1160"/>
         <source>The audio device was lost: playback continues on %1 until it is back.</source>
         <translation>El dispositivo de audio ha desaparecido: la reproducción sigue en %1 hasta que vuelva.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1169"/>
+        <location filename="../src/app/Player.cpp" line="1178"/>
         <source>%1 is back.</source>
         <translation>%1 ha vuelto.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1171"/>
+        <location filename="../src/app/Player.cpp" line="1180"/>
         <source>%1 is missing: its sounds go to the main output.</source>
         <translation>Falta %1: sus sonidos van a la salida principal.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1173"/>
+        <location filename="../src/app/Player.cpp" line="1182"/>
         <source>%1 is missing: its sounds are not heard.</source>
         <translation>Falta %1: sus sonidos no se oyen.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1396"/>
+        <location filename="../src/app/Player.cpp" line="1405"/>
         <source>The stream has ended.</source>
         <translation>El stream ha terminado.</translation>
     </message>

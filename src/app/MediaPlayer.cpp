@@ -46,14 +46,18 @@ bool MediaPlayer::isSupported()
 
 bool MediaPlayer::playPause()
 {
+    m_refused = false;
     const QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected())
         return false;
     const QStringList players = bus.interface()->registeredServiceNames().value().filter(
         QStringLiteral("org.mpris.MediaPlayer2."));
     bool paused = false;
+    bool answered = false;
     for (const QString &player : players) {
-        if (playbackStatus(player) == QLatin1String("Playing")) {
+        const QString status = playbackStatus(player);
+        answered = answered || !status.isEmpty();
+        if (status == QLatin1String("Playing")) {
             call(player, QStringLiteral("Pause"));
             m_paused = player;
             paused = true;
@@ -63,6 +67,10 @@ bool MediaPlayer::playPause()
         return true;
     if (players.isEmpty())
         return false;
+    if (!answered) {
+        m_refused = true;
+        return false;
+    }
     call(players.contains(m_paused) ? m_paused : players.first(), QStringLiteral("Play"));
     return true;
 }

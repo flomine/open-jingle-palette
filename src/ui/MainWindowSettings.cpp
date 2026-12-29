@@ -242,7 +242,10 @@ void MainWindow::openSettings()
 void MainWindow::playPauseOtherPlayer()
 {
     if (featureOn(feature::kPlayer) && !m_mediaPlayer.playPause())
-        showMessage(tr("No music player was found on this computer."), 5000);
+        showMessage(m_mediaPlayer.refused()
+                        ? tr("The system refused to let the program control the music player.")
+                        : tr("No music player was found on this computer."),
+                    8000);
 }
 
 } // namespace ojp

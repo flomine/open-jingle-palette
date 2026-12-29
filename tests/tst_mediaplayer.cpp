@@ -72,6 +72,17 @@ private slots:
         QVERIFY(!media.playPause());
     }
 
+    void aPlayerThatDoesNotAnswerIsReported()
+    {
+        // A name on the bus with nothing behind it answers like a player that refuses.
+        QDBusConnection bus = QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("mute"));
+        QVERIFY(bus.registerService(QStringLiteral("org.mpris.MediaPlayer2.ojpMute")));
+        MediaPlayer media;
+        QVERIFY(!media.playPause());
+        QVERIFY(media.refused());
+        QDBusConnection::disconnectFromBus(QStringLiteral("mute"));
+    }
+
     void thePlayingPlayerIsPausedThenResumed()
     {
         Program music(QStringLiteral("ojpMusic"));

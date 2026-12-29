@@ -78,6 +78,8 @@ reproductores que estén sonando; en Windows se envía la tecla multimedia al re
 Windows elija. El botón no está disponible en macOS y se puede ocultar en la pestaña
 **Funciones** de los ajustes. Se le puede asignar un pad MIDI.
 
+En Ubuntu, un Firefox instalado como snap rechaza un programa iniciado desde el gestor de archivos: inicie Open Jingle Palette desde una terminal o desde el menú de aplicaciones.
+
 ## Varias salidas
 
 ![La pestaña Salidas del panel lateral](images/es/tab-outputs.png)

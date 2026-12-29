@@ -75,6 +75,8 @@ are playing are paused; on Windows the media key is sent, to the player that Win
 The button is not available on macOS, and can be hidden in the **Features** tab of the
 settings. A MIDI pad can be linked to it.
 
+On Ubuntu, a Firefox installed as a snap refuses a program started from the file manager: start Open Jingle Palette from a terminal or from the applications menu.
+
 ## Several outputs
 
 ![The Outputs tab of the side panel](images/en/tab-outputs.png)
