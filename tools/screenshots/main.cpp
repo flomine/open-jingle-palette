@@ -94,7 +94,7 @@ QString makeSound(const QString &name, double seconds, double frequency)
     for (quint32 i = 0; i < frames; ++i) {
         // A slow tremolo gives the peak meter something to show.
         double envelope = 0.35 + 0.25 * std::sin(2.0 * 3.14159265358979323846 * 1.3 * i / rate);
-        if (qEnvironmentVariableIsSet("OJP_VIDEO")) { // an irregular shape, more like real sound
+        { // an irregular shape, more like real sound
             const double x = double(i) / rate;
             envelope *= 0.55 + 0.45 * std::sin(0.23 * x + frequency) * std::sin(0.071 * x + 1.0);
             envelope *= 0.75 + 0.25 * std::sin(7.9 * x) * std::sin(2.3 * x);
@@ -627,9 +627,22 @@ int main(int argc, char *argv[])
                                                              : QLocale(g_language);
     QLocale::setDefault(locale);
     QTranslator qtTranslator;
-    if (qtTranslator.load(locale, QStringLiteral("qtbase"), QStringLiteral("_"),
-                          QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+    // The buttons of the dialogs ("Cancel") are translated by Qt. Without its French, Spanish or
+    // Portuguese texts the pictures would mix languages: better none at all. The files of Qt 5
+    // have the same texts, where those of Qt 6 are not installed.
+    bool qtTexts = false;
+    for (const QString &folder :
+         {QLibraryInfo::path(QLibraryInfo::TranslationsPath), QStringLiteral("/usr/share/qt5/translations")}) {
+        qtTexts = qtTranslator.load(locale, QStringLiteral("qtbase"), QStringLiteral("_"), folder);
+        if (qtTexts)
+            break;
+    }
+    if (qtTexts)
         QApplication::installTranslator(&qtTranslator);
+    else if (g_language != QLatin1String("en")) {
+        std::fprintf(stderr, "no Qt translation for %s: install qt6-translations-l10n\n", argv[1]);
+        return 1;
+    }
     QTranslator appTranslator;
     if (g_language != QLatin1String("en")
         && appTranslator.load(QStringLiteral(":/i18n/openjp_%1.qm").arg(g_language)))

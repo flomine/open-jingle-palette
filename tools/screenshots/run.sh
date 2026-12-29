@@ -17,6 +17,9 @@ BUILD_DIR=${1:-$SOURCE_DIR/build-screenshots}
 cmake -S "$SOURCE_DIR" -B "$BUILD_DIR" -G Ninja -DOJP_BUILD_SCREENSHOTS=ON -DOJP_BUILD_TESTS=OFF
 cmake --build "$BUILD_DIR" --target openjp_screenshots
 
+# The same look and the same order of the buttons on every computer, whatever its desktop.
+export QT_QPA_PLATFORMTHEME=generic
+
 for lang in en fr es pt_BR; do
     folder=${lang%%_*}
     out="$SOURCE_DIR/docs/manual/images/$folder"
@@ -37,7 +40,7 @@ for lang in en fr es pt_BR; do
     [ "$lang" = en ] && suffix=
     video="$SOURCE_DIR/docs/images/demo$suffix.mp4"
     tmp=$(mktemp -d)
-    OJP_SCREENSHOT_CLEAN=1 QT_QPA_PLATFORMTHEME=generic OJP_VIDEO="$video" QT_QPA_PLATFORM=xcb \
+    OJP_SCREENSHOT_CLEAN=1 OJP_VIDEO="$video" QT_QPA_PLATFORM=xcb \
         xvfb-run -a -s "-screen 0 1920x1080x24" "$BUILD_DIR/openjp_screenshots" "$lang" "$tmp"
     ffmpeg -y -loglevel error -ss 6 -i "$video" -frames:v 1 "$SOURCE_DIR/docs/images/demo$suffix.png"
     # Two pictures of the home page, cut out of the video.
