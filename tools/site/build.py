@@ -35,6 +35,9 @@ ROOT = Path(__file__).resolve().parents[2]
 TOOL = Path(__file__).resolve().parent
 REPO_URL = "https://github.com/flomine/open-jingle-palette"
 SITE_URL = "https://flomine.github.io/open-jingle-palette/"
+CHANNEL_URL = "https://www.youtube.com/@open-jingle-palette"
+# The presentation video, by language of the page; English for the others.
+VIDEOS = {"en": "https://www.youtube.com/watch?v=hsqFhr2NUrU", "fr": "https://www.youtube.com/watch?v=YjkDgc5N-dk"}
 KEEP_AS_PNG = {"docs/images/social-preview.png"}  # pictures that other sites fetch: they want a PNG
 
 
@@ -299,7 +302,7 @@ def layout(lang: str, dest: str, title: str, description: str, content: str, map
 {language_menu(lang, dest, mapping)}</div>
 </div></header>
 {content}
-<footer>Open Jingle Palette · GPL-3.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a> · <a href="{REPO_URL}/discussions">{html.escape(t['support'])}</a></footer>
+<footer>Open Jingle Palette · GPL-3.0-or-later · <a href="{REPO_URL}">{REPO_URL.split('//')[1]}</a> · <a href="{REPO_URL}/discussions">{html.escape(t['support'])}</a> · <a href="{CHANNEL_URL}">YouTube</a></footer>
 <script src="{prefix}site.js" defer></script>
 </body></html>
 """
@@ -350,6 +353,7 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
     pictures = root + "images/"
     suffix = "" if lang == "en" or t.get("partial") else "." + lang
     guide = link_to(lang, dest, "manual/index.html")
+    video = VIDEOS.get(lang, VIDEOS["en"])  # the presentation, on YouTube
     features = link_to(lang, dest, "features.html")
     roadmap = link_to(lang, dest, "roadmap.html")
     guide_note = f"<small>{html.escape(t['guide_note'])}</small>\n" if t.get("partial") else ""
@@ -381,6 +385,7 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <p>{html.escape(t['lede'])}</p>
 <ul class="badges">{badges}</ul>
 <div class="actions"><a id="cta" class="button primary" href="download.html" data-template="{html.escape(t['cta_os'])}" data-downloads="{data}">{html.escape(t['cta'])}</a>
+<a class="button" href="{video}">{html.escape(t['video_button'])}</a>
 <a class="button" href="{guide}">{html.escape(t['cta_guide'])}</a></div>
 {guide_note}
 <small><span id="cta-note">{note}</span></small>

@@ -37,8 +37,8 @@ for lang in en fr es pt_BR; do
     [ "$lang" = en ] && suffix=
     video="$SOURCE_DIR/docs/images/demo$suffix.mp4"
     tmp=$(mktemp -d)
-    OJP_SCREENSHOT_CLEAN=1 OJP_VIDEO="$video" QT_QPA_PLATFORM=xcb \
+    OJP_SCREENSHOT_CLEAN=1 QT_QPA_PLATFORMTHEME=generic OJP_VIDEO="$video" QT_QPA_PLATFORM=xcb \
         xvfb-run -a -s "-screen 0 1920x1080x24" "$BUILD_DIR/openjp_screenshots" "$lang" "$tmp"
-    ffmpeg -y -loglevel error -ss 11 -i "$video" -frames:v 1 "$SOURCE_DIR/docs/images/demo$suffix.png"
+    ffmpeg -y -loglevel error -ss 6 -i "$video" -frames:v 1 "$SOURCE_DIR/docs/images/demo$suffix.png"
     rm -rf "$tmp"
 done

@@ -15,22 +15,28 @@
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
 #include "ui/Theme.h"
+#include "ui/WaveformDialog.h"
 
 #include <QAbstractButton>
+#include <QAbstractItemView>
 #include <QApplication>
 #include <QComboBox>
 #include <QDialog>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QLibraryInfo>
 #include <QLineEdit>
 #include <QMenu>
+#include <QMouseEvent>
 #include <QPainter>
 #include <QPushButton>
 #include <QProcess>
 #include <QSettings>
+#include <QSlider>
 #include <QStandardPaths>
+#include <QTabBar>
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
@@ -87,7 +93,13 @@ QString makeSound(const QString &name, double seconds, double frequency)
     put32(frames * 2);
     for (quint32 i = 0; i < frames; ++i) {
         // A slow tremolo gives the peak meter something to show.
-        const double envelope = 0.35 + 0.25 * std::sin(2.0 * 3.14159265358979323846 * 1.3 * i / rate);
+        double envelope = 0.35 + 0.25 * std::sin(2.0 * 3.14159265358979323846 * 1.3 * i / rate);
+        if (qEnvironmentVariableIsSet("OJP_VIDEO")) { // an irregular shape, more like real sound
+            const double x = double(i) / rate;
+            envelope *= 0.55 + 0.45 * std::sin(0.23 * x + frequency) * std::sin(0.071 * x + 1.0);
+            envelope *= 0.75 + 0.25 * std::sin(7.9 * x) * std::sin(2.3 * x);
+            envelope = std::abs(envelope) + 0.03;
+        }
         const auto s = static_cast<qint16>(envelope * 32767.0 * std::sin(2.0 * 3.14159265358979323846 * frequency * i / rate));
         put16(static_cast<quint16>(s));
     }
@@ -336,20 +348,69 @@ public:
         }
     }
 
-    // Moves the pointer to a control and presses it.
-    void press(QWidget *target)
+    // Moves the pointer to a control, or to a point of it, and presses it.
+    void press(QWidget *target) { press(target, target->rect().center()); }
+
+    void press(QWidget *target, const QPoint &at)
+    {
+        moveTo(target, at);
+        flash();
+        QTest::mouseClick(target, Qt::LeftButton, Qt::NoModifier, at);
+    }
+
+    void moveTo(QWidget *target, const QPoint &at)
     {
         const QPoint from = m_pointer;
-        const QPoint to = target->mapTo(m_window, target->rect().center());
-        constexpr int kSteps = 14;
+        const QPoint to = inWindow(target, at);
+        constexpr int kSteps = 10;
         for (int i = 1; i <= kSteps; ++i) {
             const double x = double(i) / kSteps;
             m_pointer = from + (to - from) * (x * x * (3.0 - 2.0 * x));
             roll(1.0 / kFps);
         }
+    }
+
+    // Drags along a widget that follows the mouse itself, like the waveform.
+    void dragAcross(QWidget *widget, const QPoint &from, const QPoint &to)
+    {
+        auto send = [widget](QEvent::Type type, const QPoint &at, Qt::MouseButton button, Qt::MouseButtons down) {
+            QMouseEvent event(type, at, widget->mapToGlobal(at), button, down, Qt::NoModifier);
+            QApplication::sendEvent(widget, &event);
+        };
+        moveTo(widget, from);
+        m_pressed = true;
+        send(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+        constexpr int kSteps = 30;
+        for (int i = 1; i <= kSteps; ++i) {
+            const QPoint at = from + (to - from) * (double(i) / kSteps);
+            send(QEvent::MouseMove, at, Qt::NoButton, Qt::LeftButton);
+            m_pointer = inWindow(widget, at);
+            roll(1.0 / kFps);
+        }
+        send(QEvent::MouseButtonRelease, to, Qt::LeftButton, Qt::NoButton);
+        m_pressed = false;
+    }
+
+    // Shows that the pointer presses.
+    void flash()
+    {
         m_pressed = true;
         roll(0.16);
-        QTest::mouseClick(target, Qt::LeftButton);
+        m_pressed = false;
+    }
+
+    // Takes the handle of a slider and drags it to a value.
+    void drag(QSlider *slider, int value)
+    {
+        const int from = slider->value();
+        moveTo(slider, handle(slider));
+        m_pressed = true;
+        constexpr int kSteps = 20;
+        for (int i = 1; i <= kSteps; ++i) {
+            slider->setValue(from + (value - from) * i / kSteps);
+            m_pointer = inWindow(slider, handle(slider));
+            roll(1.0 / kFps);
+        }
         m_pressed = false;
     }
 
@@ -361,6 +422,20 @@ public:
     }
 
 private:
+    QPoint inWindow(const QWidget *widget, const QPoint &at) const
+    {
+        return widget->mapToGlobal(at) - m_window->mapToGlobal(QPoint(0, 0));
+    }
+
+    static QPoint handle(const QSlider *slider)
+    {
+        const double x = double(slider->value() - slider->minimum()) / (slider->maximum() - slider->minimum());
+        constexpr int kMargin = 8;
+        if (slider->orientation() == Qt::Horizontal)
+            return {kMargin + qRound(x * (slider->width() - 2 * kMargin)), slider->height() / 2};
+        return {slider->width() / 2, slider->height() - kMargin - qRound(x * (slider->height() - 2 * kMargin))};
+    }
+
     // Waits for ffmpeg to take everything: the frames would pile up in memory otherwise.
     void drain()
     {
@@ -373,6 +448,18 @@ private:
         QImage image = grabWindow(m_window).convertToFormat(QImage::Format_ARGB32);
         QPainter painter(&image);
         painter.setRenderHint(QPainter::Antialiasing);
+        // Dialogs and menus are windows of their own: they are drawn over the main one.
+        if (QWidget *dialog = QApplication::activeModalWidget()) {
+            const QRect area(inWindow(dialog, {}), dialog->size());
+            const QRect title = area.adjusted(0, -30, 0, 0);
+            painter.fillRect(title.adjusted(-6, -6, 6, 12), QColor(0, 0, 0, 90));
+            painter.fillRect(title, QColor(58, 63, 74));
+            painter.setPen(Qt::white);
+            painter.drawText(title.adjusted(0, 0, 0, -dialog->height()), Qt::AlignCenter, dialog->windowTitle());
+            painter.drawPixmap(area.topLeft(), dialog->grab());
+        }
+        if (QWidget *popup = QApplication::activePopupWidget())
+            painter.drawPixmap(inWindow(popup, {}), popup->grab());
         if (m_pressed) {
             painter.setPen(QPen(QColor(255, 196, 0), 3));
             painter.setBrush(QColor(255, 196, 0, 70));
@@ -392,6 +479,117 @@ private:
     qint64 m_frames = 0;
     bool m_pressed = false;
 };
+
+// Right click on a button, a choice in its menu, then `inDialog` works in the window that opens.
+void filmFromMenu(Film &film, QWidget *window, JingleButton *button, int slot, const char *entry,
+                  const std::function<void(QWidget *)> &inDialog)
+{
+    const auto openDialog = [&film, window, inDialog] {
+        QWidget *dialog = QApplication::activeModalWidget();
+        if (!dialog) {
+            std::fprintf(stderr, "no dialog to film\n");
+            return;
+        }
+        dialog->move(window->mapToGlobal(QPoint((window->width() - dialog->width()) / 2,
+                                                (window->height() - dialog->height()) / 2 + 15)));
+        film.roll(0.6);
+        inDialog(dialog);
+        if (auto *buttons = dialog->findChild<QDialogButtonBox *>())
+            film.press(buttons->button(QDialogButtonBox::Ok));
+    };
+
+    const auto inMenu = [&film, entry, openDialog] {
+        QMenu *menu = activeMenu();
+        QAction *action = menu ? findAction(menu, tr("ojp::MainWindow", entry)) : nullptr;
+        if (!action) {
+            std::fprintf(stderr, "menu entry not found\n");
+            if (menu)
+                menu->close();
+            return;
+        }
+        film.roll(0.8);
+        film.moveTo(menu, menu->actionGeometry(action).center());
+        menu->setActiveAction(action);
+        film.roll(0.6);
+        film.flash();
+        menu->hide();
+        QTimer::singleShot(300, openDialog);
+        action->trigger();
+    };
+
+    film.moveTo(button, button->rect().center());
+    film.flash();
+    QTimer::singleShot(300, inMenu);
+    emit button->contextMenuRequested(slot, button->mapToGlobal(button->rect().center()));
+}
+
+void pressPlay(Film &film, QWidget *dialog, const char *context)
+{
+    for (auto *b : dialog->findChildren<QPushButton *>()) {
+        if (b->text() == tr(context, "Play / Stop"))
+            film.press(b);
+    }
+}
+
+// A few effects set while the sound plays.
+void filmEffects(Film &film, QWidget *dialog)
+{
+    pressPlay(film, dialog, "ojp::EffectsDialog");
+    film.roll(0.8);
+
+    // A ready-made setting...
+    auto *presets = dialog->findChild<QComboBox *>();
+    const int cathedral = presets->findText(tr("ojp::EffectsDialog", "Cathedral"));
+    film.moveTo(presets, presets->rect().center());
+    film.flash();
+    presets->showPopup();
+    film.roll(0.6);
+    const QModelIndex item = presets->model()->index(cathedral, 0);
+    film.moveTo(presets->view()->viewport(), presets->view()->visualRect(item).center());
+    presets->view()->setCurrentIndex(item);
+    film.roll(0.4);
+    film.flash();
+    presets->hidePopup();
+    emit presets->activated(cathedral);
+
+    // ...then adjusted: the reverb, and the equalizer.
+    auto *pages = dialog->findChild<QTabWidget *>();
+    auto *tabBar = pages->findChild<QTabBar *>();
+    film.press(tabBar, tabBar->tabRect(1).center());
+    film.roll(0.6);
+    for (auto *slider : pages->currentWidget()->findChildren<QSlider *>()) {
+        film.drag(slider, 85);
+        break;
+    }
+    film.roll(0.6);
+    film.press(tabBar, tabBar->tabRect(0).center());
+    film.roll(0.4);
+    int band = 0;
+    for (auto *slider : pages->currentWidget()->findChildren<QSlider *>()) {
+        if (slider->orientation() != Qt::Vertical)
+            continue;
+        if (band == 0 || band == 1)
+            film.drag(slider, band == 0 ? 16 : 10);
+        ++band;
+    }
+    film.roll(0.8);
+}
+
+// The part of the sound to play, chosen on its waveform.
+void filmWaveform(Film &film, QWidget *dialog)
+{
+    auto *view = dialog->findChild<WaveformView *>();
+    film.roll(0.6);
+    auto at = [view](double seconds) { return QPoint(qRound(view->xAt(seconds)), view->height() * 2 / 5); };
+    using Handle = WaveformView::Handle;
+    film.dragAcross(view, at(view->handleTime(Handle::Start)), at(view->duration() * 0.22));
+    film.roll(0.4);
+    film.dragAcross(view, at(view->handleTime(Handle::End)), at(view->duration() * 0.74));
+    film.roll(0.6);
+    pressPlay(film, dialog, "ojp::WaveformDialog");
+    film.roll(2.0);
+    pressPlay(film, dialog, "ojp::WaveformDialog");
+}
 
 } // namespace
 
@@ -491,17 +689,26 @@ int main(int argc, char *argv[])
         window.resize(1440, 810); // 16:9, wide enough for the longer labels of show mode
         QTest::qWait(200);
         Film film(&window, video);
-        film.roll(1.0);
+        film.roll(0.6);
         film.press(button(Player::kFirstHotSlot)); // station ID
-        film.roll(1.8);
-        film.press(button(0)); // doorbell
         film.roll(1.2);
+        film.press(button(0)); // doorbell
+        film.roll(0.8);
         film.press(button(2)); // rain, looping
         film.roll(1.8);
-        film.press(button(7)); // opening music
-        film.roll(3.0);
+        // Thunder in a cathedral, then the part of the opening music to play.
+        filmFromMenu(film, &window, button(1), 1, "Volume and effects…",
+                     [&film](QWidget *dialog) { filmEffects(film, dialog); });
+        film.roll(1.0);
         film.press(pushButton("stopall"));
-        film.roll(1.2);
+        film.roll(0.8);
+        filmFromMenu(film, &window, button(7), 7, "Waveform…",
+                     [&film](QWidget *dialog) { filmWaveform(film, dialog); });
+        film.roll(1.8);
+        film.press(button(7)); // opening music
+        film.roll(2.0);
+        film.press(pushButton("stopall"));
+        film.roll(0.6);
         for (int i = 0; i < tabs->count(); ++i) {
             if (tabs->tabText(i) == t("Cues", "Conduite", "Cues", "Cues"))
                 tabs->setCurrentIndex(i);
@@ -511,9 +718,9 @@ int main(int argc, char *argv[])
         for (auto *b : window.findChildren<QPushButton *>()) {
             if (b->isVisible() && b->text() == QLatin1String("GO")) {
                 film.press(b);
-                film.roll(3.0);
+                film.roll(2.0);
                 film.press(b);
-                film.roll(3.0);
+                film.roll(2.0);
                 break;
             }
         }
