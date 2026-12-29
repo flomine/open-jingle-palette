@@ -26,6 +26,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.8.0" date="2026-12-29">
+      <description>
+        <p>Show safety: a show mode that locks editing, undo and redo with dated backups, crash recovery, a pre-show check, sounds preloaded in memory and reconnection of an unplugged sound card. Settings can be kept on a USB stick. Brazilian Portuguese interface. The licence is now the GNU GPL version 3 or later.</p>
+      </description>
+    </release>
     <release version="1.7.0" date="2026-12-22">
       <description>
         <p>A livelier display with seven-segment digits, a progress bar and animated spectrum bars. A Features tab in the settings to hide the parts of the program you do not use, and a settings window split into tabs.</p>
