@@ -347,31 +347,7 @@ def downloads_data(lang: str, release) -> str:
     return json.dumps(best)
 
 
-# The pictures of the four strong points: (name, shape). "feature-…" are in docs/images, the
-# others are pictures of the user manual.
-SHOWCASE = (("feature-effects", "wide"), ("feature-waveform", "wide"), ("tab-cues", "narrow"), ("tab-outputs", "narrow"))
-
-
-def showcase_rows(t: dict, root: str, suffix: str, sizes: dict) -> str:
-    """The strong points, each with its picture, on alternating sides."""
-    rows = []
-    for number, ((name, shape), (title, text)) in enumerate(zip(SHOWCASE, t["showcase"])):
-        if name.startswith("feature-"):
-            where = f"images/{name}{suffix}.webp"
-        else:
-            where = f"manual/images/{suffix[1:] or 'en'}/{name}.webp"
-        width, height = sizes.get(where, (None, None))
-        size = f' width="{width}" height="{height}"' if width else ""
-        more = ""
-        if number == 0:
-            effects = "".join(f"<li>{html.escape(e)}</li>" for e in t["effects"])
-            more = f'<ul class="chips">{effects}<li>… {html.escape(t["effects_more"])}</li></ul>'
-        rows.append(f'<div class="feature {shape}"><div><h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>{more}</div>'
-                    f'<div class="shot"><img src="{root}{where}" alt="{html.escape(title, quote=True)}"{size} loading="lazy"></div></div>')
-    return "".join(rows)
-
-
-def render_home(lang: str, dest: str, mapping: dict, release, sizes: dict) -> str:
+def render_home(lang: str, dest: str, mapping: dict, release) -> str:
     t = TEXT[lang]
     root = "../" * dest.count("/")
     pictures = root + "images/"
@@ -382,6 +358,7 @@ def render_home(lang: str, dest: str, mapping: dict, release, sizes: dict) -> st
     roadmap = link_to(lang, dest, "roadmap.html")
     guide_note = f"<small>{html.escape(t['guide_note'])}</small>\n" if t.get("partial") else ""
     chips = "".join(f"<li>{html.escape(name)}</li>" for name in UI_LANGUAGES)
+    effects = "".join(f"<li>{html.escape(name)}</li>" for name in t["effects"]) + f"<li>… {html.escape(t['effects_more'])}</li>"
     more = html.escape(t["languages_more"]).format(
         issue=f'<a href="{REPO_URL}/issues/new/choose">{html.escape(t["issue_link"])}</a>',
         translate=f'<a href="{REPO_URL}/tree/main/translations">{html.escape(t["translate_link"])}</a>')
@@ -390,12 +367,10 @@ def render_home(lang: str, dest: str, mapping: dict, release, sizes: dict) -> st
         f'<ul>{"".join(f"<li>{html.escape(x)}</li>" for x in items)}</ul></div>' for icon, a, b, items in t["cards"])
     badges = "".join(f"<li>{html.escape(x)}</li>" for x in t["badges"])
     safety = "".join(f'<div><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["safety"])
-    showcase = showcase_rows(t, root, suffix, sizes)
-    groups = "".join(
-        f'<div class="group"><h3>{html.escape(title)}</h3><ul>'
-        + "".join(f'<li><span aria-hidden="true">{icon}</span><b>{html.escape(a)}</b><small>{html.escape(b)}</small></li>'
-                  for icon, a, b in items)
-        + "</ul></div>" for title, items in t["groups"])
+    points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in [t["outputs"]] + t["points"] + t["extra_points"])
+    title, text, link = t["more_card"]
+    points += (f'<div class="card"><h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>'
+               f'<p><a href="{link_to(lang, dest, "features.html")}">{html.escape(link)} →</a></p></div>')
     if release:
         note = html.escape(t["version_line"].format(version=release["version"], date=release["date"]))
         notes = f' · <a href="{release["url"]}">{html.escape(t["release_notes"])}</a>'
@@ -425,10 +400,11 @@ def render_home(lang: str, dest: str, mapping: dict, release, sizes: dict) -> st
 <div class="cards usages">{cards}</div>
 <section class="safety"><h2>{html.escape(t['safety_title'])}</h2><div>{safety}</div></section>
 <h2>{html.escape(t['highlights'])}</h2>
-{showcase}
-<div class="groups">{groups}</div>
-<p><a class="button" href="{features}">{html.escape(t['all_features'])}</a></p>
+<div class="cards">{points}</div>
 <p><a href="{guide}">{html.escape(t['manual'])}</a> · <a href="{features}">{html.escape(t['features'])}</a> · <a href="{roadmap}">{html.escape(t['roadmap'])}</a></p>
+<h2>{html.escape(t['effects_title'])}</h2>
+<p>{html.escape(t['effects_text'])}</p>
+<ul class="chips">{effects}</ul>
 <p>{html.escape(t['ask_feature'])} <a class="button" href="{REPO_URL}/issues/new?template=feature_request.yml">{html.escape(t['ask_button'])}</a></p>
 <h2>{html.escape(t['screens'])}</h2>
 <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
@@ -549,7 +525,7 @@ def main() -> int:
         if source.startswith("virtual:download"):
             target.write_text(render_partial_download(lang, dest, mapping, release), encoding="utf-8")
         elif source.startswith("virtual:") or (source.startswith("README") and not source.startswith("docs/")):
-            target.write_text(render_home(lang, dest, mapping, release, sizes), encoding="utf-8")
+            target.write_text(render_home(lang, dest, mapping, release), encoding="utf-8")
         else:
             target.write_text(render_page(source, lang, dest, mapping, assets, sizes, release, indexes[lang]),
                               encoding="utf-8")
