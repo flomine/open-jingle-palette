@@ -39,13 +39,18 @@ TEXT = {
         "version_line": "Version {version}, {date}", "other_systems": "Other systems and files",
         "release_notes": "Release notes",
         "who": "Who is it for?",
+        "badges": ['Free', 'Open source', 'No account', 'Unlimited palettes'],
+        "safety_title": 'Built not to let you down on stage',
+        "safety": [('Show mode', 'Nothing can be moved or erased by mistake.'), ('Crash recovery', 'The show reopens where it was.'), ('Pre-show check', 'Every sound is verified before the audience arrives.'), ('Sound card unplugged', 'Playback comes back when it does.')],
+        "outputs": ('Several outputs and pre-listen', 'Send each sound to the house, the monitors or backstage, and hear it in the headphones first.'),
+        "yours_title": 'Do you use it?',
+        "yours_text": 'Show us your studio or your booth: a photo and two lines on what you do with it help others decide.',
+        "yours_button": 'Tell your story',
         "cards": [
-            ("Radio studios", "Jingles, beds and liners on air, time announce, auto mix between jingles "
-                              "and output for a streaming encoder."),
-            ("Theatre and live shows", "Sound effects and ambiences cued from the wings, with instant start, "
-                                       "fades and loops. A cue list run with one GO button, linked sounds."),
-            ("Events and more", "Walk-on music, applause, buzzers and stingers for events, sports, schools, "
-                                "podcasts and quizzes."),
+            ('📻', 'Radio stations', 'On air, one touch per jingle.', ['Jingles that stay in view on every palette', 'Time signal at the minute you choose', 'A second output to feed your streaming encoder']),
+            ('🎭', 'Theatre', 'Run the sound of a show from the script.', ['Numbered cues and a large GO button, with undo GO', 'A phone ringing backstage, on its own output', 'Show mode locks editing during the performance']),
+            ('🏆', 'Sport and events', 'The right sound at the right moment.', ['Walk-on music, buzzers and applause on large buttons', 'Touch screen or MIDI pads', 'A button that pauses the background music of the computer']),
+            ('🎙️', 'Podcasts and live video', 'Your sound desk next to the microphone.', ['Jingles and beds that fade into one another', 'Listen in the headphones before sending', 'A voice lowers the music under it']),
         ],
         "highlights": "What it does",
         "points": [
@@ -112,14 +117,18 @@ TEXT = {
         "version_line": "Version {version}, {date}", "other_systems": "Autres systèmes et fichiers",
         "release_notes": "Notes de version",
         "who": "Pour qui ?",
+        "badges": ['Gratuit', 'Logiciel libre', 'Sans compte', 'Palettes illimitées'],
+        "safety_title": 'Fait pour ne pas vous lâcher en plein spectacle',
+        "safety": [('Mode spectacle', 'Rien ne peut être déplacé ni effacé par erreur.'), ('Reprise après plantage', 'Le spectacle se rouvre là où il en était.'), ('Vérification avant spectacle', "Chaque son est contrôlé avant l'arrivée du public."), ('Carte son débranchée', "La lecture reprend dès qu'elle revient.")],
+        "outputs": ('Sorties multiples et pré-écoute', "Envoyez chaque son en salle, dans les retours ou en coulisses, après l'avoir écouté au casque."),
+        "yours_title": "Vous l'utilisez ?",
+        "yours_text": 'Montrez-nous votre studio ou votre régie : une photo et deux lignes sur ce que vous en faites aident les autres à se décider.',
+        "yours_button": 'Racontez-nous',
         "cards": [
-            ("Studios de radio", "Jingles, nappes et virgules à l'antenne, annonce de l'heure, enchaînement "
-                                 "automatique et sortie vers un encodeur de diffusion."),
-            ("Théâtre et spectacle vivant", "Effets et ambiances lancés depuis les coulisses, avec départ "
-                                            "immédiat, fondus et boucles. Une conduite jouée avec un seul "
-                                            "bouton GO, des sons liés."),
-            ("Événements et plus", "Musiques d'entrée, applaudissements, buzzers et virgules pour les "
-                                   "événements, le sport, l'école, les podcasts et les quiz."),
+            ('📻', 'Radios', "À l'antenne, une touche par jingle.", ['Des jingles qui restent visibles sur toutes les palettes', 'Le top horaire à la minute voulue', 'Une seconde sortie pour votre encodeur de diffusion']),
+            ('🎭', 'Théâtre', 'Le son du spectacle, au fil du texte.', ['Des repères numérotés et un grand bouton GO, annulable', 'Le téléphone qui sonne en coulisses, sur sa propre sortie', 'Le mode spectacle verrouille tout pendant la représentation']),
+            ('🏆', 'Sport et événements', 'Le bon son au bon moment.', ['Entrées des équipes, buzzers et applaudissements sur de grands boutons', 'Écran tactile ou pads MIDI', "Un bouton met en pause la musique d'ambiance de l'ordinateur"]),
+            ('🎙️', 'Podcasts et directs vidéo', 'Votre table à jingles à côté du micro.', ["Jingles et tapis qui s'enchaînent en fondu", "Écoutez au casque avant d'envoyer", 'Une voix baisse la musique en dessous']),
         ],
         "highlights": "Ce qu'il fait",
         "points": [
@@ -187,14 +196,18 @@ TEXT = {
         "version_line": "Versión {version}, {date}", "other_systems": "Otros sistemas y archivos",
         "release_notes": "Notas de la versión",
         "who": "¿Para quién es?",
+        "badges": ['Gratis', 'Software libre', 'Sin cuenta', 'Paletas ilimitadas'],
+        "safety_title": 'Hecho para no fallarle en plena función',
+        "safety": [('Modo espectáculo', 'Nada se mueve ni se borra por error.'), ('Recuperación tras un fallo', 'El espectáculo se reabre donde estaba.'), ('Comprobación previa', 'Cada sonido se verifica antes de que llegue el público.'), ('Tarjeta de sonido desconectada', 'La reproducción vuelve cuando ella vuelve.')],
+        "outputs": ('Varias salidas y preescucha', 'Envíe cada sonido a la sala, a los monitores o a bastidores, tras oírlo en los auriculares.'),
+        "yours_title": '¿Lo utiliza?',
+        "yours_text": 'Enséñenos su estudio o su cabina: una foto y dos líneas sobre lo que hace con él ayudan a otros a decidirse.',
+        "yours_button": 'Cuéntenoslo',
         "cards": [
-            ("Estudios de radio", "Jingles, fondos y cortinillas al aire, señal horaria, mezcla automática "
-                                  "entre jingles y salida para un codificador de streaming."),
-            ("Teatro y espectáculos en vivo", "Efectos y ambientes lanzados desde bambalinas, con inicio "
-                                              "inmediato, fundidos y bucles. Una lista de cues con un solo "
-                                              "botón GO, sonidos enlazados."),
-            ("Eventos y más", "Música de entrada, aplausos, zumbadores y cortinillas para eventos, deporte, "
-                              "escuelas, pódcast y concursos."),
+            ('📻', 'Radios', 'En antena, un toque por jingle.', ['Jingles siempre visibles en todas las paletas', 'Señal horaria en el minuto que elija', 'Una segunda salida para su codificador de emisión']),
+            ('🎭', 'Teatro', 'El sonido del espectáculo, siguiendo el texto.', ['Pies numerados y un gran botón GO, que se puede deshacer', 'El teléfono que suena entre bastidores, por su propia salida', 'El modo espectáculo bloquea los cambios durante la función']),
+            ('🏆', 'Deporte y eventos', 'El sonido justo en el momento justo.', ['Entradas de equipos, bocinas y aplausos en botones grandes', 'Pantalla táctil o pads MIDI', 'Un botón pausa la música de fondo del ordenador']),
+            ('🎙️', 'Pódcast y directos de vídeo', 'Su mesa de jingles junto al micrófono.', ['Jingles y fondos que se encadenan con fundidos', 'Escuche en los auriculares antes de enviar', 'Una voz baja la música que suena debajo']),
         ],
         "highlights": "Qué hace",
         "points": [
@@ -261,14 +274,18 @@ TEXT = {
         "version_line": "Versão {version}, {date}", "other_systems": "Outros sistemas e arquivos",
         "release_notes": "Notas da versão",
         "who": "Para quem é?",
+        "badges": ['Grátis', 'Software livre', 'Sem conta', 'Paletas ilimitadas'],
+        "safety_title": 'Feito para não deixar você na mão no palco',
+        "safety": [('Modo espetáculo', 'Nada é movido ou apagado por engano.'), ('Recuperação após falha', 'O espetáculo reabre de onde parou.'), ('Verificação antes do show', 'Cada som é conferido antes de o público chegar.'), ('Placa de som desconectada', 'A reprodução volta quando ela volta.')],
+        "outputs": ('Várias saídas e pré-escuta', 'Envie cada som para a plateia, os retornos ou os bastidores, depois de ouvi-lo no fone.'),
+        "yours_title": 'Você usa?',
+        "yours_text": 'Mostre o seu estúdio ou a sua cabine: uma foto e duas linhas sobre o que você faz com ele ajudam outras pessoas a decidir.',
+        "yours_button": 'Conte para nós',
         "cards": [
-            ("Estúdios de rádio", "Jingles, fundos e vinhetas no ar, hora certa, mixagem automática entre "
-                                  "jingles e saída para um codificador de streaming."),
-            ("Teatro e shows ao vivo", "Efeitos e ambientes disparados dos bastidores, com início imediato, "
-                                       "fades e loops. Uma lista de cues com um único botão GO, "
-                                       "sons vinculados."),
-            ("Eventos e mais", "Música de entrada, aplausos, buzinas e vinhetas para eventos, esportes, "
-                               "escolas, podcasts e quizzes."),
+            ('📻', 'Rádios', 'No ar, um toque por vinheta.', ['Vinhetas sempre visíveis em todas as paletas', 'Sinal horário no minuto que você escolher', 'Uma segunda saída para o seu codificador de transmissão']),
+            ('🎭', 'Teatro', 'O som do espetáculo, acompanhando o texto.', ['Deixas numeradas e um grande botão GO, que pode ser desfeito', 'O telefone que toca nos bastidores, em uma saída própria', 'O modo espetáculo bloqueia alterações durante a apresentação']),
+            ('🏆', 'Esporte e eventos', 'O som certo na hora certa.', ['Entradas de times, buzinas e aplausos em botões grandes', 'Tela sensível ao toque ou pads MIDI', 'Um botão pausa a música ambiente do computador']),
+            ('🎙️', 'Podcasts e lives', 'A sua mesa de vinhetas ao lado do microfone.', ['Vinhetas e trilhas que se encadeiam com fades', 'Ouça no fone antes de enviar', 'Uma voz abaixa a música por baixo']),
         ],
         "highlights": "O que ele faz",
         "points": [
@@ -337,14 +354,18 @@ TEXT = {
         "version_line": "{version} verzió, {date}", "other_systems": "Más rendszerek és fájlok",
         "release_notes": "Kiadási jegyzet",
         "who": "Kinek készült?",
+        "badges": ['Ingyenes', 'Szabad szoftver', 'Fiók nélkül', 'Korlátlan számú paletta'],
+        "safety_title": 'Úgy készült, hogy előadás közben se hagyja cserben',
+        "safety": [('Előadás mód', 'Semmit sem lehet véletlenül elmozdítani vagy törölni.'), ('Helyreállítás összeomlás után', 'Az előadás ott nyílik meg, ahol tartott.'), ('Előadás előtti ellenőrzés', 'Minden hangot ellenőriz, mielőtt a közönség megérkezik.'), ('Kihúzott hangkártya', 'A lejátszás visszatér, amint a kártya is.')],
+        "outputs": ('Több kimenet és előhallgatás', 'Küldje a hangot a nézőtérre, a monitorokra vagy a kulisszák mögé, miután fejhallgatón meghallgatta.'),
+        "yours_title": 'Ön is használja?',
+        "yours_text": 'Mutassa meg a stúdióját vagy a keverőfülkéjét: egy fénykép és két sor arról, mire használja, másoknak is segít dönteni.',
+        "yours_button": 'Írja meg nekünk',
         "cards": [
-            ("Rádióstúdiók", "Jingle-ök, aláfestések és kísérőhangok adásban, pontos idő bemondása, "
-                             "automatikus átúsztatás a jingle-ök között és kimenet streaming kódolóhoz."),
-            ("Színház és élő műsorok", "Hangeffektek és hangulatok a kulisszák mögül indítva, azonnali "
-                                       "indítással, ki- és beúsztatással, ismétléssel. Egyetlen GO gombbal "
-                                       "vezérelt műsorlista, kapcsolt hangok."),
-            ("Rendezvények és más", "Bevonuló zenék, taps, búgók és kísérőhangok rendezvényekhez, sporthoz, "
-                                    "iskolákhoz, podcastokhoz és vetélkedőkhöz."),
+            ('📻', 'Rádiók', 'Adásban egy érintés minden jingle.', ['Minden palettán látható jingle-ök', 'Időjel a választott percben', 'Második kimenet a közvetítő kódolónak']),
+            ('🎭', 'Színház', 'Az előadás hangja a szövegkönyv szerint.', ['Számozott végszavak és nagy, visszavonható GO gomb', 'Kulisszák mögött csengő telefon, saját kimeneten', 'Az előadás mód zárolja a szerkesztést']),
+            ('🏆', 'Sport és rendezvények', 'A megfelelő hang a megfelelő pillanatban.', ['Bevonuló zene, duda és taps nagy gombokon', 'Érintőképernyő vagy MIDI-pad', 'Egy gomb megállítja a számítógép háttérzenéjét']),
+            ('🎙️', 'Podcast és élő videó', 'Hangpult a mikrofon mellett.', ['Egymásba úsztatott jingle-ök és háttérzenék', 'Meghallgatás fejhallgatón, mielőtt kimegy', 'A beszéd lehalkítja alatta a zenét']),
         ],
         "highlights": "Mit tud?",
         "points": [

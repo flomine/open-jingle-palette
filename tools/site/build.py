@@ -357,8 +357,12 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
     more = html.escape(t["languages_more"]).format(
         issue=f'<a href="{REPO_URL}/issues/new/choose">{html.escape(t["issue_link"])}</a>',
         translate=f'<a href="{REPO_URL}/tree/main/translations">{html.escape(t["translate_link"])}</a>')
-    cards = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["cards"])
-    points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["points"] + t["extra_points"])
+    cards = "".join(
+        f'<div class="card usage"><span class="icon" aria-hidden="true">{icon}</span><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p>'
+        f'<ul>{"".join(f"<li>{html.escape(x)}</li>" for x in items)}</ul></div>' for icon, a, b, items in t["cards"])
+    badges = "".join(f"<li>{html.escape(x)}</li>" for x in t["badges"])
+    safety = "".join(f'<div><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in t["safety"])
+    points = "".join(f'<div class="card"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in [t["outputs"]] + t["points"] + t["extra_points"])
     title, text, link = t["more_card"]
     points += (f'<div class="card"><h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>'
                f'<p><a href="{link_to(lang, dest, "features.html")}">{html.escape(link)} →</a></p></div>')
@@ -374,6 +378,7 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <h1>Open Jingle Palette</h1>
 <p class="tagline">{html.escape(t['tagline'])}</p>
 <p>{html.escape(t['lede'])}</p>
+<ul class="badges">{badges}</ul>
 <div class="actions"><a id="cta" class="button primary" href="download.html" data-template="{html.escape(t['cta_os'])}" data-downloads="{data}">{html.escape(t['cta'])}</a>
 <a class="button" href="{guide}">{html.escape(t['cta_guide'])}</a></div>
 {guide_note}
@@ -383,7 +388,8 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <picture><source media="(prefers-color-scheme: light)" srcset="{pictures}screenshot-light{suffix}.webp"><img src="{pictures}screenshot-dark{suffix}.webp" alt="{alt}" width="2560" height="1600" fetchpriority="high"></picture>
 </section>
 <h2>{html.escape(t['who'])}</h2>
-<div class="cards">{cards}</div>
+<div class="cards usages">{cards}</div>
+<section class="safety"><h2>{html.escape(t['safety_title'])}</h2><div>{safety}</div></section>
 <h2>{html.escape(t['highlights'])}</h2>
 <div class="cards">{points}</div>
 <p><a href="{guide}">{html.escape(t['manual'])}</a> · <a href="{features}">{html.escape(t['features'])}</a> · <a href="{roadmap}">{html.escape(t['roadmap'])}</a></p>
@@ -396,6 +402,8 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <div class="shot"><img src="{pictures}screenshot-dark{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
 <div class="shot"><img src="{pictures}screenshot-light{suffix}.webp" alt="" width="2560" height="1600" loading="lazy"></div>
 </div>
+<section class="yours"><h2>{html.escape(t['yours_title'])}</h2><p>{html.escape(t['yours_text'])}</p>
+<p><a class="button primary" href="{REPO_URL}/discussions">{html.escape(t['yours_button'])}</a></p></section>
 <h2>{html.escape(t['languages'])}</h2>
 <p>{html.escape(t['languages_text'])}</p>
 <ul class="chips">{chips}</ul>

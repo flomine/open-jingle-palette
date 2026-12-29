@@ -84,6 +84,20 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
 .hero picture img,.shot img{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.25);border-radius:10px}
 @media (min-width:62rem){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .home h2{margin:3rem 0 1rem;font-size:1.6rem}
+.badges{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0 0}
+.badges li{font-weight:700;font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;background:var(--bg2)}
+.badges li::before{content:"✓ ";color:#2e9e47}
+.usages{grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr))}
+.usage .icon{float:right;font-size:2rem;line-height:1}
+.usage ul{margin:.7rem 0 0;padding-left:1.1rem}
+.usage li{margin:.2rem 0}
+.safety{margin:3rem 0 0;padding:1.6rem 1.8rem;border-radius:14px;background:linear-gradient(135deg,#0d1420,#203e68);color:#f2f5f9}
+.safety h2{margin:0 0 1rem}
+.safety>div{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.safety h3{margin:0 0 .2rem;font-size:1.05rem;color:#6aa9ff}
+.safety p{margin:0}
+.yours{margin-top:3rem;text-align:center;padding:1rem 1.5rem 1.4rem;border:2px dashed var(--line);border-radius:14px}
+.yours h2{margin-top:.5rem}
 .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .card{background:linear-gradient(var(--key),color-mix(in srgb,var(--key) 90%,#000));border:1px solid var(--key-edge);border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:.3rem;
   box-shadow:0 4px 0 var(--key-edge),0 8px 14px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .08s ease-out,box-shadow .08s ease-out}
