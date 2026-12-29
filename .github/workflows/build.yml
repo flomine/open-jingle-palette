@@ -204,7 +204,16 @@ jobs:
       - name: Self-test of the disk image
         run: |
           hdiutil attach dist/*.dmg -mountpoint /tmp/dmg -nobrowse
-          /tmp/dmg/*.app/Contents/MacOS/openjp --self-test
+          # This machine has Homebrew, which the Mac of a user may not have: nothing
+          # may be loaded from it.
+          status=0
+          DYLD_PRINT_LIBRARIES=1 /tmp/dmg/*.app/Contents/MacOS/openjp --self-test 2>loaded.txt || status=$?
+          grep -v '^dyld' loaded.txt || true
+          if grep -E '/opt/homebrew|/usr/local/(Cellar|opt|lib)' loaded.txt; then
+              echo "The application loads libraries from outside its bundle."
+              status=1
+          fi
+          [ "$status" -eq 0 ]
           hdiutil detach /tmp/dmg
       - uses: actions/upload-artifact@v4
         with:
@@ -220,10 +229,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: OpenJinglePalette-linux-appimage
-      - name: Install a screen
+      # The AppImage takes the graphics and sound libraries from the system, as every
+      # desktop has them and a server does not.
+      - name: Install a screen and what a desktop has
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb
+          sudo apt-get install -y xvfb libegl1 libopengl0 libasound2t64 libjack-jackd2-0
       - name: Self-test
         run: |
           chmod +x OpenJinglePalette-*.AppImage
