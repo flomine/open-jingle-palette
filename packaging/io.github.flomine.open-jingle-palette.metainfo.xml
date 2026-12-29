@@ -26,6 +26,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.9.0" date="2026-12-29">
+      <description>
+        <p>Listening and outputs: pre-listen in the headphones, up to eight outputs chosen for each button, group or cue, with level meter, volume, limiter and delay, and a button that pauses the music player of the computer.</p>
+      </description>
+    </release>
     <release version="1.8.0" date="2026-12-29">
       <description>
         <p>Show safety: a show mode that locks editing, undo and redo with dated backups, crash recovery, a pre-show check, sounds preloaded in memory and reconnection of an unplugged sound card. Settings can be kept on a USB stick. Brazilian Portuguese interface. The licence is now the GNU GPL version 3 or later.</p>
