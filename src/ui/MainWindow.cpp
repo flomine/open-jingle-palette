@@ -281,7 +281,8 @@ QWidget *MainWindow::buildPalettesTab()
     m_redoButton->setToolTip(tr("Redo the change that was undone (Ctrl+Shift+Z)"));
     auto *backups = new QPushButton(tr("Backups…"), page);
     backups->setToolTip(tr("Open the folder of automatic backups; a backup can be brought back with Import"));
-    for (QPushButton *b : {m_undoButton, m_redoButton, backups}) {
+    backups->setFocusPolicy(Qt::NoFocus);
+    for (QPushButton *b : {m_undoButton, m_redoButton}) {
         b->setFocusPolicy(Qt::NoFocus);
         history->addWidget(b);
     }
@@ -289,6 +290,8 @@ QWidget *MainWindow::buildPalettesTab()
     connect(m_redoButton, &QPushButton::clicked, this, &MainWindow::redo);
     connect(backups, &QPushButton::clicked, this, &MainWindow::openBackups);
     layout->addLayout(history);
+    // On its own line: the three names do not fit side by side in every language.
+    layout->addWidget(backups);
     updateUndoButtons();
 
     m_normalizeButton = new QPushButton(tr("Normalise the palette"), page);
