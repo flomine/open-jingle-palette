@@ -56,6 +56,7 @@ téléphone qui sonne sur scène, les retours, le hall… La dernière ligne est
   sorties peut servir à plusieurs lignes, chacune sur sa paire de canaux.
 - **Limiteur** : aucun son ne sort au-dessus de ce niveau. Il est réglé sur −0,1 dB, juste
   de quoi éviter la distorsion de plusieurs sons forts joués ensemble. 0 dB le désactive.
+- **Retard** : retient la sortie jusqu'à 500 ms, pour que deux sorties s'entendent ensemble. Une sortie sur une seconde carte son a environ 0,05 à 0,1 s de retard : donnez un retard à la sortie principale et augmentez-le jusqu'à ce que l'écho disparaisse. Laissez 0 quand les sorties ne s'entendent pas en même temps.
 - **Secours principal** : quand la carte son de cette sortie n'est pas connectée, ses sons
   vont à la sortie principale au lieu d'être perdus.
 - **Secours de la sortie principale** : la carte son qui prend le relais si celle de la

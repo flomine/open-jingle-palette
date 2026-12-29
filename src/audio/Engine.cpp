@@ -638,8 +638,10 @@ void Engine::processBlock(float *out, unsigned frames, unsigned channels)
     for (int b = 0; b < kBuses; ++b) {
         Bus &bus = m_buses[b];
         const Route route = bus.route.load(std::memory_order_acquire);
-        if (route == Route::None)
+        if (route == Route::None) {
+            bus.delay.clear();
             continue;
+        }
         float *mix = mixes[b];
         const float gain = bus.gain.load();
         for (size_t i = 0; i < samples; ++i)
@@ -663,6 +665,7 @@ void Engine::processBlock(float *out, unsigned frames, unsigned channels)
             bus.peakLeft.store(peakL, std::memory_order_relaxed);
         if (peakR > bus.peakRight.load(std::memory_order_relaxed))
             bus.peakRight.store(peakR, std::memory_order_relaxed);
+        bus.delay.process(mix, frames, static_cast<size_t>(bus.delayFrames.load()));
         if (route == Route::Feed) {
             bus.feed.push(mix, frames);
             continue;

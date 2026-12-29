@@ -3311,92 +3311,107 @@ Vous pourrez le changer à tout moment dans les Réglages, onglet Fonctions.</tr
 <context>
     <name>ojp::OutputsPage</name>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="32"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="33"/>
         <source>An output is a pair of channels of a sound card: the monitors of the studio, a loudspeaker backstage, the headphones... The menu of a button, of a group and of a cue says which outputs its sounds go to.</source>
         <translation>Une sortie est une paire de canaux d&apos;une carte son : les enceintes du studio, un haut-parleur en coulisses, le casque... Le menu d&apos;un bouton, d&apos;un groupe et d&apos;un repère dit à quelles sorties vont ses sons.</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="42"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="43"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="43"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="44"/>
         <source>Sound card</source>
         <translation>Carte son</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="44"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="45"/>
         <source>Channels</source>
         <translation>Canaux</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="45"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="46"/>
         <source>Limiter</source>
         <translation>Limiteur</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="46"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="47"/>
+        <source>Delay</source>
+        <translation>Retard</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="48"/>
+        <source>Holds an output back, so that it is heard together with a later one</source>
+        <translation>Retient une sortie, pour qu&apos;elle s&apos;entende en même temps qu&apos;une autre, plus tardive</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="50"/>
         <source>Main if missing</source>
         <translation>Secours principal</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="47"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="51"/>
         <source>When the sound card is unplugged, the sounds of this output go to the main one</source>
         <translation>Quand la carte son est débranchée, les sons de cette sortie vont à la sortie principale</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
         <source>Main output</source>
         <translation>Sortie principale</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
         <source>Pre-listen</source>
         <translation>Pré-écoute</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
         <source>Output %1</source>
         <translation>Sortie %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="64"/>
         <source>See the Audio tab</source>
         <translation>Voir l&apos;onglet Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="65"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="69"/>
         <source>Not used</source>
         <translation>Non utilisée</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="79"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="83"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="81"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="85"/>
         <source>No sound leaves this output above this level. 0 dB turns the limiter off.</source>
         <translation>Aucun son ne sort de cette sortie au-dessus de ce niveau. 0 dB désactive le limiteur.</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="96"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="91"/>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="108"/>
         <source>System default</source>
         <translation>Périphérique par défaut</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="97"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="109"/>
         <source>Used when the sound card of the main output is unplugged, until it is back</source>
         <translation>Utilisée quand la carte son de la sortie principale est débranchée, jusqu&apos;à son retour</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="98"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="110"/>
         <source>Backup of the main output:</source>
         <translation>Secours de la sortie principale :</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="121"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="133"/>
         <source>%1 (not connected)</source>
         <translation>%1 (non connecté)</translation>
     </message>
@@ -3433,67 +3448,67 @@ Vous pourrez le changer à tout moment dans les Réglages, onglet Fonctions.</tr
         <translation>Le périphérique de sortie auxiliaire n’est pas disponible.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="153"/>
+        <location filename="../src/app/Player.cpp" line="154"/>
         <source>Main output</source>
         <translation>Sortie principale</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="155"/>
+        <location filename="../src/app/Player.cpp" line="156"/>
         <source>Pre-listen</source>
         <translation>Pré-écoute</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="156"/>
+        <location filename="../src/app/Player.cpp" line="157"/>
         <source>Output %1</source>
         <translation>Sortie %1</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="330"/>
+        <location filename="../src/app/Player.cpp" line="331"/>
         <source>Too many sounds are loaded at the same time.</source>
         <translation>Trop de sons sont chargés en même temps.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1014"/>
+        <location filename="../src/app/Player.cpp" line="1015"/>
         <source>“%1” cannot play: %2</source>
         <translation>« %1 » ne peut pas jouer : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1017"/>
+        <location filename="../src/app/Player.cpp" line="1018"/>
         <source>the file was not found</source>
         <translation>le fichier est introuvable</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1149"/>
+        <location filename="../src/app/Player.cpp" line="1150"/>
         <source>The audio device was lost. Trying to reconnect…</source>
         <translation>La carte son a été perdue. Tentative de reconnexion…</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1158"/>
+        <location filename="../src/app/Player.cpp" line="1159"/>
         <source>The audio device is back: playback continues on %1.</source>
         <translation>La carte son est de retour : la lecture continue sur %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1160"/>
+        <location filename="../src/app/Player.cpp" line="1161"/>
         <source>The audio device was lost: playback continues on %1 until it is back.</source>
         <translation>Le périphérique audio a disparu : la lecture continue sur %1 jusqu&apos;à son retour.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1178"/>
+        <location filename="../src/app/Player.cpp" line="1179"/>
         <source>%1 is back.</source>
         <translation>%1 est de retour.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1180"/>
+        <location filename="../src/app/Player.cpp" line="1181"/>
         <source>%1 is missing: its sounds go to the main output.</source>
         <translation>%1 est absente : ses sons vont à la sortie principale.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1182"/>
+        <location filename="../src/app/Player.cpp" line="1183"/>
         <source>%1 is missing: its sounds are not heard.</source>
         <translation>%1 est absente : ses sons ne s&apos;entendent pas.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1405"/>
+        <location filename="../src/app/Player.cpp" line="1406"/>
         <source>The stream has ended.</source>
         <translation>Le flux s’est arrêté.</translation>
     </message>

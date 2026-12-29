@@ -52,6 +52,7 @@ teléfono que suena en escena, los monitores, el vestíbulo… La última línea
   ocho salidas puede servir para varias líneas, cada una en su par de canales.
 - **Limitador**: ningún sonido sale por encima de este nivel. Está en −0,1 dB, lo justo para
   evitar la distorsión de varios sonidos fuertes a la vez. 0 dB lo desactiva.
+- **Retardo**: retiene la salida hasta 500 ms, para que dos salidas se oigan a la vez. Una salida en una segunda tarjeta de sonido llega con unos 0,05 a 0,1 s de retraso: ponga un retardo a la salida principal y auméntelo hasta que desaparezca el eco. Deje 0 cuando las salidas no se oigan juntas.
 - **Respaldo**: cuando la tarjeta de sonido de esta salida no está conectada, sus
   sonidos van a la salida principal en lugar de perderse.
 - **Respaldo de la salida principal**: la tarjeta de sonido que toma el relevo si la de la

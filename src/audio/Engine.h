@@ -3,9 +3,11 @@
 
 #pragma once
 
+#include "DelayLine.h"
 #include "Dynamics.h"
 #include "OutputFeed.h"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -32,6 +34,7 @@ public:
     static constexpr int kBuses = kOutputs + 1;    // all of them
     static constexpr unsigned kBlockFrames = 512;  // frames mixed at once
     static constexpr int kSampleRate = 48000;
+    static constexpr int kMaxDelayMs = 500; // of an output
     static constexpr int kMaxVoices = 256;
     static constexpr int kScopeFrames = 8192; // frames kept for the spectrum display (a power of two)
 
@@ -96,6 +99,11 @@ public:
     void setOutputGain(int output, float linear) { m_buses[output].gain.store(linear); }
     // Nothing louder than the ceiling leaves the output; 0 dB or more turns the limiter off.
     void setOutputLimiter(int output, float ceilingDb) { m_buses[output].ceiling.store(ceilingDb); }
+    // Holds an output back, so that it is heard together with the others (0 to kMaxDelayMs).
+    void setOutputDelay(int output, int ms)
+    {
+        m_buses[output].delayFrames.store(std::clamp(ms, 0, kMaxDelayMs) * (kSampleRate / 1000));
+    }
     // Peak levels of an output since the last call.
     void takePeak(int output, float &left, float &right);
     // What an output on another device plays. Called by that device; public for tests.
@@ -149,12 +157,14 @@ private:
         std::atomic<int> firstChannel{0};
         std::atomic<float> gain{1.0f};
         std::atomic<float> ceiling{0.0f};
+        std::atomic<int> delayFrames{0};
         std::atomic<float> peakLeft{0.0f};
         std::atomic<float> peakRight{0.0f};
         OutputFeed feed;
         // Audio thread only.
         Limiter limiter;
         float appliedCeiling = 0.0f;
+        DelayLine delay{kMaxDelayMs * (kSampleRate / 1000)};
         std::array<float, kBlockFrames * 2> mix{};
     };
     // A device opened for one or more outputs.

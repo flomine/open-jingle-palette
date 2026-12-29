@@ -131,7 +131,7 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
   cualquier tarjeta de sonido; un botón, un grupo o un cue elige en cuáles suena
 - **Preescucha** con auriculares: un botón, o las ventanas de forma de onda y de efectos, sin enviar
   nada a antena
-- Medidor de nivel, volumen y limitador para cada salida
+- Medidor de nivel, volumen, limitador y retardo (para alinear las salidas) para cada salida
 - Si una tarjeta de sonido desaparece, sus sonidos van a la salida principal o a una tarjeta de
   respaldo, y vuelven con ella
 

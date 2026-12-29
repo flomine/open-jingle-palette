@@ -138,7 +138,7 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
   joue
 - **Pré-écoute** au casque : un bouton, ou les fenêtres de forme d'onde et d'effets, écoutés sans
   rien envoyer à l'antenne
-- Vumètre, volume et limiteur pour chaque sortie
+- Vumètre, volume, limiteur et retard (pour aligner les sorties) pour chaque sortie
 - Si une carte son disparaît, ses sons vont à la sortie principale ou à une carte de secours, et
   reviennent avec elle
 

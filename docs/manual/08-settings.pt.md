@@ -52,6 +52,7 @@ que toca em cena, os retornos, o saguão… A última linha é a dos **fones**, 
   pode servir a várias linhas, cada uma no seu par de canais.
 - **Limitador**: nenhum som sai acima deste nível. Vem ajustado em −0,1 dB, o suficiente para
   evitar a distorção de vários sons fortes ao mesmo tempo. 0 dB o desativa.
+- **Atraso**: segura a saída em até 500 ms, para que duas saídas sejam ouvidas juntas. Uma saída em uma segunda placa de som chega com cerca de 0,05 a 0,1 s de atraso: dê um atraso à saída principal e aumente até o eco sumir. Deixe 0 quando as saídas não forem ouvidas ao mesmo tempo.
 - **Reserva: principal**: quando a placa de som desta saída não está conectada, os seus sons vão
   para a saída principal em vez de se perderem.
 - **Reserva da saída principal**: a placa de som que assume se a da saída principal for

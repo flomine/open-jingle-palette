@@ -3311,92 +3311,107 @@ You can change this at any time in Settings, in the Features tab.</source>
 <context>
     <name>ojp::OutputsPage</name>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="32"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="33"/>
         <source>An output is a pair of channels of a sound card: the monitors of the studio, a loudspeaker backstage, the headphones... The menu of a button, of a group and of a cue says which outputs its sounds go to.</source>
         <translation>Μια έξοδος είναι ένα ζεύγος καναλιών μιας κάρτας ήχου: τα ηχεία του στούντιο, ένα ηχείο στα παρασκήνια, τα ακουστικά... Το μενού ενός κουμπιού, μιας ομάδας και ενός cue λέει σε ποιες εξόδους πηγαίνουν οι ήχοι του.</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="42"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="43"/>
         <source>Name</source>
         <translation>Όνομα</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="43"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="44"/>
         <source>Sound card</source>
         <translation>Κάρτα ήχου</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="44"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="45"/>
         <source>Channels</source>
         <translation>Κανάλια</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="45"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="46"/>
         <source>Limiter</source>
         <translation>Περιοριστής</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="46"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="47"/>
+        <source>Delay</source>
+        <translation>Καθυστέρηση</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="48"/>
+        <source>Holds an output back, so that it is heard together with a later one</source>
+        <translation>Καθυστερεί μια έξοδο, ώστε να ακούγεται μαζί με μια άλλη που αργεί</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="50"/>
         <source>Main if missing</source>
         <translation>Εφεδρεία: κύρια</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="47"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="51"/>
         <source>When the sound card is unplugged, the sounds of this output go to the main one</source>
         <translation>Όταν η κάρτα ήχου αποσυνδεθεί, οι ήχοι αυτής της εξόδου πηγαίνουν στην κύρια</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
         <source>Main output</source>
         <translation>Κύρια έξοδος</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
         <source>Pre-listen</source>
         <translation>Προακρόαση</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="56"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
         <source>Output %1</source>
         <translation>Έξοδος %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="60"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="64"/>
         <source>See the Audio tab</source>
         <translation>Βλ. καρτέλα Ήχος</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="65"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="69"/>
         <source>Not used</source>
         <translation>Δεν χρησιμοποιείται</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="79"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="83"/>
         <source> dB</source>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="81"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="85"/>
         <source>No sound leaves this output above this level. 0 dB turns the limiter off.</source>
         <translation>Κανένας ήχος δεν βγαίνει πάνω από αυτή τη στάθμη. 0 dB απενεργοποιεί τον περιοριστή.</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="96"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="91"/>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/OutputsPage.cpp" line="108"/>
         <source>System default</source>
         <translation>Προεπιλογή συστήματος</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="97"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="109"/>
         <source>Used when the sound card of the main output is unplugged, until it is back</source>
         <translation>Χρησιμοποιείται όταν η κάρτα ήχου της κύριας εξόδου αποσυνδεθεί, μέχρι να επιστρέψει</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="98"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="110"/>
         <source>Backup of the main output:</source>
         <translation>Εφεδρική της κύριας εξόδου:</translation>
     </message>
     <message>
-        <location filename="../src/ui/OutputsPage.cpp" line="121"/>
+        <location filename="../src/ui/OutputsPage.cpp" line="133"/>
         <source>%1 (not connected)</source>
         <translation>%1 (χωρίς σύνδεση)</translation>
     </message>
@@ -3433,67 +3448,67 @@ You can change this at any time in Settings, in the Features tab.</source>
         <translation>Η βοηθητική συσκευή εξόδου δεν είναι διαθέσιμη.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="153"/>
+        <location filename="../src/app/Player.cpp" line="154"/>
         <source>Main output</source>
         <translation>Κύρια έξοδος</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="155"/>
+        <location filename="../src/app/Player.cpp" line="156"/>
         <source>Pre-listen</source>
         <translation>Προακρόαση</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="156"/>
+        <location filename="../src/app/Player.cpp" line="157"/>
         <source>Output %1</source>
         <translation>Έξοδος %1</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="330"/>
+        <location filename="../src/app/Player.cpp" line="331"/>
         <source>Too many sounds are loaded at the same time.</source>
         <translation>Πάρα πολλοί ήχοι έχουν φορτωθεί ταυτόχρονα.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1014"/>
+        <location filename="../src/app/Player.cpp" line="1015"/>
         <source>“%1” cannot play: %2</source>
         <translation>Το «%1» δεν μπορεί να παιχτεί: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1017"/>
+        <location filename="../src/app/Player.cpp" line="1018"/>
         <source>the file was not found</source>
         <translation>το αρχείο δεν βρέθηκε</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1149"/>
+        <location filename="../src/app/Player.cpp" line="1150"/>
         <source>The audio device was lost. Trying to reconnect…</source>
         <translation>Η συσκευή ήχου χάθηκε. Προσπάθεια επανασύνδεσης…</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1158"/>
+        <location filename="../src/app/Player.cpp" line="1159"/>
         <source>The audio device is back: playback continues on %1.</source>
         <translation>Η συσκευή ήχου επανήλθε: η αναπαραγωγή συνεχίζεται στο %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1160"/>
+        <location filename="../src/app/Player.cpp" line="1161"/>
         <source>The audio device was lost: playback continues on %1 until it is back.</source>
         <translation>Η συσκευή ήχου χάθηκε: η αναπαραγωγή συνεχίζεται στο %1 μέχρι να επιστρέψει.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1178"/>
+        <location filename="../src/app/Player.cpp" line="1179"/>
         <source>%1 is back.</source>
         <translation>%1: επέστρεψε.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1180"/>
+        <location filename="../src/app/Player.cpp" line="1181"/>
         <source>%1 is missing: its sounds go to the main output.</source>
         <translation>%1: λείπει, οι ήχοι της πηγαίνουν στην κύρια έξοδο.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1182"/>
+        <location filename="../src/app/Player.cpp" line="1183"/>
         <source>%1 is missing: its sounds are not heard.</source>
         <translation>%1: λείπει, οι ήχοι της δεν ακούγονται.</translation>
     </message>
     <message>
-        <location filename="../src/app/Player.cpp" line="1405"/>
+        <location filename="../src/app/Player.cpp" line="1406"/>
         <source>The stream has ended.</source>
         <translation>Η ροή τελείωσε.</translation>
     </message>

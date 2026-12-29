@@ -129,7 +129,7 @@ Set for each button and heard live while adjusting them:
   any sound card; a button, a group or a cue chooses the ones it plays on
 - **Pre-listening** on headphones: a button, or the waveform and effects windows, heard without
   sending anything on air
-- Level meter, volume and limiter for each output
+- Level meter, volume, limiter and delay (to line the outputs up) for each output
 - If a sound card disappears, its sounds go to the main output or to a backup card, and come
   back with it
 

@@ -20,6 +20,7 @@ struct OutputSetup {
     bool fallback = true; // without its device, its sounds go to the main output
     double ceilingDb = -0.1; // of its limiter; 0 turns it off
     int volume = 100;     // percent
+    int delayMs = 0;      // held back to be heard with the other outputs
 };
 
 // The main output, the seven others, and the pre-listen output (Engine::kPreListen).

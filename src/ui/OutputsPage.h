@@ -14,6 +14,7 @@ class QCheckBox;
 class QComboBox;
 class QDoubleSpinBox;
 class QLineEdit;
+class QSpinBox;
 
 namespace ojp {
 
@@ -35,6 +36,7 @@ private:
         QComboBox *device = nullptr;
         QComboBox *channels = nullptr;
         QDoubleSpinBox *ceiling = nullptr;
+        QSpinBox *delay = nullptr;
         QCheckBox *fallback = nullptr;
     };
     int channelsOf(const QString &device) const;

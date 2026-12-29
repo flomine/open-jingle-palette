@@ -1038,6 +1038,29 @@ private slots:
         QCOMPARE(d.run(0.1), 0.0f);
     }
 
+    void anOutputCanBeHeldBack()
+    {
+        Driver d;
+        d.engine.setOutputDelay(Engine::kMainOutput, 200);
+        auto voice = std::make_shared<Voice>(m_oneSecond.toStdString(), kRate);
+        voice->setLoop(true);
+        d.engine.addVoice(voice);
+        voice->play();
+        QVERIFY(d.runUntil([&] { return voice->isPlaying(); }));
+        d.run(0.4);
+        // The sound leaves the main output (for the headphones, which are not set up): what
+        // was already on its way is still heard for the time of the delay.
+        voice->setOutputs(1u << Engine::kPreListen);
+        const std::vector<float> after = d.collect(0.4);
+        QVERIFY(peakBetween(after, 0, 0.05, 0.18) > 0.4f);
+        QCOMPARE(peakBetween(after, 0, 0.23, 0.4), 0.0f);
+        // And it comes back that much later.
+        voice->setOutputs(1u << Engine::kMainOutput);
+        const std::vector<float> back = d.collect(0.4);
+        QCOMPARE(peakBetween(back, 0, 0.0, 0.18), 0.0f);
+        QVERIFY(peakBetween(back, 0, 0.23, 0.4) > 0.4f);
+    }
+
     void outputsOnTheirOwnDevice()
     {
         Engine engine;

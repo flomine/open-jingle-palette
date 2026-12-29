@@ -10,6 +10,7 @@
 #include <QGridLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QSpinBox>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -17,7 +18,7 @@
 namespace ojp {
 
 namespace {
-enum Column { ColName, ColDevice, ColChannels, ColLimiter, ColFallback };
+enum Column { ColName, ColDevice, ColChannels, ColLimiter, ColDelay, ColFallback };
 }
 
 OutputsPage::OutputsPage(const OutputSetups &outputs, const QString &backupDevice,
@@ -43,6 +44,9 @@ OutputsPage::OutputsPage(const OutputSetups &outputs, const QString &backupDevic
     grid->addWidget(new QLabel(tr("Sound card"), this), 0, 1 + ColDevice);
     grid->addWidget(new QLabel(tr("Channels"), this), 0, 1 + ColChannels);
     grid->addWidget(new QLabel(tr("Limiter"), this), 0, 1 + ColLimiter);
+    auto *delayTitle = new QLabel(tr("Delay"), this);
+    delayTitle->setToolTip(tr("Holds an output back, so that it is heard together with a later one"));
+    grid->addWidget(delayTitle, 0, 1 + ColDelay);
     auto *fallbackTitle = new QLabel(tr("Main if missing"), this);
     fallbackTitle->setToolTip(tr("When the sound card is unplugged, the sounds of this output go to the main one"));
     grid->addWidget(fallbackTitle, 0, 1 + ColFallback);
@@ -80,6 +84,14 @@ OutputsPage::OutputsPage(const OutputSetups &outputs, const QString &backupDevic
         row.ceiling->setValue(setup.ceilingDb);
         row.ceiling->setToolTip(tr("No sound leaves this output above this level. 0 dB turns the limiter off."));
         grid->addWidget(row.ceiling, i + 1, 1 + ColLimiter);
+        row.delay = new QSpinBox(this);
+        row.delay->setObjectName(QStringLiteral("delay%1").arg(i));
+        row.delay->setRange(0, Engine::kMaxDelayMs);
+        row.delay->setSingleStep(10);
+        row.delay->setSuffix(tr(" ms"));
+        row.delay->setValue(setup.delayMs);
+        row.delay->setToolTip(delayTitle->toolTip());
+        grid->addWidget(row.delay, i + 1, 1 + ColDelay);
         if (!main && !preListen) {
             row.fallback = new QCheckBox(this);
             row.fallback->setChecked(setup.fallback);
@@ -140,6 +152,7 @@ void OutputsPage::updateRow(int output)
     const bool used = !row.device || !row.device->currentData().toString().isEmpty();
     row.channels->setEnabled(used && row.channels->count() > 1);
     row.ceiling->setEnabled(used);
+    row.delay->setEnabled(used);
     if (row.fallback)
         row.fallback->setEnabled(used);
 }
@@ -162,6 +175,7 @@ OutputSetups OutputsPage::values() const
         setup.device = row.device ? row.device->currentData().toString() : m_mainDevice;
         setup.firstChannel = row.channels->currentData().toInt();
         setup.ceilingDb = row.ceiling->value();
+        setup.delayMs = row.delay->value();
         if (row.fallback)
             setup.fallback = row.fallback->isChecked();
     }

@@ -51,6 +51,7 @@ rings on stage, the monitors, the foyer… The last line is for the **headphones
 - **Limiter**: no sound leaves the output above this level. It is set to −0.1 dB, just
   enough to avoid the harsh distortion of several loud sounds played together. 0 dB turns
   it off.
+- **Delay**: holds the output back by up to 500 ms, so that two outputs are heard together. An output on a second sound card is about 0.05 to 0.1 s late: give the main output a delay, and raise it until the echo is gone. Leave 0 when the outputs are not heard together.
 - **Main if missing**: when the sound card of this output is not connected, its sounds go to
   the main output instead of being lost.
 - **Backup of the main output**: the sound card that takes over if that of the main output

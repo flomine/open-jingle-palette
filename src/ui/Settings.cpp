@@ -121,6 +121,7 @@ OutputSetups Settings::outputs() const
         setup.firstChannel = std::max(0, m_settings.value(deviceKey(outputKey(i, "channel")), 0).toInt());
         setup.fallback = m_settings.value(outputKey(i, "fallback"), true).toBool();
         setup.ceilingDb = std::clamp(m_settings.value(outputKey(i, "ceiling"), -0.1).toDouble(), -24.0, 0.0);
+        setup.delayMs = std::clamp(m_settings.value(deviceKey(outputKey(i, "delay")), 0).toInt(), 0, Engine::kMaxDelayMs);
         setup.volume = i == Engine::kMainOutput ? masterVolume() : m_settings.value(outputKey(i, "volume"), 100).toInt();
     }
     return outputs;
@@ -135,6 +136,7 @@ void Settings::setOutputs(const OutputSetups &outputs)
         m_settings.setValue(deviceKey(outputKey(i, "channel")), setup.firstChannel);
         m_settings.setValue(outputKey(i, "fallback"), setup.fallback);
         m_settings.setValue(outputKey(i, "ceiling"), setup.ceilingDb);
+        m_settings.setValue(deviceKey(outputKey(i, "delay")), setup.delayMs);
         setOutputVolume(i, setup.volume);
     }
 }

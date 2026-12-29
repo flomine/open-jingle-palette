@@ -131,7 +131,7 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
   placa de som; um botão, um grupo ou um cue escolhe em quais toca
 - **Pré-escuta** nos fones: um botão, ou as janelas de forma de onda e de efeitos, sem enviar nada
   ao ar
-- Medidor de nível, volume e limitador para cada saída
+- Medidor de nível, volume, limitador e atraso (para alinhar as saídas) para cada saída
 - Se uma placa de som desaparece, os seus sons vão para a saída principal ou para uma placa de
   reserva, e voltam com ela
 

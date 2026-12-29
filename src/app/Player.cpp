@@ -129,6 +129,7 @@ void Player::setOutputs(const OutputSetups &setups)
         configs[index].firstChannel = std::max(0, setup.firstChannel);
         configs[index].fallback = setup.fallback;
         m_engine.setOutputLimiter(i, static_cast<float>(setup.ceilingDb));
+        m_engine.setOutputDelay(i, setup.delayMs);
         if (i != Engine::kMainOutput)
             setOutputVolume(i, setup.volume);
     }
