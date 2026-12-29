@@ -146,6 +146,7 @@ def prepare_assets(out: Path):
     Returns ({repository path: (site path, (width, height))}, {site path: (width, height)})."""
     assets = {}
     sources = list((ROOT / "docs" / "images").glob("*.png"))
+    sources += list((ROOT / "docs" / "images").glob("*.mp4"))
     sources += [p for p in (ROOT / "docs" / "manual" / "images").rglob("*") if p.is_file()]
     for image in sources:
         relative = image.relative_to(ROOT).as_posix()
@@ -385,7 +386,9 @@ def render_home(lang: str, dest: str, mapping: dict, release) -> str:
 <small><span id="cta-note">{note}</span></small>
 <small><a href="download.html">{html.escape(t['other_systems'])}</a>{notes}</small>
 </div>
-<picture><source media="(prefers-color-scheme: light)" srcset="{pictures}screenshot-light{suffix}.webp"><img src="{pictures}screenshot-dark{suffix}.webp" alt="{alt}" width="2560" height="1600" fetchpriority="high"></picture>
+<figure class="demo"><video autoplay muted loop playsinline controls preload="metadata" poster="{pictures}demo{suffix}.webp" width="1440" height="810" aria-label="{alt}">
+<source src="{pictures}demo{suffix}.mp4" type="video/mp4"><img src="{pictures}demo{suffix}.webp" alt="{alt}"></video>
+<figcaption>{html.escape(t['demo_caption'])}</figcaption></figure>
 </section>
 <h2>{html.escape(t['who'])}</h2>
 <div class="cards usages">{cards}</div>

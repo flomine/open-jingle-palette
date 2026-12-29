@@ -105,3 +105,11 @@
     if (event.key === 'Escape') results.classList.remove('open');
   });
 })();
+
+// No moving picture for those who asked their system for less motion; they can still start it.
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".demo video").forEach(function (video) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  });
+}

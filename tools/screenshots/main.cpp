@@ -21,12 +21,14 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QLibraryInfo>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPainter>
 #include <QPushButton>
+#include <QProcess>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTabWidget>
@@ -297,6 +299,100 @@ QString tr(const char *context, const char *text)
     return QCoreApplication::translate(context, text);
 }
 
+// The demonstration video: frames of the window, with a pointer drawn on them, sent to ffmpeg.
+class Film {
+public:
+    static constexpr int kFps = 25;
+
+    Film(QWidget *window, const QString &file)
+        : m_window(window)
+        , m_pointer(window->width() / 2, window->height() / 2)
+    {
+        // Every frame must have the size announced to ffmpeg, even if a longer label asks for more.
+        window->setFixedSize(window->size());
+        m_ffmpeg.setProcessChannelMode(QProcess::ForwardedErrorChannel);
+        m_ffmpeg.start(QStringLiteral("ffmpeg"),
+                       {"-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s",
+                        QStringLiteral("%1x%2").arg(window->width()).arg(window->height()), "-r",
+                        QString::number(kFps), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", file});
+        m_clock.start();
+    }
+
+    // Records while the program runs on.
+    void roll(double seconds)
+    {
+        const qint64 end = m_frames + qRound(seconds * kFps);
+        while (m_frames < end) {
+            wait(5);
+            // A frame that took too long to draw is shown twice, so that time stays right.
+            const qint64 due = std::min<qint64>(m_clock.elapsed() * kFps / 1000, end);
+            if (due <= m_frames)
+                continue;
+            const QImage image = frame();
+            for (; m_frames < due; ++m_frames)
+                m_ffmpeg.write(reinterpret_cast<const char *>(image.constBits()), image.sizeInBytes());
+            drain();
+        }
+    }
+
+    // Moves the pointer to a control and presses it.
+    void press(QWidget *target)
+    {
+        const QPoint from = m_pointer;
+        const QPoint to = target->mapTo(m_window, target->rect().center());
+        constexpr int kSteps = 14;
+        for (int i = 1; i <= kSteps; ++i) {
+            const double x = double(i) / kSteps;
+            m_pointer = from + (to - from) * (x * x * (3.0 - 2.0 * x));
+            roll(1.0 / kFps);
+        }
+        m_pressed = true;
+        roll(0.16);
+        QTest::mouseClick(target, Qt::LeftButton);
+        m_pressed = false;
+    }
+
+    void finish()
+    {
+        drain();
+        m_ffmpeg.closeWriteChannel();
+        m_ffmpeg.waitForFinished(120000);
+    }
+
+private:
+    // Waits for ffmpeg to take everything: the frames would pile up in memory otherwise.
+    void drain()
+    {
+        while (m_ffmpeg.bytesToWrite() > 0 && m_ffmpeg.waitForBytesWritten(5000)) {
+        }
+    }
+
+    QImage frame()
+    {
+        QImage image = grabWindow(m_window).convertToFormat(QImage::Format_ARGB32);
+        QPainter painter(&image);
+        painter.setRenderHint(QPainter::Antialiasing);
+        if (m_pressed) {
+            painter.setPen(QPen(QColor(255, 196, 0), 3));
+            painter.setBrush(QColor(255, 196, 0, 70));
+            painter.drawEllipse(m_pointer, 24, 24);
+        }
+        const QPolygon arrow({{0, 0}, {0, 24}, {6, 18}, {10, 28}, {15, 26}, {11, 17}, {19, 17}});
+        painter.setPen(QPen(Qt::black, 1.5));
+        painter.setBrush(Qt::white);
+        painter.drawPolygon(arrow.translated(m_pointer));
+        return image;
+    }
+
+    QWidget *m_window;
+    QProcess m_ffmpeg;
+    QElapsedTimer m_clock;
+    QPoint m_pointer;
+    qint64 m_frames = 0;
+    bool m_pressed = false;
+};
+
 } // namespace
 
 int main(int argc, char *argv[])
@@ -389,6 +485,45 @@ int main(int argc, char *argv[])
     auto *bar = window.findChild<QWidget *>(QStringLiteral("controlBar"));
     auto pushButton = [&](const char *name) { return window.findChild<QPushButton *>(QString::fromLatin1(name)); };
     const QString ctx = QStringLiteral("ojp::MainWindow");
+
+    // OJP_VIDEO=file.mp4 records the demonstration video instead of the pictures.
+    if (const QString video = qEnvironmentVariable("OJP_VIDEO"); !video.isEmpty()) {
+        window.resize(1440, 810); // 16:9, wide enough for the longer labels of show mode
+        QTest::qWait(200);
+        Film film(&window, video);
+        film.roll(1.0);
+        film.press(button(Player::kFirstHotSlot)); // station ID
+        film.roll(1.8);
+        film.press(button(0)); // doorbell
+        film.roll(1.2);
+        film.press(button(2)); // rain, looping
+        film.roll(1.8);
+        film.press(button(7)); // opening music
+        film.roll(3.0);
+        film.press(pushButton("stopall"));
+        film.roll(1.2);
+        for (int i = 0; i < tabs->count(); ++i) {
+            if (tabs->tabText(i) == t("Cues", "Conduite", "Cues", "Cues"))
+                tabs->setCurrentIndex(i);
+        }
+        window.player().setCueCursor(0);
+        film.roll(1.5);
+        for (auto *b : window.findChildren<QPushButton *>()) {
+            if (b->isVisible() && b->text() == QLatin1String("GO")) {
+                film.press(b);
+                film.roll(3.0);
+                film.press(b);
+                film.roll(3.0);
+                break;
+            }
+        }
+        film.press(pushButton("showmode"));
+        film.roll(2.5);
+        film.press(pushButton("stopall"));
+        film.roll(1.5);
+        film.finish();
+        return 0;
+    }
 
     // --- Overview ----------------------------------------------------------------
     click(2);  // rain ambience (loop)
