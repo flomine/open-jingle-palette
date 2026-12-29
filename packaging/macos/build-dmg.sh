@@ -27,6 +27,19 @@ macdeployqt "$STAGE/Open Jingle Palette.app"
 # macdeployqt can leave references to Homebrew behind. The program would then load a second
 # copy of Qt on a Mac that has it: point them at the copies inside the app.
 APP="$STAGE/Open Jingle Palette.app"
+# It also forgets frameworks that only a plugin needs, such as QtSvg for the icons.
+find "$APP/Contents/PlugIns" -type f -name '*.dylib' | while IFS= read -r plugin; do
+    otool -L "$plugin" | awk '/^[ \t]/ { print $1 }' | grep '^@rpath/.*\.framework/' |
+        while IFS= read -r library; do
+        framework=${library#@rpath/}
+        framework=${framework%%/*}
+        if [ ! -d "$APP/Contents/Frameworks/$framework" ]; then
+            source=$(cd "$(brew --prefix)/lib/$framework" && pwd -P)
+            cp -R "$source" "$APP/Contents/Frameworks/$framework"
+            chmod -R u+w "$APP/Contents/Frameworks/$framework"
+        fi
+    done
+done
 find "$APP/Contents" -type f | while IFS= read -r file; do
     file -b "$file" | grep -q 'Mach-O' || continue
     otool -l "$file" | awk '/cmd LC_RPATH/ { getline; getline; print $2 }' |
