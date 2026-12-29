@@ -82,7 +82,8 @@ footer{max-width:72rem;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
 .hero .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 .6rem}
 .hero small{color:var(--muted);display:block}
 .shot img{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.25);border-radius:10px}
-.demo{margin:0}
+/* Never more than about two thirds of the height of the window */
+.demo{margin:0 auto;width:100%;max-width:min(52rem,calc(65vh * 16 / 9))}
 .demo video{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .demo figcaption{color:var(--muted);font-size:.9rem;text-align:center;margin-top:.6rem}
 .home h2{margin:3rem 0 1rem;font-size:1.6rem}
