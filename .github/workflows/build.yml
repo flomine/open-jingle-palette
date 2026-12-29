@@ -214,6 +214,23 @@ jobs:
               status=1
           fi
           [ "$status" -eq 0 ]
+      # Says what the disk image holds for the SVG icons, as an annotation of the run.
+      - name: Describe the disk image when its self-test fails
+        if: failure()
+        run: |
+          app=$(echo /tmp/dmg/*.app)
+          [ -d "$app" ] || exit 0
+          cd "$app/Contents"
+          {
+              echo "Plugins:" $(find PlugIns -name '*svg*')
+              echo "Frameworks:" $(ls Frameworks | grep -i svg)
+              find PlugIns -name '*svg*' | while IFS= read -r plugin; do
+                  echo "$plugin needs:" $(otool -L "$plugin" | awk '/^[ \t]/ { print $1 }')
+                  echo "$plugin rpaths:" $(otool -l "$plugin" | awk '/cmd LC_RPATH/ { getline; getline; print $2 }')
+              done
+              QT_DEBUG_PLUGINS=1 MacOS/openjp --self-test 2>&1 | grep -i svg | head -n 20
+          } > "$RUNNER_TEMP/dmg.txt" || true
+          echo "::error title=Disk image::$(sed 's/%/%25/g' "$RUNNER_TEMP/dmg.txt" | awk '{ printf "%s%%0A", $0 }')"
           hdiutil detach /tmp/dmg
       - uses: actions/upload-artifact@v4
         with:
