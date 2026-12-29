@@ -22,7 +22,7 @@ Debian / Ubuntu:
 
 ```sh
 sudo apt install build-essential cmake ninja-build pkg-config \
-    qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev \
+    qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools qt6-svg-dev libgl1-mesa-dev \
     libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsoundtouch-dev librtmidi-dev
 ```
 
@@ -35,7 +35,7 @@ sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-tools qt6-svg ffmpeg
 Fedora:
 
 ```sh
-sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel \
+sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel qt6-qtsvg-devel \
     ffmpeg-free-devel soundtouch-devel rtmidi-devel
 ```
 
