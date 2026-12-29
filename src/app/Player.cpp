@@ -374,7 +374,9 @@ void Player::reloadSound(const QString &path)
             stale.append(it.key());
     }
     for (const QString &key : stale)
-        releaseEntry(key); // syncPalette makes them again, now from memory
+        releaseEntry(key);
+    if (!stale.isEmpty())
+        syncPalette(); // makes them again at once, now from memory
 }
 
 void Player::setNormalizeTarget(double lufs)

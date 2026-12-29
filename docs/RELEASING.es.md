@@ -29,6 +29,11 @@ sonido ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - el modo espectáculo;
 - la preescucha en los auriculares mientras suena algo;
 - un archivo de sonido que falta;
+- cada cambio hecho desde el menú de un botón, y después deshacer y rehacer;
+- los efectos conservados con Aceptar y olvidados con Cancelar, el editor de forma de onda;
+- la cuadrícula y las paletas, un sonido al aire que no se puede quitar;
+- una larga sesión de cambios hecha de acciones al azar;
+- la carga de los sonidos en memoria mientras cambian los botones;
 - una tarjeta de sonido desconectada y reconectada durante el espectáculo;
 - una larga serie de clics y teclas apresurados.
 

@@ -29,6 +29,11 @@ sound card ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - show mode;
 - pre-listening in the headphones while a sound is on air;
 - a missing sound file;
+- every change made from the menu of a button, then undo and redo;
+- effects kept with OK and forgotten with Cancel, the waveform editor;
+- the grid and the palettes, a sound on air that cannot be removed;
+- a long session of editing made of random actions;
+- sounds loading into memory while buttons change;
 - a sound card unplugged and plugged back during the show;
 - a long series of hasty clicks and keys.
 

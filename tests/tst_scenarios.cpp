@@ -13,11 +13,19 @@
 #include "ui/JingleButton.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
+#include "ui/WaveformDialog.h"
 
 #include <QApplication>
+#include <QComboBox>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QDragEnterEvent>
 #include <QDropEvent>
+#include <QInputDialog>
+#include <QElapsedTimer>
+#include <QLineEdit>
+#include <QMenu>
 #include <QMessageBox>
 #include <QMimeData>
 #include <QPushButton>
@@ -53,6 +61,31 @@ void answerNo(bool *asked, int triesLeft = 60)
         }
     });
 }
+
+// Presses "Yes" or "OK" on every message box that shows up while this object lives.
+class SayYes : public QObject {
+public:
+    SayYes()
+    {
+        connect(&m_timer, &QTimer::timeout, this, [] {
+            QWidget *modal = QApplication::activeModalWidget();
+            if (auto *question = qobject_cast<QInputDialog *>(modal))
+                question->accept(); // with the name that is proposed
+            auto *box = qobject_cast<QMessageBox *>(modal);
+            if (!box)
+                return;
+            QAbstractButton *yes = box->button(QMessageBox::Yes);
+            if (yes)
+                yes->click();
+            else
+                box->accept();
+        });
+        m_timer.start(20);
+    }
+
+private:
+    QTimer m_timer;
+};
 
 } // namespace
 
@@ -175,6 +208,105 @@ private:
             qWarning("Heard on %s: %s", qPrintable(card), qPrintable(heard.join(QStringLiteral(", "))));
         return right;
     }
+
+    // Right click on a button, then the entries of its menu, submenus included. `inDialog`
+    // works in the window the last entry opens. False if an entry is missing or greyed out.
+    bool choose(int slot, const QStringList &entries, const std::function<void(QDialog *)> &inDialog = {})
+    {
+        bool done = false;
+        QTimer::singleShot(50, this, [&] {
+            auto *top = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+            QMenu *menu = top;
+            QAction *action = nullptr;
+            for (const QString &entry : entries) {
+                action = nullptr;
+                if (!menu)
+                    break;
+                for (QAction *candidate : menu->actions()) {
+                    // "Copy\tCtrl+C", "Start here (1.2)": the beginning is enough.
+                    if (candidate->text().startsWith(entry)) {
+                        action = candidate;
+                        break;
+                    }
+                }
+                if (!action || !action->isEnabled())
+                    break;
+                menu = action->menu();
+            }
+            if (top)
+                top->hide();
+            if (!action || !action->isEnabled())
+                return;
+            done = true;
+            if (inDialog) {
+                QTimer::singleShot(100, this, [&] {
+                    auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                    done = dialog != nullptr;
+                    if (dialog) {
+                        inDialog(dialog);
+                        if (dialog->isVisible())
+                            dialog->reject(); // never leave the test stuck
+                    }
+                });
+            }
+            action->trigger();
+        });
+        emit button(slot)->contextMenuRequested(slot, button(slot)->mapToGlobal(middle(slot)));
+        m_window->activateWindow(); // the menu took the keyboard
+        return done;
+    }
+
+    static void answer(QDialog *dialog, QDialogButtonBox::StandardButton which)
+    {
+        dialog->findChild<QDialogButtonBox *>()->button(which)->click();
+    }
+
+    // The show as it is written on the disk, once the pending changes are in.
+    static Library saved()
+    {
+        QTest::qWait(900); // saved after 400 ms; changes closer than 800 ms are undone together
+        Library library;
+        QString error;
+        if (!library.load(Settings::libraryFile(), &error))
+            qWarning("Cannot read the library: %s", qPrintable(error));
+        return library;
+    }
+
+    // Every filled button shown can be played: none is lost or broken.
+    bool allPlayable(const Palette &palette) const
+    {
+        for (int slot = 0; slot < palette.size(); ++slot) {
+            const Player::SlotState state = m_window->player().slotInfo(slot).state;
+            if (!palette.jingles[slot].isEmpty()
+                && (state == Player::SlotState::Missing || state == Player::SlotState::Error
+                    || state == Player::SlotState::Empty)) {
+                qWarning("button %d is in state %d", slot + 1, int(state));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void clickText(const QString &text)
+    {
+        for (QPushButton *b : m_window->findChildren<QPushButton *>()) {
+            if (b->isVisible() && b->text() == text) {
+                QTest::mouseClick(b, Qt::LeftButton);
+                return;
+            }
+        }
+        QFAIL(qPrintable(QStringLiteral("no button “%1”").arg(text)));
+    }
+
+    // After a menu or a question, the window has to take the keyboard back.
+    void shortcut(Qt::KeyboardModifiers modifiers)
+    {
+        m_window->activateWindow();
+        (void)QTest::qWaitForWindowActive(m_window.get());
+        QTest::keyClick(m_window.get(), Qt::Key_Z, modifiers);
+    }
+    void undo() { shortcut(Qt::ControlModifier); }
+    void redo() { shortcut(Qt::ControlModifier | Qt::ShiftModifier); }
 
 private slots:
     void initTestCase()
@@ -358,6 +490,24 @@ private slots:
         QVERIFY(hears({kDoor}));
     }
 
+    void noButtonSaysItsFileIsLostWhileTheSoundsLoad()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0));
+        drop(2, {sound(kBell)});
+        drop(3, {sound(kDoor)}); // a changed palette loads its sounds into memory again
+        // Watched all along: even a short flash of "file not found" frightens during a show.
+        QElapsedTimer clock;
+        clock.start();
+        while (clock.elapsed() < 2000) {
+            QTest::qWait(5);
+            for (int slot : {0, 1, 2, 3, int(Player::kFirstHotSlot)})
+                QVERIFY2(m_window->player().slotInfo(slot).state != Player::SlotState::Missing,
+                         qPrintable(QStringLiteral("button %1").arg(slot + 1)));
+        }
+    }
+
     void aSoundIsCheckedInTheHeadphonesBeforeGoingOnAir()
     {
         m_outputs[Engine::kPreListen].device = kHeadphones;
@@ -392,6 +542,196 @@ private slots:
         key(Qt::Key_Escape);
         click(0);
         QVERIFY(hears({kRain}));
+    }
+
+    void aButtonIsChangedFromItsMenuAndUndoTakesItBack()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        QVERIFY(choose(0, {QStringLiteral("Colour"), QStringLiteral("Red")}));
+        QCOMPARE(saved().palettes[0].jingles[0].color, QStringLiteral("#c62828"));
+        QVERIFY(choose(0, {QStringLiteral("Loop")}));
+        QCOMPARE(saved().palettes[0].jingles[0].loop, false);
+        QVERIFY(choose(0, {QStringLiteral("Label")}, [](QDialog *dialog) {
+            dialog->findChild<QLineEdit *>()->setText(QStringLiteral("Storm"));
+            dialog->accept();
+        }));
+        QCOMPARE(saved().palettes[0].jingles[0].label, QStringLiteral("Storm"));
+        QVERIFY(choose(0, {QStringLiteral("Copy")}));
+        QVERIFY(choose(5, {QStringLiteral("Paste")}));
+        QCOMPARE(saved().palettes[0].jingles[5].label, QStringLiteral("Storm"));
+        QVERIFY(choose(5, {QStringLiteral("Clear")}));
+        QVERIFY(saved().palettes[0].jingles[5].isEmpty());
+        undo();
+        QCOMPARE(saved().palettes[0].jingles[5].label, QStringLiteral("Storm"));
+        redo();
+        QVERIFY(saved().palettes[0].jingles[5].isEmpty());
+        QTRY_VERIFY(allPlayable(saved().palettes[0]));
+        click(0);
+        QVERIFY(hears({kRain}));
+    }
+
+    void effectsAreKeptWithOkAndForgottenWithCancel()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0));
+        const QStringList entry{QStringLiteral("Volume and effects")};
+        auto change = [](QDialog *dialog) {
+            auto *presets = dialog->findChild<QComboBox *>();
+            emit presets->activated(presets->findText(QStringLiteral("Cathedral")));
+        };
+        QVERIFY(choose(0, entry, [&](QDialog *dialog) {
+            change(dialog);
+            answer(dialog, QDialogButtonBox::Cancel);
+        }));
+        QCOMPARE(saved().palettes[0].jingles[0].effects.reverbMix, 0.0);
+        QVERIFY(choose(0, entry, [&](QDialog *dialog) {
+            change(dialog);
+            answer(dialog, QDialogButtonBox::Ok);
+        }));
+        QVERIFY(saved().palettes[0].jingles[0].effects.reverbMix > 0.0);
+        QTRY_VERIFY(ready(0));
+        click(0); // still the same sound, with its effect
+        QVERIFY(hears({kRain}));
+    }
+
+    void theWaveformEditorChoosesWhatIsPlayed()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(1));
+        QVERIFY(choose(1, {QStringLiteral("Waveform")}, [](QDialog *dialog) {
+            auto *view = dialog->findChild<WaveformView *>();
+            QTRY_VERIFY(view->duration() > 0.0); // read in the background
+            view->moveHandle(WaveformView::Handle::Start, 2.0);
+            view->moveHandle(WaveformView::Handle::End, 6.0);
+            emit view->jingleEdited();
+            answer(dialog, QDialogButtonBox::Ok);
+        }));
+        const Jingle jingle = saved().palettes[0].jingles[1];
+        QCOMPARE(jingle.startSeconds, 2.0);
+        QCOMPARE(jingle.endSeconds, 6.0);
+        QTRY_VERIFY(qAbs(m_window->player().slotInfo(1).length - 4.0) < 0.05);
+        click(1);
+        QVERIFY(hears({kDoor}));
+    }
+
+    void theGridChangesOnlyWhileNothingIsOnAir()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        const Palette before = saved().palettes[0];
+        const QStringList row{QStringLiteral("Row 1"), QStringLiteral("Insert a row above")};
+        const QStringList column{QStringLiteral("Column 1"), QStringLiteral("Insert a column on the left")};
+        const SayYes yes;
+        click(1);
+        QVERIFY(choose(0, row)); // refused, with an explanation
+        QCOMPARE(saved().palettes[0].rows, before.rows);
+        QVERIFY(hears({kDoor}));
+        key(Qt::Key_Escape);
+        QTRY_VERIFY(!m_window->player().isAnythingOnAir());
+        QVERIFY(choose(0, row));
+        QCOMPARE(saved().palettes[0].rows, before.rows + 1);
+        QVERIFY(choose(0, column));
+        QCOMPARE(saved().palettes[0].columns, before.columns + 1);
+        QTRY_VERIFY(allPlayable(saved().palettes[0]));
+        undo();
+        undo();
+        const Palette after = saved().palettes[0];
+        QCOMPARE(after.rows, before.rows);
+        QCOMPARE(after.columns, before.columns);
+        // Written relative to the data folder by the program.
+        QCOMPARE(QFileInfo(after.jingles[0].path).fileName(), QFileInfo(before.jingles[0].path).fileName());
+    }
+
+    void palettesAreAddedCopiedAndDeleted()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0));
+        const SayYes yes;
+        clickText(QStringLiteral("Duplicate"));
+        QCOMPARE(saved().palettes.size(), 3);
+        QTRY_VERIFY(ready(0) && ready(1));
+        click(0);
+        QVERIFY(hears({kRain}));
+        key(Qt::Key_Escape);
+        QTRY_VERIFY(!m_window->player().isAnythingOnAir());
+        clickText(QStringLiteral("Delete"));
+        QCOMPARE(saved().palettes.size(), 2);
+        clickText(QStringLiteral("New"));
+        QCOMPARE(saved().palettes.size(), 3);
+        undo();
+        QCOMPARE(saved().palettes.size(), 2);
+    }
+
+    void aSoundOnAirCannotBeRemovedOrReplaced()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0));
+        click(0);
+        QVERIFY(!choose(0, {QStringLiteral("Clear")}));
+        QVERIFY(!choose(0, {QStringLiteral("Assign a file")}));
+        drop(0, {sound(kBell)});
+        QCOMPARE(saved().palettes[0].jingles[0].path, sound(kRain));
+        QVERIFY(hears({kRain}));
+    }
+
+    void aLongSessionOfEditingNeverLosesASound()
+    {
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        const SayYes yes;
+        QRandomGenerator random(1958); // the same session every time
+        const QList<QStringList> entries = {
+            {QStringLiteral("Colour"), QStringLiteral("Blue")},
+            {QStringLiteral("Loop")},
+            {QStringLiteral("Normalise level")},
+            {QStringLiteral("Copy")},
+            {QStringLiteral("Paste")},
+            {QStringLiteral("Paste settings only")},
+            {QStringLiteral("Clear")},
+            {QStringLiteral("Play mode"), QStringLiteral("Play while held down")},
+            {QStringLiteral("Row 1"), QStringLiteral("Insert a row below")},
+            {QStringLiteral("Row 2"), QStringLiteral("Delete this row")},
+            {QStringLiteral("Column 1"), QStringLiteral("Insert a column on the right")},
+            {QStringLiteral("Column 2"), QStringLiteral("Delete this column")},
+        };
+        for (int action = 0; action < 250; ++action) {
+            const int choice = random.bounded(int(entries.size()) + 7);
+            const int slot = random.bounded(6);
+            if (choice < entries.size())
+                choose(slot, entries[choice]); // greyed out at times: that is fine
+            else if (choice == entries.size())
+                undo();
+            else if (choice == entries.size() + 1)
+                redo();
+            else if (choice == entries.size() + 2)
+                key(Qt::Key_PageDown);
+            else if (choice == entries.size() + 3)
+                key(Qt::Key_Escape);
+            else
+                click(slot);
+            QTest::qWait(random.bounded(30));
+            const Player::SlotState state = m_window->player().slotInfo(slot).state;
+            QVERIFY2(state != Player::SlotState::Missing && state != Player::SlotState::Error,
+                     qPrintable(QStringLiteral("action %1, button %2").arg(action).arg(slot + 1)));
+        }
+        key(Qt::Key_Escape);
+        QTRY_VERIFY(!m_window->player().isAnythingOnAir());
+        // What is on the disk can be read again and still plays.
+        const Library library = saved();
+        QVERIFY(!library.palettes.isEmpty());
+        quit();
+        start();
+        QTRY_VERIFY(ready(Player::kFirstHotSlot));
+        click(Player::kFirstHotSlot);
+        QVERIFY(hears({kBell}));
     }
 
     void anEveningOfHastyClicksAndKeys()

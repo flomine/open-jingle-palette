@@ -29,6 +29,11 @@ Eles controlam a janela inteira com o mouse e o teclado, e escutam o que chega �
 - o modo espetáculo;
 - a pré-escuta nos fones enquanto um som está no ar;
 - um arquivo de som ausente;
+- cada mudança feita pelo menu de um botão, depois desfazer e refazer;
+- os efeitos mantidos com OK e descartados com Cancelar, o editor de forma de onda;
+- a grade e as paletas, um som no ar que não pode ser removido;
+- uma longa sessão de mudanças feita de ações aleatórias;
+- o carregamento dos sons na memória enquanto botões mudam;
 - uma placa de som desconectada e reconectada durante o espetáculo;
 - uma longa série de cliques e teclas apressados.
 

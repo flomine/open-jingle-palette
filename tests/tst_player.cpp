@@ -996,6 +996,8 @@ private slots:
         player.setPalette(m_palette);
         QVERIFY(waitFor([&] { return player.slotInfo(2).state == Player::SlotState::Ready; }));
         player.reloadSound(m_short);
+        // Not for an instant: the button would show "file not found" until the next resync.
+        QVERIFY(player.slotInfo(2).state != Player::SlotState::Missing);
         QVERIFY(waitFor([&] { return player.slotInfo(2).state == Player::SlotState::Ready; }));
         QVERIFY(qAbs(player.slotInfo(2).duration - 0.4) < 0.01);
         player.press(2);

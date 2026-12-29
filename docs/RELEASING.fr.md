@@ -30,6 +30,11 @@ carte son ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)) :
 - le mode spectacle ;
 - la préécoute au casque pendant qu'un son passe ;
 - un fichier son absent ;
+- chaque changement fait par le menu d'un bouton, puis annuler et rétablir ;
+- les effets gardés avec OK et oubliés avec Annuler, l'éditeur de forme d'onde ;
+- la grille et les palettes, un son à l'antenne qu'on ne peut pas retirer ;
+- une longue séance de modifications faite d'actions au hasard ;
+- le chargement des sons en mémoire pendant que des boutons changent ;
 - une carte son débranchée puis rebranchée pendant le spectacle ;
 - une longue série de clics et de touches précipités.
 
