@@ -105,7 +105,7 @@ Under the waveform:
   **cue it fires**: when the sound reaches it, that cue of the [cue list](14-cue-list.md) starts
   by itself. A marker without a cue is only a reference mark.
 
-*Play / Stop* plays the button in the headphones if they are set up
+*Play / Stop* stops the sound if it is being heard; otherwise it plays the button in the headphones if they are set up
 ([chapter 8](08-settings.md)), on the main output otherwise; every change is heard at once, and a
 white cursor follows the playback. *Cancel* puts back the previous values. The waveform
 is only available for local files.

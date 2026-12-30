@@ -118,7 +118,7 @@ Sous la forme d'onde :
   le **repère lancé** : quand le son y arrive, ce repère de la [conduite](14-cue-list.fr.md) part
   tout seul. Un marqueur sans repère n'est qu'un point de référence.
 
-*Lecture / Arrêt* joue le bouton au casque s'il est réglé ([chapitre 8](08-settings.fr.md)),
+*Lecture / Arrêt* arrête le son s'il est en cours ; sinon il joue le bouton au casque s'il est réglé ([chapitre 8](08-settings.fr.md)),
 sinon sur la sortie principale ; chaque changement s'entend tout de suite, et un curseur blanc suit la lecture. *Annuler* remet les valeurs
 précédentes. La forme d'onde n'est disponible que pour les fichiers locaux.
 

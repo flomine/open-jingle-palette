@@ -112,8 +112,19 @@ void MainWindow::preListen(int slot)
     m_player.togglePreListen(slot);
 }
 
+// The Play / Stop of the editors: a sound that is heard is stopped, whether it is on air or
+// in the headphones; a silent one is listened to, in the headphones when there are some.
 void MainWindow::auditionToggle(int slot)
 {
+    if (m_player.isPreListening(slot)) {
+        m_player.stopPreListen();
+        return;
+    }
+    const Player::SlotInfo info = m_player.slotInfo(slot);
+    if (info.state == Player::SlotState::Playing && !info.fadingOut) {
+        m_player.stopSlot(slot);
+        return;
+    }
     if (featureOn(feature::kOutputs) && m_player.canPreListen())
         preListen(slot);
     else

@@ -30,6 +30,7 @@ sound card ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - a list of sounds on one button, a repeated part released by a cue, a marker that fires a
   cue, resuming a rehearsal, the cue list on the full screen;
 - pre-listening in the headphones while a sound is on air;
+- stopping the sound on air with Play / Stop in its editor;
 - a missing sound file;
 - every change made from the menu of a button, then undo and redo;
 - effects kept with OK and forgotten with Cancel, the waveform editor;

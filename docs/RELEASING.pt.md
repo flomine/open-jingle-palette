@@ -30,6 +30,7 @@ Eles controlam a janela inteira com o mouse e o teclado, e escutam o que chega �
 - uma lista de sons em um botão, um trecho repetido que um cue libera, um marcador que
   dispara um cue, retomar um ensaio, a lista de cues em tela cheia;
 - a pré-escuta nos fones enquanto um som está no ar;
+- a parada do som no ar com Tocar / Parar no editor;
 - um arquivo de som ausente;
 - cada mudança feita pelo menu de um botão, depois desfazer e refazer;
 - os efeitos mantidos com OK e descartados com Cancelar, o editor de forma de onda;

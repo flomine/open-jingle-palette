@@ -107,7 +107,7 @@ Sob a forma de onda:
   o **cue disparado**: quando o som chega nele, esse cue da [lista de cues](14-cue-list.pt.md)
   começa sozinho. Um marcador sem cue é só uma referência.
 
-*Tocar / Parar* toca o botão nos fones, se estiverem configurados
+*Tocar / Parar* para o som se ele estiver tocando; senão, toca o botão nos fones, se estiverem configurados
 ([capítulo 8](08-settings.pt.md)), ou na saída principal; cada alteração é ouvida na hora, e um
 cursor branco acompanha a reprodução. *Cancel* restaura os valores anteriores. A forma de onda
 só está disponível para arquivos locais.

@@ -108,7 +108,7 @@ Bajo la forma de onda:
   [lista de cues](14-cue-list.es.md) empieza por sí solo. Un marcador sin cue es solo una
   referencia.
 
-*Reproducir / Parar* reproduce el botón en los auriculares si están configurados
+*Reproducir / Parar* detiene el sonido si está sonando; si no, reproduce el botón en los auriculares si están configurados
 ([capítulo 8](08-settings.es.md)) y, si no, en la salida principal; cada cambio se oye al instante y un
 cursor blanco sigue la reproducción. *Cancelar* restablece los valores anteriores. La forma de onda
 solo está disponible para archivos locales.

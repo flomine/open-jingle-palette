@@ -31,6 +31,7 @@ carte son ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)) :
 - une liste de sons sur un bouton, une partie répétée libérée par la conduite, un marqueur
   qui lance un repère, la reprise d'une répétition, la conduite en plein écran ;
 - la préécoute au casque pendant qu'un son passe ;
+- l'arrêt du son à l'antenne par Lecture / Arrêt dans son éditeur ;
 - un fichier son absent ;
 - chaque changement fait par le menu d'un bouton, puis annuler et rétablir ;
 - les effets gardés avec OK et oubliés avec Annuler, l'éditeur de forme d'onde ;

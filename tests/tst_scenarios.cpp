@@ -530,6 +530,34 @@ private slots:
         QVERIFY(hears({kRain}));
     }
 
+    void playStopInTheEditorStopsTheSoundThatIsOnAir()
+    {
+        m_outputs[Engine::kPreListen].device = kHeadphones;
+        prepareShow();
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        QTRY_VERIFY(m_window->player().isOutputReady(Engine::kPreListen));
+        click(0);
+        QVERIFY(hears({kRain}));
+        QVERIFY(choose(0, {QStringLiteral("Waveform")}, [this](QDialog *dialog) {
+            QPushButton *play = nullptr;
+            for (QPushButton *b : dialog->findChildren<QPushButton *>()) {
+                if (b->text() == QStringLiteral("Play / Stop"))
+                    play = b;
+            }
+            QVERIFY(play);
+            play->click(); // on air: stopped, not started again in the headphones
+            QTRY_VERIFY(!m_window->player().isAnythingOnAir());
+            QVERIFY(!m_window->player().isPreListening(0));
+            QVERIFY(hears({}, kHeadphones));
+            play->click(); // silent: now heard in the headphones only
+            QVERIFY(hears({kRain}, kHeadphones));
+            QVERIFY(hears({}));
+            play->click();
+            QVERIFY(hears({}, kHeadphones));
+        }));
+    }
+
     // Changes the prepared show before the program opens it.
     static void editShow(const std::function<void(Library &)> &edit)
     {
