@@ -563,9 +563,14 @@ void JingleButton::paintEvent(QPaintEvent *)
     const int lines = std::clamp(static_cast<int>(textBox.height() / QFontMetricsF(captionFont).lineSpacing()), 1, 3);
     drawWrapped(painter, textBox, m_view.caption, lines);
     if (m_view.state == S::Missing || m_view.state == S::Error) {
-        painter.setFont(smallFont);
+        const QString why = m_view.state == S::Missing ? tr("file not found") : tr("cannot be played");
+        // Smaller rather than cut at both ends on a narrow button.
+        QFont whyFont = smallFont;
+        while (whyFont.pointSizeF() > 6 && QFontMetricsF(whyFont).horizontalAdvance(why) > corner.width())
+            whyFont.setPointSizeF(whyFont.pointSizeF() - 0.5);
+        painter.setFont(whyFont);
         painter.drawText(corner, Qt::AlignHCenter | Qt::AlignBottom,
-                         m_view.state == S::Missing ? tr("file not found") : tr("cannot be played"));
+                         QFontMetricsF(whyFont).elidedText(why, Qt::ElideRight, corner.width()));
     }
 }
 
