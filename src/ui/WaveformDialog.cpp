@@ -421,8 +421,10 @@ void WaveformView::paintEvent(QPaintEvent *)
         const double y = top ? 0.0 : height() - 34.0;
         painter.drawRect(QRectF(x - 4.0, y, 8.0, 14.0));
         painter.setPen(color);
-        const bool flip = x > width() - 70.0;
-        painter.drawText(QRectF(flip ? x - 76.0 : x + 6.0, y, 70.0, 14.0),
+        // As wide as the word, which is longer in some languages.
+        const double wide = painter.fontMetrics().horizontalAdvance(label) + 2.0;
+        const bool flip = x + 6.0 + wide > width();
+        painter.drawText(QRectF(flip ? x - 6.0 - wide : x + 6.0, y, wide, 14.0),
                          (flip ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, label);
     };
     line(Handle::Start, QColor(0x4c, 0xd9, 0x64), tr("Start"), false);
