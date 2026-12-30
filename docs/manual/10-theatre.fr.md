@@ -6,9 +6,10 @@
 
 Open Jingle Palette est né pour la radio, mais son démarrage instantané, ses grands
 boutons et ses réglages par son en font un bon compagnon pour la régie d'un spectacle.
-Voici comment en tirer le meilleur. Il a une [conduite](14-cue-list.fr.md) avec bouton GO et
-des [sons liés](13-linked-sounds.fr.md) ; un mode spectacle verrouillé et le déclenchement
-par les comédiens sont [prévus](../ROADMAP.fr.md).
+Voici comment en tirer le meilleur. Il a une [conduite](14-cue-list.fr.md) avec bouton GO,
+des [sons liés](13-linked-sounds.fr.md), [plusieurs sorties](08-settings.fr.md) et un
+[mode spectacle](15-show-safety.fr.md) verrouillé ; le déclenchement par les comédiens est
+[prévu](../ROADMAP.fr.md).
 
 ## Préparer le spectacle
 
@@ -35,6 +36,11 @@ par les comédiens sont [prévus](../ROADMAP.fr.md).
   répétition.
 - **Mixage auto** : en général désactivé au théâtre, où les sons se superposent
   volontairement. Activez-le pour une suite de musiques qui doivent se remplacer.
+- **Une musique qui attend les comédiens** : dans **Forme d'onde…**, répétez une partie du son
+  jusqu'à ce qu'un repère dise **Terminer la partie répétée**
+  ([chapitre 4](04-adjusting-a-sound.fr.md)).
+- **Avant le spectacle et à l'entracte** : mettez **Plusieurs sons…** sur un bouton, en liste de
+  lecture. Tirés au sort, ils donnent des pas ou des coups qui ne se ressemblent jamais.
 
 ## Pendant la représentation
 
@@ -44,6 +50,8 @@ par les comédiens sont [prévus](../ROADMAP.fr.md).
 - Surveillez le **compte à rebours** : il passe au rouge quelques secondes avant la fin
   du son.
 - **Échap** arrête tout. Gardez un doigt à proximité.
+- Activez le **mode spectacle** ([chapitre 15](15-show-safety.fr.md)) : rien ne peut être
+  modifié par erreur. **Plein écran** (**F11**) affiche le prochain repère en grand.
 - Un **contrôleur MIDI à pads** (voir le [chapitre 7](07-midi.fr.md)) permet de jouer
   sans regarder l'écran.
 - Activez **Garder la fenêtre au premier plan** (voir le [chapitre 8](08-settings.fr.md))
@@ -53,6 +61,8 @@ par les comédiens sont [prévus](../ROADMAP.fr.md).
 
 - Ouvrez les palettes du spectacle : un son manquant apparaît en **rouge**.
   Réaffectez-le avant l'entrée du public.
+- Lancez la **Vérification avant spectacle…** (onglet *Projet*) : elle lit chaque son et
+  signale ce qui ne va pas.
 - Vérifiez la **sortie audio** dans les réglages, surtout avec une carte son USB.
 - Désactivez la mise en veille et les mises à jour automatiques de l'ordinateur pendant
   le spectacle.

@@ -409,7 +409,8 @@ Estes itens são trabalhados junto com as versões acima.
 - [ ] Testes automatizados estendidos aos novos recursos; testes executados em Linux e Windows
       a cada alteração
 - [ ] Medir e reduzir a latência de início e o uso de memória com paletas grandes
-- [ ] Pacotes: AUR, Flathub, instalador para Windows
+- [ ] Pacotes: AUR, Flathub (um instalador para Windows e um arquivo Flatpak já são publicados
+      a cada versão)
 - [ ] macOS: testar em Macs de verdade e sair do beta, versão para Intel, assinatura pela Apple
       (a imagem de disco para Apple silicon já é gerada a cada versão, em beta)
 - [ ] Um projeto de demonstração com sons livres

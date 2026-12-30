@@ -154,6 +154,8 @@ Se ajustan para cada botón y se oyen en directo mientras se modifican:
 | Tecla                | Acción                                               |
 |----------------------|------------------------------------------------------|
 | Espacio / Intro      | Pulsar el botón con el foco (Tab pasa de un botón a otro) |
+| Espacio (modificable) | GO, cuando hay una lista de cues                        |
+| Retroceso (modificable) | Deshacer el último GO                                 |
 | Esc                  | Parar todos los jingles                              |
 | M                    | Mezcla auto sí/no                                    |
 | R                    | Repetición auto sí/no                                |

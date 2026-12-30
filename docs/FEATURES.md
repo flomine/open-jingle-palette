@@ -152,6 +152,8 @@ Set for each button and heard live while adjusting them:
 | Key                  | Action                                               |
 |----------------------|------------------------------------------------------|
 | Space / Enter        | Press the focused button (Tab moves between buttons) |
+| Space (can be changed) | GO, when there is a cue list                     |
+| Backspace (can be changed) | Take back the last GO                        |
 | Esc                  | Stop all jingles                                     |
 | M                    | Auto mix on/off                                      |
 | R                    | Auto repeat on/off                                   |

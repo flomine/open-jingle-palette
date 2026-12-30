@@ -163,6 +163,8 @@ Réglés bouton par bouton et entendus en direct pendant le réglage :
 | Touche                        | Action                                                       |
 |-------------------------------|--------------------------------------------------------------|
 | Espace / Entrée               | Appuyer sur le bouton sélectionné (Tab passe d'un bouton à l'autre) |
+| Espace (modifiable)           | GO, quand il y a une conduite                          |
+| Retour arrière (modifiable)   | Annuler le dernier GO                                  |
 | Échap                         | Arrêter tous les jingles                                     |
 | M                             | Mixage auto marche/arrêt                                     |
 | R                             | Relance auto marche/arrêt                                    |

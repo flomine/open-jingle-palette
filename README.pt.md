@@ -42,6 +42,8 @@ As paletas criadas no Jingle Palette podem ser importadas como estão.
 - **Mixagem automática**, **repetição automática** e **toque para tocar**, de forma global ou por botão
 - Efeitos por botão ouvidos ao vivo: volume, equalizador de 7 bandas, filtros, eco, reverberação, compressor, distorção, predefinições, tempo e tom
 - **Lista de cues** conduzida com um botão GO, **sons vinculados** disparados com um único toque, um arquivo de **projeto** por show com os seus sons
+- Para o palco: parte de um som repetida até um cue, marcadores que disparam cues, listas de reprodução e sorteio em um botão, lista de cues em tela cheia
+- **Várias saídas**, com **pré-escuta** nos fones
 - **Hora certa**, streams de rede, contagem regressiva de sete segmentos com aviso de fim, barras de espectro, medidor de picos
 - **Só o que você precisa**: as partes do programa que você não usa podem ser ocultadas nas configurações
 - **Controle MIDI**, atalhos de teclado, saída auxiliar para um encoder de streaming

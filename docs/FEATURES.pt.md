@@ -153,6 +153,8 @@ Definidos para cada botão e ouvidos ao vivo enquanto são ajustados:
 | Tecla                | Ação                                                 |
 |----------------------|------------------------------------------------------|
 | Espaço / Enter       | Apertar o botão em foco (Tab alterna entre os botões) |
+| Espaço (configurável) | GO, quando há uma lista de cues                       |
+| Backspace (configurável) | Desfazer o último GO                                |
 | Esc                  | Parar todos os jingles                               |
 | M                    | Mixagem automática ligada/desligada                  |
 | R                    | Repetição automática ligada/desligada                |

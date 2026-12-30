@@ -40,6 +40,8 @@ Palettes made with Jingle Palette can be imported as they are.
 - **Auto mix**, **auto repeat** and **touch play**, globally or per button
 - Per-button effects heard live: volume, 7-band equalizer, filters, echo, reverb, compressor, distortion, presets, tempo and pitch
 - **Cue list** run with one GO button, **linked sounds** started by one press, one **project** file per show with its sounds
+- For the stage: parts of a sound repeated until a cue, markers that fire cues, playlists and random draws on one button, a full-screen cue view
+- **Several outputs** with **pre-listening** on headphones
 - **Time announce**, network streams, seven-segment countdown with end warning, spectrum bars, peak meter
 - **Only what you need**: the parts of the program you do not use can be hidden in the settings
 - **MIDI control**, keyboard shortcuts, auxiliary output for a streaming encoder

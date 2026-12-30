@@ -6,8 +6,9 @@
 
 O Open Jingle Palette nasceu como uma ferramenta de rádio, mas o seu início instantâneo, os seus botões grandes
 e as suas configurações por som fazem dele um bom companheiro para o som de um espetáculo. Eis
-como aproveitá-lo ao máximo. Ele tem uma [lista de cues](14-cue-list.pt.md) com um botão GO e
-[sons vinculados](13-linked-sounds.pt.md); um modo de espetáculo travado e disparos por atores estão
+como aproveitá-lo ao máximo. Ele tem uma [lista de cues](14-cue-list.pt.md) com um botão GO,
+[sons vinculados](13-linked-sounds.pt.md), [várias saídas](08-settings.pt.md) e um
+[modo show](15-show-safety.pt.md) travado; os disparos por atores estão
 [planejados](../ROADMAP.pt.md).
 
 ## Preparar o espetáculo
@@ -33,6 +34,10 @@ como aproveitá-lo ao máximo. Ele tem uma [lista de cues](14-cue-list.pt.md) co
   ensaio técnico. Deixe o **Volume** principal na posição do ensaio.
 - **Mixagem automática**: em geral desligada no teatro, onde os sons se sobrepõem de propósito. Ligue-a
   para uma sequência de cues de música que devem substituir um ao outro.
+- **Música que espera os atores**: em **Forma de onda…**, repita uma parte do som até que um cue
+  diga **Terminar a parte repetida** ([capítulo 4](04-adjusting-a-sound.pt.md)).
+- **Antes do espetáculo e no intervalo**: ponha **Vários sons…** em um botão, como lista de
+  reprodução. Sorteados, eles dão passos ou batidas que nunca soam iguais.
 
 ## Durante a apresentação
 
@@ -40,6 +45,8 @@ como aproveitá-lo ao máximo. Ele tem uma [lista de cues](14-cue-list.pt.md) co
   um som de blackout, uma música de cobertura em caso de problema técnico.
 - Observe a **contagem regressiva**: ela fica vermelha alguns segundos antes do fim do som.
 - **Esc** para tudo. Mantenha um dedo perto dele.
+- Ative o **modo show** ([capítulo 15](15-show-safety.pt.md)): nada pode ser alterado por
+  engano. **Tela cheia** (**F11**) mostra o próximo cue em letras grandes.
 - Um **controlador de pads MIDI** (veja o [capítulo 7](07-midi.pt.md)) permite tocar sem olhar
   para a tela.
 - Ative **Manter a janela acima das outras** (veja o [capítulo 8](08-settings.pt.md)) se o
@@ -49,6 +56,8 @@ como aproveitá-lo ao máximo. Ele tem uma [lista de cues](14-cue-list.pt.md) co
 
 - Abra as paletas do espetáculo: um som ausente aparece em **vermelho**. Reatribua-o antes de
   o público entrar.
+- Execute a **Verificação pré-show…** (aba *Projeto*): ela lê cada som e informa o que está
+  errado.
 - Verifique o **dispositivo de saída** nas configurações, principalmente com uma placa de som USB.
 - Desative o repouso e as atualizações automáticas do computador durante o espetáculo.
 - Toque um som em volume baixo para verificar toda a cadeia, até os alto-falantes.

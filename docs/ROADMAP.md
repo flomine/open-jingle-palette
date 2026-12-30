@@ -406,7 +406,8 @@ These items are worked on alongside the versions above.
 - [ ] Automated tests extended to the new features; tests run on Linux and Windows
       for every change
 - [ ] Measure and reduce start latency and memory use with large palettes
-- [ ] Packages: AUR, Flathub, Windows installer
+- [ ] Packages: AUR, Flathub (a Windows installer and a Flatpak file are already published
+      with each release)
 - [ ] macOS: test on real Macs and leave the beta, Intel build, signing by Apple
       (the Apple silicon disk image is already built for each version, in beta)
 - [ ] A demonstration project with free sounds

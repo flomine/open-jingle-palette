@@ -432,7 +432,8 @@ Ces points avancent en parallèle des versions ci-dessus.
       Windows à chaque modification
 - [ ] Mesurer et réduire la latence de démarrage et la mémoire utilisée avec de grandes
       palettes
-- [ ] Paquets : AUR, Flathub, installeur Windows
+- [ ] Paquets : AUR, Flathub (un installeur Windows et un fichier Flatpak sont déjà publiés
+      avec chaque version)
 - [ ] macOS : tester sur de vrais Mac et sortir de la bêta, version Intel, signature par Apple
       (l'image disque Apple silicon est déjà produite à chaque version, en bêta)
 - [ ] Un projet de démonstration avec des sons libres
