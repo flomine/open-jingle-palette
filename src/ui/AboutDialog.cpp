@@ -17,6 +17,8 @@
 #include <QUrl>
 #include <QVBoxLayout>
 
+#include <algorithm>
+
 extern "C" {
 #include <libavformat/avformat.h>
 }
@@ -41,15 +43,13 @@ AboutDialog::AboutDialog(QWidget *parent)
     text->setText(
         tr("<h2>Open Jingle Palette %1</h2>"
            "<p>An instant jingle player for radio studios, for Linux, Windows and macOS (beta).</p>"
-           "<p>A free rewrite of <a href=\"https://github.com/nagyrobi/Jingle_Palette\">Jingle Palette</a> "
-           "4.4.5, whose source code was published under the GNU General Public License.</p>"
+           "<p>Website and manual: <a href=\"https://flomine.github.io/open-jingle-palette/\">"
+           "flomine.github.io/open-jingle-palette</a></p>"
            "<p>This program is free software: you can redistribute it and/or modify it under the terms of the "
            "GNU General Public License as published by the Free Software Foundation, either version 3 of the "
            "License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.</p>"
            "<p>Built with Qt %2, FFmpeg (%3), SoundTouch and miniaudio %4.</p>"
-           "<p>Website and manual: <a href=\"https://flomine.github.io/open-jingle-palette/\">"
-           "flomine.github.io/open-jingle-palette</a><br>"
-           "Source code: <a href=\"https://github.com/flomine/open-jingle-palette\">"
+           "<p>Source code: <a href=\"https://github.com/flomine/open-jingle-palette\">"
            "github.com/flomine/open-jingle-palette</a></p>")
             .arg(QStringLiteral(OJP_VERSION), QString::fromLatin1(qVersion()),
                  QString::fromLatin1(LIBAVFORMAT_IDENT), QString::fromLatin1(MA_VERSION_STRING)));
@@ -60,18 +60,21 @@ AboutDialog::AboutDialog(QWidget *parent)
     updateStatus->setOpenExternalLinks(true);
     updateStatus->setWordWrap(true);
     layout->addWidget(updateStatus);
+    // A message below the text must not squeeze it.
+    const auto grow = [this, layout] { resize(width(), std::max(height(), layout->totalHeightForWidth(width()))); };
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     auto *check = buttons->addButton(tr("Check for updates"), QDialogButtonBox::ActionRole);
     auto *checker = new UpdateChecker(this);
-    connect(check, &QPushButton::clicked, this, [check, checker, updateStatus] {
+    connect(check, &QPushButton::clicked, this, [check, checker, updateStatus, grow] {
         check->setEnabled(false);
         updateStatus->setText(tr("Checking…"));
+        grow();
         checker->check(QStringLiteral(OJP_VERSION));
     });
     connect(checker, &UpdateChecker::finished, this,
-            [check, updateStatus](UpdateChecker::Result result, const QString &latest, const QUrl &page,
+            [check, updateStatus, grow](UpdateChecker::Result result, const QString &latest, const QUrl &page,
                                   const QString &error) {
                 check->setEnabled(true);
                 switch (result) {
@@ -90,6 +93,7 @@ AboutDialog::AboutDialog(QWidget *parent)
                     updateStatus->setText(tr("The check failed: %1").arg(error.toHtmlEscaped()));
                     break;
                 }
+                grow();
             });
     // For a bug report: where the log file is, and the information to paste in the report.
     auto *tools = new QHBoxLayout;
@@ -104,16 +108,18 @@ AboutDialog::AboutDialog(QWidget *parent)
     auto *copyInfo = new QPushButton(tr("Copy the diagnostic information"), this);
     copyInfo->setToolTip(tr("Copies the version, the system and the last lines of the log, to paste in a bug "
                             "report. The folder of the user is replaced by ~."));
-    connect(copyInfo, &QPushButton::clicked, this, [updateStatus] {
+    connect(copyInfo, &QPushButton::clicked, this, [updateStatus, grow] {
         QGuiApplication::clipboard()->setText(log::diagnostic());
         updateStatus->setText(tr("The diagnostic information was copied."));
+        grow();
     });
     tools->addWidget(openLog);
     tools->addWidget(copyInfo);
     tools->addStretch(1);
     layout->addLayout(tools);
     layout->addWidget(buttons);
-    resize(520, 360);
+    // The text wraps, more or less by language: the window is as tall as it needs.
+    resize(520, std::max(360, layout->totalHeightForWidth(520)));
 }
 
 } // namespace ojp

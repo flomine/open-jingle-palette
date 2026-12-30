@@ -7,6 +7,7 @@
 
 #include "TestUtils.h"
 #include "model/Palette.h"
+#include "ui/AboutDialog.h"
 #include "ui/JingleButton.h"
 #include "ui/Features.h"
 #include "ui/FeaturesDialog.h"
@@ -395,6 +396,27 @@ private slots:
             const int width = window.minimumSizeHint().width();
             qApp->removeTranslator(&translator);
             QVERIFY2(width <= 1366, qPrintable(QStringLiteral("%1: %2 pixels").arg(QLatin1String(language)).arg(width)));
+        }
+    }
+
+    // The text of the About window wraps: the window must be tall enough to show it to the end.
+    void theAboutWindowShowsAllItsTextInEveryLanguage()
+    {
+        for (const char *language : {"en", "fr", "es", "pt_BR", "it", "de", "el", "hu"}) {
+            QTranslator translator;
+            if (qstrcmp(language, "en") != 0) {
+                QVERIFY(translator.load(QStringLiteral(":/i18n/openjp_%1.qm").arg(QLatin1String(language))));
+                qApp->installTranslator(&translator);
+            }
+            AboutDialog dialog;
+            dialog.show();
+            QCoreApplication::processEvents();
+            qApp->removeTranslator(&translator);
+            const auto labels = dialog.findChildren<QLabel *>();
+            for (const QLabel *label : labels) {
+                if (label->wordWrap() && !label->text().isEmpty())
+                    QVERIFY2(label->height() >= label->heightForWidth(label->width()), language);
+            }
         }
     }
 
