@@ -314,6 +314,7 @@ void Player::rewindMarkers(Entry &entry)
     entry.nextMarker = 0;
     while (entry.nextMarker < entry.markers.size() && entry.markers[entry.nextMarker].seconds < first)
         ++entry.nextMarker;
+    entry.markersArmed = true;
     entry.startedMs = m_clock.elapsed();
 }
 
@@ -384,6 +385,8 @@ void Player::dropVoice(std::shared_ptr<Voice> &voice)
 
 void Player::stopVoices(Entry &entry)
 {
+    entry.markersArmed = false; // a sound that is stopped fires nothing more
+    entry.leavingMarkers.clear();
     if (entry.voice)
         entry.voice->stop();
     dropVoice(entry.leaving);
@@ -393,6 +396,8 @@ void Player::stopVoices(Entry &entry)
 
 void Player::fadeOutVoices(Entry &entry, int milliseconds)
 {
+    entry.markersArmed = false;
+    entry.leavingMarkers.clear();
     if (entry.voice)
         entry.voice->fadeOutAndStop(milliseconds);
     if (entry.leaving)
@@ -462,6 +467,10 @@ void Player::setTrack(Entry &entry, int track, std::shared_ptr<Voice> voice)
         voice = makeVoice(entry.jingle.trackPath(track), &entry.error);
     if (!voice)
         return;
+    // A sound that ended an instant ago, after the last look at its markers.
+    if (entry.markersArmed && entry.voice && !entry.voice->hasError())
+        entry.leavingMarkers += entry.markers.mid(entry.nextMarker);
+    entry.markersArmed = false;
     dropVoice(entry.voice);
     entry.voice = std::move(voice);
     entry.track = track;
@@ -518,6 +527,9 @@ void Player::playNext(Entry &entry, double crossfade)
     if (crossfade > 0.0)
         entry.leaving->fadeOutAndStop(std::max(1, static_cast<int>(crossfade * 1000.0)));
     // Without a crossfade the sound plays its last milliseconds under the new one.
+    // Its markers that are still ahead stay with it (only the first sound of a list has some).
+    if (entry.markersArmed)
+        entry.leavingMarkers = entry.markers.mid(entry.nextMarker);
     const int track = entry.nextTrack;
     setTrack(entry, track, std::exchange(entry.next, nullptr));
     entry.crossIn = std::max(0.0, crossfade);
@@ -1706,11 +1718,27 @@ void Player::pollMarkers()
     QVector<QPair<QString, qint64>> reached;
     for (auto it = m_entries.begin(); it != m_entries.end(); ++it) {
         Entry &entry = it.value();
-        if (entry.nextMarker >= entry.markers.size() || !isJingleKey(it.key()) || !entry.voice || !entry.voice->isPlaying())
+        if (!isJingleKey(it.key()) || !entry.voice)
             continue;
-        const double position = entry.voice->position();
-        while (entry.nextMarker < entry.markers.size() && entry.markers[entry.nextMarker].seconds <= position)
+        // A sound of a list that another one has taken over from, still fading under it.
+        const bool left = !entry.leaving || !entry.leaving->isActive();
+        while (!entry.leavingMarkers.isEmpty()
+               && (left || entry.leavingMarkers.first().seconds <= entry.leaving->position()))
+            reached.append({entry.leavingMarkers.takeFirst().cueId, entry.startedMs});
+        if (!entry.markersArmed)
+            continue;
+        // A sound that got to its end by itself has passed all that was left, even a marker
+        // on its very last instant, which no look at the position would have caught.
+        const bool ended = !entry.voice->isActive() && !entry.voice->hasError();
+        if (!ended && !entry.voice->isPlaying())
+            continue;
+        const double position = ended ? entry.voice->end() : entry.voice->position();
+        while (entry.nextMarker < entry.markers.size()
+               && (entry.markers[entry.nextMarker].seconds <= position + (ended ? 0.02 : 0.0)
+                   || (ended && position <= 0.0)))
             reached.append({entry.markers[entry.nextMarker++].cueId, entry.startedMs});
+        if (ended)
+            entry.markersArmed = false;
     }
     for (const auto &[cueId, startedMs] : std::as_const(reached))
         fireMarkerCue(cueId, startedMs);
@@ -1823,10 +1851,10 @@ void Player::poll()
         m_syncTicks = 0;
         syncPalette();
     }
+    pollMarkers(); // before a list puts its next sound on a button
     pollTracks();
     pollVariation();
     pollGroups();
-    pollMarkers();
     pollCues();
     pollAudioDevice();
 

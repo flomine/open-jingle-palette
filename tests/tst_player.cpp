@@ -788,6 +788,81 @@ private slots:
         player.stopAll();
     }
 
+    // "When the song ends, the lights cue": the marker sits on the very last instant.
+    void aMarkerAtTheVeryEndOfASoundStillFires()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Markers"));
+        palette.jingles[0].path = m_short;
+        palette.jingles[1].path = m_long;
+        makeCues(library, palette);
+        library.ensureCueIds();
+        library.cues[1].steps = {CueStep{library.palettes[0].jingles[1].uid}};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready && player.slotInfo(0).duration > 0.0; }));
+        const double end = player.slotInfo(0).duration;
+        library.palettes[0].jingles[0].markers = {{end - 0.001, QStringLiteral("last"), library.cues[1].id}};
+        player.setPalette(library.palettes[0]);
+        for (int play = 0; play < 5; ++play) {
+            player.setCueCursor(0);
+            player.press(0);
+            QVERIFY2(waitFor([&] { return player.cueCursor() == 2; }, 3000), qPrintable(QString::number(play)));
+            player.stopAll();
+            QTest::qWait(60);
+        }
+    }
+
+    // Stopping a sound must not fire what it had not reached.
+    void aStoppedSoundFiresNoMarker()
+    {
+        Library library;
+        Palette palette = Palette::create(QStringLiteral("Markers"));
+        palette.jingles[0].path = m_long;
+        makeCues(library, palette);
+        library.ensureCueIds();
+        library.palettes[0].jingles[0].markers = {{1.0, QStringLiteral("late"), library.cues[1].id}};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        player.press(0);
+        QTest::qWait(200);
+        player.press(0); // stop
+        QTest::qWait(1200);
+        QCOMPARE(player.lastCue(), -1);
+        // Listened to in the headphones, the sound fires nothing either.
+        player.togglePreListen(0);
+        QTest::qWait(1400);
+        QCOMPARE(player.lastCue(), -1);
+        player.stopAll();
+    }
+
+    void aMarkerAtTheEndOfAListSoundFiresThroughACrossfade()
+    {
+        Library library;
+        Palette palette = listPalette(2);
+        palette.jingles[0].crossfade = 0.4;
+        palette.jingles[1].path = m_long;
+        makeCues(library, palette);
+        library.ensureCueIds();
+        library.cues[1].steps = {CueStep{library.palettes[0].jingles[1].uid}};
+        Player player;
+        player.startAudio(QString());
+        player.setLibrary(&library);
+        player.setPalette(library.palettes[0]);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready && player.slotInfo(0).duration > 0.0; }));
+        const double end = player.slotInfo(0).duration;
+        library.palettes[0].jingles[0].markers = {{end - 0.1, QStringLiteral("late"), library.cues[1].id}};
+        player.setPalette(library.palettes[0]);
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.cueCursor() == 2; }, 3000));
+        player.stopAll();
+    }
+
     void aPlaylistGoesThroughItsSounds()
     {
         Palette palette = listPalette(3);

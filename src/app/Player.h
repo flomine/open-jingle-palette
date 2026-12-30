@@ -269,6 +269,8 @@ private:
         int duckBackMs = 1000;    // time to come back, from the sound that lowered it most
         QVector<Marker> markers;  // those that fire a cue, in order of time
         int nextMarker = 0;       // each fires once per play, even in a part that is repeated
+        bool markersArmed = false; // the sound was started and nobody has stopped it
+        QVector<Marker> leavingMarkers; // those `leaving` has still to reach
         qint64 startedMs = 0;
         bool duckSeen = false;    // the reduction has been decided since the sound started
     };
