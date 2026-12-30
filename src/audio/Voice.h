@@ -119,6 +119,8 @@ public:
     void render(float *const *mixes, int count, uint32_t redirect, unsigned frames);
 
 private:
+    // What the decoding thread does (see VoiceFeeder.cpp).
+    class Feeder;
     void decodeLoop();
     void wake();
     bool startIfPrimed();

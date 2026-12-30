@@ -74,6 +74,12 @@ add_library(ojp_core STATIC
     src/audio/OutputFeed.h
     src/audio/Reverb.cpp
     src/audio/Reverb.h
+    src/audio/RepeatedPart.cpp
+    src/audio/RepeatedPart.h
+    src/audio/SegmentReader.cpp
+    src/audio/SegmentReader.h
+    src/audio/TimeStretcher.h
+    src/audio/VoiceFeeder.cpp
     src/audio/Spectrum.cpp
     src/audio/Spectrum.h
     src/audio/RingBuffer.h
