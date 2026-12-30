@@ -172,10 +172,11 @@ private slots:
         player.setFadeMilliseconds(300);
         QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Ready; }));
         player.press(0);
-        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Playing; }));
+        // Heard, not only pressed: a sound still being read is simply dropped, without a fade.
+        QVERIFY(waitFor([&] { return player.slotInfo(0).position > 0.0; }));
         player.press(1);
-        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Playing; }));
         QVERIFY(player.slotInfo(0).fadingOut);
+        QVERIFY(waitFor([&] { return player.slotInfo(1).state == Player::SlotState::Playing; }));
         QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }, 1500));
         QCOMPARE(player.slotInfo(1).state, Player::SlotState::Playing);
         QCOMPARE(player.displayInfo().title, QStringLiteral("long"));
