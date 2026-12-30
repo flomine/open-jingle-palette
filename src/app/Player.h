@@ -293,17 +293,29 @@ private:
         qint64 lengthMs = 0;
     };
 
+    // --- Player.cpp: the buttons and their sounds ---
     QString keyFor(int slot) const;
     QString keyFor(const QString &paletteId, int slot) const;
-    QVector<Member> membersOf(const QString &groupId) const;
-    const Jingle *findJingle(const QString &paletteId, int slot) const;
-    void runStep(const Member &member);
-    void applyLevel(Entry &entry);
-    void applyOutputs(Entry &entry);
-    void sendEffects(Entry &entry);
+    Entry *entryFor(const QString &key);
+    const Entry *entryFor(const QString &key) const;
+    Entry *ensureEntry(const QString &key, const Jingle &jingle);
+    void releaseEntry(const QString &key);
+    void applyJingle(Entry &entry, const Jingle &jingle);
+    void applyPositions(Voice &voice, const Jingle &jingle) const;
     // The effects of a button for one sound of its list, its random variation included.
     Effects effectsFor(const Entry &entry, bool first, bool followed) const;
-    void applyPositions(Voice &voice, const Jingle &jingle) const;
+    void sendEffects(Entry &entry);
+    void applyLevel(Entry &entry);
+    void syncPalette();
+    void rollVariation(Entry &entry);
+    void pollVariation();
+    void startKey(const QString &key, bool fadeOthers, bool resetLevel = true);
+    PlayMode effectiveMode(const Jingle &jingle) const;
+    void fadeOutOthers(const QSet<QString> &keep);
+    void noteStarted(const QString &key);
+    bool isJingleKey(const QString &key) const;
+
+    // --- PlayerTracks.cpp: buttons with several sounds ---
     std::shared_ptr<Voice> makeVoice(const QString &path, QString *error);
     void dropVoice(std::shared_ptr<Voice> &voice);
     void stopVoices(Entry &entry);
@@ -315,37 +327,36 @@ private:
     void restartEntry(Entry &entry);
     void playNext(Entry &entry, double crossfade);
     void pollTracks();
-    void rollVariation(Entry &entry);
+
+    // --- PlayerGroups.cpp: linked sounds and ducking ---
+    const Jingle *findJingle(const QString &paletteId, int slot) const;
+    QVector<Member> membersOf(const QString &groupId) const;
+    void startMembers(QVector<Member> members, const QString &pendingKey);
+    void runStep(const Member &member);
     void removeRamps(const QString &key);
     void pollGroups();
     void pollDucking(qint64 now);
-    void pollAudioDevice();
-    void reportOutputs();
-    void startMembers(QVector<Member> members, const QString &pendingKey);
-    void fireCue(int index);
-    void fireMarkerCue(const QString &cueId, qint64 soundStartedMs);
-    void pollMarkers();
-    void rewindMarkers(Entry &entry);
-    void armFollow();
-    void pollCues();
-    void pollVariation();
+
+    // --- PlayerCues.cpp: the cue list and the markers ---
     Member memberForStep(const CueStep &step) const;
     // What a cue does, whether it starts a group or runs its own actions.
     QVector<Member> membersOfCue(const Cue &cue) const;
-    Entry *entryFor(const QString &key);
-    const Entry *entryFor(const QString &key) const;
-    Entry *ensureEntry(const QString &key, const Jingle &jingle);
-    void releaseEntry(const QString &key);
-    void applyJingle(Entry &entry, const Jingle &jingle);
-    void syncPalette();
-    void finishAnnounce();
-    void startKey(const QString &key, bool fadeOthers, bool resetLevel = true);
-    PlayMode effectiveMode(const Jingle &jingle) const;
-    void fadeOutOthers(const QSet<QString> &keep);
-    void noteStarted(const QString &key);
-    bool isJingleKey(const QString &key) const;
+    void fireCue(int index);
+    void fireMarkerCue(const QString &cueId, qint64 soundStartedMs);
+    void rewindMarkers(Entry &entry);
+    void pollMarkers();
+    void armFollow();
+    void pollCues();
+
+    // --- PlayerOutputs.cpp: the sound cards ---
+    void applyOutputs(Entry &entry);
+    void pollAudioDevice();
+    void reportOutputs();
+
+    // --- PlayerAnnounce.cpp: the time announce ---
     QDateTime now() const;
     QDateTime computeNextAnnounce(const QDateTime &from) const;
+    void finishAnnounce();
     void pollAnnounce();
 
     Engine m_engine;
