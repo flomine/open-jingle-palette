@@ -864,6 +864,36 @@ private slots:
         player.stopAll();
     }
 
+    // Both sounds of a crossfade are on air: a pause silences them, the next one brings both back.
+    void aPauseInTheMiddleOfACrossfadeSilencesBothSounds()
+    {
+        Palette palette = listPalette(2);
+        palette.jingles[0].crossfade = 5.0; // more than half of a sound: 0.4 s
+        Player player;
+        player.startAudio(QString());
+        player.setPalette(palette);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).state == Player::SlotState::Ready; }));
+        auto peak = [&] {
+            std::array<float, 1024> out;
+            player.recentOutput(out.data(), static_cast<int>(out.size()));
+            float highest = 0.0f;
+            for (float sample : out)
+                highest = std::max(highest, std::abs(sample));
+            return highest;
+        };
+        player.press(0);
+        QVERIFY(waitFor([&] { return player.slotInfo(0).track == 1; }, 3000));
+        player.togglePause(0);
+        QCOMPARE(player.slotInfo(0).state, Player::SlotState::Paused);
+        QTest::qWait(150);
+        QCOMPARE(peak(), 0.0f);
+        QTest::qWait(600); // longer than what was left of the first sound
+        QCOMPARE(peak(), 0.0f);
+        player.togglePause(0);
+        QVERIFY(waitFor([&] { return peak() > 0.1f; }, 1000));
+        player.stopAll();
+    }
+
     void aPlaylistGoesThroughItsSounds()
     {
         Palette palette = listPalette(3);

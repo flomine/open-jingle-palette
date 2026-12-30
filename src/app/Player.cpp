@@ -530,10 +530,16 @@ void Player::togglePause(int slot)
     Entry *entry = entryFor(keyFor(slot));
     if (!entry || !entry->voice)
         return;
-    if (entry->voice->isPlaying())
+    // During a crossfade, the sound that is leaving is on air too.
+    if (entry->voice->isPlaying()) {
         entry->voice->pause();
-    else if (entry->voice->isPaused())
+        if (entry->leaving)
+            entry->leaving->pause();
+    } else if (entry->voice->isPaused()) {
         entry->voice->resume();
+        if (entry->leaving)
+            entry->leaving->resume();
+    }
 }
 
 void Player::stopSlot(int slot)
