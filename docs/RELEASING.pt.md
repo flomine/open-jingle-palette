@@ -37,6 +37,12 @@ Eles controlam a janela inteira com o mouse e o teclado, e escutam o que chega �
 - uma longa sessão de mudanças feita de ações aleatórias;
 - o carregamento dos sons na memória enquanto botões mudam;
 - uma placa de som desconectada e reconectada durante o espetáculo;
+- vários sons adicionados a um botão, uma parte repetida e um marcador colocados no editor de
+  forma de onda, depois Cancelar, OK, desfazer e refazer;
+- a pré-escuta de um som com marcador: nada vai ao ar;
+- arquivos de 8 a 192 kHz, uma lista com um arquivo danificado e outro ausente;
+- uma placa de som desconectada no meio de um crossfade, e uma noite de ações ao acaso em todo
+  tipo de botão, com a placa sendo arrancada de vez em quando;
 - uma longa série de cliques e teclas apressados.
 
 O controlador MIDI tem o seu próprio teste ([tests/tst_midi.cpp](../tests/tst_midi.cpp)), assim

@@ -13,9 +13,13 @@
 #include "ui/JingleButton.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
+#include "ui/SoundListDialog.h"
 #include "ui/WaveformDialog.h"
 
 #include <QApplication>
+#include <QCheckBox>
+#include <QDoubleSpinBox>
+#include <QTableWidget>
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -836,6 +840,234 @@ private slots:
         QTRY_VERIFY(ready(Player::kFirstHotSlot));
         click(Player::kFirstHotSlot);
         QVERIFY(hears({kBell}));
+    }
+
+    void severalSoundsArePutOnAButtonFromItsMenu()
+    {
+        prepareShow();
+        editShow([](Library &library) { library.palettes[0].jingles[0].loop = false; });
+        start();
+        QTRY_VERIFY(ready(0));
+        const QStringList entry{QStringLiteral("Several sounds")};
+        auto addBell = [this](QDialog *dialog) { qobject_cast<SoundListDialog *>(dialog)->addFiles({sound(kBell)}); };
+        QVERIFY(choose(0, entry, [&](QDialog *dialog) {
+            addBell(dialog);
+            answer(dialog, QDialogButtonBox::Cancel);
+        }));
+        QVERIFY(saved().palettes[0].jingles[0].tracks.isEmpty());
+        QVERIFY(choose(0, entry, [&](QDialog *dialog) {
+            addBell(dialog);
+            answer(dialog, QDialogButtonBox::Ok);
+        }));
+        QCOMPARE(saved().palettes[0].jingles[0].tracks.size(), 1);
+        undo();
+        QVERIFY(saved().palettes[0].jingles[0].tracks.isEmpty());
+        redo();
+        QCOMPARE(saved().palettes[0].jingles[0].tracks.size(), 1);
+        QTRY_VERIFY(ready(0));
+        click(0);
+        QVERIFY(hears({kRain}));
+        QVERIFY(!choose(0, entry)); // not while it plays
+        // The second sound follows by itself (the first lasts 8 s).
+        QTRY_VERIFY_WITH_TIMEOUT(m_window->player().slotInfo(0).track == 1, 10000);
+        QVERIFY(hears({kBell}));
+        click(0);
+        QVERIFY(hears({}));
+    }
+
+    void aRepeatedPartAndAMarkerAreSetInTheWaveformEditor()
+    {
+        prepareShow();
+        editShow([](Library &library) { library.palettes[0].jingles[0].loop = false; });
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        auto edit = [](QDialog *dialog, QDialogButtonBox::StandardButton end) {
+            auto *view = dialog->findChild<WaveformView *>();
+            QTRY_VERIFY(view->duration() > 0.0); // read in the background
+            for (QCheckBox *box : dialog->findChildren<QCheckBox *>())
+                box->setChecked(true);
+            for (QPushButton *b : dialog->findChildren<QPushButton *>()) {
+                if (b->text() == QStringLiteral("Add a marker"))
+                    b->click();
+            }
+            auto *table = dialog->findChild<QTableWidget *>();
+            QCOMPARE(table->rowCount(), 1);
+            qobject_cast<QDoubleSpinBox *>(table->cellWidget(0, 0))->setValue(1.0);
+            auto *cue = qobject_cast<QComboBox *>(table->cellWidget(0, 2));
+            cue->setCurrentIndex(2); // "None", then the two cues of the show
+            emit cue->activated(2);
+            answer(dialog, end);
+        };
+        const QStringList entry{QStringLiteral("Waveform")};
+        QVERIFY(choose(0, entry, [&](QDialog *dialog) { edit(dialog, QDialogButtonBox::Cancel); }));
+        QVERIFY(saved().palettes[0].jingles[0].markers.isEmpty());
+        QVERIFY(!saved().palettes[0].jingles[0].hasLoopPart());
+        QVERIFY(choose(0, entry, [&](QDialog *dialog) { edit(dialog, QDialogButtonBox::Ok); }));
+        const Library library = saved();
+        const Jingle &jingle = library.palettes[0].jingles[0];
+        QVERIFY(jingle.hasLoopPart());
+        QCOMPARE(jingle.markers.size(), 1);
+        QCOMPARE(library.indexOfCue(jingle.markers[0].cueId), 1);
+        QTRY_VERIFY(ready(0));
+        click(0);
+        // The marker calls the second cue, and the sound goes on far past its own length.
+        QTRY_COMPARE(m_window->player().cueCursor(), 2);
+        QVERIFY(hears({kRain, kDoor}));
+        QTest::qWait(8500);
+        QVERIFY(hears({kRain, kDoor}));
+        QVERIFY(choose(0, {QStringLiteral("Finish the repeated part")}));
+        QTRY_VERIFY_WITH_TIMEOUT(ready(0), 10000);
+        QVERIFY(hears({kDoor}));
+    }
+
+    void preListeningToASoundWithAMarkerCallsNoCue()
+    {
+        m_outputs[Engine::kPreListen].device = kHeadphones;
+        prepareShow();
+        editShow([](Library &library) {
+            library.cues[1].id = QStringLiteral("door");
+            library.palettes[0].jingles[0].markers = {Marker{0.5, QStringLiteral("knock"), QStringLiteral("door")}};
+        });
+        start();
+        QTRY_VERIFY(ready(0) && ready(1));
+        QTRY_VERIFY(m_window->player().isOutputReady(Engine::kPreListen));
+        key(Qt::Key_P);
+        click(0);
+        QTest::qWait(1500);
+        QVERIFY(hears({}));
+        QVERIFY(hears({kRain}, kHeadphones));
+        QCOMPARE(m_window->player().cueCursor(), 0);
+    }
+
+    // What a user really has on the disk: telephone quality, broadcast files, studio masters.
+    void soundFilesOfEveryQualityPlayAtTheRightPitch()
+    {
+        prepareShow();
+        start();
+        const QList<int> rates{8000, 11025, 22050, 32000, 48000, 88200, 96000, 192000};
+        QStringList files;
+        for (int rate : rates) {
+            files << m_home->filePath(QStringLiteral("sounds/r%1.wav").arg(rate));
+            QVERIFY(test::writeSineWav(files.last(), 3.0, kBell, rate));
+        }
+        key(Qt::Key_PageDown); // the empty second palette, but for its first button
+        drop(1, files);
+        for (int i = 0; i < rates.size(); ++i) {
+            QTRY_VERIFY(ready(1 + i));
+            QVERIFY2(qAbs(m_window->player().slotInfo(1 + i).duration - 3.0) < 0.05,
+                     qPrintable(QString::number(rates[i])));
+            click(1 + i);
+            QVERIFY2(hears({kBell}), qPrintable(QString::number(rates[i])));
+            key(Qt::Key_Escape);
+            QTRY_VERIFY(!m_window->player().isAnythingOnAir());
+        }
+    }
+
+    // A damaged or unexpected file in the middle of a list must not stop the music.
+    void aListWithABrokenFileGoesOnToTheNextSound()
+    {
+        prepareShow();
+        QFile broken(m_home->filePath(QStringLiteral("sounds/broken.wav")));
+        QVERIFY(broken.open(QIODevice::WriteOnly));
+        broken.write("this is not a sound file");
+        broken.close();
+        editShow([this, &broken](Library &library) {
+            Jingle &jingle = library.palettes[0].jingles[2];
+            jingle.path = broken.fileName();
+            jingle.tracks = {{sound(kDoor), 0.0, QString(), QString()},
+                             {m_home->filePath(QStringLiteral("sounds/gone.wav")), 0.0, QString(), QString()},
+                             {sound(kBell), 0.0, QString(), QString()}};
+        });
+        start();
+        QTRY_VERIFY(ready(2));
+        click(2);
+        QVERIFY(hears({kDoor}));
+        QTRY_VERIFY_WITH_TIMEOUT(m_window->player().slotInfo(2).track == 3, 10000);
+        QVERIFY(hears({kBell}));
+    }
+
+    void theSoundCardIsUnpluggedWhileAListPlays()
+    {
+        prepareShow();
+        editShow([this](Library &library) {
+            Jingle &jingle = library.palettes[0].jingles[0];
+            jingle.loop = true;
+            jingle.tracks = {{sound(kDoor), 0.0, QString(), QString()}};
+            jingle.crossfade = 2.0;
+        });
+        start();
+        QTRY_VERIFY(ready(0));
+        click(0);
+        QVERIFY(hears({kRain}));
+        QTest::qWait(5500); // in the middle of the crossfade
+        QVERIFY(test::unplug(kHall));
+        QTRY_VERIFY_WITH_TIMEOUT(m_window->player().deviceName() != kHall, 8000);
+        QVERIFY(test::plug(kHall));
+        QTRY_VERIFY_WITH_TIMEOUT(m_window->player().deviceName() == kHall && !m_window->player().audioDeviceLost(),
+                                 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(m_window->player().slotInfo(0).track == 1, 10000);
+        QTest::qWait(1800);
+        QVERIFY(hears({kDoor}));
+        key(Qt::Key_Escape);
+        QVERIFY(hears({}));
+    }
+
+    // Lists, repeated parts, markers and cues, pressed in any order, with a card pulled out now
+    // and then: whatever happens, silence comes on demand and the show still works after.
+    void anEveningWithEveryKindOfButton()
+    {
+        m_outputs[Engine::kPreListen].device = kHeadphones;
+        prepareShow();
+        editShow([this](Library &library) {
+            library.cues[1].id = QStringLiteral("door");
+            QVector<Jingle> &jingles = library.palettes[0].jingles;
+            jingles[0].markers = {Marker{0.1, QString(), QStringLiteral("door")}};
+            jingles[2].path = sound(kRain);
+            jingles[2].tracks = {{sound(kDoor), 0.0, QString(), QString()}, {sound(kBell), 0.0, QString(), QString()}};
+            jingles[2].crossfade = 0.5;
+            jingles[2].loop = true;
+            jingles[3] = jingles[2];
+            jingles[3].listMode = Jingle::ListMode::Random;
+            jingles[4].path = sound(kBell);
+            jingles[4].loopFrom = 0.1;
+            jingles[4].loopTo = 0.3;
+            jingles[5] = jingles[4];
+            jingles[5].loopCount = 3;
+            jingles[5].endSeconds = 0.5;
+        });
+        start();
+        QTRY_VERIFY(ready(0) && ready(2) && ready(3) && ready(4));
+        QRandomGenerator random(1110); // the same evening every time
+        const Qt::Key keys[] = {Qt::Key_Escape, Qt::Key_Space, Qt::Key_Backspace, Qt::Key_M,
+                                Qt::Key_R,      Qt::Key_H,     Qt::Key_P,         Qt::Key_F11};
+        for (int action = 0; action < 500; ++action) {
+            const int choice = random.bounded(18);
+            if (choice < 6)
+                click(choice);
+            else if (choice < 14)
+                key(keys[choice - 6]);
+            else if (choice == 14)
+                choose(random.bounded(6), {QStringLiteral("Finish the repeated part")});
+            else if (choice == 15)
+                choose(random.bounded(6), {QStringLiteral("Pause")});
+            else if (choice == 16 && action % 5 == 0) {
+                QVERIFY(test::unplug(kHall));
+                QTest::qWait(random.bounded(400));
+                QVERIFY(test::plug(kHall));
+            } else {
+                click(random.bounded(6));
+            }
+            QTest::qWait(random.bounded(40));
+        }
+        quit();
+        start();
+        QTRY_VERIFY(ready(0));
+        QVERIFY(hears({}));
+        QTRY_VERIFY_WITH_TIMEOUT(m_window->player().deviceName() == kHall, 10000);
+        click(1);
+        QVERIFY(hears({kDoor}));
+        key(Qt::Key_Escape);
+        QVERIFY(hears({}));
     }
 
     void anEveningOfHastyClicksAndKeys()

@@ -37,6 +37,12 @@ sound card ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - a long session of editing made of random actions;
 - sounds loading into memory while buttons change;
 - a sound card unplugged and plugged back during the show;
+- several sounds added to a button, a repeated part and a marker set in the waveform editor,
+  then Cancel, OK, undo and redo;
+- pre-listening to a sound with a marker: nothing goes on air;
+- sound files from 8 to 192 kHz, a list holding a damaged file and a missing one;
+- a sound card unplugged in the middle of a crossfade, and an evening of random actions on
+  every kind of button with the card pulled out now and then;
 - a long series of hasty clicks and keys.
 
 A MIDI controller has its own test ([tests/tst_midi.cpp](../tests/tst_midi.cpp)), as do the

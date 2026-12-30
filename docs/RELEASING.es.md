@@ -37,6 +37,12 @@ sonido ([tests/tst_scenarios.cpp](../tests/tst_scenarios.cpp)):
 - una larga sesión de cambios hecha de acciones al azar;
 - la carga de los sonidos en memoria mientras cambian los botones;
 - una tarjeta de sonido desconectada y reconectada durante el espectáculo;
+- varios sonidos añadidos a un botón, una parte repetida y un marcador puestos en el editor de
+  forma de onda, después Cancelar, Aceptar, deshacer y rehacer;
+- la preescucha de un sonido con marcador: nada sale al aire;
+- archivos de 8 a 192 kHz, una lista con un archivo dañado y otro que falta;
+- una tarjeta de sonido desenchufada en mitad de un fundido cruzado, y una velada de acciones al
+  azar sobre todo tipo de botones, con la tarjeta arrancada de vez en cuando;
 - una larga serie de clics y teclas apresurados.
 
 El controlador MIDI tiene su propia prueba ([tests/tst_midi.cpp](../tests/tst_midi.cpp)), igual
