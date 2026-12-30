@@ -23,6 +23,3 @@ Um guia curto e ilustrado do Open Jingle Palette, organizado por tarefa.
 15. [Segurança no espetáculo](15-show-safety.pt.md): modo show, backups, verificações
 
 Veja também a [lista de recursos e atalhos de teclado](../FEATURES.pt.md).
-
-As capturas de tela deste manual são geradas automaticamente a partir do programa
-(`tools/screenshots/run.sh`), de modo que sempre correspondem à versão atual.

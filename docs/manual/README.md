@@ -21,6 +21,3 @@ A short, illustrated guide to Open Jingle Palette, organised by task.
 15. [Show safety](15-show-safety.md): show mode, backups, checks
 
 See also the [list of features and keyboard shortcuts](../FEATURES.md).
-
-The screenshots of this manual are generated automatically from the program
-(`tools/screenshots/run.sh`), so they always match the current version.

@@ -23,6 +23,3 @@ Un guide court et illustré d'Open Jingle Palette, organisé par tâche.
 15. [La sécurité du spectacle](15-show-safety.fr.md) : mode spectacle, sauvegardes, vérifications
 
 Voir aussi la [liste des fonctions et des raccourcis clavier](../FEATURES.fr.md).
-
-Les captures d'écran de ce manuel sont produites automatiquement à partir du programme
-(`tools/screenshots/run.sh`) : elles correspondent toujours à la version actuelle.
