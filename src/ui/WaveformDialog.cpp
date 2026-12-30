@@ -418,7 +418,11 @@ void WaveformView::paintEvent(QPaintEvent *)
         painter.drawLine(QPointF(x, 0), QPointF(x, height() - 14.0));
         painter.setBrush(color);
         painter.setPen(Qt::NoPen);
-        const double y = top ? 0.0 : height() - 34.0;
+        double y = top ? 0.0 : height() - 34.0;
+        // The offset often sits just after the start: its word goes above, so both can be read.
+        if (handle == Handle::Offset
+            && x - xAt(handleTime(Handle::Start)) < painter.fontMetrics().horizontalAdvance(tr("Start")) + 16.0)
+            y -= 18.0;
         painter.drawRect(QRectF(x - 4.0, y, 8.0, 14.0));
         painter.setPen(color);
         // As wide as the word, which is longer in some languages.

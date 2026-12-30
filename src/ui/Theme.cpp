@@ -107,6 +107,8 @@ void apply(QApplication &app, Scheme scheme)
         "QPushButton:pressed { background: @btnPressed@; }"
         "QPushButton:disabled { color: @disabledText@; background: @subtle@; }"
         "QPushButton:checked { background: @accent@; color: @onAccent@; border-color: @title@; font-weight: bold; }"
+        // The bar under the grid has to fit a small screen, in every language.
+        "#controlBar QPushButton { padding-left: 6px; padding-right: 6px; }"
         "QPushButton#automix:checked { background: #3cc8c8; border-color: #8fe5e5; }"
         "QPushButton#autorepeat:checked { background: #e6d23a; border-color: #f3e88e; }"
         "QPushButton#touch:checked { background: #46c95a; border-color: #95e59f; }"

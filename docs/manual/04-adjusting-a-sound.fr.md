@@ -95,11 +95,11 @@ Les boutons avec un volume propre affichent **dB** (ou **%**), ceux avec des eff
 **Forme d'onde…** dans le menu du bouton montre la forme du son et permet de tout régler à
 l'œil plutôt qu'en saisissant des secondes :
 
-- les repères de **début** (vert) et de **fin** (rouge) coupent le début et la fin : ce qui
+- les poignées de **début** (verte) et de **fin** (rouge) coupent le début et la fin : ce qui
   est en dehors est assombri. Mettre la fin tout au bout du fichier signifie « jouer
   jusqu'à la fin » ;
-- le repère de **décalage** (jaune, moitié basse) règle le retard de la première lecture ;
-- les repères de **fondu d'entrée** et de **fondu de sortie** (bleu, moitié haute) règlent
+- la poignée de **décalage** (jaune, moitié basse) règle le retard de la première lecture ;
+- les poignées de **fondu d'entrée** et de **fondu de sortie** (bleues, moitié haute) règlent
   les fondus, et la courbe choisie dans *Volume et effets…* est dessinée sur la forme
   d'onde ;
 - la **molette** zoome autour du pointeur, **Maj + molette** fait défiler, et les boutons
@@ -107,7 +107,7 @@ l'œil plutôt qu'en saisissant des secondes :
 
 Sous la forme d'onde :
 
-- **Répéter une partie du son** ajoute deux repères violets. Ce qui est entre les deux est joué
+- **Répéter une partie du son** ajoute deux poignées violettes. Ce qui est entre les deux est joué
   autant de fois que vous l'indiquez, puis le son continue. Avec **0**, la partie est répétée
   jusqu'à ce que quelque chose la termine : un repère de la conduite ou un groupe avec l'action
   *Terminer la partie répétée*, ou la même ligne du menu du bouton. Le passage en cours est

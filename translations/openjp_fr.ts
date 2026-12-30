@@ -4270,12 +4270,12 @@ Vous pourrez le changer à tout moment dans les Réglages, onglet Fonctions.</tr
     <message>
         <location filename="../src/ui/WaveformDialog.cpp" line="471"/>
         <source>Drag the markers: start and end (full height), offset (lower part), fade in and fade out (upper part). Wheel: zoom. Shift + wheel: scroll.</source>
-        <translation>Faites glisser les repères : début et fin (toute la hauteur), décalage (partie basse), fondu d&apos;entrée et fondu de sortie (partie haute). Molette : zoom. Maj + molette : défilement.</translation>
+        <translation>Faites glisser les poignées : début et fin (toute la hauteur), décalage (partie basse), fondu d&apos;entrée et fondu de sortie (partie haute). Molette : zoom. Maj + molette : défilement.</translation>
     </message>
     <message>
         <location filename="../src/ui/WaveformDialog.cpp" line="481"/>
         <source>Repeat a part of the sound (violet markers)</source>
-        <translation>Répéter une partie du son (repères violets)</translation>
+        <translation>Répéter une partie du son (poignées violettes)</translation>
     </message>
     <message>
         <location filename="../src/ui/WaveformDialog.cpp" line="487"/>

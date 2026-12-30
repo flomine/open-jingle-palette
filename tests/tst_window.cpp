@@ -13,6 +13,7 @@
 #include "ui/CueScreen.h"
 #include "ui/MainWindow.h"
 #include "ui/Settings.h"
+#include "ui/Theme.h"
 
 #include <QAction>
 #include <QApplication>
@@ -29,6 +30,7 @@
 #include <QScopeGuard>
 #include <QTest>
 #include <QTimer>
+#include <QTranslator>
 
 #include <algorithm>
 #include <functional>
@@ -372,6 +374,28 @@ private slots:
         QVERIFY(info->text.contains(QStringLiteral("on air")));
         QCOMPARE(gridText(w), QStringLiteral("3 rows × 4 columns"));
         app->window->player().stopAll();
+    }
+
+    // Long words must not make the window wider than the screen of a small laptop. The limit
+    // leaves room for the wider fonts of some systems.
+    void theWindowFitsASmallScreenInEveryLanguage()
+    {
+        writeLibrary(5, 6, {0});
+        const QString style = qApp->styleSheet();
+        const auto restore = qScopeGuard([&style] { qApp->setStyleSheet(style); });
+        theme::apply(*qApp, theme::schemeFromName(QStringLiteral("dark")));
+        for (const char *language : {"fr", "es", "pt_BR", "it", "de", "el", "hu"}) {
+            QTranslator translator;
+            QVERIFY(translator.load(QStringLiteral(":/i18n/openjp_%1.qm").arg(QLatin1String(language))));
+            qApp->installTranslator(&translator);
+            Settings settings;
+            settings.setFeaturesAsked(true);
+            MainWindow window(settings);
+            window.show();
+            const int width = window.minimumSizeHint().width();
+            qApp->removeTranslator(&translator);
+            QVERIFY2(width <= 1366, qPrintable(QStringLiteral("%1: %2 pixels").arg(QLatin1String(language)).arg(width)));
+        }
     }
 
     void theSidePanelCanBeOnEitherSide()

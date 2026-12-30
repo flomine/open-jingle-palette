@@ -346,6 +346,7 @@ QWidget *MainWindow::buildControlBar()
     bar->setObjectName(QStringLiteral("controlBar"));
     auto *layout = new QHBoxLayout(bar);
     layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(4);
 
     m_autoMix = makeToggle(tr("Auto mix"), QStringLiteral("automix"),
                            tr("Fade out the playing jingles when another one starts (M)"), bar);
@@ -395,13 +396,13 @@ QWidget *MainWindow::buildControlBar()
     connect(m_playerButton, &QPushButton::clicked, this, &MainWindow::playPauseOtherPlayer);
     layout->addWidget(m_playerButton);
 
-    layout->addSpacing(16);
+    layout->addSpacing(8);
     layout->addWidget(new QLabel(tr("Volume"), bar));
     m_volume = new QSlider(Qt::Horizontal, bar);
     m_volume->setObjectName(QStringLiteral("volume"));
     m_volume->setRange(0, 100);
     m_volume->setFocusPolicy(Qt::NoFocus);
-    m_volume->setMinimumWidth(120);
+    m_volume->setMinimumWidth(80);
     m_volumeLabel = new QLabel(bar);
     m_volumeLabel->setMinimumWidth(40);
     connect(m_volume, &QSlider::valueChanged, this, [this](int value) {
@@ -412,7 +413,7 @@ QWidget *MainWindow::buildControlBar()
     });
     layout->addWidget(m_volume, 1);
     layout->addWidget(m_volumeLabel);
-    layout->addSpacing(16);
+    layout->addSpacing(8);
 
     auto *stop = new QPushButton(tr("Stop all"), bar);
     stop->setObjectName(QStringLiteral("stopall"));

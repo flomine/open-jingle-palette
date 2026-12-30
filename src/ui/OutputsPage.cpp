@@ -58,7 +58,7 @@ OutputsPage::OutputsPage(const OutputSetups &outputs, const QString &backupDevic
         grid->addWidget(new QLabel(preListen ? QStringLiteral("🎧") : QString::number(i + 1), this), i + 1, 0);
         row.name = new QLineEdit(setup.name, this);
         row.name->setPlaceholderText(main ? tr("Main output") : preListen ? tr("Pre-listen") : tr("Output %1").arg(i + 1));
-        row.name->setMinimumWidth(110);
+        row.name->setMinimumWidth(160); // "Telephone on stage" and the like
         grid->addWidget(row.name, i + 1, 1 + ColName);
         if (main) {
             grid->addWidget(new QLabel(tr("See the Audio tab"), this), i + 1, 1 + ColDevice);
