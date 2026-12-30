@@ -26,6 +26,11 @@
     </p>
   </description>
   <releases>
+    <release version="1.10.0" date="2026-12-30">
+      <description>
+        <p>Advanced cue list: a repeated part of a sound released by a cue, markers that fire cues, resuming a rehearsal from any cue, the cue list on the full screen, and several sounds on one button, as a playlist or drawn at random.</p>
+      </description>
+    </release>
     <release version="1.9.0" date="2026-12-29">
       <description>
         <p>Listening and outputs: pre-listen in the headphones, up to eight outputs chosen for each button, group or cue, with level meter, volume, limiter and delay, and a button that pauses the music player of the computer.</p>
